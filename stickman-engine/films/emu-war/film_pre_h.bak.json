@@ -1,0 +1,4196 @@
+{
+ "slug": "emu-war",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "audio": {
+  "vo": "audio/vo.wav",
+  "mix": "audio/mix.wav"
+ },
+ "captions": {
+  "font": "Poppins-ExtraBold",
+  "lineHeightPx": 82,
+  "centerY": 0.705,
+  "fill": "#FDFCFB",
+  "stroke": "#0a0204",
+  "strokePx": 4,
+  "maxWordsPerCard": 2
+ },
+ "cast": {
+  "meredith": {
+   "body": "capsule-tall",
+   "bodyH": 1.15,
+   "color": "#a08a5a",
+   "hat": "slouchhat",
+   "extras": [
+    "collar",
+    "buttons",
+    "belt",
+    "walrusmoustache",
+    "binoculars"
+   ]
+  },
+  "gunner1": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#a08a5a",
+   "hat": "slouchhat",
+   "extras": [
+    "buttons",
+    "belt",
+    "bandolier"
+   ]
+  },
+  "gunner2": {
+   "body": "bean",
+   "bodyH": 0.95,
+   "color": "#968152",
+   "hat": "slouchhat",
+   "extras": [
+    "buttons",
+    "belt"
+   ]
+  },
+  "farmer": {
+   "body": "bean",
+   "bodyH": 1.05,
+   "color": "#5b7fa6",
+   "hat": "strawhat",
+   "extras": [
+    "buttons",
+    "pocket",
+    "braces",
+    "medals"
+   ]
+  },
+  "minister": {
+   "body": "capsule-tall",
+   "bodyH": 1.1,
+   "color": "#3a3d46",
+   "hair": "greysidepart",
+   "extras": [
+    "collar",
+    "buttons",
+    "tie",
+    "roundglasses"
+   ]
+  },
+  "mp": {
+   "body": "bean",
+   "bodyH": 0.85,
+   "color": "#2fb5a6",
+   "hair": "side-part",
+   "extras": [
+    "collar",
+    "buttons",
+    "tie"
+   ]
+  },
+  "emu1": {
+   "species": "emu"
+  },
+  "emu2": {
+   "species": "emu"
+  },
+  "emu3": {
+   "species": "emu"
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0.0,
+   "t1": 1.153,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 40,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s01"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2.1,
+       0.78,
+       8.1
+      ],
+      "target": [
+       0.15,
+       1.12,
+       11.4
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -1.45,
+      0.85,
+      8.6
+     ],
+     "target": [
+      0.15,
+      1.15,
+      11.4
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "orbitDeg": 8,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "field.gunPos",
+     "offset": [
+      0,
+      0,
+      0.55
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.28,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "o"
+      },
+      {
+       "t": 0.56,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.84,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    },
+    {
+     "id": "emu1",
+     "at": "field.gunPos",
+     "offset": [
+      0.45,
+      0,
+      -1.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "none"
+      },
+      {
+       "t": 0.3,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.6,
+       "eyes": "dot",
+       "brows": "raised"
+      },
+      {
+       "t": 0.9,
+       "eyes": "narrow",
+       "brows": "none"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "emuBoom",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "t0": 1.153,
+   "t1": 3.01,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 150,
+     "area": "field.centre",
+     "behaviour": "stare",
+     "seed": "s02"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -1.7057,
+       0.868,
+       9.0029
+      ],
+      "target": [
+       0.15,
+       1.15,
+       11.4
+      ],
+      "mm": 35,
+      "roll": 2
+     },
+     "frames": 18,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.5,
+      4.2,
+      18.0
+     ],
+     "target": [
+      0.0,
+      1.2,
+      8.0
+     ],
+     "mm": 28,
+     "roll": 0
+    },
+    "drift": {
+     "pedestal": 0.25,
+     "push": -0.04,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "field.gunPos",
+     "offset": [
+      0,
+      0,
+      0.55
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      }
+     ]
+    },
+    {
+     "id": "gunner1",
+     "at": "field.gunPos",
+     "offset": [
+      -1.8,
+      0,
+      0.85
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "gunner2",
+     "at": "field.gunPos",
+     "offset": [
+      1.3,
+      0,
+      0.9
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "whoosh",
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "t0": 3.01,
+   "t1": 4.163,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 30,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s03"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.15,
+       1.7,
+       8.0
+      ],
+      "target": [
+       0.2,
+       1.48,
+       11.25
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.95,
+      1.68,
+      8.65
+     ],
+     "target": [
+      0.2,
+      1.48,
+      11.25
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 3
+    }
+   },
+   "actors": [
+    {
+     "id": "emu1",
+     "at": "field.gunPos",
+     "offset": [
+      0.2,
+      0,
+      -0.75
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "peck"
+      },
+      {
+       "t": 0.65,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "narrow",
+       "brows": "angry"
+      },
+      {
+       "t": 0.28,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.56,
+       "eyes": "narrow",
+       "brows": "angry"
+      },
+      {
+       "t": 0.85,
+       "eyes": "wide",
+       "brows": "raised"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.15,
+     "name": "emuBoom",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "t0": 4.163,
+   "t1": 5.985,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 400,
+     "area": "field.centre",
+     "behaviour": "run",
+     "seed": "s04"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "right"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2.0,
+       9.5,
+       16.5
+      ],
+      "target": [
+       2.0,
+       1.5,
+       -18.0
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -2.0,
+      9.0,
+      14.0
+     ],
+     "target": [
+      2.0,
+      1.5,
+      -18.0
+     ]
+    },
+    "drift": {
+     "push": 0.08,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.05,
+     "name": "emuRun",
+     "gain": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "t0": 5.985,
+   "t1": 8.355,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 120,
+     "area": "fence.post2",
+     "behaviour": "peck",
+     "seed": "s05"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -1.68,
+       8.4,
+       11.44
+      ],
+      "target": [
+       2.0,
+       1.5,
+       -18.0
+      ],
+      "mm": 24,
+      "roll": 1.5
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -1.5,
+      1.6,
+      -5.0
+     ],
+     "target": [
+      0.0,
+      1.4,
+      -12.0
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "truck": 0.9,
+     "push": 0.02,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "emu1",
+     "at": "fence.post2",
+     "offset": [
+      0.8,
+      0,
+      1.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "peck"
+      },
+      {
+       "t": 1.1,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "none"
+      },
+      {
+       "t": 0.8,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 1.6,
+       "eyes": "narrow",
+       "brows": "none"
+      }
+     ]
+    },
+    {
+     "id": "emu2",
+     "at": "fence.post3",
+     "offset": [
+      -1.0,
+      0,
+      1.0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.6,
+       "pose": "peck"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.9,
+       "eyes": "dot",
+       "brows": "raised"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "rustle",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "t0": 8.355,
+   "t1": 10.047,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 90,
+     "area": "fence.post3",
+     "behaviour": "graze",
+     "seed": "s06"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -3.1,
+       0.92,
+       -6.2
+      ],
+      "target": [
+       -3.5,
+       1.0,
+       -11.0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -3.2,
+      0.95,
+      -6.9
+     ],
+     "target": [
+      -3.5,
+      1.0,
+      -11.0
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "farmer",
+     "at": "fence.post2",
+     "offset": [
+      0,
+      0,
+      1.0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "handonhip"
+      },
+      {
+       "t": 0.85,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.28,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.56,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "talko"
+      },
+      {
+       "t": 0.84,
+       "eyes": "side",
+       "brows": "angryv",
+       "mouth": "talka"
+      },
+      {
+       "t": 1.12,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "talke"
+      },
+      {
+       "t": 1.4,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "grimace"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s07",
+   "t0": 10.047,
+   "t1": 11.803,
+   "set": "desk-props",
+   "setOpts": {
+    "item": "letter"
+   },
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "frames": 6,
+    "dir": "left",
+    "opts": {
+     "color": "#4a3222"
+    }
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 85,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       3.6,
+       1.44
+      ],
+      "target": [
+       0.0,
+       0.03,
+       0.04
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.0,
+      3.25,
+      1.3
+     ],
+     "target": [
+      0.0,
+      0.03,
+      0.04
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "letter",
+     "anim": []
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "paper",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "t0": 11.803,
+   "t1": 13.226,
+   "set": "office-desk",
+   "setOpts": {
+    "paperTitle": "WAR OFFICE REQUEST",
+    "paperLines": [
+     "PLEASE SEND MACHINE GUNS",
+     "WHEAT BELT, W.A."
+    ],
+    "stampText": "APPROVED"
+   },
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 85,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       3.0568,
+       1.2244
+      ],
+      "target": [
+       0.0,
+       0.03,
+       0.04
+      ],
+      "mm": 85,
+      "roll": 1.5
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.02,
+      2.05,
+      2.75
+     ],
+     "target": [
+      0.02,
+      0.025,
+      0.04
+     ],
+     "mm": 85,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 1
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "stamp",
+     "anim": [
+      {
+       "t": 0.722,
+       "do": "slam"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.822,
+     "name": "stampSlam",
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "t0": 13.226,
+   "t1": 14.357,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 20,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s09"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "right"
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -0.3,
+       0.9,
+       16.1
+      ],
+      "target": [
+       0.0,
+       1.05,
+       13.5
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -0.4,
+      0.95,
+      16.8
+     ],
+     "target": [
+      0.0,
+      1.05,
+      13.5
+     ]
+    },
+    "drift": {
+     "push": -0.08,
+     "rollDeg": -2
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "field.gunPos",
+     "offset": [
+      0,
+      0,
+      1.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.3,
+       "pose": "salute"
+      }
+     ],
+     "leaps": [
+      0.05
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.28,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.56,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.84,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s10",
+   "t0": 14.357,
+   "t1": 15.23,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 20,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s10"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -0.432,
+       0.942,
+       17.064
+      ],
+      "target": [
+       0.0,
+       1.05,
+       13.5
+      ],
+      "mm": 28,
+      "roll": -2
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.0,
+      1.15,
+      19.0
+     ],
+     "target": [
+      0.0,
+      1.05,
+      13.6
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "push": -0.06,
+     "rollDeg": -1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "field.gunPos",
+     "offset": [
+      0,
+      0,
+      1.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "salute"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    },
+    {
+     "id": "gunner1",
+     "at": "field.gunPos",
+     "offset": [
+      -1.1,
+      0,
+      1.7
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "salute"
+      }
+     ],
+     "leaps": [
+      0.05
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    },
+    {
+     "id": "gunner2",
+     "at": "field.gunPos",
+     "offset": [
+      1.1,
+      0,
+      1.7
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "leaps": [
+      0.1
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.08,
+     "name": "thud",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "t0": 15.23,
+   "t1": 16.222,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 10,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s11"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "snapZoom",
+    "mm": 24,
+    "snapAt": 0.464,
+    "arrive": {
+     "from": {
+      "pos": [
+       -0.9,
+       1.22,
+       18.0
+      ],
+      "target": [
+       -0.9,
+       0.45,
+       12.15
+      ],
+      "mm": 24
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -0.9,
+      1.12,
+      17.35
+     ],
+     "target": [
+      -0.9,
+      0.45,
+      12.15
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "snapAt": 0.464,
+     "snapMm": 35,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "lewisGun",
+     "anim": []
+    },
+    {
+     "id": "lewisGun2",
+     "anim": []
+    },
+    {
+     "id": "ammo",
+     "anim": []
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.464,
+     "name": "thud",
+     "gain": 0.75
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "t0": 16.222,
+   "t1": 17.579,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 10,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s12"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -0.9,
+       1.0932,
+       17.142
+      ],
+      "target": [
+       -0.9,
+       0.45,
+       12.15
+      ],
+      "mm": 35,
+      "roll": 1.5
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      2.2,
+      1.4,
+      17.5
+     ],
+     "target": [
+      1.5,
+      1.0,
+      12.4
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "pedestal": 0.35,
+     "push": -0.02,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "gunner2",
+     "at": "field.gunPos",
+     "offset": [
+      1.1,
+      0,
+      0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "carrycrate"
+      },
+      {
+       "t": 0.7,
+       "pose": "stackcrate"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.5,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "ammo",
+     "anim": []
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s13",
+   "t0": 17.579,
+   "t1": 18.334,
+   "set": "outback",
+   "setOpts": {
+    "board": "DAY 1",
+    "flock": {
+     "count": 80,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s13"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       2.8,
+       1.42,
+       13.5
+      ],
+      "target": [
+       3.5,
+       1.35,
+       8.5
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3.0,
+      1.4,
+      12.5
+     ],
+     "target": [
+      3.5,
+      1.35,
+      8.5
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s14",
+   "t0": 18.334,
+   "t1": 20.5,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 160,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s14"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       3.03,
+       1.397,
+       12.26
+      ],
+      "target": [
+       3.5,
+       1.35,
+       8.5
+      ],
+      "mm": 50,
+      "roll": 1.5
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.5,
+      3.8,
+      17.5
+     ],
+     "target": [
+      0.0,
+      1.1,
+      2.0
+     ],
+     "mm": 28,
+     "roll": 0
+    },
+    "drift": {
+     "pedestal": 0.3,
+     "push": -0.06,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "field.gunPos",
+     "offset": [
+      0,
+      0,
+      0.55
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      },
+      {
+       "t": 0.5,
+       "pose": "shout"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      }
+     ]
+    },
+    {
+     "id": "gunner1",
+     "at": "field.gunPos",
+     "offset": [
+      -1.8,
+      0,
+      0.85
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "lewisGun",
+     "anim": [
+      {
+       "t": 0.25,
+       "do": "fire",
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "id": "flock",
+     "anim": [
+      {
+       "t": 0.398,
+       "do": "scatter"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.25,
+     "name": "machineGunBurst",
+     "gain": 0.65
+    },
+    {
+     "t": 0.42,
+     "name": "emuRun",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "t0": 20.5,
+   "t1": 21.297,
+   "set": "outback",
+   "setOpts": {
+    "board": "DAY 3",
+    "flock": {
+     "count": 40,
+     "area": "dam.water",
+     "behaviour": "stand",
+     "seed": "s15"
+    }
+   },
+   "light": "outback-dusk",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       4.1,
+       1.42,
+       13.4
+      ],
+      "target": [
+       3.5,
+       1.35,
+       8.5
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3.9,
+      1.4,
+      12.4
+     ],
+     "target": [
+      3.5,
+      1.35,
+      8.5
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": -1.5
+    }
+   },
+   "actors": [],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s16",
+   "t0": 21.297,
+   "t1": 22.515,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 60,
+     "area": "dam.water",
+     "behaviour": "stand",
+     "seed": "s16"
+    }
+   },
+   "light": "outback-dusk",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       3.876,
+       1.397,
+       12.166
+      ],
+      "target": [
+       3.5,
+       1.35,
+       8.5
+      ],
+      "mm": 50,
+      "roll": -1.5
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -23.0,
+      1.4,
+      16.5
+     ],
+     "target": [
+      -26.0,
+      1.6,
+      10.5
+     ],
+     "mm": 28,
+     "roll": 0
+    },
+    "drift": {
+     "truck": -0.6,
+     "push": 0.02,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "dam.bank",
+     "offset": [
+      0,
+      0,
+      0.8
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "gunner1",
+     "at": "dam.bank",
+     "offset": [
+      -1.4,
+      0,
+      0.9
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s17",
+   "t0": 22.515,
+   "t1": 24.778,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 250,
+     "area": "dam.water",
+     "behaviour": "charge",
+     "seed": "s17"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 85,
+    "arrive": {
+     "from": {
+      "pos": [
+       -26.0,
+       1.65,
+       1.5
+      ],
+      "target": [
+       -26.0,
+       1.55,
+       -7.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -26.0,
+      1.65,
+      0.8
+     ],
+     "target": [
+      -26.0,
+      1.55,
+      -7.5
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "emu1",
+     "at": "dam.water",
+     "offset": [
+      0,
+      0.35,
+      0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "angry"
+      },
+      {
+       "t": 1.0,
+       "eyes": "narrow",
+       "brows": "angry"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "flock",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "charge"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "emuBoom",
+     "gain": 0.65
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "t0": 24.778,
+   "t1": 25.521,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 40,
+     "area": "dam.water",
+     "behaviour": "charge",
+     "seed": "s18"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "left"
+   },
+   "camera": {
+    "move": "snapZoom",
+    "mm": 50,
+    "snapAt": 0.05,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.4,
+       1.25,
+       8.4
+      ],
+      "target": [
+       0.0,
+       1.15,
+       12.55
+      ],
+      "mm": 50
+     },
+     "frames": 6,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.3,
+      1.25,
+      8.9
+     ],
+     "target": [
+      0.0,
+      1.15,
+      12.55
+     ],
+     "mm": 65,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "snapAt": 0.05,
+     "snapMm": 65,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "field.gunPos",
+     "offset": [
+      0,
+      0,
+      0.55
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "shout"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.25,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.5,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "talko"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s19",
+   "t0": 25.521,
+   "t1": 26.739,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 80,
+     "area": "field.centre",
+     "behaviour": "walk",
+     "seed": "s19"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.288,
+       1.246,
+       9.046
+      ],
+      "target": [
+       0.0,
+       1.15,
+       12.55
+      ],
+      "mm": 65,
+      "roll": 2
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.6,
+      1.15,
+      15.8
+     ],
+     "target": [
+      -0.2,
+      0.95,
+      11.8
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 1.5
+    },
+    "shake": {
+     "deg": 1.5,
+     "hz": 6
+    }
+   },
+   "actors": [
+    {
+     "id": "gunner1",
+     "at": "field.gunPos",
+     "offset": [
+      -0.35,
+      0,
+      0.55
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.3,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.9,
+       "eyes": "wide",
+       "brows": "flat",
+       "mouth": "o"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "lewisGun",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "fire",
+       "dur": 1.1
+      }
+     ]
+    },
+    {
+     "id": "flock",
+     "anim": [
+      {
+       "t": 0.367,
+       "do": "fall",
+       "n": 12
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "machineGunBurst",
+     "gain": 0.75
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "t0": 26.739,
+   "t1": 27.87,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 80,
+     "area": "field.centre",
+     "behaviour": "walk",
+     "seed": "s20"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.51,
+       1.14,
+       15.6
+      ],
+      "target": [
+       -0.1663,
+       0.8966,
+       11.7875
+      ],
+      "mm": 35,
+      "roll": 2.23
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.6,
+      1.15,
+      8.0
+     ],
+     "target": [
+      -0.35,
+      1.05,
+      12.55
+     ],
+     "mm": 50,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "gunner1",
+     "at": "field.gunPos",
+     "offset": [
+      -0.35,
+      0,
+      0.55
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      },
+      {
+       "t": 0.474,
+       "pose": "shrug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.28,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.474,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 0.82,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "lewisGun",
+     "anim": [
+      {
+       "t": 0.474,
+       "do": "jam"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.474,
+     "name": "gunJam",
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "t0": 27.87,
+   "t1": 29.896,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 40,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s21:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       13.2,
+       1.4,
+       14.6
+      ],
+      "target": [
+       16.5,
+       1.1,
+       11.8
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      14.2,
+      1.45,
+      15.2
+     ],
+     "target": [
+      16.5,
+      1.1,
+      11.8
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "orbitDeg": 8,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "gunner1",
+     "at": "truck.park",
+     "offset": [
+      -1.4,
+      0,
+      1.1
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "hammer"
+      },
+      {
+       "t": 0.9,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.3,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "line"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "o"
+      },
+      {
+       "t": 0.9,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.2,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.5,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.8,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "gunner2",
+     "at": "truck.park",
+     "offset": [
+      -2.3,
+      0,
+      0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "carrycrate"
+      },
+      {
+       "t": 1.0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "line"
+      },
+      {
+       "t": 0.3,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.6,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 0.9,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 1.2,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.5,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 1.8,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "truck",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "park"
+      },
+      {
+       "t": 1.38,
+       "do": "bounce"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "wrench"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "t0": 29.896,
+   "t1": 32.407,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 120,
+     "area": "road.start",
+     "behaviour": "run",
+     "seed": "s22:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "right"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -36.0,
+       1.55,
+       29.5
+      ],
+      "target": [
+       -35.0,
+       1.25,
+       20.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -26.0,
+      1.55,
+      28.5
+     ],
+     "target": [
+      -25.0,
+      1.25,
+      19.0
+     ]
+    },
+    "drift": {
+     "push": 0.02,
+     "truck": 16.0,
+     "rollDeg": 1.0
+    }
+   },
+   "props": [
+    {
+     "id": "flock",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "run"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "emuRun"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "t0": 32.407,
+   "t1": 33.528,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 90,
+     "area": "road.bend",
+     "behaviour": "run",
+     "seed": "s23:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       -36.0,
+       2.2,
+       32.0
+      ],
+      "target": [
+       -36.0,
+       1.2,
+       20.5
+      ],
+      "mm": 24,
+      "roll": 0
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -30.0,
+      2.2,
+      32.0
+     ],
+     "target": [
+      -30.0,
+      1.2,
+      20.0
+     ],
+     "mm": 24,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.0,
+     "truck": 14.0,
+     "rollDeg": 0
+    }
+   },
+   "props": [
+    {
+     "id": "truck",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "drive",
+       "dur": 2.5
+      },
+      {
+       "t": 0.39,
+       "do": "bounce"
+      }
+     ]
+    },
+    {
+     "id": "flock",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "run"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.39,
+     "name": "truckBounce"
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "t0": 33.528,
+   "t1": 34.627,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 40,
+     "area": "field.centre",
+     "behaviour": "run",
+     "seed": "s24:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -16.0,
+       2.2,
+       32.0
+      ],
+      "target": [
+       -16.0,
+       1.2,
+       20.0
+      ],
+      "mm": 24,
+      "roll": 0
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      14.6,
+      2.15,
+      13.85
+     ],
+     "target": [
+      16.65,
+      1.95,
+      11.3
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 2
+    },
+    "shake": {
+     "deg": 2.2,
+     "hz": 4.5
+    }
+   },
+   "actors": [
+    {
+     "id": "gunner1",
+     "at": "truck.park",
+     "offset": [
+      -1.35,
+      0.85,
+      -0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.28,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.56,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.84,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "truck",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "park"
+      },
+      {
+       "t": 0.0,
+       "do": "bounce"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "t0": 34.627,
+   "t1": 36.674,
+   "set": "desk-props",
+   "setOpts": {
+    "item": "newspaper",
+    "headline": "THE EMU WAR: ROUND ONE TO THE BIRDS"
+   },
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       1.75,
+       0.5
+      ],
+      "target": [
+       0,
+       0.03,
+       0.04
+      ],
+      "roll": -5
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      1.35,
+      0.35
+     ],
+     "target": [
+      0,
+      0.03,
+      0.04
+     ],
+     "roll": -2
+    },
+    "drift": {
+     "push": 0.08,
+     "rollDeg": 3
+    }
+   },
+   "props": [
+    {
+     "id": "newspaper",
+     "anim": [
+      {
+       "t": 0.7,
+       "do": "spin",
+       "dur": 0.75
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.7,
+     "name": "newspaperSpin"
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "t0": 36.674,
+   "t1": 37.838,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 25,
+     "area": "fence.post2",
+     "behaviour": "stare",
+     "seed": "s26:flock"
+    }
+   },
+   "light": "outback-dusk",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "frames": 6,
+    "dir": "left",
+    "opts": {
+     "color": "#d8ccb4"
+    }
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -6.0,
+       2.3,
+       -16.5
+      ],
+      "target": [
+       0.0,
+       1.1,
+       -6.0
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -6.8,
+      2.45,
+      -18.0
+     ],
+     "target": [
+      0.0,
+      1.1,
+      -6.0
+     ]
+    },
+    "drift": {
+     "push": -0.06,
+     "rollDeg": -1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "emu1",
+     "at": "fence.post2",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.4,
+       "eyes": "dot",
+       "brows": "none"
+      },
+      {
+       "t": 0.8,
+       "eyes": "side",
+       "brows": "none"
+      }
+     ]
+    },
+    {
+     "id": "emu2",
+     "at": "fence.post3",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.5,
+       "eyes": "narrow",
+       "brows": "none"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "truck",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "drive",
+       "dur": 2.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "truckEngine"
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "t0": 37.838,
+   "t1": 40.898,
+   "set": "hall",
+   "setOpts": {
+    "scrollText": "MEDALS?",
+    "bannerText": "HOUSE OF REPRESENTATIVES"
+   },
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       1.35,
+       4.8
+      ],
+      "target": [
+       0.0,
+       1.65,
+       -1.2
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.0,
+      1.35,
+      4.2
+     ],
+     "target": [
+      0.0,
+      1.65,
+      -1.2
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 0.5
+    }
+   },
+   "actors": [
+    {
+     "id": "mp",
+     "at": "hall.speaker",
+     "offset": [
+      0.65,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 1.2,
+       "pose": "point"
+      },
+      {
+       "t": 2.33,
+       "pose": "shrug"
+      }
+     ],
+     "talk": [
+      {
+       "t0": 2.33,
+       "t1": 2.85
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.3,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.6,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.9,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "line"
+      },
+      {
+       "t": 1.2,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.5,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.8,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.1,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.33,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "talka"
+      },
+      {
+       "t": 2.6,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "talko"
+      },
+      {
+       "t": 2.85,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "scroll",
+     "anim": [
+      {
+       "t": 0.2,
+       "do": "unroll",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "crowdMurmur"
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "t0": 40.898,
+   "t1": 41.868,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 40,
+     "area": "field.centre",
+     "behaviour": "walk",
+     "seed": "s28:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "right"
+   },
+   "camera": {
+    "move": "whip",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       14.3,
+       0.85,
+       14.8
+      ],
+      "target": [
+       13.5,
+       1.25,
+       11.6
+      ]
+     },
+     "frames": 6,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      14.3,
+      0.85,
+      14.8
+     ],
+     "target": [
+      16.3,
+      1.25,
+      11.6
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "truck.park",
+     "offset": [
+      -1.4,
+      0,
+      1.0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "handonhip"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.25,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.5,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.75,
+       "eyes": "side",
+       "brows": "angryv",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "gunner1",
+     "at": "truck.park",
+     "offset": [
+      -2.2,
+      0,
+      0.7
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "aimgun"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.25,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.5,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.75,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "truck",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "park"
+      },
+      {
+       "t": 0.0,
+       "do": "bounce"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.05,
+     "name": "horn"
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "t0": 41.868,
+   "t1": 45.036,
+   "set": "desk-props",
+   "setOpts": {
+    "item": "tally",
+    "birds": 986,
+    "bullets": 9860
+   },
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       2.35,
+       1.05
+      ],
+      "target": [
+       0,
+       0.04,
+       0.04
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      2.2,
+      0.98
+     ],
+     "target": [
+      0,
+      0.04,
+      0.04
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 1
+    }
+   },
+   "props": [
+    {
+     "id": "tally",
+     "anim": [
+      {
+       "t": 1.41,
+       "do": "countBirds",
+       "dur": 1.2
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.41,
+     "name": "chalk"
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "t0": 45.036,
+   "t1": 47.396,
+   "set": "desk-props",
+   "setOpts": {
+    "item": "tally",
+    "birds": 986,
+    "bullets": 9860
+   },
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       2.1136,
+       0.9424
+      ],
+      "target": [
+       0,
+       0.04,
+       0.04
+      ],
+      "mm": 50,
+      "roll": 1
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      1.05,
+      0.85
+     ],
+     "target": [
+      0,
+      0.02,
+      0.16
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "push": -0.04,
+     "pedestal": -0.15,
+     "rollDeg": 1.5
+    }
+   },
+   "props": [
+    {
+     "id": "tally",
+     "anim": [
+      {
+       "t": 0.41,
+       "do": "countBullets",
+       "dur": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "t0": 47.396,
+   "t1": 48.732,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 30,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s31:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       1.72,
+       2.85
+      ],
+      "target": [
+       0,
+       1.65,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      1.72,
+      2.4
+     ],
+     "target": [
+      0,
+      1.65,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "emu2",
+     "at": "field.centre",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.25,
+       "eyes": "dot",
+       "brows": "raised"
+      },
+      {
+       "t": 0.5,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.73,
+       "eyes": "narrow",
+       "brows": "none"
+      },
+      {
+       "t": 1.05,
+       "eyes": "narrow",
+       "brows": "raised"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.73,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "t0": 48.732,
+   "t1": 49.551,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 30,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s32:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       1.7158,
+       2.256
+      ],
+      "target": [
+       0,
+       1.65,
+       0
+      ],
+      "mm": 50,
+      "roll": 2
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3.2,
+      1.35,
+      2.18
+     ],
+     "target": [
+      3.2,
+      1.22,
+      -2.5
+     ],
+     "mm": 50,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "meredith",
+     "at": "field.centre",
+     "offset": [
+      3.2,
+      0,
+      -2.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "binocularsup"
+      },
+      {
+       "t": 0.35,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "line"
+      },
+      {
+       "t": 0.3,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 0.58,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "t0": 49.551,
+   "t1": 52.493,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 60,
+     "area": "field.centre",
+     "behaviour": "walk",
+     "seed": "s33:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.6,
+       0.85,
+       9.6
+      ],
+      "target": [
+       0.6,
+       1.45,
+       6.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.6,
+      0.85,
+      10.0
+     ],
+     "target": [
+      0.6,
+      1.45,
+      6.5
+     ]
+    },
+    "drift": {
+     "push": -0.06,
+     "rollDeg": -1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "emu1",
+     "at": "field.gunPos",
+     "offset": [
+      0.6,
+      0,
+      -5.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "none"
+      },
+      {
+       "t": 0.32,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.64,
+       "eyes": "dot",
+       "brows": "none"
+      },
+      {
+       "t": 0.96,
+       "eyes": "narrow",
+       "brows": "none"
+      },
+      {
+       "t": 1.28,
+       "eyes": "dot",
+       "brows": "none"
+      },
+      {
+       "t": 1.6,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 1.92,
+       "eyes": "dot",
+       "brows": "none"
+      },
+      {
+       "t": 2.24,
+       "eyes": "narrow",
+       "brows": "none"
+      },
+      {
+       "t": 2.56,
+       "eyes": "dot",
+       "brows": "none"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "lewisGun",
+     "anim": [
+      {
+       "t": 0.2,
+       "do": "fire",
+       "dur": 2.5
+      }
+     ]
+    },
+    {
+     "id": "lewisGun2",
+     "anim": [
+      {
+       "t": 0.4,
+       "do": "fire",
+       "dur": 2.3
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "machineGunBurst",
+     "gain": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "t0": 52.493,
+   "t1": 53.495,
+   "set": "outback",
+   "setOpts": {
+    "board": "1934",
+    "flock": {
+     "count": 40,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s34:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       2.5,
+       1.38,
+       13.0
+      ],
+      "target": [
+       3.5,
+       1.35,
+       8.58
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      2.7,
+      1.38,
+      12.1
+     ],
+     "target": [
+      3.5,
+      1.35,
+      8.58
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   }
+  },
+  {
+   "id": "s35",
+   "t0": 53.495,
+   "t1": 56.685,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "posters": [
+     {
+      "at": "fence.post3",
+      "text": "57,034",
+      "kind": "bounty"
+     }
+    ],
+    "flock": {
+     "count": 50,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s35:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       2.748,
+       1.3782,
+       11.8888
+      ],
+      "target": [
+       3.5,
+       1.35,
+       8.58
+      ],
+      "mm": 50,
+      "roll": 2
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3.1,
+      1.25,
+      -6.45
+     ],
+     "target": [
+      3.05,
+      1.15,
+      -11.75
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.03,
+     "truck": 0.35,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "farmer",
+     "at": "fence.post3",
+     "offset": [
+      -0.85,
+      0,
+      0.35
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.54,
+       "pose": "hammer"
+      },
+      {
+       "t": 1.6,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.3,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.54,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.9,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 1.2,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.5,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.8,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.1,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.4,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.7,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.54,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s36",
+   "t0": 56.685,
+   "t1": 59.231,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "flock": {
+     "count": 100,
+     "area": "road.bend",
+     "behaviour": "run",
+     "seed": "s36:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "right"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       12.0,
+       2.1,
+       21.5
+      ],
+      "target": [
+       15.5,
+       1.1,
+       11.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      14.0,
+      2.1,
+      21.5
+     ],
+     "target": [
+      17.5,
+      1.1,
+      11.5
+     ]
+    },
+    "drift": {
+     "push": 0.02,
+     "truck": 4.0,
+     "rollDeg": 1.0
+    }
+   },
+   "props": [
+    {
+     "id": "truck",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "park"
+      }
+     ]
+    },
+    {
+     "id": "flock",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "run"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.05,
+     "name": "emuRun"
+    }
+   ]
+  },
+  {
+   "id": "s37",
+   "t0": 59.231,
+   "t1": 60.425,
+   "set": "outback",
+   "setOpts": {
+    "board": "none",
+    "posters": [
+     {
+      "at": "fence.post3",
+      "text": "EMU: 1/-",
+      "kind": "wanted"
+     }
+    ],
+    "flock": {
+     "count": 30,
+     "area": "field.centre",
+     "behaviour": "graze",
+     "seed": "s37:flock"
+    }
+   },
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       3.22,
+       1.35,
+       -8.85
+      ],
+      "target": [
+       3.22,
+       1.28,
+       -11.55
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3.22,
+      1.35,
+      -9.05
+     ],
+     "target": [
+      3.22,
+      1.28,
+      -11.55
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "emu3",
+     "at": "fence.post3",
+     "offset": [
+      -0.68,
+      0,
+      0.55
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "none"
+      },
+      {
+       "t": 0.2,
+       "eyes": "dot",
+       "brows": "raised"
+      },
+      {
+       "t": 0.41,
+       "eyes": "wide",
+       "brows": "raised"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.41,
+     "name": "emuBoom"
+    }
+   ]
+  }
+ ]
+}

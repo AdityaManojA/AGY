@@ -1,0 +1,220 @@
+{
+  "slug": "j2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {
+    "owner": {
+      "body": "capsule-tall",
+      "bodyH": 1.2,
+      "color": "#d9a520",
+      "hat": "top-hat",
+      "extras": ["collar", "buttons", "pocket", "moustache-curl"]
+    },
+    "mp": {
+      "body": "bean",
+      "bodyH": 0.85,
+      "color": "#2fb5a6",
+      "hair": "side-part",
+      "extras": ["collar", "buttons", "tie"]
+    },
+    "docker1": {
+      "body": "bean",
+      "bodyH": 0.98,
+      "color": "#919ba4",
+      "hat": "flat-cap",
+      "extras": ["buttons", "pocket"]
+    },
+    "docker2": {
+      "body": "bean",
+      "bodyH": 1.08,
+      "color": "#bd2f2e",
+      "hair": "tuft",
+      "extras": ["buttons", "pocket", "belt"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.5,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "orbit",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [0.35, 0.86, 4.20], "target": [0, 0.86, 0] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.20, 0.86, 4.14], "target": [0, 0.86, 0] },
+        "drift": { "push": 0.04, "orbitDeg": 6 }
+      },
+      "actors": [
+        {
+          "id": "owner",
+          "at": "center",
+          "offset": [0, 0, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "tipCoins" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinTeeth" },
+            { "t": 0.7, "eyes": "smug", "brows": "flat", "mouth": "smirk" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.5,
+      "t1": 3.0,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": { "pos": [0.10, 1.01, 3.82], "target": [0, 1.01, 0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.06, 1.01, 3.76], "target": [0, 1.01, 0] },
+        "drift": { "push": 0.03, "rollDeg": 2 }
+      },
+      "actors": [
+        {
+          "id": "owner",
+          "at": "center",
+          "offset": [0, 0, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "readPaper" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.5, "eyes": "side", "brows": "oneUp", "mouth": "line" },
+            { "t": 1.0, "eyes": "smug", "brows": "oneUp", "mouth": "smirk" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 3.0,
+      "t1": 4.5,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [-0.25, 0.68, 4.20], "target": [0, 0.68, 0] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.10, 0.68, 4.14], "target": [0, 0.68, 0] },
+        "drift": { "push": 0.04 }
+      },
+      "actors": [
+        {
+          "id": "mp",
+          "at": "center",
+          "offset": [0, 0, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "holdPaper" },
+            { "t": 0.5, "pose": "slamLectern" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "angryV", "mouth": "line" },
+            { "t": 0.5, "eyes": "squint", "brows": "angryV", "mouth": "grimace" },
+            { "t": 0.80, "eyes": "dot", "brows": "angryV", "mouth": "talkA" },
+            { "t": 0.87, "eyes": "dot", "brows": "angryV", "mouth": "talkE" },
+            { "t": 0.93, "eyes": "dot", "brows": "angryV", "mouth": "talkO" },
+            { "t": 1.00, "eyes": "dot", "brows": "angryV", "mouth": "closed" },
+            { "t": 1.07, "eyes": "dot", "brows": "angryV", "mouth": "talkA" },
+            { "t": 1.13, "eyes": "dot", "brows": "angryV", "mouth": "talkE" },
+            { "t": 1.20, "eyes": "dot", "brows": "angryV", "mouth": "talkO" },
+            { "t": 1.27, "eyes": "dot", "brows": "angryV", "mouth": "talkA" },
+            { "t": 1.33, "eyes": "dot", "brows": "angryV", "mouth": "closed" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 4.5,
+      "t1": 6.0,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pullOut",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [0.25, 0.45, 6.85], "target": [0, 0.45, 0.25] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.15, 0.45, 6.75], "target": [0, 0.45, 0.25] },
+        "drift": { "push": -0.04 }
+      },
+      "actors": [
+        {
+          "id": "owner",
+          "at": "center",
+          "offset": [-0.90, 0, 0.25],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "armsWide" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "raised", "mouth": "grinTeeth" }
+          ]
+        },
+        {
+          "id": "mp",
+          "at": "center",
+          "offset": [0.90, 0, 0.20],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "point" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "openShout" }
+          ]
+        },
+        {
+          "id": "docker1",
+          "at": "center",
+          "offset": [-0.35, 0, 0.55],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "carryCrate" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }
+          ]
+        },
+        {
+          "id": "docker2",
+          "at": "center",
+          "offset": [0.35, 0, 0.40],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "stackCrate" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "grimace" }
+          ]
+        }
+      ]
+    }
+  ]
+}

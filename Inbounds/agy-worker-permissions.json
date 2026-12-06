@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp(scrapling/make_request)",
+      "mcp(scrapling/browser_fetch_once)"
+    ],
+    "deny": [
+      "command(regex:.*\\b(Remove-Item|rm|del|erase|rd|rmdir|Set-Content|Add-Content|Out-File|Move-Item|mv|Rename-Item|Invoke-WebRequest|iwr|Invoke-RestMethod|irm|curl|wget|Start-Process)\\b.*)",
+      "command(regex:.*\\bgit (push|reset|clean|checkout|commit|rebase)\\b.*)",
+      "mcp(levern/*)",
+      "mcp(firebase-mcp-server/*)"
+    ]
+  }
+}

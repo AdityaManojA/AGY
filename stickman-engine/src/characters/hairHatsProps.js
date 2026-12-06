@@ -1,0 +1,577 @@
+import * as THREE from 'three';
+import {
+  OUTLINE_COLOR,
+  makeInkMaterial,
+  shapeGeometryFromContour,
+  createOutlineRibbon,
+  createRimRibbon,
+} from './shapes.js';
+
+function normKey(s) {
+  return String(s || '').trim().toLowerCase().replace(/[-_\s]+/g, '');
+}
+
+function addOutlinedPart(parent, pts, fillColor, outlineMat, zFill, outlineList, rimList, contoursList) {
+  const geo = shapeGeometryFromContour(pts, false);
+  const mat = makeInkMaterial(fillColor, { offsetFactor: -1, offsetUnits: -1 });
+  const fill = new THREE.Mesh(geo, mat);
+  fill.position.z = zFill;
+  parent.add(fill);
+
+  const outline = createOutlineRibbon(pts, outlineMat, zFill - 0.001);
+  parent.add(outline);
+  outlineList.push(outline);
+
+  if (rimList) {
+    const rim = createRimRibbon(pts, zFill - 0.0005);
+    parent.add(rim);
+    rimList.push(rim);
+  }
+  if (contoursList) {
+    contoursList.push(pts);
+  }
+  return fill;
+}
+
+export function createHairOrHat(def, H, outlineMat) {
+  const group = new THREE.Group();
+  const outlineMeshes = [];
+  const rimMeshes = [];
+  const contours = [];
+
+  const hatKey = normKey(def.hat);
+  const hairKey = normKey(def.hair);
+
+  if (hatKey === 'tophat') {
+    // Brim centre at 0.92 of head height (0.92 H) from head bottom (-0.46 H) = +0.3864 H
+    const brimCenterY = 0.3864 * H;
+    // Crown height 0.52 H (<= 0.55 H), crown width ~0.61 H (~0.6 H)
+    const crownPts = [
+      [-0.29 * H, brimCenterY],
+      [0.29 * H, brimCenterY],
+      [0.32 * H, brimCenterY + 0.52 * H],
+      [-0.32 * H, brimCenterY + 0.52 * H],
+    ];
+    addOutlinedPart(group, crownPts, 0x3b4254, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Gold hatband
+    const bandGeo = new THREE.PlaneGeometry(0.59 * H, 0.07 * H);
+    const bandMat = makeInkMaterial(0xd9a520, { offsetFactor: -2, offsetUnits: -2 });
+    const band = new THREE.Mesh(bandGeo, bandMat);
+    band.position.set(0, brimCenterY + 0.065 * H, 0.002);
+    group.add(band);
+
+    // Brim width 1.12 H (<= 1.15 H), height 0.06 H centred at brimCenterY
+    const brimPts = [
+      [-0.56 * H, brimCenterY - 0.03 * H],
+      [0.56 * H, brimCenterY - 0.03 * H],
+      [0.54 * H, brimCenterY + 0.03 * H],
+      [-0.54 * H, brimCenterY + 0.03 * H],
+    ];
+    addOutlinedPart(group, brimPts, 0x3b4254, outlineMat, 0.003, outlineMeshes, rimMeshes, contours);
+  } else if (hatKey === 'flatcap') {
+    // Brim/visor centre at 0.92 of head height from head bottom = +0.3864 H; crown height 0.24 H (<= 0.25 H)
+    const brimCenterY = 0.3864 * H;
+    const capPts = [
+      [-0.44 * H, brimCenterY - 0.01 * H],
+      [-0.40 * H, brimCenterY + 0.14 * H],
+      [-0.18 * H, brimCenterY + 0.23 * H],
+      [0.18 * H, brimCenterY + 0.23 * H],
+      [0.42 * H, brimCenterY + 0.13 * H],
+      [0.44 * H, brimCenterY],
+      [0.20 * H, brimCenterY + 0.02 * H],
+      [-0.20 * H, brimCenterY + 0.02 * H],
+    ];
+    addOutlinedPart(group, capPts, 0x5c768d, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Visor peak jutting right-front, total width 1.00 H (<= 1.15 H), centred at brimCenterY
+    const visorPts = [
+      [0.10 * H, brimCenterY - 0.025 * H],
+      [0.56 * H, brimCenterY - 0.03 * H],
+      [0.53 * H, brimCenterY + 0.03 * H],
+      [0.16 * H, brimCenterY + 0.025 * H],
+    ];
+    addOutlinedPart(group, visorPts, 0x465c70, outlineMat, 0.0025, outlineMeshes, rimMeshes, contours);
+  } else if (hatKey === 'slouchhat') {
+    // Brim centre at 0.92 of head height from head bottom = +0.3864 H; crown <= 0.45 H
+    const brimCenterY = 0.3864 * H;
+    const crownPts = [
+      [-0.31 * H, brimCenterY],
+      [0.31 * H, brimCenterY],
+      [0.27 * H, brimCenterY + 0.38 * H],
+      [0.06 * H, brimCenterY + 0.34 * H],
+      [-0.08 * H, brimCenterY + 0.39 * H],
+      [-0.27 * H, brimCenterY + 0.35 * H],
+    ];
+    addOutlinedPart(group, crownPts, 0x7c6d4c, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    const bandGeo = new THREE.PlaneGeometry(0.61 * H, 0.065 * H);
+    const bandMat = makeInkMaterial(0x4a3b28, { offsetFactor: -2, offsetUnits: -2 });
+    const band = new THREE.Mesh(bandGeo, bandMat);
+    band.position.set(0, brimCenterY + 0.055 * H, 0.002);
+    group.add(band);
+
+    // Brim pinned up on the left (-X), extending flat on the right (+X)
+    const brimPts = [
+      [-0.36 * H, brimCenterY + 0.24 * H],
+      [-0.33 * H, brimCenterY + 0.01 * H],
+      [0.02 * H, brimCenterY - 0.03 * H],
+      [0.54 * H, brimCenterY - 0.05 * H],
+      [0.53 * H, brimCenterY + 0.01 * H],
+      [-0.04 * H, brimCenterY + 0.03 * H],
+      [-0.28 * H, brimCenterY + 0.04 * H],
+      [-0.31 * H, brimCenterY + 0.25 * H],
+    ];
+    addOutlinedPart(group, brimPts, 0x7c6d4c, outlineMat, 0.003, outlineMeshes, rimMeshes, contours);
+
+    const pin = new THREE.Mesh(
+      new THREE.CircleGeometry(0.03 * H, 12),
+      makeInkMaterial(0xd4a843, { offsetFactor: -2.5, offsetUnits: -2.5 })
+    );
+    pin.position.set(-0.32 * H, brimCenterY + 0.18 * H, 0.004);
+    group.add(pin);
+  } else if (hatKey === 'strawhat') {
+    // Wide brim <= 1.3 H (1.24 H), flat crown <= 0.30 H
+    const brimCenterY = 0.3864 * H;
+    const crownPts = [
+      [-0.30 * H, brimCenterY],
+      [0.30 * H, brimCenterY],
+      [0.28 * H, brimCenterY + 0.24 * H],
+      [-0.28 * H, brimCenterY + 0.24 * H],
+    ];
+    addOutlinedPart(group, crownPts, 0xe3c97b, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    const bandGeo = new THREE.PlaneGeometry(0.59 * H, 0.055 * H);
+    const bandMat = makeInkMaterial(0x6b4423, { offsetFactor: -2, offsetUnits: -2 });
+    const band = new THREE.Mesh(bandGeo, bandMat);
+    band.position.set(0, brimCenterY + 0.05 * H, 0.002);
+    group.add(band);
+
+    const brimPts = [
+      [-0.62 * H, brimCenterY - 0.028 * H],
+      [0.62 * H, brimCenterY - 0.028 * H],
+      [0.60 * H, brimCenterY + 0.028 * H],
+      [-0.60 * H, brimCenterY + 0.028 * H],
+    ];
+    addOutlinedPart(group, brimPts, 0xe3c97b, outlineMat, 0.003, outlineMeshes, rimMeshes, contours);
+  } else if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
+    // Swept side-parted hair helmet on upper head
+    const hairColor = hairKey === 'greysidepart' ? 0x9a9a9a : 0x6b4226;
+    const hairPts = [
+      [-0.49 * H, 0.12 * H],
+      [-0.50 * H, 0.26 * H],
+      [-0.40 * H, 0.43 * H],
+      [-0.14 * H, 0.52 * H],
+      [0.22 * H, 0.51 * H],
+      [0.45 * H, 0.39 * H],
+      [0.50 * H, 0.18 * H],
+      [0.43 * H, 0.16 * H],
+      [0.34 * H, 0.32 * H],
+      [0.06 * H, 0.30 * H],
+      [-0.12 * H, 0.38 * H],
+      [-0.36 * H, 0.29 * H],
+      [-0.44 * H, 0.12 * H],
+    ];
+    addOutlinedPart(group, hairPts, hairColor, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+  } else if (hairKey === 'tuft') {
+    // Hair cap with prominent cowlick tuft on top (as in ref 11)
+    const tuftPts = [
+      [-0.49 * H, 0.12 * H],
+      [-0.48 * H, 0.28 * H],
+      [-0.32 * H, 0.43 * H],
+      [-0.10 * H, 0.48 * H],
+      [-0.08 * H, 0.67 * H],
+      [0.05 * H, 0.72 * H],
+      [0.10 * H, 0.56 * H],
+      [0.08 * H, 0.48 * H],
+      [0.34 * H, 0.42 * H],
+      [0.48 * H, 0.26 * H],
+      [0.49 * H, 0.12 * H],
+      [0.41 * H, 0.16 * H],
+      [0.28 * H, 0.33 * H],
+      [0.02 * H, 0.36 * H],
+      [-0.28 * H, 0.33 * H],
+      [-0.42 * H, 0.16 * H],
+    ];
+    addOutlinedPart(group, tuftPts, 0x6b4226, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+  }
+  // 'bald' or none: leaves clean head silhouette
+
+  return { group, outlineMeshes, rimMeshes, contours };
+}
+
+function addInkBar(parent, x0, y0, x1, y1, thickness, mat) {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const len = Math.hypot(dx, dy);
+  if (len < 1e-5) return;
+  const geo = new THREE.PlaneGeometry(len, thickness);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5, 0);
+  mesh.rotation.z = Math.atan2(dy, dx);
+  parent.add(mesh);
+}
+
+export function createBodyDetails(def, bodyH, H) {
+  const group = new THREE.Group();
+  const h = bodyH * H;
+  const extras = Array.isArray(def.extras) ? def.extras.map(normKey) : [];
+  const has = (k) => extras.includes(k);
+  const inkMat = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2, offsetUnits: -2 });
+  const strokeW = 0.024 * H;
+
+  if (has('collar') || has('collarv') || has('suit') || has('coat')) {
+    const whiteShirt = new THREE.Shape();
+    whiteShirt.moveTo(-0.14 * H, h * 0.94);
+    whiteShirt.lineTo(0.14 * H, h * 0.94);
+    whiteShirt.lineTo(0, h * 0.72);
+    whiteShirt.closePath();
+    const shirtMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(whiteShirt),
+      makeInkMaterial(0xfbfaf5, { offsetFactor: -1.5, offsetUnits: -1.5 })
+    );
+    shirtMesh.position.z = -0.0003;
+    group.add(shirtMesh);
+
+    addInkBar(group, -0.15 * H, h * 0.94, 0, h * 0.72, strokeW, inkMat);
+    addInkBar(group, 0.15 * H, h * 0.94, 0, h * 0.72, strokeW, inkMat);
+  }
+
+  if (has('tie')) {
+    const tieShape = new THREE.Shape();
+    tieShape.moveTo(-0.04 * H, h * 0.74);
+    tieShape.lineTo(0.04 * H, h * 0.74);
+    tieShape.lineTo(0.055 * H, h * 0.44);
+    tieShape.lineTo(0, h * 0.36);
+    tieShape.lineTo(-0.055 * H, h * 0.44);
+    tieShape.closePath();
+    const tie = new THREE.Mesh(new THREE.ShapeGeometry(tieShape), inkMat);
+    tie.position.z = 0.0002;
+    group.add(tie);
+  }
+
+  if (has('buttons') || has('suit') || has('coat')) {
+    const btnGeo = new THREE.CircleGeometry(0.025 * H, 14);
+    for (let i = 0; i < 3; i++) {
+      const btn = new THREE.Mesh(btnGeo, inkMat);
+      btn.position.set(0, h * (0.62 - i * 0.14), 0.0002);
+      group.add(btn);
+    }
+  }
+
+  if (has('pocket') || has('suit') || has('coat')) {
+    const px = 0.18 * H;
+    const py = h * 0.68;
+    const pw = 0.14 * H;
+    const ph = 0.12 * H;
+    addInkBar(group, px - pw * 0.5, py + ph * 0.5, px + pw * 0.5, py + ph * 0.5, strokeW * 0.85, inkMat);
+    addInkBar(group, px - pw * 0.5, py - ph * 0.5, px + pw * 0.5, py - ph * 0.5, strokeW * 0.85, inkMat);
+    addInkBar(group, px - pw * 0.5, py - ph * 0.5, px - pw * 0.5, py + ph * 0.5, strokeW * 0.85, inkMat);
+    addInkBar(group, px + pw * 0.5, py - ph * 0.5, px + pw * 0.5, py + ph * 0.5, strokeW * 0.85, inkMat);
+  }
+
+  if (has('belt')) {
+    const belt = new THREE.Mesh(new THREE.PlaneGeometry(0.86 * H, 0.09 * H), inkMat);
+    belt.position.set(0, h * 0.24, 0.0002);
+    group.add(belt);
+    const buckle = new THREE.Mesh(
+      new THREE.RingGeometry(0.032 * H, 0.052 * H, 4),
+      makeInkMaterial(0xfbfaf5, { offsetFactor: -2.5, offsetUnits: -2.5 })
+    );
+    buckle.rotation.z = Math.PI / 4;
+    buckle.position.set(0, h * 0.24, 0.0005);
+    group.add(buckle);
+  }
+
+  if (has('badge')) {
+    const badge = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.18 * H, 0.08 * H),
+      makeInkMaterial(0xfbfaf5, { offsetFactor: -2, offsetUnits: -2 })
+    );
+    badge.position.set(-0.18 * H, h * 0.72, 0.0002);
+    group.add(badge);
+  }
+
+  if (has('braces')) {
+    const braceMat = makeInkMaterial(0x4a3b2c, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    for (const sx of [-0.15 * H, 0.15 * H]) {
+      addInkBar(group, sx, h * 0.90, sx, h * 0.25, 0.042 * H, braceMat);
+      const clip = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.055 * H, 0.045 * H),
+        makeInkMaterial(0xd4a843, { offsetFactor: -2.2, offsetUnits: -2.2 })
+      );
+      clip.position.set(sx, h * 0.25, 0.0003);
+      group.add(clip);
+    }
+  }
+
+  if (has('bandolier')) {
+    const leatherMat = makeInkMaterial(0x6b4423, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    addInkBar(group, -0.35 * H, h * 0.86, 0.35 * H, h * 0.24, 0.085 * H, inkMat);
+    addInkBar(group, -0.35 * H, h * 0.86, 0.35 * H, h * 0.24, 0.062 * H, leatherMat);
+    const brassMat = makeInkMaterial(0xd4a843, { offsetFactor: -2.3, offsetUnits: -2.3 });
+    for (let i = 0; i < 6; i++) {
+      const t = 0.16 + i * 0.135;
+      const cx = THREE.MathUtils.lerp(-0.35 * H, 0.35 * H, t);
+      const cy = THREE.MathUtils.lerp(h * 0.86, h * 0.24, t);
+      const shell = new THREE.Mesh(new THREE.PlaneGeometry(0.026 * H, 0.068 * H), brassMat);
+      shell.position.set(cx, cy, 0.0005);
+      shell.rotation.z = -0.65;
+      group.add(shell);
+    }
+  }
+
+  if (has('binoculars')) {
+    addInkBar(group, -0.14 * H, h * 0.94, 0, h * 0.64, strokeW * 0.7, inkMat);
+    addInkBar(group, 0.14 * H, h * 0.94, 0, h * 0.64, strokeW * 0.7, inkMat);
+    const bodyMat = makeInkMaterial(0x3b3f45, { offsetFactor: -2.2, offsetUnits: -2.2 });
+    const bridge = new THREE.Mesh(new THREE.PlaneGeometry(0.12 * H, 0.045 * H), inkMat);
+    bridge.position.set(0, h * 0.63, 0.0004);
+    group.add(bridge);
+    for (const sx of [-0.055 * H, 0.055 * H]) {
+      const barrel = new THREE.Mesh(new THREE.PlaneGeometry(0.065 * H, 0.12 * H), bodyMat);
+      barrel.position.set(sx, h * 0.61, 0.0006);
+      group.add(barrel);
+      const lens = new THREE.Mesh(
+        new THREE.CircleGeometry(0.024 * H, 12),
+        makeInkMaterial(0x6ea0b5, { offsetFactor: -2.4, offsetUnits: -2.4 })
+      );
+      lens.position.set(sx, h * 0.56, 0.0008);
+      group.add(lens);
+    }
+  }
+
+  if (has('medals')) {
+    const ribbonColors = [0xc43b3b, 0x3b6dc4];
+    const discColors = [0xd4a843, 0xc8cdd4];
+    for (let i = 0; i < 2; i++) {
+      const mx = (0.15 + i * 0.09) * H;
+      const my = h * 0.72;
+      const rib = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.048 * H, 0.06 * H),
+        makeInkMaterial(ribbonColors[i], { offsetFactor: -2.1, offsetUnits: -2.1 })
+      );
+      rib.position.set(mx, my + 0.03 * H, 0.0003);
+      group.add(rib);
+      const discOut = new THREE.Mesh(new THREE.CircleGeometry(0.032 * H, 14), inkMat);
+      discOut.position.set(mx, my - 0.018 * H, 0.0003);
+      group.add(discOut);
+      const disc = new THREE.Mesh(
+        new THREE.CircleGeometry(0.024 * H, 14),
+        makeInkMaterial(discColors[i], { offsetFactor: -2.3, offsetUnits: -2.3 })
+      );
+      disc.position.set(mx, my - 0.018 * H, 0.0005);
+      group.add(disc);
+    }
+  }
+
+  return group;
+}
+
+export function createPropsSet(H, outlineMat) {
+  const root = new THREE.Group();
+  const outlineMeshes = [];
+  const inkMat = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2, offsetUnits: -2 });
+
+  // 1. Coin purse + falling coins
+  const purseGroup = new THREE.Group();
+  const pursePts = [
+    [-0.14 * H, -0.18 * H],
+    [0.14 * H, -0.18 * H],
+    [0.17 * H, -0.04 * H],
+    [0.08 * H, 0.09 * H],
+    [-0.08 * H, 0.09 * H],
+    [-0.17 * H, -0.04 * H],
+  ];
+  addOutlinedPart(purseGroup, pursePts, 0xc98a3b, outlineMat, 0, outlineMeshes);
+  const clasp = new THREE.Mesh(new THREE.PlaneGeometry(0.16 * H, 0.03 * H), inkMat);
+  clasp.position.set(0, 0.06 * H, 0.001);
+  purseGroup.add(clasp);
+  root.add(purseGroup);
+
+  const coinsGroup = new THREE.Group();
+  const coinPts = [];
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    coinPts.push([Math.cos(a) * 0.055 * H, Math.sin(a) * 0.055 * H]);
+  }
+  const coins = [];
+  for (let i = 0; i < 3; i++) {
+    const cg = new THREE.Group();
+    addOutlinedPart(cg, coinPts, 0xf5d135, outlineMat, 0, outlineMeshes);
+    coinsGroup.add(cg);
+    coins.push(cg);
+  }
+  root.add(coinsGroup);
+
+  // 2. Rolled paper scroll
+  const rolledPaper = new THREE.Group();
+  const rollPts = [
+    [-0.06 * H, -0.20 * H],
+    [0.06 * H, -0.20 * H],
+    [0.07 * H, 0.22 * H],
+    [-0.07 * H, 0.22 * H],
+  ];
+  addOutlinedPart(rolledPaper, rollPts, 0xf4efe2, outlineMat, 0, outlineMeshes);
+  rolledPaper.rotation.z = -0.35;
+  root.add(rolledPaper);
+
+  // 3. Open law sheet
+  const openPaper = new THREE.Group();
+  const sheetPts = [
+    [-0.24 * H, -0.18 * H],
+    [0.24 * H, -0.18 * H],
+    [0.26 * H, 0.20 * H],
+    [-0.26 * H, 0.20 * H],
+  ];
+  addOutlinedPart(openPaper, sheetPts, 0xf4efe2, outlineMat, 0, outlineMeshes);
+  for (let r = 0; r < 4; r++) {
+    const line = new THREE.Mesh(new THREE.PlaneGeometry(0.32 * H, 0.02 * H), inkMat);
+    line.position.set(0, (0.10 - r * 0.07) * H, 0.001);
+    openPaper.add(line);
+  }
+  root.add(openPaper);
+
+  // 4. Wooden crate
+  const crate = new THREE.Group();
+  const cratePts = [
+    [-0.30 * H, -0.24 * H],
+    [0.30 * H, -0.24 * H],
+    [0.30 * H, 0.24 * H],
+    [-0.30 * H, 0.24 * H],
+  ];
+  addOutlinedPart(crate, cratePts, 0xc28445, outlineMat, 0, outlineMeshes);
+  addInkBar(crate, -0.26 * H, -0.20 * H, 0.26 * H, 0.20 * H, 0.022 * H, inkMat);
+  addInkBar(crate, -0.26 * H, 0.20 * H, 0.26 * H, -0.20 * H, 0.022 * H, inkMat);
+  root.add(crate);
+
+  // 5. Paint brush
+  const paintBrush = new THREE.Group();
+  const handlePts = [
+    [-0.03 * H, -0.24 * H],
+    [0.03 * H, -0.24 * H],
+    [0.045 * H, 0.14 * H],
+    [-0.045 * H, 0.14 * H],
+  ];
+  addOutlinedPart(paintBrush, handlePts, 0xb8763e, outlineMat, 0, outlineMeshes);
+  const bristlePts = [
+    [-0.07 * H, 0.14 * H],
+    [0.07 * H, 0.14 * H],
+    [0.08 * H, 0.30 * H],
+    [-0.08 * H, 0.30 * H],
+  ];
+  addOutlinedPart(paintBrush, bristlePts, 0xfdfcfb, outlineMat, 0.0005, outlineMeshes);
+  root.add(paintBrush);
+
+  // 6. Held binoculars (for binocularsUp pose): two khaki cylinders side by side, rubber rings, lens glints, bridge, gripping fingers
+  const binocularsHeld = new THREE.Group();
+  const khakiMat = makeInkMaterial(0x8a7a52, { offsetFactor: -2.1, offsetUnits: -2.1 });
+  const rubberMat = makeInkMaterial(0x1c1917, { offsetFactor: -2.2, offsetUnits: -2.2 });
+  const lensMat = makeInkMaterial(0x4d8ea6, { offsetFactor: -2.4, offsetUnits: -2.4 });
+  const glintMat = makeInkMaterial(0xfbfaf5, { offsetFactor: -2.6, offsetUnits: -2.6 });
+  const fingerMat = makeInkMaterial(0x231a17, { offsetFactor: -2.7, offsetUnits: -2.7 });
+
+  const bBridgeOut = new THREE.Mesh(new THREE.PlaneGeometry(0.14 * H, 0.044 * H), inkMat);
+  bBridgeOut.position.set(0, 0, 0.0004);
+  const bBridge = new THREE.Mesh(new THREE.PlaneGeometry(0.13 * H, 0.028 * H), khakiMat);
+  bBridge.position.set(0, 0, 0.0006);
+  binocularsHeld.add(bBridgeOut, bBridge);
+
+  for (const s of [-1, 1]) {
+    const sx = s * 0.155 * H;
+    // Short cylinder depth wall extending slightly below/back
+    const wallOut = new THREE.Mesh(new THREE.CircleGeometry(0.094 * H, 20), inkMat);
+    wallOut.position.set(sx, -0.020 * H, 0.0001);
+    const wallFill = new THREE.Mesh(new THREE.CircleGeometry(0.084 * H, 20), khakiMat);
+    wallFill.position.set(sx, -0.018 * H, 0.0002);
+    binocularsHeld.add(wallOut, wallFill);
+
+    // Front rim: outer black rubber ring -> khaki barrel -> inner rubber ring -> lens -> white glint
+    const outerRubber = new THREE.Mesh(new THREE.CircleGeometry(0.094 * H, 22), inkMat);
+    outerRubber.position.set(sx, 0, 0.0007);
+    const khakiBody = new THREE.Mesh(new THREE.CircleGeometry(0.083 * H, 22), khakiMat);
+    khakiBody.position.set(sx, 0, 0.0009);
+    const innerRubber = new THREE.Mesh(new THREE.CircleGeometry(0.067 * H, 22), rubberMat);
+    innerRubber.position.set(sx, 0, 0.0011);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.052 * H, 20), lensMat);
+    lens.position.set(sx, 0, 0.0013);
+    const glint = new THREE.Mesh(new THREE.CircleGeometry(0.015 * H, 12), glintMat);
+    glint.scale.set(1.25, 0.7, 1);
+    glint.rotation.z = 0.5;
+    glint.position.set(sx - 0.018 * H, 0.018 * H, 0.0016);
+    binocularsHeld.add(outerRubber, khakiBody, innerRubber, lens, glint);
+
+    // Three visible gripping fingers wrapping around the outer side of each cylinder
+    for (let f = -1; f <= 1; f++) {
+      const fy = f * 0.028 * H;
+      const fx = sx + s * 0.082 * H;
+      const fOut = new THREE.Mesh(new THREE.CircleGeometry(0.022 * H, 10), inkMat);
+      fOut.scale.set(1.3, 0.85, 1);
+      fOut.position.set(fx, fy, 0.0019);
+      const finger = new THREE.Mesh(new THREE.CircleGeometry(0.016 * H, 10), fingerMat);
+      finger.scale.set(1.3, 0.85, 1);
+      finger.position.set(fx, fy, 0.0021);
+      binocularsHeld.add(fOut, finger);
+    }
+  }
+  root.add(binocularsHeld);
+
+  function hideAll() {
+    purseGroup.visible = false;
+    coinsGroup.visible = false;
+    rolledPaper.visible = false;
+    openPaper.visible = false;
+    crate.visible = false;
+    paintBrush.visible = false;
+    binocularsHeld.visible = false;
+  }
+
+  function updateForPose(poseName, armLWorld, armRWorld, frame) {
+    hideAll();
+    const k = normKey(poseName);
+    if (k === 'holdpurse') {
+      purseGroup.visible = true;
+      purseGroup.position.set(armRWorld[0], armRWorld[1] - 0.10 * H, 0);
+    } else if (k === 'tipcoins') {
+      purseGroup.visible = true;
+      purseGroup.position.set(armLWorld[0], armLWorld[1] - 0.06 * H, 0);
+      coinsGroup.visible = true;
+      for (let i = 0; i < coins.length; i++) {
+        const phase = ((frame * 0.09 + i * 0.33) % 1);
+        const cx = THREE.MathUtils.lerp(armRWorld[0], armLWorld[0], phase);
+        const cy = THREE.MathUtils.lerp(armRWorld[1] - 0.03 * H, armLWorld[1] + 0.03 * H, phase);
+        coins[i].position.set(cx, cy, 0.001);
+      }
+    } else if (k === 'holdpaper' || k === 'slamlectern') {
+      rolledPaper.visible = true;
+      rolledPaper.position.set(armRWorld[0], armRWorld[1], 0);
+      rolledPaper.rotation.z = k === 'slamlectern' ? -1.15 : -0.35;
+    } else if (k === 'readpaper') {
+      openPaper.visible = true;
+      const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+      const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+      openPaper.position.set(mx, my + 0.04 * H, 0);
+    } else if (k === 'carrycrate') {
+      crate.visible = true;
+      const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+      const my = (armLWorld[1] + armRWorld[1]) * 0.5 + 0.12 * H;
+      crate.position.set(mx, my, 0);
+    } else if (k === 'stackcrate') {
+      crate.visible = true;
+      const mx = (armLWorld[0] + armRWorld[0]) * 0.5 + 0.06 * H;
+      const my = (armLWorld[1] + armRWorld[1]) * 0.5 + 0.18 * H;
+      crate.position.set(mx, my, 0);
+    } else if (k === 'paintbrush') {
+      paintBrush.visible = true;
+      paintBrush.position.set(armRWorld[0], armRWorld[1] + 0.08 * H, 0);
+      paintBrush.rotation.z = -0.3;
+    } else if (k === 'binocularsup') {
+      binocularsHeld.visible = true;
+      const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+      const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+      binocularsHeld.position.set(mx, my, 0.004);
+    }
+  }
+
+  return { group: root, outlineMeshes, updateForPose };
+}

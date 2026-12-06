@@ -1,0 +1,148 @@
+{
+  "slug": "e2b",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 4,
+    "maxWordsPerCard": 2
+  },
+  "cast": {},
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.8,
+      "set": "desk-props",
+      "setOpts": { "item": "newspaper" },
+      "light": "canteen-spotlight",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 85,
+        "arrive": {
+          "from": { "pos": [0.0, 2.8, 2.55], "target": [0.0, 0.024, 0.04] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.0, 2.5, 2.26], "target": [0.0, 0.024, 0.04] },
+        "drift": { "push": 0.04, "rollDeg": 1.0 }
+      },
+      "actors": [],
+      "props": [
+        { "id": "newspaper", "anim": [{ "t": 0.05, "do": "spin", "dur": 0.75 }] }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.8,
+      "t1": 3.6,
+      "set": "desk-props",
+      "setOpts": { "item": "tally", "birds": 986, "bullets": 9860 },
+      "light": "canteen-spotlight",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 85,
+        "arrive": {
+          "from": { "pos": [0.0, 2.65, 2.65], "target": [0.0, 0.05, 0.04] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.0, 2.4, 2.45], "target": [0.0, 0.05, 0.04] },
+        "drift": { "push": 0.04, "rollDeg": 0.8 }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "tally",
+          "anim": [
+            { "t": 0.1, "do": "countBirds", "dur": 0.75 },
+            { "t": 0.5, "do": "countBullets", "dur": 0.85 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 3.6,
+      "t1": 5.4,
+      "set": "desk-props",
+      "setOpts": { "item": "letter" },
+      "light": "canteen-spotlight",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 85,
+        "arrive": {
+          "from": { "pos": [0.0, 2.65, 2.4], "target": [0.0, 0.022, 0.04] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.0, 2.38, 2.15], "target": [0.0, 0.022, 0.04] },
+        "drift": { "push": 0.04, "rollDeg": 1.0 }
+      },
+      "actors": [],
+      "props": []
+    },
+    {
+      "id": "s04",
+      "t0": 5.4,
+      "t1": 7.2,
+      "set": "office-desk",
+      "setOpts": {
+        "paperTitle": "REQUEST: MACHINE GUNS",
+        "stampText": "APPROVED"
+      },
+      "light": "canteen-spotlight",
+      "transitionIn": { "type": "wipeForeground", "frames": 6, "dir": "right" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 85,
+        "arrive": {
+          "from": { "pos": [0.02, 2.6, 2.35], "target": [0.02, 0.022, 0.08] },
+          "frames": 9,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.02, 2.35, 2.12], "target": [0.02, 0.022, 0.08] },
+        "drift": { "push": 0.04, "rollDeg": 1.0 }
+      },
+      "actors": [],
+      "props": [
+        { "id": "stamp", "anim": [{ "t": 0.35, "do": "slam", "dur": 0.45 }] }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 7.2,
+      "t1": 9.0,
+      "set": "hall",
+      "setOpts": {
+        "scrollText": "MEDALS?",
+        "bannerText": "HOUSE OF REPRESENTATIVES"
+      },
+      "light": "day-interior-window",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [0.15, 1.78, 3.2], "target": [0.0, 1.85, -1.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.05, 1.72, 2.65], "target": [0.0, 1.85, -1.0] },
+        "drift": { "push": 0.05, "rollDeg": 1.2 }
+      },
+      "actors": [],
+      "props": [
+        { "id": "scroll", "anim": [{ "t": 0.25, "do": "unroll", "dur": 0.7 }] }
+      ]
+    }
+  ]
+}

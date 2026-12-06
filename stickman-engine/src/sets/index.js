@@ -1,0 +1,34 @@
+import { buildHarbour } from './harbour.js';
+import { buildOfficeDesk, buildHall } from './inserts.js';
+import { buildPlaceholder } from './placeholder.js';
+import { buildOutback } from './outback.js';
+import { buildDeskProps } from './deskProps.js';
+
+const BUILDERS = {
+  harbour: buildHarbour,
+  'office-desk': buildOfficeDesk,
+  hall: buildHall,
+  placeholder: buildPlaceholder,
+  outback: buildOutback,
+  'desk-props': buildDeskProps,
+};
+
+const setCache = new Map();
+
+export function buildSet(name, opts = {}, ctx = {}) {
+  const builder = BUILDERS[name];
+  if (!builder) {
+    throw new Error(
+      `src/sets/index.js: unknown set "${name}". Known sets: ${Object.keys(BUILDERS).join(', ')}`
+    );
+  }
+
+  const key = `${name}|${JSON.stringify(opts || {})}`;
+  if (setCache.has(key)) {
+    return setCache.get(key);
+  }
+
+  const built = builder(opts, ctx);
+  setCache.set(key, built);
+  return built;
+}

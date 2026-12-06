@@ -1,0 +1,213 @@
+{
+  "slug": "e1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {
+    "meredith": {
+      "body": "capsule-tall",
+      "bodyH": 1.15,
+      "color": "#a08a5a",
+      "hat": "slouch-hat",
+      "extras": ["collar", "buttons", "belt", "walrus-moustache", "binoculars", "medals"]
+    },
+    "gunner1": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#a08a5a",
+      "hat": "slouch-hat",
+      "extras": ["buttons", "belt", "bandolier"]
+    },
+    "gunner2": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#968152",
+      "hat": "slouch-hat",
+      "extras": ["buttons", "belt"]
+    },
+    "farmer": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#5b7fa6",
+      "hat": "straw-hat",
+      "extras": ["buttons", "pocket", "braces"]
+    },
+    "minister": {
+      "body": "capsule-tall",
+      "bodyH": 1.1,
+      "color": "#3a3d46",
+      "hair": "grey-side-part",
+      "extras": ["collar", "buttons", "tie", "round-glasses"]
+    },
+    "emu1": { "species": "emu" },
+    "emu2": { "species": "emu" },
+    "emu3": { "species": "emu" }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.8,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [0.15, 1.26, 5.05], "target": [0, 1.26, 0.8] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.26, 4.95], "target": [0, 1.26, 0.8] },
+        "drift": { "push": 0.04, "rollDeg": 1 }
+      },
+      "actors": [
+        {
+          "id": "meredith",
+          "at": "center",
+          "offset": [-0.45, 0, 0.8],
+          "poses": [
+            { "t": 0.0, "pose": "salute" },
+            { "t": 0.9, "pose": "binocularsUp" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }
+          ]
+        },
+        {
+          "id": "emu1",
+          "at": "center",
+          "offset": [0.45, 0, 0.8],
+          "poses": [{ "t": 0.0, "pose": "stare" }],
+          "faces": [{ "t": 0.0, "eyes": "narrow", "brows": "none" }]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.8,
+      "t1": 3.6,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 85,
+        "arrive": {
+          "from": { "pos": [0.30, 1.69, 2.48], "target": [0.30, 1.69, 0.8] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.30, 1.69, 2.40], "target": [0.30, 1.69, 0.8] },
+        "drift": { "push": 0.02 }
+      },
+      "actors": [
+        {
+          "id": "emu1",
+          "at": "center",
+          "offset": [0, 0, 0.8],
+          "poses": [{ "t": 0.0, "pose": "stare" }],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "none" },
+            { "t": 0.35, "eyes": "narrow", "brows": "angry" },
+            { "t": 0.70, "eyes": "wide", "brows": "raised" },
+            { "t": 1.05, "eyes": "side", "brows": "angry" },
+            { "t": 1.40, "eyes": "wide", "brows": "none" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 3.6,
+      "t1": 5.4,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "orbit",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [-0.30, 1.30, 9.70], "target": [0, 1.30, 0.8] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.30, 9.60], "target": [0, 1.30, 0.8] },
+        "drift": { "push": 0.05, "orbitDeg": 3 }
+      },
+      "actors": [
+        { "id": "meredith", "at": "center", "offset": [-1.96, 0, 0.8], "poses": [{ "t": 0.0, "pose": "stand" }], "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }] },
+        { "id": "gunner1", "at": "center", "offset": [-1.40, 0, 0.8], "poses": [{ "t": 0.0, "pose": "aimGun" }], "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }] },
+        { "id": "gunner2", "at": "center", "offset": [-0.84, 0, 0.8], "poses": [{ "t": 0.0, "pose": "hammer" }], "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }] },
+        { "id": "farmer", "at": "center", "offset": [-0.28, 0, 0.8], "poses": [{ "t": 0.0, "pose": "stand" }], "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }] },
+        { "id": "minister", "at": "center", "offset": [0.28, 0, 0.8], "poses": [{ "t": 0.0, "pose": "stand" }], "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }] },
+        { "id": "emu1", "at": "center", "offset": [0.84, 0, 0.8], "poses": [{ "t": 0.0, "pose": "stand" }], "faces": [{ "t": 0.0, "eyes": "dot", "brows": "none" }] },
+        { "id": "emu2", "at": "center", "offset": [1.40, 0, 0.8], "poses": [{ "t": 0.0, "pose": "peck" }], "faces": [{ "t": 0.0, "eyes": "dot", "brows": "none" }] },
+        { "id": "emu3", "at": "center", "offset": [1.96, 0, 0.8], "poses": [{ "t": 0.0, "pose": "flap" }], "faces": [{ "t": 0.0, "eyes": "wide", "brows": "raised" }] }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 5.4,
+      "t1": 7.2,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [-0.20, 1.25, 4.95], "target": [-0.10, 1.25, 0.8] },
+          "frames": 24,
+          "ease": "linear"
+        },
+        "to": { "pos": [-0.10, 1.25, 4.95], "target": [-0.10, 1.25, 0.8] },
+        "drift": { "push": 0.04 }
+      },
+      "actors": [
+        {
+          "id": "emu2",
+          "at": "center",
+          "offset": [0, 0, 0.8],
+          "poses": [
+            { "t": 0.0, "pose": "run" },
+            { "t": 1.0, "pose": "tumble" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "angry" },
+            { "t": 1.0, "eyes": "wide", "brows": "raised" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 7.2,
+      "t1": 9.0,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": { "pos": [0, 1.26, 4.64], "target": [0, 1.26, 0.8] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.26, 4.56], "target": [0, 1.26, 0.8] },
+        "drift": { "push": 0.03 }
+      },
+      "actors": [
+        {
+          "id": "meredith",
+          "at": "center",
+          "offset": [0, 0, 0.8],
+          "poses": [{ "t": 0.0, "pose": "shout" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "angry", "mouth": "openShout" }]
+        }
+      ]
+    }
+  ]
+}

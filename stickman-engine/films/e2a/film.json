@@ -1,0 +1,141 @@
+{
+  "slug": "e2a",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {},
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.5,
+      "set": "outback",
+      "setOpts": {
+        "time": "noon",
+        "board": "DAY 1",
+        "flock": { "count": 300, "area": "field.centre", "behaviour": "graze", "seed": "e2a:s01" }
+      },
+      "light": "outback-noon",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pullOut",
+        "mm": 28,
+        "to": { "pos": [0, 3.2, 22], "target": [0, 1.2, -8] },
+        "drift": { "push": -0.05, "rollDeg": 1 }
+      },
+      "props": [
+        { "id": "flock", "anim": [{ "t": 1.2, "do": "scatter", "dur": 1.3 }] }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 2.5,
+      "t1": 5.0,
+      "set": "outback",
+      "setOpts": {
+        "time": "noon",
+        "board": "none",
+        "flock": { "count": 120, "area": "dam.water", "behaviour": "charge", "seed": "e2a:s02" }
+      },
+      "light": "outback-noon",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "to": { "pos": [-23.5, 4.4, 17.5], "target": [-26, 0.5, 2.0] },
+        "drift": { "push": 0.05, "rollDeg": -1 }
+      },
+      "props": [
+        { "id": "flock", "anim": [{ "t": 1.2, "do": "fall", "n": 5, "dur": 1.2 }] }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 5.0,
+      "t1": 7.5,
+      "set": "outback",
+      "setOpts": {
+        "time": "noon",
+        "board": "none",
+        "flock": { "count": 160, "area": "road.start", "behaviour": "run", "seed": "e2a:s03" }
+      },
+      "light": "outback-noon",
+      "transitionIn": { "type": "whip", "frames": 6 },
+      "camera": {
+        "move": "track",
+        "mm": 28,
+        "follow": "truck",
+        "to": { "pos": [2, 2.4, 28], "target": [0, 1.1, 16] },
+        "drift": { "push": 0.04, "rollDeg": 1.5 }
+      },
+      "props": [
+        {
+          "id": "truck",
+          "anim": [
+            { "t": 0.0, "do": "drive", "dur": 2.5 },
+            { "t": 0.0, "do": "bounce", "dur": 2.5 }
+          ]
+        },
+        {
+          "id": "flock",
+          "anim": [{ "t": 0.0, "do": "run", "dur": 2.5 }]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 7.5,
+      "t1": 9.8,
+      "set": "outback",
+      "setOpts": {
+        "time": "noon",
+        "board": "DAY 1",
+        "flock": { "count": 80, "area": "field.centre", "behaviour": "stare", "seed": "e2a:s04" }
+      },
+      "light": "outback-noon",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "orbit",
+        "mm": 35,
+        "to": { "pos": [1.6, 1.25, 15.2], "target": [0, 0.85, 12] },
+        "drift": { "orbitDeg": 6, "rollDeg": 1.5 }
+      },
+      "props": [
+        {
+          "id": "lewisGun",
+          "anim": [
+            { "t": 0.0, "do": "fire", "dur": 1.3 },
+            { "t": 1.35, "do": "jam", "dur": 0.9 }
+          ]
+        },
+        {
+          "id": "casings",
+          "anim": [{ "t": 0.0, "do": "pile", "dur": 1.3 }]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 9.8,
+      "t1": 12.0,
+      "set": "outback",
+      "setOpts": {
+        "time": "dusk",
+        "board": "DAY 3",
+        "posters": [
+          { "at": "fence.post2", "text": "EMU: 1/-", "kind": "wanted" },
+          { "at": "fence.post3", "text": "57,034", "kind": "bounty" }
+        ],
+        "flock": { "count": 90, "area": "field.edge", "behaviour": "graze", "seed": "e2a:s05" }
+      },
+      "light": "outback-dusk",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pullOut",
+        "mm": 28,
+        "to": { "pos": [0, 2.2, 17], "target": [0, 1.1, -10] },
+        "drift": { "push": -0.05, "rollDeg": -1 }
+      }
+    }
+  ]
+}

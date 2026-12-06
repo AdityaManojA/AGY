@@ -1,0 +1,80 @@
+{
+  "slug": "j1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 4,
+    "maxWordsPerCard": 2
+  },
+  "cast": {
+    "hero": {
+      "body": "capsule-tall",
+      "bodyH": 1.1,
+      "color": "#919ba4"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.5,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [0.8, 1.4, 4.5], "target": [0, 0.9, -0.5] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.2, 1.1, 3.0], "target": [0, 0.9, -0.5] }
+      },
+      "actors": [
+        {
+          "id": "hero",
+          "at": "origin",
+          "offset": [0, 0, 0],
+          "scale": 1,
+          "poses": [{ "t": 0.0, "pose": "idle" }],
+          "faces": [{ "t": 0.0, "eyes": "neutral", "brows": "flat", "mouth": "flat" }]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.5,
+      "t1": 3.0,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "orbit",
+        "mm": 50,
+        "arrive": {
+          "from": { "pos": [-2.2, 1.5, 2.8], "target": [0, 0.8, -0.8] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-1.0, 1.2, 3.4], "target": [0, 0.8, -0.8] }
+      },
+      "actors": [
+        {
+          "id": "hero",
+          "at": "origin",
+          "offset": [0, 0, 0],
+          "scale": 1,
+          "poses": [{ "t": 0.0, "pose": "idle" }],
+          "faces": [{ "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grin" }]
+        }
+      ]
+    }
+  ]
+}

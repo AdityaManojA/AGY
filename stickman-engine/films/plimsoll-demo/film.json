@@ -1,0 +1,461 @@
+{
+  "slug": "plimsoll-demo",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": {
+    "vo": "audio/vo.wav",
+    "mix": "audio/mix.wav"
+  },
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 4,
+    "maxWordsPerCard": 2
+  },
+  "cast": {
+    "owner": {
+      "body": "capsule-tall",
+      "bodyH": 1.2,
+      "color": "#d9a520",
+      "hat": "top-hat",
+      "extras": ["collar", "buttons", "pocket", "moustache-curl"]
+    },
+    "mp": {
+      "body": "bean",
+      "bodyH": 0.85,
+      "color": "#2fb5a6",
+      "hair": "side-part",
+      "extras": ["collar", "buttons", "tie"]
+    },
+    "docker1": {
+      "body": "bean",
+      "bodyH": 0.98,
+      "color": "#919ba4",
+      "hat": "flat-cap",
+      "extras": ["buttons", "pocket"]
+    },
+    "docker2": {
+      "body": "bean",
+      "bodyH": 1.08,
+      "color": "#bd2f2e",
+      "hair": "tuft",
+      "extras": ["buttons", "pocket", "belt"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.308,
+      "set": "harbour",
+      "setOpts": { "ship": "sinking", "mark": "none" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "orbit",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [-1.2, 2.20, 4.35], "target": [-0.3, 2.404, 1.4] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.25, 2.28, 3.95], "target": [-0.3, 2.404, 1.4] },
+        "drift": { "push": 0.05, "orbitDeg": 8, "rollDeg": 2 }
+      },
+      "actors": [
+        {
+          "id": "owner",
+          "at": "dock.front",
+          "offset": [-0.3, 0, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "tipCoins" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinTeeth" },
+            { "t": 0.35, "eyes": "smug", "brows": "raised", "mouth": "grinTeeth" },
+            { "t": 0.68, "eyes": "happy", "brows": "raised", "mouth": "openShout" },
+            { "t": 0.92, "eyes": "smug", "brows": "oneUp", "mouth": "smirk" },
+            { "t": 1.11, "eyes": "happy", "brows": "flat", "mouth": "grinTeeth" }
+          ]
+        }
+      ],
+      "props": [
+        { "id": "ship", "anim": [{ "t": -1.2, "do": "sink", "dur": 2.6 }] }
+      ],
+      "sfx": [
+        { "t": 0.2, "name": "coins" },
+        { "t": 0.4, "name": "groan" }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.308,
+      "t1": 2.473,
+      "set": "harbour",
+      "setOpts": { "ship": "gone", "mark": "none" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "crane",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [0.0842, 2.2862, 3.7923], "target": [-0.3, 2.404, 1.4], "mm": 35, "roll": 2 },
+          "frames": 18,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [1.8, 5.2, -5.8], "target": [0.0, 2.8, 3.2], "mm": 28, "roll": 0 },
+        "drift": { "pedestal": 0.25, "push": -0.04, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "owner",
+          "at": "dock.front",
+          "offset": [-0.3, 0, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "holdPurse" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "raised", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.2, "name": "bubbles" },
+        { "t": 0.6, "name": "gull" }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 2.473,
+      "t1": 4.07,
+      "set": "harbour",
+      "setOpts": { "ship": "overloaded", "mark": "none" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [1.9, 2.3, 4.2], "target": [2.9, 1.564, -3.4] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [2.2, 2.2, 3.1], "target": [2.9, 1.564, -3.4] },
+        "drift": { "push": 0.06, "rollDeg": 3 }
+      },
+      "actors": [
+        {
+          "id": "docker1",
+          "at": "ship.deck",
+          "offset": [0.2, -1.4, 0.6],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "carryCrate" },
+            { "t": 0.22, "pose": "stackCrate" },
+            { "t": 0.62, "pose": "carryCrate" },
+            { "t": 0.96, "pose": "stackCrate" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.32, "eyes": "squint", "brows": "worried", "mouth": "grimace" },
+            { "t": 0.78, "eyes": "wide", "brows": "worried", "mouth": "o" },
+            { "t": 1.08, "eyes": "squint", "brows": "angryV", "mouth": "grimace" },
+            { "t": 1.35, "eyes": "dot", "brows": "flat", "mouth": "line" }
+          ],
+          "impacts": [0.32, 0.78, 1.08]
+        },
+        {
+          "id": "docker2",
+          "at": "ship.deck",
+          "offset": [1.4, -1.4, 0.4],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "stackCrate" },
+            { "t": 0.5, "pose": "carryCrate" },
+            { "t": 0.68, "pose": "stackCrate" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "grimace" },
+            { "t": 0.32, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.78, "eyes": "squint", "brows": "angryV", "mouth": "grimace" },
+            { "t": 1.08, "eyes": "wide", "brows": "worried", "mouth": "o" },
+            { "t": 1.35, "eyes": "squint", "brows": "flat", "mouth": "line" }
+          ],
+          "impacts": [0.32, 0.78, 1.08]
+        }
+      ],
+      "props": [
+        { "id": "ship", "anim": [{ "t": 0.32, "do": "load", "dur": 0.9 }] }
+      ],
+      "sfx": [
+        { "t": 0.32, "name": "thud" },
+        { "t": 0.78, "name": "thud" },
+        { "t": 1.08, "name": "thud" },
+        { "t": 1.12, "name": "creak" }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 4.07,
+      "t1": 5.228,
+      "set": "office-desk",
+      "setOpts": {},
+      "light": "canteen-spotlight",
+      "transitionIn": { "type": "wipeForeground", "frames": 6, "dir": "right" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 85,
+        "arrive": {
+          "from": { "pos": [0.05, 0.85, 0.95], "target": [0.02, 0.02, 0.1] },
+          "frames": 9,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.02, 0.58, 0.65], "target": [0.02, 0.02, 0.12] },
+        "drift": { "push": 0.05, "rollDeg": 1.5 }
+      },
+      "actors": [],
+      "props": [
+        { "id": "stamp", "anim": [{ "t": 0.0, "do": "slam", "dur": 0.4 }] }
+      ],
+      "sfx": [
+        { "t": 0.1, "name": "stampSlam" },
+        { "t": 0.18, "name": "paper" }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 5.228,
+      "t1": 6.35,
+      "set": "harbour",
+      "setOpts": { "ship": "leaving", "mark": "none" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "pullOut",
+        "mm": 50,
+        "arrive": {
+          "from": { "pos": [0.02, 0.552, 0.6235], "target": [0.02, 0.02, 0.12], "mm": 85, "roll": 1.5 },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.8, 2.1, 5.3], "target": [0.0, 2.404, 1.4], "mm": 50, "roll": 0 },
+        "drift": { "push": -0.05, "orbitDeg": -6, "rollDeg": -1.5 }
+      },
+      "actors": [
+        {
+          "id": "owner",
+          "at": "dock.front",
+          "offset": [0, 0, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "wave" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.25, "eyes": "happy", "brows": "raised", "mouth": "grinTeeth" },
+            { "t": 0.54, "eyes": "smug", "brows": "oneUp", "mouth": "smirk" },
+            { "t": 0.85, "eyes": "happy", "brows": "flat", "mouth": "grinTeeth" }
+          ]
+        }
+      ],
+      "props": [
+        { "id": "ship", "anim": [{ "t": 0.0, "do": "steamOut", "dur": 1.1 }] }
+      ],
+      "sfx": [
+        { "t": 0.25, "name": "flutter" },
+        { "t": 0.54, "name": "horn" }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 6.35,
+      "t1": 7.774,
+      "set": "hall",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "whip", "frames": 6, "dir": "right" },
+      "camera": {
+        "move": "whip",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [-1.8, 1.72, 2.8], "target": [-2.2, 1.829, -1.0] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.25, 1.72, 2.8], "target": [0.0, 1.829, -1.0] },
+        "drift": { "push": 0.06, "rollDeg": 2 }
+      },
+      "actors": [
+        {
+          "id": "mp",
+          "at": "hall.speaker",
+          "offset": [0, 0.72, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "holdPaper" },
+            { "t": 0.42, "pose": "slamLectern" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "angryV", "mouth": "line" },
+            { "t": 0.35, "eyes": "squint", "brows": "angryV", "mouth": "closed" },
+            { "t": 0.53, "eyes": "squint", "brows": "angryV", "mouth": "grimace" },
+            { "t": 0.86, "eyes": "wide", "brows": "angryV", "mouth": "openShout" },
+            { "t": 1.15, "eyes": "squint", "brows": "angryV", "mouth": "grimace" }
+          ],
+          "impacts": [0.53],
+          "talk": [{ "t0": 0.86, "t1": 1.4 }]
+        }
+      ],
+      "props": [
+        { "id": "scroll", "anim": [{ "t": 0.53, "do": "unroll", "dur": 0.7 }] }
+      ],
+      "sfx": [
+        { "t": 0.0, "name": "whoosh" },
+        { "t": 0.53, "name": "slam" }
+      ]
+    },
+    {
+      "id": "s07",
+      "t0": 7.774,
+      "t1": 9.626,
+      "set": "harbour",
+      "setOpts": { "ship": "afloat", "mark": "hull" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "truck",
+        "mm": 85,
+        "arrive": {
+          "from": { "pos": [0.95, 0.42, -0.45], "target": [0.95, 0.37, -2.02] },
+          "frames": 24,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [1.5, 0.42, -0.45], "target": [1.5, 0.37, -2.02] },
+        "drift": { "truck": 0.08, "push": 0.03, "rollDeg": 1 }
+      },
+      "actors": [],
+      "props": [
+        { "id": "mark", "anim": [{ "t": 0.15, "do": "paintOn", "dur": 1.15 }] }
+      ],
+      "sfx": [
+        { "t": 0.4, "name": "brush" },
+        { "t": 1.3, "name": "drip" }
+      ]
+    },
+    {
+      "id": "s08",
+      "t0": 9.626,
+      "t1": 12.307,
+      "set": "harbour",
+      "setOpts": { "ship": "afloat", "mark": "hull" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": { "pos": [1.58, 0.4185, -0.4971], "target": [1.58, 0.37, -2.02], "mm": 85, "roll": 1 },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [3.0, 2.45, -0.15], "target": [3.0, 2.674, -3.2], "mm": 50, "roll": 4 },
+        "drift": { "push": 0.05, "rollDeg": 2 }
+      },
+      "actors": [
+        {
+          "id": "owner",
+          "at": "ship.deck",
+          "offset": [1.5, -0.35, 0.6],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "readPaper" },
+            { "t": 1.13, "pose": "handOnHip" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.27, "eyes": "dot", "brows": "worried", "mouth": "line" },
+            { "t": 0.48, "eyes": "side", "brows": "flat", "mouth": "line" },
+            { "t": 0.79, "eyes": "side", "brows": "oneUp", "mouth": "line" },
+            { "t": 1.13, "eyes": "smug", "brows": "oneUp", "mouth": "smirk" },
+            { "t": 1.45, "eyes": "smug", "brows": "raised", "mouth": "smirk" },
+            { "t": 1.76, "eyes": "happy", "brows": "raised", "mouth": "grinTeeth" },
+            { "t": 2.09, "eyes": "smug", "brows": "raised", "mouth": "grinTeeth" },
+            { "t": 2.43, "eyes": "happy", "brows": "raised", "mouth": "openShout" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.27, "name": "rustle" }
+      ]
+    },
+    {
+      "id": "s09",
+      "t0": 12.307,
+      "t1": 12.989,
+      "set": "harbour",
+      "setOpts": { "ship": "overloaded", "mark": "funnel" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "revealPullback",
+        "mm": 28,
+        "revealFrom": { "pos": [1.5, 5.3, -2.1], "target": [1.5, 5.3, -3.18] },
+        "to": { "pos": [-1.8, 3.0, 5.4], "target": [1.0, 2.8, -2.5], "roll": 0 },
+        "drift": { "push": -0.05, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "docker1",
+          "at": "ship.ladder",
+          "offset": [0.3, -1.4, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "paintBrush" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinTeeth" }
+          ],
+          "holds": [{ "t": 0.3, "frames": 12 }]
+        },
+        {
+          "id": "owner",
+          "at": "ship.deck",
+          "offset": [-1.2, -1.4, 1.0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "armsWide" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinTeeth" }
+          ],
+          "holds": [{ "t": 0.3, "frames": 12 }]
+        },
+        {
+          "id": "mp",
+          "at": "dock.front",
+          "offset": [-1.2, 0, 0],
+          "scale": 1,
+          "poses": [
+            { "t": 0.0, "pose": "shrug" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ],
+          "leaps": [0.0],
+          "holds": [{ "t": 0.3, "frames": 12 }]
+        }
+      ],
+      "sfx": [
+        { "t": 0.0, "name": "slideWhistle" },
+        { "t": 0.25, "name": "splash" },
+        { "t": 0.35, "name": "sting" }
+      ]
+    }
+  ]
+}

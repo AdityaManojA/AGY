@@ -1,0 +1,1056 @@
+{
+ "by": "",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-3.73",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Crouching engineer in teal vest saws a gap in a rail while a steam locomotive glows head-on in a red canyon; camera orbits, swings out to a standing wide of the same engineer, then a locomotive sweeps through the foreground.",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on the odd action itself, in motion, with the first word already on screen"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Crouching engineer in teal vest saws a gap in a rail while a steam locomotive glows head-on in a red canyon; camera orbits, swings out to a standing wide of the same engineer, then a locomotive sweeps through the foreground.",
+    "video_prompt": "Crouching engineer in teal vest saws a gap in a rail while a steam locomotive glows head-on in a red canyon; camera orbits, swings out to a standing wide of the same engineer, then a locomotive sweeps through the foreground.",
+    "video_prompt_en": "Crouching engineer in teal vest saws a gap in a rail while a steam locomotive glows head-on in a red canyon; camera orbits, swings out to a standing wide of the same engineer, then a locomotive sweeps through the foreground.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "one eyebrow raised, lopsided smirk, eyes squint to happy arcs at 0.6s, mouth shape swaps every 2-4 frames",
+    "body": "body bobs, saw arm pumps, stands hands on hips from 2s",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "one eyebrow raised, lopsided smirk, eyes squint to happy arcs at 0.6s, mouth shape swaps every 2-4 frames; body bobs, saw arm pumps, stands hands on hips from 2s"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "3.73-7.60",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Camera dives down a vertical canyon wall into blue void, passes a trestle bridge under construction with crane and workers, ends on the engineer standing on a cantilever beam over the abyss.",
+   "narrative": {
+    "role": "context",
+    "point": "Establish stakes and scale with a vertigo move"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Camera dives down a vertical canyon wall into blue void, passes a trestle bridge under construction with crane and workers, ends on the engineer standing on a cantilever beam over the abyss.",
+    "video_prompt": "Camera dives down a vertical canyon wall into blue void, passes a trestle bridge under construction with crane and workers, ends on the engineer standing on a cantilever beam over the abyss.",
+    "video_prompt_en": "Camera dives down a vertical canyon wall into blue void, passes a trestle bridge under construction with crane and workers, ends on the engineer standing on a cantilever beam over the abyss.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_003",
+   "time": "7.60-8.53",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Whip-blur past striped canyon strata with the engineer atop a beam end; camera tilts up off the wall into sky.",
+   "narrative": {
+    "role": "context",
+    "point": "Hand the viewer from the canyon to the prize with a blurred whip"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Whip-blur past striped canyon strata with the engineer atop a beam end; camera tilts up off the wall into sky.",
+    "video_prompt": "Whip-blur past striped canyon strata with the engineer atop a beam end; camera tilts up off the wall into sky.",
+    "video_prompt_en": "Whip-blur past striped canyon strata with the engineer atop a beam end; camera tilts up off the wall into sky.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_004",
+   "time": "8.53-9.20",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Open sky and desert plain with footprints and a town on the horizon; fast forward push with blur, ending in streaking rails.",
+   "narrative": {
+    "role": "context",
+    "point": "Travel shot that sets the destination"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Open sky and desert plain with footprints and a town on the horizon; fast forward push with blur, ending in streaking rails.",
+    "video_prompt": "Open sky and desert plain with footprints and a town on the horizon; fast forward push with blur, ending in streaking rails.",
+    "video_prompt_en": "Open sky and desert plain with footprints and a town on the horizon; fast forward push with blur, ending in streaking rails.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_005",
+   "time": "9.20-11.70",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Fast fly-in over rails to a glass-roofed Union Station; a top-hat tycoon on a gold and money-bag pile under a banner FIRST LINE IN GETS IT ALL! winks and grins; moving dissolve into the next set.",
+   "narrative": {
+    "role": "context",
+    "point": "State the prize in one loud sign"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Fast fly-in over rails to a glass-roofed Union Station; a top-hat tycoon on a gold and money-bag pile under a banner FIRST LINE IN GETS IT ALL! winks and grins; moving dissolve into the next set.",
+    "video_prompt": "Fast fly-in over rails to a glass-roofed Union Station; a top-hat tycoon on a gold and money-bag pile under a banner FIRST LINE IN GETS IT ALL! winks and grins; moving dissolve into the next set.",
+    "video_prompt_en": "Fast fly-in over rails to a glass-roofed Union Station; a top-hat tycoon on a gold and money-bag pile under a banner FIRST LINE IN GETS IT ALL! winks and grins; moving dissolve into the next set.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "wide toothy grin, one-eye wink, eyebrow lift",
+    "body": "stands on gold pile, hands out",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide toothy grin, one-eye wink, eyebrow lift; stands on gold pile, hands out"
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "11.70-28.43",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Long run of 2D-in-3D acting: four engineers on a beam; bowler-hatted boss on tracks inspects a finger-wide rail gap, glares, his face fills purple with steam puffs, shouts; two-shot with the young engineer; whip to the rival bridge deck where a navy-capped captain and top-hat tycoon weld rails with sparks; tycoon sips tea in a red-velvet Vandergold carriage.",
+   "narrative": {
+    "role": "turn",
+    "point": "Conflict then contrast: angry boss against the rival's smooth, quiet win"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Long run of 2D-in-3D acting: four engineers on a beam; bowler-hatted boss on tracks inspects a finger-wide rail gap, glares, his face fills purple with steam puffs, shouts; two-shot with the young engineer; whip to the rival bridge deck where a navy-capped captain and top-hat tycoon weld rails with sparks; tycoon sips tea in a red-velvet Vandergold carriage.",
+    "video_prompt": "Long run of 2D-in-3D acting: four engineers on a beam; bowler-hatted boss on tracks inspects a finger-wide rail gap, glares, his face fills purple with steam puffs, shouts; two-shot with the young engineer; whip to the rival bridge deck where a navy-capped captain and top-hat tycoon weld rails with sparks; tycoon sips tea in a red-velvet Vandergold carriage.",
+    "video_prompt_en": "Long run of 2D-in-3D acting: four engineers on a beam; bowler-hatted boss on tracks inspects a finger-wide rail gap, glares, his face fills purple with steam puffs, shouts; two-shot with the young engineer; whip to the rival bridge deck where a navy-capped captain and top-hat tycoon weld rails with sparks; tycoon sips tea in a red-velvet Vandergold carriage.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "angry",
+    "intensity": "high",
+    "face": "brows knit, teeth grit, mouth shape swaps every 2-3 frames, face fills with purple over about 6 frames",
+    "body": "leans, jabs cane, steam puffs from ears; later closed-eye smile while sipping",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "brows knit, teeth grit, mouth shape swaps every 2-3 frames, face fills with purple over about 6 frames; leans, jabs cane, steam puffs from ears; later closed-eye smile while sipping"
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "28.43-31.23",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Red Canyon Short Line carriage on a trestle; camera pushes into an arched window where the boss, sweating, stirs coffee while the rails clickety-clack; dissolve to the station.",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the cost of his principle: his trains are loud"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Red Canyon Short Line carriage on a trestle; camera pushes into an arched window where the boss, sweating, stirs coffee while the rails clickety-clack; dissolve to the station.",
+    "video_prompt": "Red Canyon Short Line carriage on a trestle; camera pushes into an arched window where the boss, sweating, stirs coffee while the rails clickety-clack; dissolve to the station.",
+    "video_prompt_en": "Red Canyon Short Line carriage on a trestle; camera pushes into an arched window where the boss, sweating, stirs coffee while the rails clickety-clack; dissolve to the station.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "anxious",
+    "intensity": "mid",
+    "face": "round glasses eyes, sweat drop, wavy worry mouth",
+    "body": "slumps in window, sips",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "round glasses eyes, sweat drop, wavy worry mouth; slumps in window, sips"
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "31.23-44.03",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Station plaza: a man behind a newspaper headlined THE CLICKETY CLACK LINE!, crowd leaves for quiet trains, boss holds an ALL ABOARD! sign; then calendar/thermometer box and a rail gap that changes colour purple to pink to yellow while calipers and a sheet of paper measure the shrinking gap; engineer wipes sweat.",
+   "narrative": {
+    "role": "turn",
+    "point": "Public turns away, then the twist: summer shrinks the gaps"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Station plaza: a man behind a newspaper headlined THE CLICKETY CLACK LINE!, crowd leaves for quiet trains, boss holds an ALL ABOARD! sign; then calendar/thermometer box and a rail gap that changes colour purple to pink to yellow while calipers and a sheet of paper measure the shrinking gap; engineer wipes sweat.",
+    "video_prompt": "Station plaza: a man behind a newspaper headlined THE CLICKETY CLACK LINE!, crowd leaves for quiet trains, boss holds an ALL ABOARD! sign; then calendar/thermometer box and a rail gap that changes colour purple to pink to yellow while calipers and a sheet of paper measure the shrinking gap; engineer wipes sweat.",
+    "video_prompt_en": "Station plaza: a man behind a newspaper headlined THE CLICKETY CLACK LINE!, crowd leaves for quiet trains, boss holds an ALL ABOARD! sign; then calendar/thermometer box and a rail gap that changes colour purple to pink to yellow while calipers and a sheet of paper measure the shrinking gap; engineer wipes sweat.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "worried",
+    "intensity": "mid",
+    "face": "sweat drops, eyes wide then tight, wobbly mouth",
+    "body": "holds paper up, walks away; engineer wipes brow",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "sweat drops, eyes wide then tight, wobbly mouth; holds paper up, walks away; engineer wipes brow"
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "44.03-48.00",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Low two-shot: the boss, thrilled, mocks the unmoved engineer, cane tapping; moving dissolve out.",
+   "narrative": {
+    "role": "proof",
+    "point": "The skeptic gloats at the wrong moment"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Low two-shot: the boss, thrilled, mocks the unmoved engineer, cane tapping; moving dissolve out.",
+    "video_prompt": "Low two-shot: the boss, thrilled, mocks the unmoved engineer, cane tapping; moving dissolve out.",
+    "video_prompt_en": "Low two-shot: the boss, thrilled, mocks the unmoved engineer, cane tapping; moving dissolve out.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "boss mouth swaps o / grin / flat every ~3 frames, engineer half-closed eyes and small smirk by 47.4s",
+    "body": "cane taps, small head bobs",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "boss mouth swaps o / grin / flat every ~3 frames, engineer half-closed eyes and small smirk by 47.4s; cane taps, small head bobs"
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "48.00-54.37",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Perfect rail seen from rail level in warm light; rails glow purple to yellow to pink with sparks; tycoon in a deck chair under a striped umbrella sweats and loses his hat; moving dissolve to the engineer.",
+   "narrative": {
+    "role": "turn",
+    "point": "Heat reverses the situation: the smooth line begins to fail"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Perfect rail seen from rail level in warm light; rails glow purple to yellow to pink with sparks; tycoon in a deck chair under a striped umbrella sweats and loses his hat; moving dissolve to the engineer.",
+    "video_prompt": "Perfect rail seen from rail level in warm light; rails glow purple to yellow to pink with sparks; tycoon in a deck chair under a striped umbrella sweats and loses his hat; moving dissolve to the engineer.",
+    "video_prompt_en": "Perfect rail seen from rail level in warm light; rails glow purple to yellow to pink with sparks; tycoon in a deck chair under a striped umbrella sweats and loses his hat; moving dissolve to the engineer.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "uneasy",
+    "intensity": "mid",
+    "face": "eyes pop wide, mouth O, sweat drop",
+    "body": "hat flies off, arm waves",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes pop wide, mouth O, sweat drop; hat flies off, arm waves"
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "54.37-57.93",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Engineer grins in front of the orange wall, then a rail glows hot yellow and the gaps close; camera drops to the rail.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The gaps were for this: engineer proven right"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Engineer grins in front of the orange wall, then a rail glows hot yellow and the gaps close; camera drops to the rail.",
+    "video_prompt": "Engineer grins in front of the orange wall, then a rail glows hot yellow and the gaps close; camera drops to the rail.",
+    "video_prompt_en": "Engineer grins in front of the orange wall, then a rail glows hot yellow and the gaps close; camera drops to the rail.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "happy",
+    "intensity": "mid",
+    "face": "wide grin, round eyes, eyes close to happy arcs",
+    "body": "stands, small bob",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide grin, round eyes, eyes close to happy arcs; stands, small bob"
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "57.93-59.43",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Wide of the engineer smiling on the track as rail meets rail; dissolve out to a dawn canyon.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Result shown in one wide image"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Wide of the engineer smiling on the track as rail meets rail; dissolve out to a dawn canyon.",
+    "video_prompt": "Wide of the engineer smiling on the track as rail meets rail; dissolve out to a dawn canyon.",
+    "video_prompt_en": "Wide of the engineer smiling on the track as rail meets rail; dissolve out to a dawn canyon.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "happy",
+    "intensity": "low",
+    "face": "closed-eye smile",
+    "body": "stands",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "closed-eye smile; stands"
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "59.43-62.97",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Dawn gold-and-pink bridge arch; camera flies over the deck toward a locomotive in smoke; the perfect rail kicks sideways like a snake; dissolve to a side view.",
+   "narrative": {
+    "role": "turn",
+    "point": "The perfect line fails"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Dawn gold-and-pink bridge arch; camera flies over the deck toward a locomotive in smoke; the perfect rail kicks sideways like a snake; dissolve to a side view.",
+    "video_prompt": "Dawn gold-and-pink bridge arch; camera flies over the deck toward a locomotive in smoke; the perfect rail kicks sideways like a snake; dissolve to a side view.",
+    "video_prompt_en": "Dawn gold-and-pink bridge arch; camera flies over the deck toward a locomotive in smoke; the perfect rail kicks sideways like a snake; dissolve to a side view.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_014",
+   "time": "62.97-64.23",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Side view of the bridge arch: the whole train tilts off the rail and falls; flash cut to a white-orange blast.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Consequence delivered as a spectacle"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Side view of the bridge arch: the whole train tilts off the rail and falls; flash cut to a white-orange blast.",
+    "video_prompt": "Side view of the bridge arch: the whole train tilts off the rail and falls; flash cut to a white-orange blast.",
+    "video_prompt_en": "Side view of the bridge arch: the whole train tilts off the rail and falls; flash cut to a white-orange blast.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_015",
+   "time": "64.23-65.17",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.35,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Set is a lit 3D render: stylised textured props, hard cast shadows, bloom and distance haze; geometry stable frame to frame (checked on 0.2 s and 30 fps contact sheets)",
+    "Characters are flat 2D ink sprites (white round head, thick black outline, flat fills, face swapped between frames) composited into the 3D scene: 3D render + 2D character hybrid, not live action",
+    "No sensor noise; camera moves are impossible for a real camera (dive down a canyon wall, fly-through of a station)"
+   ],
+   "description": "Fill-frame explosion becoming a mushroom cloud; the boss and engineer stand on the bridge deck with mouths open as the top hat spins away; video ends 0.35 s after the last word.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Button: shocked reaction to the blast"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Vertical 9:16 stylised 3D render, saturated painted canyon set, hard sun, bloom and haze; flat white-headed ink stickman with thick black outline composited in. Fill-frame explosion becoming a mushroom cloud; the boss and engineer stand on the bridge deck with mouths open as the top hat spins away; video ends 0.35 s after the last word.",
+    "video_prompt": "Fill-frame explosion becoming a mushroom cloud; the boss and engineer stand on the bridge deck with mouths open as the top hat spins away; video ends 0.35 s after the last word.",
+    "video_prompt_en": "Fill-frame explosion becoming a mushroom cloud; the boss and engineer stand on the bridge deck with mouths open as the top hat spins away; video ends 0.35 s after the last word.",
+    "motion_prompt": "Camera never rests: continuous move through the set, blur on fast moves.",
+    "motion_prompt_en": "Camera never rests: continuous move through the set, blur on fast moves."
+   },
+   "performance": {
+    "who": "stickman character",
+    "emotion": "shocked",
+    "intensity": "mid",
+    "face": "eyes wide dots, mouths in O",
+    "body": "stand frozen, hat spins away",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes wide dots, mouths in O; stand frozen, hat spins away"
+   }
+  }
+ ],
+ "aspects": {
+  "overall": "All shots are 3D renders with 2D characters; not live action"
+ },
+ "story": {
+  "summary": "A 65 s fable in 3D sets with 2D stickmen and one-word captions: the engineer who saws gaps into rails is proven right by summer heat, and the perfect railroad derails.",
+  "hook": "0.0 s: first caption already on screen over a crouched engineer sawing a rail with a locomotive head-on; camera swing at 1.8 s, locomotive fly-by at 3.2 s.",
+  "highlights": [
+   "0-8 s: four set-ups in 3.6 s then a canyon dive, no static frame",
+   "17.4 s: face fills purple with steam on the word 'purple', a visual gag locked to a word",
+   "38-43 s: rail gap colour and calipers make the shrinking gap visible",
+   "64.2 s: hard cut to explosion on 'onto', then a 0.6 s reaction two-shot as the button"
+  ]
+ },
+ "cast": {
+  "characters": [
+   {
+    "id": "C1",
+    "name": "young engineer",
+    "kind": "cartoon",
+    "look": "white round head, blue-white striped flat cap, teal vest, red neckerchief, thin black limbs",
+    "role": "hero",
+    "voice": "narrator only",
+    "shots": [
+     1,
+     2,
+     3,
+     6,
+     8,
+     9,
+     11,
+     12,
+     15
+    ]
+   },
+   {
+    "id": "C2",
+    "name": "boss",
+    "kind": "cartoon",
+    "look": "black bowler, mustard waistcoat, cane",
+    "role": "skeptic",
+    "voice": "narrator only",
+    "shots": [
+     6,
+     7,
+     8,
+     9,
+     15
+    ]
+   },
+   {
+    "id": "C3",
+    "name": "rival tycoon",
+    "kind": "cartoon",
+    "look": "black top hat, dark purple suit",
+    "role": "rival",
+    "voice": "narrator only",
+    "shots": [
+     5,
+     6,
+     10
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "red-orange canyon railroad",
+    "when": "day",
+    "look": "strata walls, blue sky",
+    "shots": [
+     1,
+     2,
+     6,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "rival bridge deck and Vandergold carriage",
+    "when": "day",
+    "look": "warm wood, navy steel",
+    "shots": [
+     6,
+     10
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "glass-roofed station",
+    "when": "day",
+    "look": "red brick, checker floor",
+    "shots": [
+     5,
+     8
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "newspaper The Red Mesa Herald",
+    "note": "readable",
+    "shots": [
+     8
+    ]
+   },
+   {
+    "name": "signs FIRST LINE IN GETS IT ALL!, ALL ABOARD!, VANDERGOLD, RED CANYON SHORT LINE",
+    "note": "readable",
+    "shots": [
+     5,
+     6,
+     8
+    ]
+   }
+  ],
+  "style": "Flat 2D ink stickmen (thick black outline, white fill) composited into painted 3D render sets: stylised textured props, hard sun shadows, bloom, depth haze, orange/red vs cobalt blue contrast; continuous camera moves with motion blur."
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

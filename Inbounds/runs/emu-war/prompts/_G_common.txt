@@ -1,0 +1,14 @@
+<read_first>
+1. D:\Projects\AGY\stickman-engine\films\emu-war\NAMES.md : the only names you may use.
+2. D:\Projects\AGY\stickman-engine\films\emu-war\film.json : read only the shots named in your faults, plus the shot before each (for continuous joins).
+3. D:\Projects\AGY\stickman-engine\src\camera\rig.js : only to compute field of view from mm.
+4. The files named in each fault, only the line ranges given.
+5. D:\Projects\AGY\stickman-engine\test\emu-war\s1\check1.jpg and the frames named (test\emu-war\s1\frames\fNNNNN.png).
+</read_first>
+<framing_rules>
+R1 Readable text (letter, stamp, tally, banner, poster): the whole text block plus its border fits inside the frame with at least 8 % margin on each side for every frame of the shot. Compute: visible width at the text plane = 2 d tan(hfov/2); text block width must be at most 0.84 of it. Write the numbers.
+R2 Nothing may stand between the camera and the subject: list every object from the set file whose position is within 1 m of the camera-to-subject line, and move the camera if any.
+R3 A moving flock must be inside the frame for at least 70 % of the shot: compute bird positions at the shot's first, middle and last frame from the behaviour code and check each against the frustum.
+R4 Continuous joins: arrive.from equals the previous shot's final camera state INCLUDING its drift and shake at its last frame (the validator compares the rendered state, not "to"). If you cannot compute that, use transitionIn "dissolve" instead.
+R5 Keep t0, t1, words and actions unchanged. Faces never between y 1250 and 1440 px.
+</framing_rules>

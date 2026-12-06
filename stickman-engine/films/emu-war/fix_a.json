@@ -1,0 +1,438 @@
+[
+ {
+  "id": "s07",
+  "t0": 10.047,
+  "t1": 11.803,
+  "set": "desk-props",
+  "setOpts": {
+   "item": "letter"
+  },
+  "light": "day-interior-window",
+  "transitionIn": {
+   "type": "wipeForeground",
+   "frames": 6,
+   "dir": "left",
+   "opts": {
+    "color": "#4a3222"
+   }
+  },
+  "camera": {
+   "move": "pushIn",
+   "mm": 85,
+   "arrive": {
+    "from": {
+     "pos": [
+      0.0,
+      3.6,
+      1.44
+     ],
+     "target": [
+      0.0,
+      0.03,
+      0.04
+     ]
+    },
+    "frames": 12,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     0.0,
+     3.25,
+     1.3
+    ],
+    "target": [
+     0.0,
+     0.03,
+     0.04
+    ]
+   },
+   "drift": {
+    "push": 0.06,
+    "rollDeg": 1.5
+   }
+  },
+  "actors": [],
+  "props": [
+   {
+    "id": "letter",
+    "anim": []
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.1,
+    "name": "paper",
+    "gain": 0.5
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "t0": 11.803,
+  "t1": 13.226,
+  "set": "office-desk",
+  "setOpts": {
+   "paperTitle": "WAR OFFICE REQUEST",
+   "paperLines": [
+    "PLEASE SEND MACHINE GUNS",
+    "WHEAT BELT, W.A."
+   ],
+   "stampText": "APPROVED"
+  },
+  "light": "day-interior-window",
+  "transitionIn": {
+   "type": "continuous"
+  },
+  "camera": {
+   "move": "pushIn",
+   "mm": 85,
+   "arrive": {
+    "from": {
+     "pos": [
+      0.0,
+      3.0568,
+      1.2244
+     ],
+     "target": [
+      0.0,
+      0.03,
+      0.04
+     ],
+     "mm": 85,
+     "roll": 1.5
+    },
+    "frames": 12,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     0.02,
+     2.05,
+     2.75
+    ],
+    "target": [
+     0.02,
+     0.025,
+     0.04
+    ],
+    "mm": 85,
+    "roll": 0
+   },
+   "drift": {
+    "push": 0.04,
+    "rollDeg": 1
+   }
+  },
+  "actors": [],
+  "props": [
+   {
+    "id": "stamp",
+    "anim": [
+     {
+      "t": 0.722,
+      "do": "slam"
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.822,
+    "name": "stampSlam",
+    "gain": 0.8
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "t0": 15.23,
+  "t1": 16.222,
+  "set": "outback",
+  "setOpts": {
+   "board": "none",
+   "flock": {
+    "count": 10,
+    "area": "field.centre",
+    "behaviour": "graze",
+    "seed": "s11"
+   }
+  },
+  "light": "outback-noon",
+  "transitionIn": {
+   "type": "dissolve",
+   "frames": 8
+  },
+  "camera": {
+   "move": "snapZoom",
+   "mm": 24,
+   "snapAt": 0.464,
+   "arrive": {
+    "from": {
+     "pos": [
+      -0.9,
+      1.65,
+      20.2
+     ],
+     "target": [
+      -0.9,
+      0.45,
+      12.15
+     ],
+     "mm": 24
+    },
+    "frames": 10,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     -0.9,
+     1.55,
+     19.5
+    ],
+    "target": [
+     -0.9,
+     0.45,
+     12.15
+    ],
+    "mm": 35,
+    "roll": 0
+   },
+   "drift": {
+    "push": 0.04,
+    "snapAt": 0.464,
+    "snapMm": 35,
+    "rollDeg": 1.5
+   }
+  },
+  "actors": [],
+  "props": [
+   {
+    "id": "lewisGun",
+    "anim": []
+   },
+   {
+    "id": "lewisGun2",
+    "anim": []
+   },
+   {
+    "id": "ammo",
+    "anim": []
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.464,
+    "name": "thud",
+    "gain": 0.75
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "t0": 16.222,
+  "t1": 17.579,
+  "set": "outback",
+  "setOpts": {
+   "board": "none",
+   "flock": {
+    "count": 10,
+    "area": "field.centre",
+    "behaviour": "graze",
+    "seed": "s12"
+   }
+  },
+  "light": "outback-noon",
+  "transitionIn": {
+   "type": "continuous"
+  },
+  "camera": {
+   "move": "crane",
+   "mm": 35,
+   "arrive": {
+    "from": {
+     "pos": [
+      -0.9,
+      1.506,
+      19.206
+     ],
+     "target": [
+      -0.9,
+      0.45,
+      12.15
+     ],
+     "mm": 35,
+     "roll": 1.5
+    },
+    "frames": 14,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     2.2,
+     1.4,
+     17.5
+    ],
+    "target": [
+     1.5,
+     1.0,
+     12.4
+    ],
+    "mm": 35,
+    "roll": 0
+   },
+   "drift": {
+    "pedestal": 0.35,
+    "push": -0.02,
+    "rollDeg": 1.5
+   }
+  },
+  "actors": [
+   {
+    "id": "gunner2",
+    "at": "field.gunPos",
+    "offset": [
+     1.1,
+     0,
+     0.5
+    ],
+    "scale": 1,
+    "poses": [
+     {
+      "t": 0.0,
+      "pose": "carrycrate"
+     },
+     {
+      "t": 0.7,
+      "pose": "stackcrate"
+     }
+    ],
+    "faces": [
+     {
+      "t": 0.0,
+      "eyes": "squint",
+      "brows": "worried",
+      "mouth": "grimace"
+     },
+     {
+      "t": 0.5,
+      "eyes": "wide",
+      "brows": "worried",
+      "mouth": "o"
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "id": "ammo",
+    "anim": []
+   }
+  ],
+  "sfx": []
+ },
+ {
+  "id": "s17",
+  "t0": 22.515,
+  "t1": 24.778,
+  "set": "outback",
+  "setOpts": {
+   "board": "none",
+   "flock": {
+    "count": 250,
+    "area": "dam.water",
+    "behaviour": "charge",
+    "seed": "s17"
+   }
+  },
+  "light": "outback-noon",
+  "transitionIn": {
+   "type": "dissolve",
+   "frames": 8
+  },
+  "camera": {
+   "move": "pushIn",
+   "mm": 85,
+   "arrive": {
+    "from": {
+     "pos": [
+      -26.0,
+      1.65,
+      1.5
+     ],
+     "target": [
+      -26.0,
+      1.55,
+      -7.5
+     ]
+    },
+    "frames": 12,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     -26.0,
+     1.65,
+     0.8
+    ],
+    "target": [
+     -26.0,
+     1.55,
+     -7.5
+    ]
+   },
+   "drift": {
+    "push": 0.06,
+    "rollDeg": 1
+   }
+  },
+  "actors": [
+   {
+    "id": "emu1",
+    "at": "dam.water",
+    "offset": [
+     0,
+     0.35,
+     0.5
+    ],
+    "scale": 1,
+    "poses": [
+     {
+      "t": 0.0,
+      "pose": "walk"
+     }
+    ],
+    "faces": [
+     {
+      "t": 0.0,
+      "eyes": "dot",
+      "brows": "angry"
+     },
+     {
+      "t": 1.0,
+      "eyes": "narrow",
+      "brows": "angry"
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "id": "flock",
+    "anim": [
+     {
+      "t": 0.0,
+      "do": "charge"
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.2,
+    "name": "emuBoom",
+    "gain": 0.65
+   }
+  ]
+ }
+]

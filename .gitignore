@@ -1,0 +1,14 @@
+# videos
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+# renders and build output
+out/
+stickman-engine/test/**/*.png
+stickman-engine/test/**/*.jpg
+node_modules/
+__pycache__/
+# secrets
+.env*

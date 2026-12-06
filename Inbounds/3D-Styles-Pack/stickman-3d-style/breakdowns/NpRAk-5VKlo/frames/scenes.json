@@ -1,0 +1,126 @@
+{
+  "video": "D:\\Projects\\AGY\\Inbounds\\3D-Styles-Pack\\stickman-3d-style\\source_videos\\NpRAk-5VKlo.mp4",
+  "every": 0.25,
+  "track_format": "t cx cy spread cover",
+  "scenes": [
+    {
+      "id": "scene_01",
+      "shot": 7,
+      "start": 23.67,
+      "end": 25.73,
+      "frames": {
+        "start": "frames/scene_01_start.jpg",
+        "mid": "frames/scene_01_mid.jpg",
+        "end": "frames/scene_01_end.jpg",
+        "layer": "frames/scene_01_layer.png"
+      },
+      "measure": {
+        "ground": "#000013",
+        "glow": {
+          "colour": "#434555",
+          "centre": [
+            0.43,
+            0.544
+          ],
+          "radius": 0.396
+        },
+        "cover": 0.0739,
+        "colours": [
+          {
+            "hex": "#51535d",
+            "share": 0.35
+          },
+          {
+            "hex": "#ebeae9",
+            "share": 0.33
+          },
+          {
+            "hex": "#969596",
+            "share": 0.32
+          }
+        ],
+        "box": [
+          0.002,
+          0.12,
+          0.787,
+          0.975
+        ],
+        "centre": [
+          0.344,
+          0.55
+        ],
+        "pieces": 659,
+        "piece_area": 5e-06
+      },
+      "points": "frames/points/scene_01.json",
+      "track": [
+        [
+          23.67,
+          0.371,
+          0.546,
+          0.259,
+          0.0645
+        ],
+        [
+          23.92,
+          0.369,
+          0.55,
+          0.264,
+          0.0682
+        ],
+        [
+          24.17,
+          0.366,
+          0.554,
+          0.269,
+          0.0714
+        ],
+        [
+          24.42,
+          0.36,
+          0.557,
+          0.277,
+          0.0755
+        ],
+        [
+          24.67,
+          0.348,
+          0.552,
+          0.284,
+          0.0772
+        ],
+        [
+          24.92,
+          0.336,
+          0.542,
+          0.286,
+          0.0828
+        ],
+        [
+          25.17,
+          0.341,
+          0.514,
+          0.263,
+          0.0805
+        ],
+        [
+          25.42,
+          0.373,
+          0.478,
+          0.272,
+          0.0934
+        ]
+      ],
+      "motion": {
+        "zoom": 0.0406,
+        "rotate": 0.09,
+        "pan": [
+          -0.0043,
+          0.0002
+        ],
+        "drift": 0.0007
+      },
+      "enter": "cut"
+    }
+  ]
+}

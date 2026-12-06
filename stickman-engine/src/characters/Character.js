@@ -1,0 +1,489 @@
+import * as THREE from 'three';
+import { clamp } from '../core/time.js';
+import {
+  OUTLINE_COLOR,
+  LIMB_COLOR,
+  HEAD_BASE_COLOR,
+  makeInkMaterial,
+  buildHeadContour,
+  buildBodyContour,
+  buildHalfCapsuleFootContour,
+  shapeGeometryFromContour,
+  createVerticalGradientTexture,
+  createOutlineRibbon,
+  updateOutlineRibbon,
+  createRimRibbon,
+  updateRimRibbon,
+  createLimbRibbon,
+  updateLimbRibbon,
+  createContactShadowMesh,
+} from './shapes.js';
+import { createHairOrHat, createBodyDetails, createPropsSet } from './hairHatsProps.js';
+import { createFaceLayer, talkMouthAt } from './faces.js';
+import {
+  evaluatePoseSchedule,
+  createIdleSampler,
+  impactSquashAt,
+  leapHeadScaleAt,
+} from './poses.js';
+import { createEmu } from './Emu.js';
+
+const HEAD_DIAMETER_M = 0.5;
+const FRAME_HEIGHT_PX = 1920;
+
+function projectedDiameterPx(headWorldPos, worldDiam, camera, frameHeightPx) {
+  const camForward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+  const toHead = headWorldPos.clone().sub(camera.position);
+  const depth = Math.max(0.1, toHead.dot(camForward));
+  const fovRad = THREE.MathUtils.degToRad(camera.fov);
+  const visibleHeight = 2 * depth * Math.tan(fovRad * 0.5);
+  return (worldDiam / visibleHeight) * frameHeightPx;
+}
+
+function worldUnitsPerPixelAt(headWorldPos, camera, frameHeightPx) {
+  const camForward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+  const toHead = headWorldPos.clone().sub(camera.position);
+  const depth = Math.max(0.1, toHead.dot(camForward));
+  const fovRad = THREE.MathUtils.degToRad(camera.fov);
+  const visibleHeight = 2 * depth * Math.tan(fovRad * 0.5);
+  return visibleHeight / frameHeightPx;
+}
+
+function appendShapeTris(out, idxOffset, geo, tx, ty, rot, sx, sy) {
+  const pos = geo.attributes.position;
+  const idx = geo.index;
+  const c = Math.cos(rot);
+  const s = Math.sin(rot);
+  const count = idx ? idx.count : pos.count;
+  for (let i = 0; i < count; i++) {
+    const vi = idx ? idx.getX(i) : i;
+    const lx = pos.getX(vi) * sx;
+    const ly = pos.getY(vi) * sy;
+    const rx = lx * c - ly * s + tx;
+    const ry = lx * s + ly * c + ty;
+    const p = (idxOffset + i) * 3;
+    if (p + 2 < out.length) {
+      out[p] = rx;
+      out[p + 1] = ry;
+      out[p + 2] = 0;
+    }
+  }
+  return idxOffset + count;
+}
+
+function appendLimbTris(out, idxOffset, mesh) {
+  const pos = mesh.geometry.attributes.position;
+  const idx = mesh.geometry.index;
+  const count = idx ? idx.count : pos.count;
+  for (let i = 0; i < count; i++) {
+    const vi = idx ? idx.getX(i) : i;
+    const p = (idxOffset + i) * 3;
+    if (p + 2 < out.length) {
+      out[p] = pos.getX(vi);
+      out[p + 1] = pos.getY(vi);
+      out[p + 2] = 0;
+    }
+  }
+  return idxOffset + count;
+}
+
+export function createCharacter(def = {}) {
+  if (def.species === 'emu') {
+    return createEmu(def);
+  }
+  const H = HEAD_DIAMETER_M;
+  const id = String(def.id || 'char');
+  const bodyH = typeof def.bodyH === 'number' ? def.bodyH : 1.0;
+  const bodyType = def.body || 'bean';
+  const bodyColor = def.color || '#d9a520';
+  const hipBaseY = 1.0 * H;
+
+  const group = new THREE.Group();
+  const rigGroup = new THREE.Group();
+  group.add(rigGroup);
+
+  const outlineMat = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -0.5, offsetUnits: -0.5 });
+  const limbMat = makeInkMaterial(LIMB_COLOR, { offsetFactor: -1, offsetUnits: -1 });
+
+  // Contact shadow ellipse on ground under feet
+  const contactShadow = createContactShadowMesh(H);
+  group.add(contactShadow);
+
+  // Body assembly
+  const bodyGroup = new THREE.Group();
+  rigGroup.add(bodyGroup);
+  const bodyContour = buildBodyContour(bodyType, bodyH, H);
+  const bodyGeo = shapeGeometryFromContour(bodyContour, true);
+  const bodyTex = createVerticalGradientTexture(bodyColor);
+  const bodyMat = new THREE.MeshBasicMaterial({
+    map: bodyTex,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  const bodyFill = new THREE.Mesh(bodyGeo, bodyMat);
+  bodyFill.position.z = 0.0;
+  bodyGroup.add(bodyFill);
+
+  const bodyOutline = createOutlineRibbon(bodyContour, outlineMat, -0.003);
+  bodyGroup.add(bodyOutline);
+  const bodyRim = createRimRibbon(bodyContour, -0.0025);
+  bodyGroup.add(bodyRim);
+
+  const bodyDetails = createBodyDetails(def, bodyH, H);
+  bodyDetails.position.z = 0.002;
+  bodyGroup.add(bodyDetails);
+
+  // Head assembly
+  const headGroup = new THREE.Group();
+  rigGroup.add(headGroup);
+  const headContour = buildHeadContour(H);
+  const headGeo = shapeGeometryFromContour(headContour, false);
+  const headMat = makeInkMaterial(HEAD_BASE_COLOR, { offsetFactor: -1.2, offsetUnits: -1.2 });
+  const headFill = new THREE.Mesh(headGeo, headMat);
+  headFill.position.z = 0.008;
+  headGroup.add(headFill);
+
+  const headOutline = createOutlineRibbon(headContour, outlineMat, 0.006);
+  headGroup.add(headOutline);
+  const headRim = createRimRibbon(headContour, 0.0065);
+  headGroup.add(headRim);
+
+  const hairHat = createHairOrHat(def, H, outlineMat);
+  hairHat.group.position.z = 0.010;
+  headGroup.add(hairHat.group);
+
+  const faceLayer = createFaceLayer(H);
+  faceLayer.group.position.z = 0.015;
+  headGroup.add(faceLayer.group);
+
+  // Limbs (draw order: far arm -0.016, far leg -0.012, near leg +0.004, near arm +0.018)
+  const armL = createLimbRibbon(limbMat);
+  armL.position.z = -0.016;
+  const armR = createLimbRibbon(limbMat);
+  armR.position.z = 0.018;
+  const legL = createLimbRibbon(limbMat);
+  legL.position.z = -0.012;
+  const legR = createLimbRibbon(limbMat);
+  legR.position.z = 0.004;
+  rigGroup.add(armL, legL, legR, armR);
+
+  // Hands (0.12 H diameter = 0.06 H radius) & Feet (0.18 H half-capsule nubs)
+  const handGeo = new THREE.CircleGeometry(0.06 * H, 16);
+  const handL = new THREE.Mesh(handGeo, limbMat);
+  handL.position.z = -0.0155;
+  const handR = new THREE.Mesh(handGeo, limbMat);
+  handR.position.z = 0.0185;
+
+  const footLGeo = shapeGeometryFromContour(buildHalfCapsuleFootContour(H, -1), false);
+  const footRGeo = shapeGeometryFromContour(buildHalfCapsuleFootContour(H, 1), false);
+  const footL = new THREE.Mesh(footLGeo, limbMat);
+  footL.position.z = -0.0115;
+  const footR = new THREE.Mesh(footRGeo, limbMat);
+  footR.position.z = 0.0045;
+  rigGroup.add(handL, handR, footL, footR);
+
+  // Held props (z = +0.022)
+  const props = createPropsSet(H, outlineMat);
+  props.group.position.z = 0.022;
+  rigGroup.add(props.group);
+
+  // Hidden merged silhouette mesh for crisp cast shadows (stick legs included)
+  const MAX_SHADOW_VERTS = 2400;
+  const shadowPositions = new Float32Array(MAX_SHADOW_VERTS * 3);
+  const shadowGeo = new THREE.BufferGeometry();
+  shadowGeo.setAttribute('position', new THREE.BufferAttribute(shadowPositions, 3));
+  const shadowMat = new THREE.MeshBasicMaterial({
+    colorWrite: false,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+  shadowMesh.castShadow = true;
+  shadowMesh.receiveShadow = false;
+  shadowMesh.frustumCulled = false;
+  shadowMesh.customDepthMaterial = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking,
+    alphaTest: 0.5,
+    side: THREE.DoubleSide,
+  });
+  rigGroup.add(shadowMesh);
+
+  // Deterministic schedules (pure functions of frame)
+  const poseSchedule = [];
+  const talkRanges = [];
+  const impacts = [];
+  const leaps = [];
+  const holds = [];
+  let currentFace = { eyes: 'dot', brows: 'flat', mouth: 'line', extras: [] };
+  const sampleIdle = createIdleSampler(id);
+
+  function setPose(name, opts = {}) {
+    const at = typeof opts.at === 'number' ? Math.round(opts.at) : 0;
+    const existing = poseSchedule.find((p) => p.at === at);
+    if (existing) {
+      if (existing.name === name) return;
+      existing.name = name;
+      return;
+    }
+    poseSchedule.push({ at, name });
+    poseSchedule.sort((a, b) => a.at - b.at);
+  }
+
+  function setFace(faceSpec = {}) {
+    currentFace = {
+      eyes: faceSpec.eyes || 'dot',
+      brows: faceSpec.brows || 'flat',
+      mouth: faceSpec.mouth || 'line',
+      extras: Array.isArray(faceSpec.extras) ? [...faceSpec.extras] : [],
+    };
+  }
+
+  function talk(startFrame, endFrame) {
+    const s = Math.round(startFrame);
+    const e = Math.round(endFrame);
+    if (!talkRanges.some((r) => r.startFrame === s && r.endFrame === e)) {
+      talkRanges.push({ startFrame: s, endFrame: e });
+    }
+  }
+
+  function impact(frame) {
+    const f = Math.round(frame);
+    if (!impacts.includes(f)) impacts.push(f);
+  }
+
+  function leap(frame) {
+    const f = Math.round(frame);
+    if (!leaps.includes(f)) leaps.push(f);
+  }
+
+  function holdFrom(frame, n) {
+    const start = Math.round(frame);
+    const end = start + Math.round(n);
+    if (!holds.some((h) => h.start === start && h.end === end)) {
+      holds.push({ start, end });
+    }
+  }
+
+  function applyHeadTint(light) {
+    const col = new THREE.Color(HEAD_BASE_COLOR);
+    if (light?.ambient) {
+      const amb = light.ambient.isColor ? light.ambient : new THREE.Color(light.ambient);
+      col.lerp(amb, 0.15);
+    }
+    const lum = 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
+    if (lum < 0.84 && lum > 1e-5) {
+      col.multiplyScalar(0.84 / lum);
+      const maxC = Math.max(col.r, col.g, col.b);
+      if (maxC > 1) {
+        const excess = maxC - 1;
+        col.r = clamp(col.r, 0, 1);
+        col.g = clamp(col.g, 0, 1);
+        col.b = clamp(col.b, 0, 1);
+        const lum2 = 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b;
+        if (lum2 < 0.84) {
+          col.lerp(new THREE.Color(1, 1, 1), clamp((0.84 - lum2) / Math.max(1e-4, 1 - lum2) + excess * 0.01, 0, 1));
+        }
+      }
+    }
+    headMat.color.copy(col);
+  }
+
+  function update(frame, camera, light) {
+    group.updateWorldMatrix(true, false);
+
+    // 1. Billboard around world Y only
+    if (camera) {
+      const wp = new THREE.Vector3();
+      group.getWorldPosition(wp);
+      group.rotation.y = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);
+      group.updateWorldMatrix(true, false);
+    }
+
+    // 2. Check hold-and-hit freeze
+    let activeHold = null;
+    for (let i = 0; i < holds.length; i++) {
+      const h = holds[i];
+      if (frame >= h.start && frame < h.end) {
+        activeHold = h;
+        break;
+      }
+    }
+    const poseFrame = activeHold ? activeHold.start : frame;
+    const faceFrame = activeHold ? activeHold.start : frame;
+    const idleAmp = activeHold ? 0.3 : 1.0;
+
+    // 3. Evaluate pose + squash/leap
+    const { pose, activeName } = evaluatePoseSchedule(poseSchedule, poseFrame, bodyH);
+    const headRestLocalY = (bodyH - 0.092 + 0.46) * H; // 10% head overlap over body top
+
+    // Compute worldPerPx at head position
+    const headWorldPos = new THREE.Vector3(0, hipBaseY + headRestLocalY, 0);
+    group.localToWorld(headWorldPos);
+    const charScale = Math.max(1e-4, group.scale.x);
+    const worldHeadDiam = H * charScale;
+    const headPx = camera ? projectedDiameterPx(headWorldPos, worldHeadDiam, camera, FRAME_HEIGHT_PX) : 220;
+    const worldPerPx = camera ? worldUnitsPerPixelAt(headWorldPos, camera, FRAME_HEIGHT_PX) : H / 220;
+
+    const outlinePx = clamp(0.047 * headPx, 5, 16);
+    const limbPx = clamp(0.03 * headPx, 3.5, 11);
+    const outlineLocal = (outlinePx * worldPerPx) / charScale;
+    const limbLocal = (limbPx * worldPerPx) / charScale;
+
+    // 4. Idle life + impact/leap
+    const idle = sampleIdle(frame, H, worldPerPx / charScale, idleAmp);
+    const squashTotal = pose.squash * idle.breathSquash * impactSquashAt(impacts, frame);
+    const scaleY = squashTotal;
+    const scaleX = 1 / Math.sqrt(Math.max(0.25, squashTotal));
+    const leapScale = leapHeadScaleAt(leaps, frame);
+
+    const hipX = (pose.bodyOffset[0] * H + idle.weightShiftX) * scaleX;
+    const hipY = (hipBaseY + pose.bodyOffset[1] * H) * scaleY;
+
+    bodyGroup.position.set(hipX, hipY, 0);
+    bodyGroup.rotation.z = pose.bodyTilt;
+    bodyGroup.scale.set(scaleX, scaleY, 1);
+
+    const cosB = Math.cos(pose.bodyTilt);
+    const sinB = Math.sin(pose.bodyTilt);
+    function bodyPtToChar(ptH, applyTilt = true) {
+      let px = ptH[0] * H;
+      let py = ptH[1] * H;
+      if (applyTilt) {
+        const rx = px * cosB - py * sinB;
+        const ry = px * sinB + py * cosB;
+        px = rx;
+        py = ry;
+      }
+      return [hipX + px * scaleX, hipY + py * scaleY];
+    }
+
+    // Head placement (anchored at top of body, overlapping 10%)
+    const headBase = bodyPtToChar([pose.headOffset[0], bodyH + 0.368 + pose.headOffset[1]], true);
+    headGroup.position.set(headBase[0], headBase[1] + idle.headBobY, 0);
+    headGroup.rotation.z = pose.bodyTilt * 0.5 + pose.headTilt;
+    headGroup.scale.setScalar(leapScale);
+
+    // 5. Face + talk mouth cycling
+    let faceToShow = currentFace;
+    for (let i = 0; i < talkRanges.length; i++) {
+      const tr = talkRanges[i];
+      if (faceFrame >= tr.startFrame && faceFrame <= tr.endFrame) {
+        const m = talkMouthAt(id, tr.startFrame, tr.endFrame, faceFrame);
+        if (m) faceToShow = { ...currentFace, mouth: m };
+        break;
+      }
+    }
+    faceLayer.apply(faceToShow, def.extras, faceFrame);
+
+    // 6. Limbs, hands, feet, props
+    const isBinoc = String(activeName || '').trim().toLowerCase().replace(/[-_\s]+/g, '') === 'binocularsup';
+    armL.position.z = isBinoc ? 0.018 : -0.016;
+    const armLRoot = bodyPtToChar(pose.armL.root, true);
+    const armLCtrl = bodyPtToChar(pose.armL.ctrl, true);
+    const armLEnd = bodyPtToChar(pose.armL.end, true);
+    updateLimbRibbon(armL, armLRoot, armLCtrl, armLEnd, limbLocal);
+    handL.position.set(armLEnd[0], armLEnd[1], isBinoc ? 0.0185 : -0.0155);
+
+    const armRRoot = bodyPtToChar(pose.armR.root, true);
+    const armRCtrl = bodyPtToChar(pose.armR.ctrl, true);
+    const armREnd = bodyPtToChar(pose.armR.end, true);
+    updateLimbRibbon(armR, armRRoot, armRCtrl, armREnd, limbLocal);
+    handR.position.set(armREnd[0], armREnd[1], 0.0185);
+
+    const legLRoot = bodyPtToChar(pose.legL.root, false);
+    const legLCtrl = bodyPtToChar(pose.legL.ctrl, false);
+    const legLEnd = bodyPtToChar(pose.legL.end, false);
+    updateLimbRibbon(legL, legLRoot, legLCtrl, legLEnd, limbLocal);
+    footL.position.set(legLEnd[0], legLEnd[1], -0.0115);
+
+    const legRRoot = bodyPtToChar(pose.legR.root, false);
+    const legRCtrl = bodyPtToChar(pose.legR.ctrl, false);
+    const legREnd = bodyPtToChar(pose.legR.end, false);
+    updateLimbRibbon(legR, legRRoot, legRCtrl, legREnd, limbLocal);
+    footR.position.set(legREnd[0], legREnd[1], 0.0045);
+
+    props.updateForPose(activeName, armLEnd, armREnd, frame);
+
+    // 7. Update screen-space outline widths
+    updateOutlineRibbon(bodyOutline, outlineLocal);
+    updateOutlineRibbon(headOutline, outlineLocal / leapScale);
+    for (let i = 0; i < hairHat.outlineMeshes.length; i++) {
+      updateOutlineRibbon(hairHat.outlineMeshes[i], outlineLocal / leapScale);
+    }
+    for (let i = 0; i < props.outlineMeshes.length; i++) {
+      updateOutlineRibbon(props.outlineMeshes[i], outlineLocal);
+    }
+
+    // 8. Head tint + optional rim light
+    applyHeadTint(light);
+    if (light?.rim && light.rim.dir) {
+      const d = light.rim.dir;
+      const dirWorld = d.isVector3 ? d.clone() : new THREE.Vector3(d[0] || 0, d[1] || 0, d[2] || 0);
+      const invQ = group.quaternion.clone().invert();
+      dirWorld.applyQuaternion(invQ);
+      const strength = typeof light.rim.strength === 'number' ? light.rim.strength : 1.0;
+      const rimPx = clamp(2 + 2 * strength, 2, 4);
+      const rimLocal = (rimPx * worldPerPx) / charScale;
+      updateRimRibbon(bodyRim, dirWorld.x, dirWorld.y, light.rim.color, strength, outlineLocal, rimLocal);
+      updateRimRibbon(headRim, dirWorld.x, dirWorld.y, light.rim.color, strength, outlineLocal / leapScale, rimLocal / leapScale);
+      for (let i = 0; i < hairHat.rimMeshes.length; i++) {
+        updateRimRibbon(hairHat.rimMeshes[i], dirWorld.x, dirWorld.y, light.rim.color, strength, outlineLocal / leapScale, rimLocal / leapScale);
+      }
+    } else {
+      bodyRim.visible = false;
+      headRim.visible = false;
+      for (let i = 0; i < hairHat.rimMeshes.length; i++) {
+        hairHat.rimMeshes[i].visible = false;
+      }
+    }
+
+    // 9. Update merged silhouette mesh for shadow casting
+    let vCount = 0;
+    vCount = appendShapeTris(shadowPositions, vCount, bodyGeo, hipX, hipY, pose.bodyTilt, scaleX, scaleY);
+    vCount = appendShapeTris(shadowPositions, vCount, headGeo, headGroup.position.x, headGroup.position.y, headGroup.rotation.z, leapScale, leapScale);
+    for (let i = 0; i < hairHat.group.children.length; i++) {
+      const child = hairHat.group.children[i];
+      if (child.isMesh && child.geometry?.type === 'ShapeGeometry') {
+        vCount = appendShapeTris(shadowPositions, vCount, child.geometry, headGroup.position.x, headGroup.position.y, headGroup.rotation.z, leapScale, leapScale);
+      }
+    }
+    vCount = appendLimbTris(shadowPositions, vCount, armL);
+    vCount = appendLimbTris(shadowPositions, vCount, armR);
+    vCount = appendLimbTris(shadowPositions, vCount, legL);
+    vCount = appendLimbTris(shadowPositions, vCount, legR);
+    vCount = appendShapeTris(shadowPositions, vCount, handGeo, handL.position.x, handL.position.y, 0, 1, 1);
+    vCount = appendShapeTris(shadowPositions, vCount, handGeo, handR.position.x, handR.position.y, 0, 1, 1);
+    vCount = appendShapeTris(shadowPositions, vCount, footLGeo, footL.position.x, footL.position.y, 0, 1, 1);
+    vCount = appendShapeTris(shadowPositions, vCount, footRGeo, footR.position.x, footR.position.y, 0, 1, 1);
+    shadowGeo.attributes.position.needsUpdate = true;
+    shadowGeo.setDrawRange(0, Math.min(vCount, MAX_SHADOW_VERTS));
+    shadowGeo.computeBoundingSphere();
+  }
+
+  function dispose() {
+    bodyTex.dispose();
+    contactShadow.userData.texture?.dispose?.();
+    faceLayer.dispose();
+    group.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.geometry?.dispose?.();
+        obj.material?.dispose?.();
+        obj.customDepthMaterial?.dispose?.();
+      }
+    });
+  }
+
+  return {
+    group,
+    setPose,
+    setFace,
+    talk,
+    impact,
+    leap,
+    holdFrom,
+    update,
+    dispose,
+  };
+}

@@ -1,0 +1,289 @@
+import { ease, lerp, clamp, rng } from '../core/time.js';
+
+const POSE_TRANSITION_FRAMES = 4;
+
+export function normPoseName(name) {
+  return String(name || 'stand').trim().toLowerCase().replace(/[-_\s]+/g, '');
+}
+
+function makePose(shY, overrides = {}) {
+  const base = {
+    bodyOffset: [0, 0],
+    bodyTilt: 0,
+    squash: 1,
+    headOffset: [0, 0],
+    headTilt: 0,
+    armL: { root: [-0.38, shY], ctrl: [-0.52, shY - 0.32], end: [-0.46, shY - 0.72] },
+    armR: { root: [0.38, shY], ctrl: [0.52, shY - 0.32], end: [0.46, shY - 0.72] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.19, -0.48], end: [-0.20, -1.0] },
+    legR: { root: [0.16, 0.02], ctrl: [0.19, -0.48], end: [0.20, -1.0] },
+  };
+  return {
+    ...base,
+    ...overrides,
+    armL: overrides.armL || base.armL,
+    armR: overrides.armR || base.armR,
+    legL: overrides.legL || base.legL,
+    legR: overrides.legR || base.legR,
+  };
+}
+
+const BUILDERS = {
+  stand: (shY) => makePose(shY),
+
+  handonhip: (shY) => makePose(shY, {
+    bodyTilt: 0.03,
+    headTilt: -0.04,
+    armR: { root: [0.38, shY], ctrl: [0.74, shY - 0.24], end: [0.36, 0.24] },
+  }),
+
+  armscrossed: (shY) => makePose(shY, {
+    bodyTilt: -0.02,
+    armL: { root: [-0.38, shY], ctrl: [-0.18, shY - 0.36], end: [0.24, shY - 0.26] },
+    armR: { root: [0.38, shY], ctrl: [0.18, shY - 0.40], end: [-0.24, shY - 0.24] },
+  }),
+
+  point: (shY) => makePose(shY, {
+    bodyTilt: -0.05,
+    headTilt: 0.03,
+    armL: { root: [-0.38, shY], ctrl: [-0.62, shY - 0.22], end: [-0.35, 0.25] },
+    armR: { root: [0.38, shY], ctrl: [0.72, shY + 0.08], end: [1.10, shY + 0.14] },
+  }),
+
+  shrug: (shY) => makePose(shY, {
+    squash: 0.96,
+    headOffset: [0, -0.03],
+    headTilt: 0.08,
+    armL: { root: [-0.38, shY], ctrl: [-0.64, shY - 0.28], end: [-0.74, shY + 0.12] },
+    armR: { root: [0.38, shY], ctrl: [0.64, shY - 0.28], end: [0.74, shY + 0.12] },
+  }),
+
+  wave: (shY) => makePose(shY, {
+    bodyTilt: 0.04,
+    headTilt: -0.06,
+    armR: { root: [0.38, shY], ctrl: [0.76, shY + 0.18], end: [0.62, shY + 0.62] },
+  }),
+
+  holdpurse: (shY) => makePose(shY, {
+    bodyTilt: 0.02,
+    armL: { root: [-0.38, shY], ctrl: [-0.62, shY - 0.26], end: [-0.34, 0.22] },
+    armR: { root: [0.38, shY], ctrl: [0.62, shY - 0.26], end: [0.54, shY - 0.12] },
+  }),
+
+  tipcoins: (shY) => makePose(shY, {
+    bodyTilt: -0.04,
+    headTilt: 0.04,
+    armL: { root: [-0.38, shY], ctrl: [-0.44, shY - 0.42], end: [-0.14, shY - 0.34] },
+    armR: { root: [0.38, shY], ctrl: [0.52, shY + 0.05], end: [0.16, shY + 0.02] },
+  }),
+
+  holdpaper: (shY) => makePose(shY, {
+    armR: { root: [0.38, shY], ctrl: [0.60, shY - 0.26], end: [0.50, shY - 0.06] },
+  }),
+
+  readpaper: (shY) => makePose(shY, {
+    bodyTilt: -0.03,
+    headTilt: -0.07,
+    armL: { root: [-0.38, shY], ctrl: [-0.46, shY - 0.36], end: [-0.20, shY - 0.16] },
+    armR: { root: [0.38, shY], ctrl: [0.46, shY - 0.36], end: [0.22, shY - 0.16] },
+  }),
+
+  slamlectern: (shY) => makePose(shY, {
+    bodyOffset: [0.05, -0.05],
+    bodyTilt: -0.15,
+    squash: 0.93,
+    headOffset: [0.04, -0.04],
+    headTilt: -0.08,
+    armL: { root: [-0.38, shY], ctrl: [-0.56, shY - 0.30], end: [-0.42, 0.16] },
+    armR: { root: [0.38, shY], ctrl: [0.66, shY - 0.16], end: [0.56, 0.06] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.26, -0.45], end: [-0.28, -0.95] },
+    legR: { root: [0.16, 0.02], ctrl: [0.24, -0.45], end: [0.24, -0.95] },
+  }),
+
+  carrycrate: (shY) => makePose(shY, {
+    bodyOffset: [0, -0.04],
+    bodyTilt: 0.05,
+    squash: 0.96,
+    armL: { root: [-0.38, shY], ctrl: [-0.44, shY - 0.40], end: [-0.26, shY - 0.28] },
+    armR: { root: [0.38, shY], ctrl: [0.44, shY - 0.40], end: [0.26, shY - 0.28] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.28, -0.45], end: [-0.24, -0.96] },
+    legR: { root: [0.16, 0.02], ctrl: [0.12, -0.45], end: [0.22, -0.96] },
+  }),
+
+  stackcrate: (shY) => makePose(shY, {
+    bodyOffset: [0, 0.03],
+    bodyTilt: -0.06,
+    squash: 1.03,
+    headTilt: 0.08,
+    armL: { root: [-0.38, shY], ctrl: [-0.10, shY + 0.38], end: [0.22, shY + 0.46] },
+    armR: { root: [0.38, shY], ctrl: [0.68, shY + 0.16], end: [0.64, shY + 0.38] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.20, -0.50], end: [-0.20, -1.03] },
+    legR: { root: [0.16, 0.02], ctrl: [0.20, -0.50], end: [0.20, -1.03] },
+  }),
+
+  paintbrush: (shY) => makePose(shY, {
+    bodyTilt: -0.06,
+    armL: { root: [-0.38, shY], ctrl: [-0.58, shY - 0.22], end: [-0.62, shY - 0.50] },
+    armR: { root: [0.38, shY], ctrl: [0.68, shY + 0.06], end: [0.92, shY + 0.26] },
+  }),
+
+  armswide: (shY) => makePose(shY, {
+    squash: 1.03,
+    headTilt: 0.04,
+    armL: { root: [-0.38, shY], ctrl: [-0.74, shY + 0.12], end: [-0.94, shY + 0.44] },
+    armR: { root: [0.38, shY], ctrl: [0.74, shY + 0.12], end: [0.94, shY + 0.44] },
+  }),
+
+  climbladder: (shY) => makePose(shY, {
+    bodyTilt: -0.06,
+    armL: { root: [-0.38, shY], ctrl: [-0.54, shY + 0.28], end: [-0.32, shY + 0.64] },
+    armR: { root: [0.38, shY], ctrl: [0.58, shY - 0.04], end: [0.36, shY + 0.26] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.42, -0.14], end: [-0.26, -0.56] },
+    legR: { root: [0.16, 0.02], ctrl: [0.22, -0.48], end: [0.18, -1.0] },
+  }),
+
+  sit: (shY) => makePose(shY, {
+    bodyOffset: [0, -0.34],
+    bodyTilt: 0.04,
+    armL: { root: [-0.38, shY], ctrl: [-0.46, shY - 0.34], end: [-0.22, shY - 0.44] },
+    armR: { root: [0.38, shY], ctrl: [0.46, shY - 0.34], end: [0.22, shY - 0.44] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.42, -0.02], end: [-0.38, -0.66] },
+    legR: { root: [0.16, 0.02], ctrl: [0.40, -0.02], end: [0.36, -0.66] },
+  }),
+
+  aimgun: (shY) => makePose(shY, {
+    bodyTilt: -0.04,
+    headTilt: 0.03,
+    armL: { root: [-0.38, shY], ctrl: [-0.10, shY - 0.36], end: [0.22, 0.32] },
+    armR: { root: [0.38, shY], ctrl: [0.48, shY - 0.32], end: [0.28, 0.30] },
+  }),
+
+  salute: (shY) => makePose(shY, {
+    bodyTilt: 0.02,
+    armL: { root: [-0.38, shY], ctrl: [-0.48, shY - 0.34], end: [-0.44, shY - 0.72] },
+    armR: { root: [0.38, shY], ctrl: [0.72, shY + 0.14], end: [0.28, shY + 0.62] },
+  }),
+
+  shout: (shY) => makePose(shY, {
+    bodyTilt: -0.08,
+    squash: 1.04,
+    headTilt: 0.10,
+    armL: { root: [-0.38, shY], ctrl: [-0.64, shY - 0.18], end: [-0.74, shY - 0.44] },
+    armR: { root: [0.38, shY], ctrl: [0.64, shY - 0.18], end: [0.74, shY - 0.44] },
+  }),
+
+  hammer: (shY) => makePose(shY, {
+    bodyTilt: 0.05,
+    headTilt: -0.04,
+    armL: { root: [-0.38, shY], ctrl: [-0.56, shY - 0.24], end: [-0.46, shY - 0.56] },
+    armR: { root: [0.38, shY], ctrl: [0.68, shY + 0.24], end: [0.44, shY + 0.58] },
+  }),
+
+  binocularsup: (shY, bodyH = 1.0) => makePose(shY, {
+    headTilt: 0.02,
+    armL: { root: [-0.38, shY], ctrl: [-0.62, shY + 0.14], end: [-0.24, bodyH + 0.398] },
+    armR: { root: [0.38, shY], ctrl: [0.62, shY + 0.14], end: [0.24, bodyH + 0.398] },
+  }),
+};
+
+export const POSE_NAMES = Object.keys(BUILDERS);
+
+export function getPose(name, bodyH = 1.0) {
+  const shY = bodyH * 0.72;
+  const key = normPoseName(name);
+  const fn = BUILDERS[key] || BUILDERS.stand;
+  return fn(shY, bodyH);
+}
+
+function lerpVec2(a, b, k) {
+  return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+}
+
+function lerpLimb(a, b, k) {
+  return {
+    root: lerpVec2(a.root, b.root, k),
+    ctrl: lerpVec2(a.ctrl, b.ctrl, k),
+    end: lerpVec2(a.end, b.end, k),
+  };
+}
+
+export function interpolatePose(a, b, k) {
+  return {
+    bodyOffset: lerpVec2(a.bodyOffset, b.bodyOffset, k),
+    bodyTilt: lerp(a.bodyTilt, b.bodyTilt, k),
+    squash: lerp(a.squash, b.squash, k),
+    headOffset: lerpVec2(a.headOffset, b.headOffset, k),
+    headTilt: lerp(a.headTilt, b.headTilt, k),
+    armL: lerpLimb(a.armL, b.armL, k),
+    armR: lerpLimb(a.armR, b.armR, k),
+    legL: lerpLimb(a.legL, b.legL, k),
+    legR: lerpLimb(a.legR, b.legR, k),
+  };
+}
+
+export function evaluatePoseSchedule(schedule, frame, bodyH = 1.0) {
+  if (!schedule || schedule.length === 0) {
+    return { pose: getPose('stand', bodyH), activeName: 'stand' };
+  }
+
+  let idx = 0;
+  for (let i = 0; i < schedule.length; i++) {
+    if (schedule[i].at <= frame) idx = i;
+    else break;
+  }
+
+  const curr = schedule[idx];
+  const currPose = getPose(curr.name, bodyH);
+  if (idx === 0) {
+    return { pose: currPose, activeName: curr.name };
+  }
+
+  const elapsed = frame - curr.at;
+  if (elapsed >= POSE_TRANSITION_FRAMES) {
+    return { pose: currPose, activeName: curr.name };
+  }
+
+  const prev = schedule[idx - 1];
+  const prevPose = getPose(prev.name, bodyH);
+  const k = ease.outBack(clamp(elapsed / POSE_TRANSITION_FRAMES, 0, 1));
+  return {
+    pose: interpolatePose(prevPose, currPose, k),
+    activeName: curr.name,
+  };
+}
+
+export function createIdleSampler(id) {
+  const r = rng(`idle:${id}`);
+  const phaseBreath = r() * Math.PI * 2;
+  const phaseShift = r() * Math.PI * 2;
+  const phaseBob = r() * Math.PI * 2;
+
+  return function sampleIdle(frame, H, worldPerPx, amplitude = 1.0) {
+    const t = frame / 30;
+    const breathSquash = 1 + amplitude * 0.015 * Math.sin(2 * Math.PI * 0.4 * t + phaseBreath);
+    const weightShiftX = amplitude * 0.01 * H * Math.sin(2 * Math.PI * 0.23 * t + phaseShift);
+    const headBobY = amplitude * Math.min(0.012 * H, worldPerPx) * Math.sin(2 * Math.PI * 0.4 * t + phaseBob);
+    return { breathSquash, weightShiftX, headBobY };
+  };
+}
+
+export function impactSquashAt(impacts, frame) {
+  let factor = 1.0;
+  for (let i = 0; i < impacts.length; i++) {
+    const d = frame - impacts[i];
+    if (d === 0 || d === 1) factor *= 0.8;
+    else if (d === 2) factor *= 1.08;
+  }
+  return factor;
+}
+
+export function leapHeadScaleAt(leaps, frame) {
+  let scale = 1.0;
+  for (let i = 0; i < leaps.length; i++) {
+    const d = frame - leaps[i];
+    if (d === 0) scale = Math.max(scale, 1.42);
+    else if (d === 1) scale = Math.max(scale, 1.6);
+    else if (d === 2) scale = Math.max(scale, 1.38);
+  }
+  return scale;
+}

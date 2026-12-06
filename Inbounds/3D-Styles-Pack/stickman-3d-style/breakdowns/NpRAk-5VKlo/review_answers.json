@@ -1,0 +1,1221 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-1.17",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "New Guy, a white-headed ink stickman in a yellow jumpsuit, stands hand-on-hip beside a toilet in a checkerboard-floored spaceship bathroom with Earth in the porthole; toilet paper flutters; fast pull-back at 1.1s.",
+   "narrative": {
+    "role": "hook",
+    "point": "open on a mundane absurd premise"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. New Guy, a white-headed ink stickman in a yellow jumpsuit, stands hand-on-hip beside a toilet in a checkerboard-floored spaceship bathroom with Earth in the porthole; toilet paper flutters; fast pull-back at 1.1s.",
+    "video_prompt": "New Guy, a white-headed ink stickman in a yellow jumpsuit, stands hand-on-hip beside a toilet in a checkerboard-floored spaceship bathroom with Earth in the porthole; toilet paper flutters; fast pull-back at 1.1s.",
+    "video_prompt_en": "New Guy, a white-headed ink stickman in a yellow jumpsuit, stands hand-on-hip beside a toilet in a checkerboard-floored spaceship bathroom with Earth in the porthole; toilet paper flutters; fast pull-back at 1.1s.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "New Guy",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "smirk to eyes-closed grin to open laugh",
+    "body": "hand on hip",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "smirk to eyes-closed grin to open laugh; hand on hip"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "1.17-8.80",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Ship exterior over Earth: close hull pull-back to wide, ship banks and fires thruster; then the view becomes a monitor in mission control and the camera pulls out of it; mission-control crew walk in; map screen swaps to FLUSH WINDOW 3-2-1 GO then NO GO.",
+   "narrative": {
+    "role": "context",
+    "point": "establish stakes and the rule that flushing is scheduled"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Ship exterior over Earth: close hull pull-back to wide, ship banks and fires thruster; then the view becomes a monitor in mission control and the camera pulls out of it; mission-control crew walk in; map screen swaps to FLUSH WINDOW 3-2-1 GO then NO GO.",
+    "video_prompt": "Ship exterior over Earth: close hull pull-back to wide, ship banks and fires thruster; then the view becomes a monitor in mission control and the camera pulls out of it; mission-control crew walk in; map screen swaps to FLUSH WINDOW 3-2-1 GO then NO GO.",
+    "video_prompt_en": "Ship exterior over Earth: close hull pull-back to wide, ship banks and fires thruster; then the view becomes a monitor in mission control and the camera pulls out of it; mission-control crew walk in; map screen swaps to FLUSH WINDOW 3-2-1 GO then NO GO.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Flight director",
+    "emotion": "stern",
+    "intensity": "mid",
+    "face": "flat mouth, brow low, mouth open on words",
+    "body": "walks in, hand to headset",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "flat mouth, brow low, mouth open on words; walks in, hand to headset"
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "8.80-13.87",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Poster-screen NO FLUSHING TONIGHT pulls back to three crew on a bench; New Guy (center) rolls eyes, then laughs dismissively; hard shadows on floor.",
+   "narrative": {
+    "role": "turn",
+    "point": "skeptic dismisses the rule"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Poster-screen NO FLUSHING TONIGHT pulls back to three crew on a bench; New Guy (center) rolls eyes, then laughs dismissively; hard shadows on floor.",
+    "video_prompt": "Poster-screen NO FLUSHING TONIGHT pulls back to three crew on a bench; New Guy (center) rolls eyes, then laughs dismissively; hard shadows on floor.",
+    "video_prompt_en": "Poster-screen NO FLUSHING TONIGHT pulls back to three crew on a bench; New Guy (center) rolls eyes, then laughs dismissively; hard shadows on floor.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "New Guy",
+    "emotion": "dismissive",
+    "intensity": "mid",
+    "face": "eyes roll, wide grin, mouth open laughing",
+    "body": "legs swing, holds clipboard",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes roll, wide grin, mouth open laughing; legs swing, holds clipboard"
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "13.87-16.57",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Dissolve to dark sleeping cabin; New Guy rises from a green sleeping bag, floats to the back and into the toilet room.",
+   "narrative": {
+    "role": "info",
+    "point": "the secret act, at night"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Dissolve to dark sleeping cabin; New Guy rises from a green sleeping bag, floats to the back and into the toilet room.",
+    "video_prompt": "Dissolve to dark sleeping cabin; New Guy rises from a green sleeping bag, floats to the back and into the toilet room.",
+    "video_prompt_en": "Dissolve to dark sleeping cabin; New Guy rises from a green sleeping bag, floats to the back and into the toilet room.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "New Guy",
+    "emotion": "sneaky",
+    "intensity": "low",
+    "face": "half-lidded, sweat drop",
+    "body": "floats upward, drifts",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "half-lidded, sweat drop; floats upward, drifts"
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "16.57-17.67",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Medium close-up of New Guy by the toilet, sweat drop, smirk; toilet glows blue; tilt-up dissolve.",
+   "narrative": {
+    "role": "payoff",
+    "point": "the act (flush)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Medium close-up of New Guy by the toilet, sweat drop, smirk; toilet glows blue; tilt-up dissolve.",
+    "video_prompt": "Medium close-up of New Guy by the toilet, sweat drop, smirk; toilet glows blue; tilt-up dissolve.",
+    "video_prompt_en": "Medium close-up of New Guy by the toilet, sweat drop, smirk; toilet glows blue; tilt-up dissolve.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "New Guy",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "smirk, eyes narrowed",
+    "body": "raises hand",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "smirk, eyes narrowed; raises hand"
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "17.67-23.67",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Navigator in purple suit at cockpit, eyes go wide as stars appear around the glass canopy; camera pulls back to WS of the canopy filled with glittering particles.",
+   "narrative": {
+    "role": "turn",
+    "point": "the consequence is discovered"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Navigator in purple suit at cockpit, eyes go wide as stars appear around the glass canopy; camera pulls back to WS of the canopy filled with glittering particles.",
+    "video_prompt": "Navigator in purple suit at cockpit, eyes go wide as stars appear around the glass canopy; camera pulls back to WS of the canopy filled with glittering particles.",
+    "video_prompt_en": "Navigator in purple suit at cockpit, eyes go wide as stars appear around the glass canopy; camera pulls back to WS of the canopy filled with glittering particles.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "Navigator",
+    "emotion": "shocked",
+    "intensity": "high",
+    "face": "eyes wide, mouth O",
+    "body": "arms drop, floats",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes wide, mouth O; arms drop, floats"
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "23.67-25.73",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Taped star chart with circled position on black; constellation lines and glow drift in a slow pull and roll.",
+   "narrative": {
+    "role": "info",
+    "point": "stars not on any map"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Taped star chart with circled position on black; constellation lines and glow drift in a slow pull and roll.",
+    "video_prompt": "Taped star chart with circled position on black; constellation lines and glow drift in a slow pull and roll.",
+    "video_prompt_en": "Taped star chart with circled position on black; constellation lines and glow drift in a slow pull and roll.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_008",
+   "time": "25.73-26.77",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Close-up comm console COMM INCOMING lights, red warning, orbiting camera.",
+   "narrative": {
+    "role": "info",
+    "point": "the radio alert"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Close-up comm console COMM INCOMING lights, red warning, orbiting camera.",
+    "video_prompt": "Close-up comm console COMM INCOMING lights, red warning, orbiting camera.",
+    "video_prompt_en": "Close-up comm console COMM INCOMING lights, red warning, orbiting camera.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_009",
+   "time": "26.77-28.90",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Flight director shouts: You're drifting off course, who flushed; OFF COURSE red board behind.",
+   "narrative": {
+    "role": "turn",
+    "point": "blame and alarm"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Flight director shouts: You're drifting off course, who flushed; OFF COURSE red board behind.",
+    "video_prompt": "Flight director shouts: You're drifting off course, who flushed; OFF COURSE red board behind.",
+    "video_prompt_en": "Flight director shouts: You're drifting off course, who flushed; OFF COURSE red board behind.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "Flight director",
+    "emotion": "angry",
+    "intensity": "high",
+    "face": "teeth bared, mouth wide, brow down",
+    "body": "arm up, fist, shouting",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "teeth bared, mouth wide, brow down; arm up, fist, shouting"
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "28.90-33.30",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Porthole with New Guy then tracking along LODESTAR hull, then wide of ship with ice-particle trail drifting away from Earth.",
+   "narrative": {
+    "role": "info",
+    "point": "drift grows hourly"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Porthole with New Guy then tracking along LODESTAR hull, then wide of ship with ice-particle trail drifting away from Earth.",
+    "video_prompt": "Porthole with New Guy then tracking along LODESTAR hull, then wide of ship with ice-particle trail drifting away from Earth.",
+    "video_prompt_en": "Porthole with New Guy then tracking along LODESTAR hull, then wide of ship with ice-particle trail drifting away from Earth.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_011",
+   "time": "33.30-40.10",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Toilet room, New Guy and officer talking; camera dives down the waste pipe through the hose into a vent opening.",
+   "narrative": {
+    "role": "info",
+    "point": "mechanism question and answer"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Toilet room, New Guy and officer talking; camera dives down the waste pipe through the hose into a vent opening.",
+    "video_prompt": "Toilet room, New Guy and officer talking; camera dives down the waste pipe through the hose into a vent opening.",
+    "video_prompt_en": "Toilet room, New Guy and officer talking; camera dives down the waste pipe through the hose into a vent opening.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "New Guy",
+    "emotion": "cheeky",
+    "intensity": "mid",
+    "face": "smile, eyebrows up",
+    "body": "shrug, hand gestures",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "smile, eyebrows up; shrug, hand gestures"
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "40.10-42.80",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Particle burst from vent nozzle, then tracking along the hull as the flush button fires and the ship kicks sideways, faces in portholes.",
+   "narrative": {
+    "role": "info",
+    "point": "a flush acts like a thruster"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Particle burst from vent nozzle, then tracking along the hull as the flush button fires and the ship kicks sideways, faces in portholes.",
+    "video_prompt": "Particle burst from vent nozzle, then tracking along the hull as the flush button fires and the ship kicks sideways, faces in portholes.",
+    "video_prompt_en": "Particle burst from vent nozzle, then tracking along the hull as the flush button fires and the ship kicks sideways, faces in portholes.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_013",
+   "time": "42.80-52.03",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Ship as tiny rocket, then nozzle close-up; spray forms a water sphere that boils then freezes into a snowflake crystal; millions of crystals glitter in sunlight.",
+   "narrative": {
+    "role": "proof",
+    "point": "the physics of the spray"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Ship as tiny rocket, then nozzle close-up; spray forms a water sphere that boils then freezes into a snowflake crystal; millions of crystals glitter in sunlight.",
+    "video_prompt": "Ship as tiny rocket, then nozzle close-up; spray forms a water sphere that boils then freezes into a snowflake crystal; millions of crystals glitter in sunlight.",
+    "video_prompt_en": "Ship as tiny rocket, then nozzle close-up; spray forms a water sphere that boils then freezes into a snowflake crystal; millions of crystals glitter in sunlight.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_014",
+   "time": "52.03-55.73",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Low angle, crew of three in glass cockpit looking out at ice glitter; New Guy wide-eyed then deadpan.",
+   "narrative": {
+    "role": "payoff",
+    "point": "glitter looks like real stars"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Low angle, crew of three in glass cockpit looking out at ice glitter; New Guy wide-eyed then deadpan.",
+    "video_prompt": "Low angle, crew of three in glass cockpit looking out at ice glitter; New Guy wide-eyed then deadpan.",
+    "video_prompt_en": "Low angle, crew of three in glass cockpit looking out at ice glitter; New Guy wide-eyed then deadpan.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "New Guy",
+    "emotion": "baffled",
+    "intensity": "mid",
+    "face": "wide eyes, flat mouth, eyes narrow",
+    "body": "head tilt",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "wide eyes, flat mouth, eyes narrow; head tilt"
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "55.73-57.90",
+   "label_probs": {
+    "cg_3d": 0.8,
+    "anim_2d": 0.05,
+    "screen_capture": 0.15
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "A phone with a maps UI held by black stick arms shows No GPS Signal against a starfield; arms pull away.",
+   "narrative": {
+    "role": "info",
+    "point": "no GPS in space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. A phone with a maps UI held by black stick arms shows No GPS Signal against a starfield; arms pull away.",
+    "video_prompt": "A phone with a maps UI held by black stick arms shows No GPS Signal against a starfield; arms pull away.",
+    "video_prompt_en": "A phone with a maps UI held by black stick arms shows No GPS Signal against a starfield; arms pull away.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_016",
+   "time": "57.90-59.40",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Navigator in seat points a telescope up, smug.",
+   "narrative": {
+    "role": "payoff",
+    "point": "the answer begins"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Navigator in seat points a telescope up, smug.",
+    "video_prompt": "Navigator in seat points a telescope up, smug.",
+    "video_prompt_en": "Navigator in seat points a telescope up, smug.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "Navigator",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "small smirk, half-lid",
+    "body": "arm raises",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "small smirk, half-lid; arm raises"
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "59.40-60.13",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Telescope reticle: two bright stars and Earth lock with LOCK label.",
+   "narrative": {
+    "role": "payoff",
+    "point": "lining up real stars"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Telescope reticle: two bright stars and Earth lock with LOCK label.",
+    "video_prompt": "Telescope reticle: two bright stars and Earth lock with LOCK label.",
+    "video_prompt_en": "Telescope reticle: two bright stars and Earth lock with LOCK label.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_018",
+   "time": "60.13-61.20",
+   "label_probs": {
+    "cg_3d": 0.86,
+    "anim_2d": 0.1,
+    "code_render": 0.02,
+    "screen_capture": 0.02
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean raytraced-style 3D sets with PBR materials, hard cast shadows, bloom on lights; 2D ink-outlined stickman sprites with flat faces composited in; no live-action noise; every frame unique at 30 fps (no on-twos)."
+   ],
+   "description": "Final: ship with blue engine plume flying away toward two stars and Earth, static camera.",
+   "narrative": {
+    "role": "payoff",
+    "point": "ending image"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Rendered 3D CG set with 2D ink-outlined white-headed stickman characters, hard shadows, bloom, vertical 9:16. Final: ship with blue engine plume flying away toward two stars and Earth, static camera.",
+    "video_prompt": "Final: ship with blue engine plume flying away toward two stars and Earth, static camera.",
+    "video_prompt_en": "Final: ship with blue engine plume flying away toward two stars and Earth, static camera.",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "virtual camera, never static, push/pull/orbit/track",
+   "gear_guess": "3D engine render (Unity/Blender style)"
+  },
+  "lighting": {
+   "lighting_overall": "hard key with sharp cast shadows, bloom on emissive screens, cool navy ambient with orange/yellow accents"
+  },
+  "grade": {
+   "grade_overall": "dark navy base, moderate saturation, warm accents"
+  },
+  "editing": {
+   "editing": "~27 compositions in 61s, continuous moves and moving dissolves, hard cuts on topic changes"
+  },
+  "format": {
+   "format": "9:16 explainer short, TTS narration, one-word captions"
+  }
+ },
+ "story": {
+  "summary": "Space-toilet story: a skeptical astronaut flushes against orders and the ice spray kicks the ship off course.",
+  "hook": "0-4s: New Guy in toilet, premise sentence, cut to ship over Earth at 1.2s.",
+  "highlights": [
+   "0-4s absurd premise spoken as one sentence",
+   "4-13s rule then skeptic breaks it",
+   "33-52s mechanism told via camera dive down the pipe",
+   "55-61s button: no GPS, line up real stars"
+  ]
+ },
+ "cast": {
+  "style": "3D CG sets with 2D ink-outlined stickmen; hard shadows, bloom, shallow haze.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "New Guy",
+    "kind": "cartoon",
+    "look": "white round head, brown hair, yellow jumpsuit with NEW GUY tag",
+    "role": "protagonist",
+    "voice": "TTS narrator",
+    "shots": [
+     1,
+     3,
+     4,
+     5,
+     11,
+     14
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Navigator",
+    "kind": "cartoon",
+    "look": "purple suit, brown cap with pencil",
+    "role": "witness",
+    "voice": "",
+    "shots": [
+     6,
+     16
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Flight director",
+    "kind": "cartoon",
+    "look": "white shirt, headset",
+    "role": "antagonist",
+    "voice": "",
+    "shots": [
+     2,
+     9
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "toilet room",
+    "when": "day/night",
+    "look": "checkerboard floor, dark panels",
+    "shots": [
+     1,
+     5,
+     11
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "mission control",
+    "when": "",
+    "look": "blue wall of screens",
+    "shots": [
+     2,
+     9
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "toilet",
+    "note": "hero prop",
+    "shots": [
+     1,
+     5,
+     11
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

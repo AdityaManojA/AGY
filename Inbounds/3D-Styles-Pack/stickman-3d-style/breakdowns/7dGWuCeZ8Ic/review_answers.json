@@ -1,0 +1,1334 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-2.50",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Light shaft and floor decal are volumetric/render effects; debris particles are 3D.",
+    "Hero face swaps sprite at least 8 times in 2.5 s while the body is tweened every frame."
+   ],
+   "description": "Prison cell, MWS to CU on the hero (brown topknot, headlamp, orange jumpsuit). He swings a shovel, the floor cracks, an orange-earth hole opens with debris and a cable, then he leaps up and stretches toward the lens (head swells, squash/stretch). Hard white light shaft from a barred window, blue-teal wall, maroon floor. Virtual camera drifts and pushes in about 18%. Ends with a moving dissolve to the next set.",
+   "narrative": {
+    "role": "hook",
+    "point": "Open mid-action on the impossible act (tunnelling out of a cell) with the first word on frame 0."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium wide, camera slightly high, hero left of center holding a shovel, prison cell with steel bunk, blue wall, maroon floor, hard window light shaft; 3D CG with 2D ink-outlined stickman, volumetric light, soft shadows.",
+    "video_prompt": "Camera pushes in and drifts right as the hero strikes the floor, a hole bursts open with debris, the hero springs up and swells toward the lens, then the shot dissolves out.",
+    "video_prompt_en": "Camera pushes in and drifts right as the hero strikes the floor, a hole bursts open with debris, the hero springs up and swells toward the lens, then the shot dissolves out.",
+    "motion_prompt": "Slow push-in ~18% with slight orbit; hero shovel strike at 0.6 s, hole reveal 0.8-1.0 s, leap and stretch 2.0-2.4 s.",
+    "motion_prompt_en": "Slow push-in ~18% with slight orbit; hero shovel strike at 0.6 s, hole reveal 0.8-1.0 s, leap and stretch 2.0-2.4 s."
+   },
+   "performance": {
+    "who": "Hero (digger)",
+    "emotion": "determined",
+    "intensity": "mid",
+    "face": "teeth gritted, then wide round eyes, then eyes closed with a smirk, then half-lidded smirk",
+    "body": "shovel swing overhead, lean in, lifts off the floor and stretches toward camera",
+    "arc": [
+     {
+      "t": 0.0,
+      "state": "teeth gritted, shovel raised"
+     },
+     {
+      "t": 0.8,
+      "state": "eyes wide, open mouth as the floor breaks"
+     },
+     {
+      "t": 1.1,
+      "state": "smug smirk, eyebrow up"
+     },
+     {
+      "t": 2.0,
+      "state": "eyes closed, serene, head enlarged as he floats toward the lens"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "gritted teeth, shovel overhead; at 0.8s eyes wide and mouth open; from 1.1s a smirk; at 2.0s eyes closed with an enlarged head floating toward camera"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "2.50-4.10",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Cutaway-diorama set built from layered flat bands plus 3D houses; small hero is a 2D sprite."
+   ],
+   "description": "Underground cross-section XWS: row-house street and church above, banded earth layers, a brick-lined vertical shaft with ladder rungs, a tiny hero crawling in the tunnel at the bottom. Soft daylight, painted look, slow push. Arrives by a short moving dissolve out of the cell.",
+   "narrative": {
+    "role": "context",
+    "point": "Show the scale of the tunnel as a diagram, not as a gag."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Extra wide cutaway diorama: sky and town above, wooden-brown earth strata, vertical brick shaft, tiny orange stickman at the bottom of a horizontal tunnel; soft daylight, 3D CG with painterly textures.",
+    "video_prompt": "Static diorama with a faint push-in; the tiny hero scurries along the tunnel.",
+    "video_prompt_en": "Static diorama with a faint push-in; the tiny hero scurries along the tunnel.",
+    "motion_prompt": "Barely perceptible push; hero moves left to right along the tunnel.",
+    "motion_prompt_en": "Barely perceptible push; hero moves left to right along the tunnel."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "extra wide",
+     "camera_angle": "level, slightly high",
+     "composition": "centered diagram, vertical shaft at right third, vertical format"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (rendered), no physical rig",
+     "lens": "virtual wide lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "outdoor day cutaway",
+     "key_light": "sun upper left",
+     "light_quality": "soft",
+     "fill_light": "bright ambient",
+     "rim_light": "none",
+     "catchlight": "n/a (flat 2D faces, no catchlight)",
+     "practicals": "none",
+     "color_temp": "neutral-warm",
+     "lighting_setup": "single soft sun plus sky fill"
+    },
+    "grade": {
+     "color_grade": "stylised, earth tones, normal saturation"
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_003",
+   "time": "4.10-7.60",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Vault door has readable gauges and 'EST 1921' / 'COBBLE FALLS SAVINGS & TRUST' lettering on the floor disc and bank sign."
+   ],
+   "description": "Bank vault: hero pops out of a gold manhole cover under the vault door, lifts the lid, grins; camera then cranes up and out of the vault through the bank to an aerial city cutaway (street, church, water tower). Gold and blue palette, soft key from above, bloom on the vault wheel. Two dissolves inside the shot.",
+   "narrative": {
+    "role": "context",
+    "point": "Reveal the tunnel exits inside the bank vault."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Low angle medium shot of a gold vault door filling the frame, orange-suited stickman rising from a round floor hatch below it, gold and navy palette, soft top light, bloom on brass; 3D CG, no outlines on the set.",
+    "video_prompt": "Camera rises and pulls back from the vault door while the hero lifts the lid, continuing up and out through the building to an aerial town cutaway.",
+    "video_prompt_en": "Camera rises and pulls back from the vault door while the hero lifts the lid, continuing up and out through the building to an aerial town cutaway.",
+    "motion_prompt": "Crane up and pull back about 4.1-6.6 s; moving dissolves at 4.0 and 5.7.",
+    "motion_prompt_en": "Crane up and pull back about 4.1-6.6 s; moving dissolves at 4.0 and 5.7."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium to extra wide",
+     "camera_angle": "low angle then high angle",
+     "composition": "vault wheel centered, hero bottom center, vertical format"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (rendered), no physical rig",
+     "lens": "virtual wide lens crane",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor bank vault, then outdoor day",
+     "key_light": "overhead soft warm",
+     "light_quality": "soft",
+     "fill_light": "warm bounce",
+     "rim_light": "gold rim on brass",
+     "catchlight": "n/a (flat 2D faces, no catchlight)",
+     "practicals": "vault gauges, chandelier",
+     "color_temp": "warm",
+     "lighting_setup": "overhead soft key with warm fill"
+    },
+    "grade": {
+     "color_grade": "gold and navy complementary, saturated gold"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "delighted",
+    "intensity": "mid",
+    "face": "eyes closed, then wide eyes and big open grin",
+    "body": "pops up from the hole holding the gold lid overhead",
+    "arc": [
+     {
+      "t": 0.5,
+      "state": "eyes closed, small mouth"
+     },
+     {
+      "t": 1.0,
+      "state": "wide eyes, teeth showing"
+     },
+     {
+      "t": 1.4,
+      "state": "open grin"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyes closed then wide, grin opens as he lifts the lid overhead"
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "7.60-11.13",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Props: green cart with cash stacks, burlap sacks, gold manhole cover, vault door."
+   ],
+   "description": "Inside the vault: hero (headlamp) grabs a cash stack and a sack from a trolley, hops on the sack, then carries it; camera pulls back to a low, wide frame with hero small before the vault door and the manhole at left. Captions 'but why? Even if he robs it, he's still locked in the vault.' Moving dissolve in from the city cutaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "Pose the skeptic question: why rob a vault you cannot leave."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium-low shot, vault door behind, small orange stickman holding a sack beside a green cash cart, gold-brown palette; 3D CG hard surfaces.",
+    "video_prompt": "Camera slowly pulls back and lowers, the hero shrinks in frame while the vault door stays dominant.",
+    "video_prompt_en": "Camera slowly pulls back and lowers, the hero shrinks in frame while the vault door stays dominant.",
+    "motion_prompt": "Slow pull-back with slight lowering over 3.5 s.",
+    "motion_prompt_en": "Slow pull-back with slight lowering over 3.5 s."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium wide",
+     "camera_angle": "low angle",
+     "composition": "hero lower center, vault door fills upper two thirds"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (rendered), no physical rig",
+     "lens": "virtual wide lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor bank vault",
+     "key_light": "overhead and front-left soft",
+     "light_quality": "soft",
+     "fill_light": "warm bounce",
+     "rim_light": "gold edge on door",
+     "catchlight": "n/a (flat 2D faces, no catchlight)",
+     "practicals": "vault gauges",
+     "color_temp": "warm",
+     "lighting_setup": "soft overhead key"
+    },
+    "grade": {
+     "color_grade": "gold and navy, saturated"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "gleeful",
+    "intensity": "mid",
+    "face": "wide eyes and big open mouth, then eyes covered by headband, then neutral dot eyes",
+    "body": "hops, hugs the sack, walks off with it",
+    "arc": [
+     {
+      "t": 0.4,
+      "state": "grin holding cash"
+     },
+     {
+      "t": 0.8,
+      "state": "eyes bugged, wide mouth"
+     },
+     {
+      "t": 2.5,
+      "state": "small, neutral, standing with sack"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "grinning with cash, eyes bugged at 0.8s, then calm and small beside the sack"
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "11.13-12.47",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Diorama geometry with readable perspective; no characters."
+   ],
+   "description": "Aerial XWS of the street cutaway with the pipe-like tunnel linking bank and prison; soft daylight, slight pull and pan. Hero not visible. Short dissolve in and out.",
+   "narrative": {
+    "role": "info",
+    "point": "Show that the only way out of the vault is the tunnel back."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Aerial extra wide cutaway of a town street over earth strata with a tunnel pipe, pale sky, soft daylight; 3D CG painterly.",
+    "video_prompt": "Slow pull back and pan across the street cutaway.",
+    "video_prompt_en": "Slow pull back and pan across the street cutaway.",
+    "motion_prompt": "Slow pull-up, slight pan.",
+    "motion_prompt_en": "Slow pull-up, slight pan."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "extra wide",
+     "camera_angle": "high angle",
+     "composition": "street in perspective, strata bottom third"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (rendered), no physical rig",
+     "lens": "virtual wide lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "outdoor day",
+     "key_light": "sun high",
+     "light_quality": "soft",
+     "fill_light": "sky fill",
+     "rim_light": "none",
+     "catchlight": "n/a (flat 2D faces, no catchlight)",
+     "practicals": "none",
+     "color_temp": "neutral",
+     "lighting_setup": "sun plus sky"
+    },
+    "grade": {
+     "color_grade": "pastel, low-mid saturation"
+    }
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_006",
+   "time": "12.47-18.00",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Wall TV shows a purple screen; inmates have distinct accessories (glasses, beanie, sunglasses)."
+   ],
+   "description": "Prison commons: three inmates play cards at a round steel table in a spotlight cone; dissolve to the hero in the cell corridor with sunglasses, hand behind head, sweating; guards approach and a bench of cash appears. Low-angle MCU with slow orbit; cool blue palette with purple floor; caption 'he can't spend a dime in prison'.",
+   "narrative": {
+    "role": "info",
+    "point": "Establish the new problem: stolen cash cannot be used inside."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Wide shot of three stickman inmates at a round steel table in a spotlight, dark bluish prison hall with cell bars behind, purple wall TV; 3D CG, soft shadows, spotlight cone.",
+    "video_prompt": "Camera slowly cranes up and tilts from the table, then dissolves into a low-angle push on the sweating hero in the corridor.",
+    "video_prompt_en": "Camera slowly cranes up and tilts from the table, then dissolves into a low-angle push on the sweating hero in the corridor.",
+    "motion_prompt": "Slow crane up 12.5-14.8 s; slow orbit push 14.8-18 s.",
+    "motion_prompt_en": "Slow crane up 12.5-14.8 s; slow orbit push 14.8-18 s."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide to medium close-up",
+     "camera_angle": "level then low angle",
+     "composition": "table centered; hero left, guards in depth right"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (rendered), no physical rig",
+     "lens": "virtual wide lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor prison hall and cell corridor",
+     "key_light": "spotlight from above; window light from left",
+     "light_quality": "mixed: hard spot, soft ambient",
+     "fill_light": "cool low fill",
+     "rim_light": "pale window rim",
+     "catchlight": "n/a (flat 2D faces, no catchlight)",
+     "practicals": "ceiling spot, wall TV, windows",
+     "color_temp": "cool",
+     "lighting_setup": "single top spot plus cool ambient"
+    },
+    "grade": {
+     "color_grade": "teal-blue with purple floor, moderate saturation"
+    }
+   },
+   "performance": {
+    "who": "Hero (sunglasses)",
+    "emotion": "nervous",
+    "intensity": "mid",
+    "face": "teeth gritted behind sunglasses, sweat drop, wide grin turning to strained smile",
+    "body": "hand behind head, lean back, shifts weight",
+    "arc": [
+     {
+      "t": 2.4,
+      "state": "sunglasses, teeth gritted"
+     },
+     {
+      "t": 3.8,
+      "state": "sweat drop appears"
+     },
+     {
+      "t": 5.0,
+      "state": "strained open smile"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "gritted teeth behind shades, a sweat drop appears at 3.8s, then a strained smile"
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "18.00-30.60",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Cellmate body is tinted blue-violet by the scene light but head stays near white.",
+    "Noodle cup and steam are 3D/particle props."
+   ],
+   "description": "Hero grabs cash in the vault and dives back down the hatch; dissolve to the cell where the cellmate on the top bunk sips noodles and says 'congrats, first guy to break back in' (low-angle push-in with camera roll); hero tucks cash under his mattress; next night, a glowing hole in the floor and he drops in. Many dissolves, moving camera throughout.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the loop: rob, crawl back, hide it, repeat."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Low angle medium close-up of a stickman in white-and-orange sitting on a top bunk with a noodle cup, dusk blue cell, light shaft and warm orange floor glow; 3D CG, volumetric light.",
+    "video_prompt": "Camera pushes in on the cellmate with a slow roll, then dissolves to a seated hero; later a glowing floor hole with the camera dropping toward it.",
+    "video_prompt_en": "Camera pushes in on the cellmate with a slow roll, then dissolves to a seated hero; later a glowing floor hole with the camera dropping toward it.",
+    "motion_prompt": "Push-in plus 5-10 degree roll over 3 s; dissolve at 26.4 and 28.8.",
+    "motion_prompt_en": "Push-in plus 5-10 degree roll over 3 s; dissolve at 26.4 and 28.8."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide to medium close-up",
+     "camera_angle": "low angle",
+     "composition": "subject upper-left to center, light shaft right"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (rendered), no physical rig",
+     "lens": "virtual wide lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor prison cell, night",
+     "key_light": "window light from upper right, warm hole glow below",
+     "light_quality": "mixed hard shaft and soft ambient",
+     "fill_light": "dark blue ambient",
+     "rim_light": "warm orange rim from the hole",
+     "catchlight": "n/a (flat 2D faces, no catchlight)",
+     "practicals": "window, glowing hole",
+     "color_temp": "cool blue vs warm orange",
+     "lighting_setup": "cool moonlight shaft plus warm practical glow"
+    },
+    "grade": {
+     "color_grade": "blue-violet and orange complementary, saturated"
+    }
+   },
+   "performance": {
+    "who": "Cellmate / hero",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "half-lidded eyes, smirk, mouth shapes changing every 2-3 frames",
+    "body": "sips cup, leans, hero hands on hips and sits",
+    "arc": [
+     {
+      "t": 3.4,
+      "state": "cellmate smirk, steam rising"
+     },
+     {
+      "t": 9.0,
+      "state": "hero smug, eyebrow up"
+     },
+     {
+      "t": 10.5,
+      "state": "hero eyes closed smiling"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "cellmate half-lidded smirk sipping noodles; hero smug then eyes closed smiling as he tucks cash"
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "30.60-32.47",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Wall bricks and door are 3D; guards are 2D sprites with flat faces."
+   ],
+   "description": "Brick wall with a steel double door; the door swings open, guards walk in carrying lunch boxes, camera pushes in toward the cell block. Short dissolve in, warm cream palette.",
+   "narrative": {
+    "role": "mood",
+    "point": "Raise tension: the surprise search begins."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Straight-on medium shot of a cream brick wall with a steel double door and floor decal, warm top light; 3D CG.",
+    "video_prompt": "Static front shot, then the doors open and the camera pushes in.",
+    "video_prompt_en": "Static front shot, then the doors open and the camera pushes in.",
+    "motion_prompt": "Hold then push-in through the door at 31.8-32.5 s.",
+    "motion_prompt_en": "Hold then push-in through the door at 31.8-32.5 s."
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_009",
+   "time": "32.47-43.67",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "CCTV monitor shows 'CAM 24 CELL BLOCK C - CELL 24 ... REC' and a timestamp, readable in 3D.",
+    "Hard cut at 32.47 s is the only true hard cut in the video."
+   ],
+   "description": "Cell block search seen through teal bars: a purple guard tears up a mattress, debris flies; hero sits calmly on a stool at the bottom; a sunglasses guard with a plaid lunch box checks the bunk, says clean, and moves on; hero looks to camera; dissolve to the guard office where two guards with a donut watch CCTV. Camera pushes, pans and passes through the bars.",
+   "narrative": {
+    "role": "proof",
+    "point": "Prove the cash stays hidden because the guard skips the bunk."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium shot through teal cell bars into a cream cell with bunk beds, stickman guard in grey uniform with sunglasses and a plaid lunch box; 3D CG, bright overhead light.",
+    "video_prompt": "Camera dollies forward through the bars, tilts down as a mattress is thrown, then pushes into the guard's face; ends with a bars-wipe to the corridor.",
+    "video_prompt_en": "Camera dollies forward through the bars, tilts down as a mattress is thrown, then pushes into the guard's face; ends with a bars-wipe to the corridor.",
+    "motion_prompt": "Push and tilt 32.5-36 s; pan right 37-37.6 s; push-in 38.3-41 s.",
+    "motion_prompt_en": "Push and tilt 32.5-36 s; pan right 37-37.6 s; push-in 38.3-41 s."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "wide to medium close-up",
+     "camera_angle": "level to slightly low",
+     "composition": "bars frame the subject; guard center"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (rendered), no physical rig",
+     "lens": "virtual wide lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor prison cell, day",
+     "key_light": "overhead fluorescent plus window",
+     "light_quality": "soft",
+     "fill_light": "bright ambient",
+     "rim_light": "none",
+     "catchlight": "n/a (flat 2D faces, no catchlight)",
+     "practicals": "ceiling lights, window",
+     "color_temp": "neutral-warm",
+     "lighting_setup": "flat overhead soft light"
+    },
+    "grade": {
+     "color_grade": "cream and teal, low-moderate saturation"
+    }
+   },
+   "performance": {
+    "who": "Guard / hero",
+    "emotion": "smug",
+    "intensity": "mid",
+    "face": "sunglasses with a wink, mustache mouth shapes, hero half-lidded smirk",
+    "body": "guard leans, holds lunch box, hero sits still then turns to camera",
+    "arc": [
+     {
+      "t": 5.9,
+      "state": "guard mouth open mid-speech"
+     },
+     {
+      "t": 7.7,
+      "state": "wink under sunglasses"
+     },
+     {
+      "t": 8.9,
+      "state": "hero smirk to camera"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "guard mouth shapes while speaking, a wink at 9.4s, hero half-lidded smirk to camera"
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "43.67-47.37",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "'D.O.C. GROUNDS' lettering on the shovel; lamps bloom."
+   ],
+   "description": "Floor-level shot of a shovel with a red ribbon on a table-lit floor, tilt up to the hero smirking with bars behind; dissolve to a guard with clipboard walking and counting at the bars while a glowing orange prisoner sleeps behind. Deep blue night palette with warm practical lamps and bloom.",
+   "narrative": {
+    "role": "turn",
+    "point": "Reveal the guards slip the prisoner a shovel and skip the bunk."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Low-angle insert of a shovel with a red bow on a purple-red floor, bokeh lamp behind; then a guard with clipboard before blue-lit cell bars; 3D CG, volumetric glow.",
+    "video_prompt": "Camera starts low on the shovel and tilts up to the hero, then dissolves to a slow lateral push following the guard.",
+    "video_prompt_en": "Camera starts low on the shovel and tilts up to the hero, then dissolves to a slow lateral push following the guard.",
+    "motion_prompt": "Tilt up 43.8-44.9 s; slow lateral push 45-47.3 s.",
+    "motion_prompt_en": "Tilt up 43.8-44.9 s; slow lateral push 45-47.3 s."
+   },
+   "performance": {
+    "who": "Hero / guard",
+    "emotion": "sly",
+    "intensity": "mid",
+    "face": "half-lidded smirk then wide grin",
+    "body": "tall hero tilts in, guard walks with clipboard",
+    "arc": [
+     {
+      "t": 0.8,
+      "state": "hero smirk"
+     },
+     {
+      "t": 2.0,
+      "state": "guard blank, eyes aside"
+     }
+    ],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "hero half-lidded smirk, guard blank face walking with clipboard"
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "47.37-49.23",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Same earth-strata diorama language as shot 2 but with a glass tunnel tube."
+   ],
+   "description": "Cross-section diorama again: guards and an inmate stroll on the street above, a glass tube tunnel with the hero crawling and digging below. Bright desaturated daylight. Quick 4-frame crossfade in.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Resolve: the guards have been using him to dig for them."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Extra wide cutaway of street and strata, glass tube tunnel with a tiny orange stickman crawling, light sky; 3D CG pastel.",
+    "video_prompt": "Near-static diorama, tiny hero crawls forward.",
+    "video_prompt_en": "Near-static diorama, tiny hero crawls forward.",
+    "motion_prompt": "Static with a faint drift.",
+    "motion_prompt_en": "Static with a faint drift."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "extra wide",
+     "camera_angle": "level",
+     "composition": "street strip top, strata middle, tube bottom"
+    },
+    "camera": {
+     "camera_support": "virtual 3D camera (rendered), no physical rig",
+     "lens": "virtual wide lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "outdoor day cutaway",
+     "key_light": "sun high",
+     "light_quality": "soft",
+     "fill_light": "sky fill",
+     "rim_light": "none",
+     "catchlight": "n/a (flat 2D faces, no catchlight)",
+     "practicals": "none",
+     "color_temp": "neutral",
+     "lighting_setup": "sun plus sky"
+    },
+    "grade": {
+     "color_grade": "pastel"
+    }
+   },
+   "performance": {
+    "who": "Hero",
+    "emotion": "busy",
+    "intensity": "low",
+    "face": "small dot eyes, mouth closed",
+    "body": "crawls along the tube pushing dirt",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "crawls through the glass tube, face blank"
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "49.23-55.30",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "anim_2d": 0.34,
+    "ai_video": 0.03,
+    "code_render": 0.02,
+    "live_action": 0.01
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Every frame is a rendered 3D set (PBR-like surfaces, volumetric light shafts, bloom, depth of field) with 2D ink-outlined stickman characters composited on top; no sensor noise, no handheld shake, camera moves are perfectly smooth virtual-camera arcs.",
+    "Characters are flat white heads with drawn faces, bean-shaped orange bodies and thin stick limbs, swapped face sprites every 2-5 frames; this is a 2D rig inside 3D space, not live action and not a diffusion-video look (geometry and text are stable, signs are readable).",
+    "Readable in-world signs: 'LANE 2 STAFF SCREENING', 'STAFF EXIT', 'X-RAY INSPECTION', 'CURRENCY 97%'."
+   ],
+   "description": "Staff security checkpoint: Lane 2 X-ray scanner with CURRENCY 97% on the monitor, conveyor carrying lunch boxes, guard and granny; camera trucks right along the belt past a STAFF EXIT sign; dissolve to a sunny sidewalk where stacks of lunch boxes sit beside three characters and the freed hero arrives in a brown suit, arms raised, with falling leaves. Final frame is a held happy ending.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Close the loop: cash leaves through the guards' lunch boxes and the hero walks free."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Wide shot of a sunny sidewalk with stacked colorful lunch boxes, three stickmen and a hero in a brown suit with raised arms, falling leaves, long hard shadows; 3D CG.",
+    "video_prompt": "Camera trucks right along a conveyor past an X-ray machine, dissolves to a sunny sidewalk with a slow drift, hero enters and raises arms.",
+    "video_prompt_en": "Camera trucks right along a conveyor past an X-ray machine, dissolves to a sunny sidewalk with a slow drift, hero enters and raises arms.",
+    "motion_prompt": "Lateral truck right 49.4-52.6 s; slow drift 52.8-55.3 s; falling leaf particles throughout.",
+    "motion_prompt_en": "Lateral truck right 49.4-52.6 s; slow drift 52.8-55.3 s; falling leaf particles throughout."
+   },
+   "performance": {
+    "who": "Hero (freed)",
+    "emotion": "joyful",
+    "intensity": "high",
+    "face": "wide open grin with teeth, eyes wide",
+    "body": "walks in, raises both arms with cash",
+    "arc": [
+     {
+      "t": 5.1,
+      "state": "walks in, grin"
+     },
+     {
+      "t": 5.9,
+      "state": "arms up, wide grin"
+     }
+    ],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "walks in grinning then raises both arms with cash and a wide grin"
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Virtual 3D camera that never holds still: slow pushes, crane-ups, lateral trucks, rolls, orbits; ~26 compositions in 55 s, almost all arrived by short moving dissolves.",
+   "gear_guess": "Game-engine style renderer (Unreal/Unity/Blender-like) with 2D character sprites on billboards; no physical camera."
+  },
+  "lighting": {
+   "lighting_overall": "Hard volumetric light shafts and warm spots over soft ambient; bloom on gold and lamps; shallow depth of field in close-ups; haze in corridors."
+  },
+  "grade": {
+   "grade_overall": "Orange vs blue/teal complementary, mean saturation 0.32 (HSV, measured), painterly mid-contrast."
+  },
+  "editing": {
+   "editing": "1 hard cut and ~25 moving dissolves of ~0.27 s, captions on a separate layer that ignores the dissolves, voice continuous with no pauses over 0.3 s."
+  },
+  "format": {
+   "format": "Vertical 9:16 cartoon explainer, narrated, one-word karaoke captions."
+  }
+ },
+ "story": {
+  "summary": "A 55 s explainer-joke told as a code-rendered style: 3D painted sets with 2D ink stickmen, one or two word captions, a camera that never stops; the hook is a tunnel that leads into a bank vault and the payoff is that the guards profit from the digging.",
+  "hook": "0.0-2.5 s: mid-action shovel strike in the cell with the first caption word on frame 0, then a leap toward the lens and a moving dissolve at 2.5 s.",
+  "highlights": [
+   "0.0-2.5 s: first word and first action on frame 0, face changes ~3 times per second.",
+   "Every 0.3-5 s a moving dissolve (0.27 s) carries the camera into a new set; only one hard cut (32.47 s).",
+   "Captions at 70% height, 1-2 words per card, hard-cut in, never colored, 161 cards in 55 s (about 2.9 cards/s).",
+   "Final 8 s resolves with the skeptic question answered by a visual gag (lunch boxes through an X-ray), then a grin held to the end."
+  ]
+ },
+ "cast": {
+  "style": "Rendering medium: 3D CG painted sets without ink outlines on the set; characters are 2D ink-outlined stickmen (white heads, bean bodies, stick limbs). Texture: brushed gradient on bodies, painted PBR on set. Contrast: key-to-shadow high in beams, soft otherwise. Optics: bloom on gold and lamps, DOF blur in close-ups, volumetric haze and light shafts.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Hero prisoner",
+    "kind": "cartoon",
+    "look": "white round head with brown topknot hair and a white headband/headlamp, orange bean jumpsuit with button row, thin brown stick legs, dark ink outline",
+    "role": "protagonist",
+    "voice": "narration only",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Cellmate",
+    "kind": "cartoon",
+    "look": "white head with black hair, white-and-orange torso, holds a noodle cup",
+    "role": "skeptic",
+    "voice": "narration quotes his line",
+    "shots": [
+     7
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Guards",
+    "kind": "cartoon",
+    "look": "grey uniform and cap, sunglasses and mustache, plaid lunch box; purple and clipboard variants",
+    "role": "antagonists turned beneficiaries",
+    "voice": "none",
+    "shots": [
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "id": "D",
+    "name": "Inmates",
+    "kind": "cartoon",
+    "look": "three inmates with glasses, sunglasses and a beanie",
+    "role": "background",
+    "voice": "none",
+    "shots": [
+     6
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "prison cell",
+    "when": "day and night",
+    "look": "blue-teal walls, maroon floor, light shaft",
+    "shots": [
+     1,
+     6,
+     7,
+     9,
+     10
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "bank vault",
+    "when": "interior",
+    "look": "gold vault door, navy walls, gold sunburst floor",
+    "shots": [
+     3,
+     4,
+     7
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "cutaway street and strata",
+    "when": "day",
+    "look": "tan earth bands, row houses, church",
+    "shots": [
+     2,
+     5,
+     11
+    ]
+   },
+   {
+    "id": "S4",
+    "where": "security checkpoint and sidewalk",
+    "when": "day",
+    "look": "navy wall, X-ray lane; sunny sidewalk with long shadows",
+    "shots": [
+     12
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "shovel",
+    "note": "green blade, 'D.O.C. GROUNDS', red ribbon",
+    "shots": [
+     1,
+     10
+    ]
+   },
+   {
+    "name": "cash stacks and sacks",
+    "note": "green cart, burlap sacks",
+    "shots": [
+     4,
+     7
+    ]
+   },
+   {
+    "name": "lunch boxes",
+    "note": "plaid, pink, blue; payoff prop",
+    "shots": [
+     9,
+     12
+    ]
+   },
+   {
+    "name": "CCTV monitor",
+    "note": "CAM 24 CELL BLOCK C",
+    "shots": [
+     9
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": "scene"
+   },
+   {
+    "id": "text_002",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_003",
+    "kind": "scene"
+   },
+   {
+    "id": "text_004",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_005",
+    "kind": "scene"
+   },
+   {
+    "id": "text_006",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_007",
+    "kind": "scene"
+   },
+   {
+    "id": "text_008",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_009",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_010",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_011",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_012",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_013",
+    "kind": "scene"
+   },
+   {
+    "id": "text_014",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_015",
+    "kind": "scene"
+   },
+   {
+    "id": "text_016",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_017",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_018",
+    "kind": "scene"
+   },
+   {
+    "id": "text_019",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_020",
+    "kind": "scene"
+   },
+   {
+    "id": "text_021",
+    "kind": "scene"
+   },
+   {
+    "id": "text_022",
+    "kind": "scene"
+   },
+   {
+    "id": "text_023",
+    "kind": "scene"
+   },
+   {
+    "id": "text_024",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_025",
+    "kind": "scene"
+   },
+   {
+    "id": "text_026",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_027",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_028",
+    "kind": "scene"
+   },
+   {
+    "id": "text_029",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_030",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_031",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_032",
+    "kind": "scene"
+   },
+   {
+    "id": "text_033",
+    "kind": "scene"
+   },
+   {
+    "id": "text_034",
+    "kind": "scene"
+   },
+   {
+    "id": "text_035",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_036",
+    "kind": "scene"
+   },
+   {
+    "id": "text_037",
+    "kind": "scene"
+   },
+   {
+    "id": "text_038",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_039",
+    "kind": "scene"
+   },
+   {
+    "id": "text_040",
+    "kind": "scene"
+   },
+   {
+    "id": "text_041",
+    "kind": "scene"
+   },
+   {
+    "id": "text_042",
+    "kind": "scene"
+   },
+   {
+    "id": "text_043",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_044",
+    "kind": "scene"
+   },
+   {
+    "id": "text_045",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_046",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_047",
+    "kind": "scene"
+   },
+   {
+    "id": "text_048",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_049",
+    "kind": "scene"
+   },
+   {
+    "id": "text_050",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_051",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_052",
+    "kind": "scene"
+   },
+   {
+    "id": "text_053",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_054",
+    "kind": "scene"
+   },
+   {
+    "id": "text_055",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_056",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_057",
+    "kind": "scene"
+   },
+   {
+    "id": "text_058",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_059",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_060",
+    "kind": "scene"
+   },
+   {
+    "id": "text_061",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_062",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_063",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_064",
+    "kind": "scene"
+   },
+   {
+    "id": "text_065",
+    "kind": "scene"
+   },
+   {
+    "id": "text_066",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_067",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_068",
+    "kind": "scene"
+   },
+   {
+    "id": "text_069",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_070",
+    "kind": "scene"
+   },
+   {
+    "id": "text_071",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_072",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_073",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_074",
+    "kind": "scene"
+   },
+   {
+    "id": "text_075",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_076",
+    "kind": "scene"
+   },
+   {
+    "id": "text_077",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_078",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_079",
+    "kind": "subtitle"
+   },
+   {
+    "id": "text_080",
+    "kind": "subtitle"
+   }
+  ],
+  "missed": []
+ }
+}

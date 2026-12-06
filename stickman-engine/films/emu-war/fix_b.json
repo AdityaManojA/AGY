@@ -1,0 +1,682 @@
+[
+ {
+  "id": "s22",
+  "t0": 29.896,
+  "t1": 32.407,
+  "set": "outback",
+  "setOpts": {
+   "board": "none",
+   "flock": {
+    "count": 120,
+    "area": "road.start",
+    "behaviour": "run",
+    "seed": "s22:flock"
+   }
+  },
+  "light": "outback-noon",
+  "transitionIn": {
+   "type": "whip",
+   "frames": 6,
+   "dir": "right"
+  },
+  "camera": {
+   "move": "truck",
+   "mm": 28,
+   "arrive": {
+    "from": {
+     "pos": [
+      -36.0,
+      1.55,
+      29.5
+     ],
+     "target": [
+      -35.0,
+      1.25,
+      20.5
+     ]
+    },
+    "frames": 12,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     -26.0,
+     1.55,
+     28.5
+    ],
+    "target": [
+     -25.0,
+     1.25,
+     19.0
+    ]
+   },
+   "drift": {
+    "push": 0.02,
+    "truck": 16.0,
+    "rollDeg": 1.0
+   }
+  },
+  "props": [
+   {
+    "id": "flock",
+    "anim": [
+     {
+      "t": 0.0,
+      "do": "run"
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.0,
+    "name": "emuRun"
+   }
+  ]
+ },
+ {
+  "id": "s23",
+  "t0": 32.407,
+  "t1": 33.528,
+  "set": "outback",
+  "setOpts": {
+   "board": "none",
+   "flock": {
+    "count": 90,
+    "area": "road.bend",
+    "behaviour": "run",
+    "seed": "s23:flock"
+   }
+  },
+  "light": "outback-noon",
+  "transitionIn": {
+   "type": "dissolve",
+   "frames": 8
+  },
+  "camera": {
+   "move": "truck",
+   "mm": 24,
+   "arrive": {
+    "from": {
+     "pos": [
+      -36.0,
+      2.2,
+      32.0
+     ],
+     "target": [
+      -36.0,
+      1.2,
+      20.5
+     ],
+     "mm": 24,
+     "roll": 0
+    },
+    "frames": 10,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     -30.0,
+     2.2,
+     32.0
+    ],
+    "target": [
+     -30.0,
+     1.2,
+     20.0
+    ],
+    "mm": 24,
+    "roll": 0
+   },
+   "drift": {
+    "push": 0.0,
+    "truck": 14.0,
+    "rollDeg": 0
+   }
+  },
+  "props": [
+   {
+    "id": "truck",
+    "anim": [
+     {
+      "t": 0.0,
+      "do": "drive",
+      "dur": 2.5
+     },
+     {
+      "t": 0.39,
+      "do": "bounce"
+     }
+    ]
+   },
+   {
+    "id": "flock",
+    "anim": [
+     {
+      "t": 0.0,
+      "do": "run"
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.39,
+    "name": "truckBounce"
+   }
+  ]
+ },
+ {
+  "id": "s24",
+  "t0": 33.528,
+  "t1": 34.627,
+  "set": "outback",
+  "setOpts": {
+   "board": "none",
+   "flock": {
+    "count": 40,
+    "area": "field.centre",
+    "behaviour": "run",
+    "seed": "s24:flock"
+   }
+  },
+  "light": "outback-noon",
+  "transitionIn": {
+   "type": "continuous"
+  },
+  "camera": {
+   "move": "pushIn",
+   "mm": 35,
+   "arrive": {
+    "from": {
+     "pos": [
+      -16.0,
+      2.2,
+      32.0
+     ],
+     "target": [
+      -16.0,
+      1.2,
+      20.0
+     ],
+     "mm": 24,
+     "roll": 0
+    },
+    "frames": 10,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     14.6,
+     2.15,
+     13.85
+    ],
+    "target": [
+     16.65,
+     1.95,
+     11.3
+    ],
+    "mm": 35,
+    "roll": 0
+   },
+   "drift": {
+    "push": 0.04,
+    "rollDeg": 2
+   },
+   "shake": {
+    "deg": 2.2,
+    "hz": 4.5
+   }
+  },
+  "actors": [
+   {
+    "id": "gunner1",
+    "at": "truck.park",
+    "offset": [
+     -1.35,
+     0.85,
+     -0.2
+    ],
+    "scale": 1,
+    "poses": [
+     {
+      "t": 0.0,
+      "pose": "aimgun"
+     }
+    ],
+    "faces": [
+     {
+      "t": 0.0,
+      "eyes": "wide",
+      "brows": "worried",
+      "mouth": "o"
+     },
+     {
+      "t": 0.28,
+      "eyes": "squint",
+      "brows": "angryv",
+      "mouth": "grimace"
+     },
+     {
+      "t": 0.56,
+      "eyes": "wide",
+      "brows": "raised",
+      "mouth": "openshout"
+     },
+     {
+      "t": 0.84,
+      "eyes": "side",
+      "brows": "worried",
+      "mouth": "grimace"
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "id": "truck",
+    "anim": [
+     {
+      "t": 0.0,
+      "do": "park"
+     },
+     {
+      "t": 0.0,
+      "do": "bounce"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s27",
+  "t0": 37.838,
+  "t1": 40.898,
+  "set": "hall",
+  "setOpts": {
+   "scrollText": "MEDALS?",
+   "bannerText": "HOUSE OF REPRESENTATIVES"
+  },
+  "light": "day-interior-window",
+  "transitionIn": {
+   "type": "dissolve",
+   "frames": 8
+  },
+  "camera": {
+   "move": "pushIn",
+   "mm": 24,
+   "arrive": {
+    "from": {
+     "pos": [
+      0.0,
+      1.35,
+      5.2
+     ],
+     "target": [
+      0.0,
+      1.75,
+      -1.2
+     ]
+    },
+    "frames": 12,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     0.0,
+     1.35,
+     4.6
+    ],
+    "target": [
+     0.0,
+     1.75,
+     -1.2
+    ]
+   },
+   "drift": {
+    "push": 0.04,
+    "rollDeg": 0.5
+   }
+  },
+  "actors": [
+   {
+    "id": "mp",
+    "at": "hall.speaker",
+    "offset": [
+     0.65,
+     0,
+     0
+    ],
+    "scale": 1,
+    "poses": [
+     {
+      "t": 0.0,
+      "pose": "stand"
+     },
+     {
+      "t": 1.2,
+      "pose": "point"
+     },
+     {
+      "t": 2.33,
+      "pose": "shrug"
+     }
+    ],
+    "talk": [
+     {
+      "t0": 2.33,
+      "t1": 2.85
+     }
+    ],
+    "faces": [
+     {
+      "t": 0.0,
+      "eyes": "smug",
+      "brows": "oneup",
+      "mouth": "smirk"
+     },
+     {
+      "t": 0.3,
+      "eyes": "side",
+      "brows": "flat",
+      "mouth": "smirk"
+     },
+     {
+      "t": 0.6,
+      "eyes": "smug",
+      "brows": "raised",
+      "mouth": "smirk"
+     },
+     {
+      "t": 0.9,
+      "eyes": "dot",
+      "brows": "oneup",
+      "mouth": "line"
+     },
+     {
+      "t": 1.2,
+      "eyes": "smug",
+      "brows": "oneup",
+      "mouth": "smirk"
+     },
+     {
+      "t": 1.5,
+      "eyes": "squint",
+      "brows": "flat",
+      "mouth": "smirk"
+     },
+     {
+      "t": 1.8,
+      "eyes": "smug",
+      "brows": "raised",
+      "mouth": "smirk"
+     },
+     {
+      "t": 2.1,
+      "eyes": "smug",
+      "brows": "oneup",
+      "mouth": "smirk"
+     },
+     {
+      "t": 2.33,
+      "eyes": "wide",
+      "brows": "raised",
+      "mouth": "talka"
+     },
+     {
+      "t": 2.6,
+      "eyes": "smug",
+      "brows": "oneup",
+      "mouth": "talko"
+     },
+     {
+      "t": 2.85,
+      "eyes": "smug",
+      "brows": "raised",
+      "mouth": "smirk"
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "id": "scroll",
+    "anim": [
+     {
+      "t": 0.2,
+      "do": "unroll",
+      "dur": 0.8
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.2,
+    "name": "crowdMurmur"
+   }
+  ]
+ },
+ {
+  "id": "s29",
+  "t0": 41.868,
+  "t1": 45.036,
+  "set": "desk-props",
+  "setOpts": {
+   "item": "tally",
+   "birds": 986,
+   "bullets": 9860
+  },
+  "light": "day-interior-window",
+  "transitionIn": {
+   "type": "dissolve",
+   "frames": 8
+  },
+  "camera": {
+   "move": "pushIn",
+   "mm": 50,
+   "arrive": {
+    "from": {
+     "pos": [
+      0,
+      2.35,
+      1.05
+     ],
+     "target": [
+      0,
+      0.04,
+      0.04
+     ]
+    },
+    "frames": 12,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     0,
+     2.2,
+     0.98
+    ],
+    "target": [
+     0,
+     0.04,
+     0.04
+    ]
+   },
+   "drift": {
+    "push": 0.04,
+    "rollDeg": 1
+   }
+  },
+  "props": [
+   {
+    "id": "tally",
+    "anim": [
+     {
+      "t": 1.41,
+      "do": "countBirds",
+      "dur": 1.2
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "t": 1.41,
+    "name": "chalk"
+   }
+  ]
+ },
+ {
+  "id": "s30",
+  "t0": 45.036,
+  "t1": 47.396,
+  "set": "desk-props",
+  "setOpts": {
+   "item": "tally",
+   "birds": 986,
+   "bullets": 9860
+  },
+  "light": "day-interior-window",
+  "transitionIn": {
+   "type": "continuous"
+  },
+  "camera": {
+   "move": "crane",
+   "mm": 35,
+   "arrive": {
+    "from": {
+     "pos": [
+      0,
+      2.1136,
+      0.9424
+     ],
+     "target": [
+      0,
+      0.04,
+      0.04
+     ],
+     "mm": 50,
+     "roll": 1
+    },
+    "frames": 12,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     0,
+     1.05,
+     0.85
+    ],
+    "target": [
+     0,
+     0.02,
+     0.16
+    ],
+    "mm": 35,
+    "roll": 0
+   },
+   "drift": {
+    "push": -0.04,
+    "pedestal": -0.15,
+    "rollDeg": 1.5
+   }
+  },
+  "props": [
+   {
+    "id": "tally",
+    "anim": [
+     {
+      "t": 0.41,
+      "do": "countBullets",
+      "dur": 1.2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s36",
+  "t0": 56.685,
+  "t1": 59.231,
+  "set": "outback",
+  "setOpts": {
+   "board": "none",
+   "flock": {
+    "count": 100,
+    "area": "road.bend",
+    "behaviour": "run",
+    "seed": "s36:flock"
+   }
+  },
+  "light": "outback-noon",
+  "transitionIn": {
+   "type": "whip",
+   "frames": 6,
+   "dir": "right"
+  },
+  "camera": {
+   "move": "truck",
+   "mm": 24,
+   "arrive": {
+    "from": {
+     "pos": [
+      12.0,
+      2.1,
+      21.5
+     ],
+     "target": [
+      15.5,
+      1.1,
+      11.5
+     ]
+    },
+    "frames": 12,
+    "ease": "outCubic"
+   },
+   "to": {
+    "pos": [
+     14.0,
+     2.1,
+     21.5
+    ],
+    "target": [
+     17.5,
+     1.1,
+     11.5
+    ]
+   },
+   "drift": {
+    "push": 0.02,
+    "truck": 4.0,
+    "rollDeg": 1.0
+   }
+  },
+  "props": [
+   {
+    "id": "truck",
+    "anim": [
+     {
+      "t": 0.0,
+      "do": "park"
+     }
+    ]
+   },
+   {
+    "id": "flock",
+    "anim": [
+     {
+      "t": 0.0,
+      "do": "run"
+     }
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.05,
+    "name": "emuRun"
+   }
+  ]
+ }
+]
