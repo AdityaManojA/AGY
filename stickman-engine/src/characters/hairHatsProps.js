@@ -35,8 +35,11 @@ function addOutlinedPart(parent, pts, fillColor, outlineMat, zFill, outlineList,
 
 export function createHairOrHat(def, H, outlineMat) {
   const group = new THREE.Group();
+  const hatGroup = new THREE.Group();
   const outlineMeshes = [];
   const rimMeshes = [];
+  const hatOutlineMeshes = [];
+  const hatRimMeshes = [];
   const contours = [];
 
   const hatKey = normKey(def.hat);
@@ -52,14 +55,14 @@ export function createHairOrHat(def, H, outlineMat) {
       [0.32 * H, brimCenterY + 0.52 * H],
       [-0.32 * H, brimCenterY + 0.52 * H],
     ];
-    addOutlinedPart(group, crownPts, 0x3b4254, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+    addOutlinedPart(hatGroup, crownPts, 0x3b4254, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
 
     // Gold hatband
     const bandGeo = new THREE.PlaneGeometry(0.59 * H, 0.07 * H);
     const bandMat = makeInkMaterial(0xd9a520, { offsetFactor: -2, offsetUnits: -2 });
     const band = new THREE.Mesh(bandGeo, bandMat);
     band.position.set(0, brimCenterY + 0.065 * H, 0.002);
-    group.add(band);
+    hatGroup.add(band);
 
     // Brim width 1.12 H (<= 1.15 H), height 0.06 H centred at brimCenterY
     const brimPts = [
@@ -68,7 +71,7 @@ export function createHairOrHat(def, H, outlineMat) {
       [0.54 * H, brimCenterY + 0.03 * H],
       [-0.54 * H, brimCenterY + 0.03 * H],
     ];
-    addOutlinedPart(group, brimPts, 0x3b4254, outlineMat, 0.003, outlineMeshes, rimMeshes, contours);
+    addOutlinedPart(hatGroup, brimPts, 0x3b4254, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
   } else if (hatKey === 'flatcap') {
     // Brim/visor centre at 0.92 of head height from head bottom = +0.3864 H; crown height 0.24 H (<= 0.25 H)
     const brimCenterY = 0.3864 * H;
@@ -82,7 +85,7 @@ export function createHairOrHat(def, H, outlineMat) {
       [0.20 * H, brimCenterY + 0.02 * H],
       [-0.20 * H, brimCenterY + 0.02 * H],
     ];
-    addOutlinedPart(group, capPts, 0x5c768d, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+    addOutlinedPart(hatGroup, capPts, 0x5c768d, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
 
     // Visor peak jutting right-front, total width 1.00 H (<= 1.15 H), centred at brimCenterY
     const visorPts = [
@@ -91,7 +94,7 @@ export function createHairOrHat(def, H, outlineMat) {
       [0.53 * H, brimCenterY + 0.03 * H],
       [0.16 * H, brimCenterY + 0.025 * H],
     ];
-    addOutlinedPart(group, visorPts, 0x465c70, outlineMat, 0.0025, outlineMeshes, rimMeshes, contours);
+    addOutlinedPart(hatGroup, visorPts, 0x465c70, outlineMat, 0.0025, hatOutlineMeshes, hatRimMeshes, contours);
   } else if (hatKey === 'slouchhat') {
     // Brim centre at 0.92 of head height from head bottom = +0.3864 H; crown <= 0.45 H
     const brimCenterY = 0.3864 * H;
@@ -103,13 +106,13 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.08 * H, brimCenterY + 0.39 * H],
       [-0.27 * H, brimCenterY + 0.35 * H],
     ];
-    addOutlinedPart(group, crownPts, 0x7c6d4c, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+    addOutlinedPart(hatGroup, crownPts, 0x7c6d4c, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
 
     const bandGeo = new THREE.PlaneGeometry(0.61 * H, 0.065 * H);
     const bandMat = makeInkMaterial(0x4a3b28, { offsetFactor: -2, offsetUnits: -2 });
     const band = new THREE.Mesh(bandGeo, bandMat);
     band.position.set(0, brimCenterY + 0.055 * H, 0.002);
-    group.add(band);
+    hatGroup.add(band);
 
     // Brim pinned up on the left (-X), extending flat on the right (+X)
     const brimPts = [
@@ -122,14 +125,14 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.28 * H, brimCenterY + 0.04 * H],
       [-0.31 * H, brimCenterY + 0.25 * H],
     ];
-    addOutlinedPart(group, brimPts, 0x7c6d4c, outlineMat, 0.003, outlineMeshes, rimMeshes, contours);
+    addOutlinedPart(hatGroup, brimPts, 0x7c6d4c, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
 
     const pin = new THREE.Mesh(
       new THREE.CircleGeometry(0.03 * H, 12),
       makeInkMaterial(0xd4a843, { offsetFactor: -2.5, offsetUnits: -2.5 })
     );
     pin.position.set(-0.32 * H, brimCenterY + 0.18 * H, 0.004);
-    group.add(pin);
+    hatGroup.add(pin);
   } else if (hatKey === 'strawhat') {
     // Wide brim <= 1.3 H (1.24 H), flat crown <= 0.30 H
     const brimCenterY = 0.3864 * H;
@@ -139,13 +142,13 @@ export function createHairOrHat(def, H, outlineMat) {
       [0.28 * H, brimCenterY + 0.24 * H],
       [-0.28 * H, brimCenterY + 0.24 * H],
     ];
-    addOutlinedPart(group, crownPts, 0xe3c97b, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+    addOutlinedPart(hatGroup, crownPts, 0xe3c97b, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
 
     const bandGeo = new THREE.PlaneGeometry(0.59 * H, 0.055 * H);
     const bandMat = makeInkMaterial(0x6b4423, { offsetFactor: -2, offsetUnits: -2 });
     const band = new THREE.Mesh(bandGeo, bandMat);
     band.position.set(0, brimCenterY + 0.05 * H, 0.002);
-    group.add(band);
+    hatGroup.add(band);
 
     const brimPts = [
       [-0.62 * H, brimCenterY - 0.028 * H],
@@ -153,8 +156,49 @@ export function createHairOrHat(def, H, outlineMat) {
       [0.60 * H, brimCenterY + 0.028 * H],
       [-0.60 * H, brimCenterY + 0.028 * H],
     ];
-    addOutlinedPart(group, brimPts, 0xe3c97b, outlineMat, 0.003, outlineMeshes, rimMeshes, contours);
-  } else if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
+    addOutlinedPart(hatGroup, brimPts, 0xe3c97b, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
+  } else if (hatKey === 'copcap') {
+    // Peaked police cap: navy crown, gold trim band, dark visor, brass badge dot
+    const brimCenterY = 0.3864 * H;
+    const crownPts = [
+      [-0.42 * H, brimCenterY],
+      [0.42 * H, brimCenterY],
+      [0.48 * H, brimCenterY + 0.26 * H],
+      [0.22 * H, brimCenterY + 0.31 * H],
+      [-0.22 * H, brimCenterY + 0.31 * H],
+      [-0.48 * H, brimCenterY + 0.26 * H],
+    ];
+    addOutlinedPart(hatGroup, crownPts, 0x253045, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
+
+    const band = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.84 * H, 0.048 * H),
+      makeInkMaterial(0xd9a520, { offsetFactor: -2, offsetUnits: -2 })
+    );
+    band.position.set(0, brimCenterY + 0.04 * H, 0.002);
+    hatGroup.add(band);
+
+    const visorPts = [
+      [-0.46 * H, brimCenterY - 0.032 * H],
+      [0.46 * H, brimCenterY - 0.032 * H],
+      [0.42 * H, brimCenterY + 0.026 * H],
+      [-0.42 * H, brimCenterY + 0.026 * H],
+    ];
+    addOutlinedPart(hatGroup, visorPts, 0x181f2e, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
+
+    const badgeOut = new THREE.Mesh(
+      new THREE.CircleGeometry(0.068 * H, 14),
+      makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2.3, offsetUnits: -2.3 })
+    );
+    badgeOut.position.set(0, brimCenterY + 0.165 * H, 0.0022);
+    const badgeDot = new THREE.Mesh(
+      new THREE.CircleGeometry(0.052 * H, 14),
+      makeInkMaterial(0xd9a520, { offsetFactor: -2.6, offsetUnits: -2.6 })
+    );
+    badgeDot.position.set(0, brimCenterY + 0.165 * H, 0.0025);
+    hatGroup.add(badgeOut, badgeDot);
+  }
+
+  if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
     // Swept side-parted hair helmet on upper head
     const hairColor = hairKey === 'greysidepart' ? 0x9a9a9a : 0x6b4226;
     const hairPts = [
@@ -197,7 +241,16 @@ export function createHairOrHat(def, H, outlineMat) {
   }
   // 'bald' or none: leaves clean head silhouette
 
-  return { group, outlineMeshes, rimMeshes, contours };
+  return {
+    group,
+    hatGroup,
+    hasHat: hatGroup.children.length > 0,
+    outlineMeshes,
+    rimMeshes,
+    hatOutlineMeshes,
+    hatRimMeshes,
+    contours,
+  };
 }
 
 function addInkBar(parent, x0, y0, x1, y1, thickness, mat) {
@@ -365,13 +418,56 @@ export function createBodyDetails(def, bodyH, H) {
     }
   }
 
+  if (has('robe')) {
+    const robeShape = new THREE.Shape();
+    robeShape.moveTo(-0.34 * H, h * 0.96);
+    robeShape.lineTo(0.34 * H, h * 0.96);
+    robeShape.lineTo(0.54 * H, -0.26 * H);
+    robeShape.lineTo(-0.54 * H, -0.26 * H);
+    robeShape.closePath();
+    const robeMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(robeShape),
+      makeInkMaterial(0x1b1c22, { offsetFactor: -1.4, offsetUnits: -1.4 })
+    );
+    robeMesh.position.z = -0.0002;
+    group.add(robeMesh);
+    addInkBar(group, -0.34 * H, h * 0.96, -0.54 * H, -0.26 * H, strokeW, inkMat);
+    addInkBar(group, 0.34 * H, h * 0.96, 0.54 * H, -0.26 * H, strokeW, inkMat);
+    addInkBar(group, -0.54 * H, -0.26 * H, 0.54 * H, -0.26 * H, strokeW, inkMat);
+    addInkBar(group, 0, h * 0.88, 0, -0.26 * H, strokeW * 0.7, inkMat);
+
+    // White collar tabs
+    const tabMat = makeInkMaterial(0xfbfaf5, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    for (const sx of [-0.075 * H, 0.075 * H]) {
+      const tab = new THREE.Mesh(new THREE.PlaneGeometry(0.10 * H, 0.17 * H), tabMat);
+      tab.position.set(sx, h * 0.86, 0.0004);
+      tab.rotation.z = sx < 0 ? 0.12 : -0.12;
+      group.add(tab);
+    }
+  }
+
+  if (has('sleeves')) {
+    const sleeveMat = makeInkMaterial(0xf4efe2, { offsetFactor: -1.7, offsetUnits: -1.7 });
+    for (const s of [-1, 1]) {
+      const sx = s * 0.38 * H;
+      const sy = h * 0.72;
+      const sleeve = new THREE.Mesh(new THREE.PlaneGeometry(0.18 * H, 0.16 * H), sleeveMat);
+      sleeve.position.set(sx, sy, 0.0003);
+      sleeve.rotation.z = s * -0.25;
+      group.add(sleeve);
+      addInkBar(group, sx - 0.09 * H, sy - 0.07 * H, sx + 0.09 * H, sy - 0.07 * H, strokeW * 0.85, inkMat);
+    }
+  }
+
   return group;
 }
 
-export function createPropsSet(H, outlineMat) {
+export function createPropsSet(H, outlineMat, def = {}) {
   const root = new THREE.Group();
   const outlineMeshes = [];
   const inkMat = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2, offsetUnits: -2 });
+  const extras = Array.isArray(def.extras) ? def.extras.map(normKey) : [];
+  const hasHookstick = extras.includes('hookstick');
 
   // 1. Coin purse + falling coins
   const purseGroup = new THREE.Group();
@@ -516,6 +612,27 @@ export function createPropsSet(H, outlineMat) {
   }
   root.add(binocularsHeld);
 
+  // 7. Hookstick (1.1 m = 2.2 H wooden stick with nail hook at tip, held in right hand)
+  const hookstick = new THREE.Group();
+  const stickLen = 2.2 * H;
+  const stickPts = [
+    [-0.032 * H, -0.25 * H],
+    [0.032 * H, -0.25 * H],
+    [0.028 * H, stickLen - 0.25 * H],
+    [-0.028 * H, stickLen - 0.25 * H],
+  ];
+  addOutlinedPart(hookstick, stickPts, 0x8c5a2b, outlineMat, 0, outlineMeshes);
+  const nailPts = [
+    [0.01 * H, stickLen - 0.28 * H],
+    [0.16 * H, stickLen - 0.22 * H],
+    [0.18 * H, stickLen - 0.36 * H],
+    [0.12 * H, stickLen - 0.37 * H],
+    [0.11 * H, stickLen - 0.27 * H],
+    [0.01 * H, stickLen - 0.32 * H],
+  ];
+  addOutlinedPart(hookstick, nailPts, 0x3a3f45, outlineMat, 0.0005, outlineMeshes);
+  root.add(hookstick);
+
   function hideAll() {
     purseGroup.visible = false;
     coinsGroup.visible = false;
@@ -524,11 +641,22 @@ export function createPropsSet(H, outlineMat) {
     crate.visible = false;
     paintBrush.visible = false;
     binocularsHeld.visible = false;
+    hookstick.visible = false;
   }
 
   function updateForPose(poseName, armLWorld, armRWorld, frame) {
     hideAll();
     const k = normKey(poseName);
+    if (hasHookstick) {
+      hookstick.visible = true;
+      hookstick.position.set(armRWorld[0], armRWorld[1], 0.001);
+      if (k === 'swingstick') {
+        const phase = (frame / 30) * 2.2 * Math.PI * 2;
+        hookstick.rotation.z = -0.35 + Math.sin(phase) * 0.95;
+      } else {
+        hookstick.rotation.z = -0.45;
+      }
+    }
     if (k === 'holdpurse') {
       purseGroup.visible = true;
       purseGroup.position.set(armRWorld[0], armRWorld[1] - 0.10 * H, 0);

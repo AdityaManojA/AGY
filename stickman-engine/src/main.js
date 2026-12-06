@@ -116,6 +116,15 @@ async function init() {
           Math.round(hd.frames ?? hd.dur * film.fps)
         );
       }
+      for (const hk of actorSpec.hatKnocks || []) {
+        char.hatKnock({
+          at: shot.f0 + Math.round(hk.t * film.fps),
+          endFrame: shot.f1,
+          dir: hk.dir || [1, 1, 0],
+          stomp: Boolean(hk.stomp),
+          fps: film.fps,
+        });
+      }
     }
   }
 

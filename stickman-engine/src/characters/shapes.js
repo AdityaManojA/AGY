@@ -88,7 +88,8 @@ export function buildHeadContour(H, segs = 48) {
 export function buildBodyContour(bodyType, bodyH, H, segs = 48) {
   const h = bodyH * H;
   const isCapsule = bodyType === 'capsule-tall' || bodyType === 'capsuleTall' || bodyType === 'capsule';
-  const baseW = isCapsule ? 0.88 * H : 0.94 * H;
+  const isBurly = bodyType === 'burly';
+  const baseW = isCapsule ? 0.88 * H : isBurly ? 1.24 * H : 0.94 * H;
   const rxBase = baseW * 0.5;
   const cy = h * 0.5;
   const ry = h * 0.5;
@@ -104,6 +105,11 @@ export function buildBodyContour(bodyType, bodyH, H, segs = 48) {
       // Tall capsule: rounded top/bottom domes with fuller middle
       yNorm = Math.sign(sinA) * Math.pow(Math.abs(sinA), 0.72);
       xScale = Math.sign(cosA) * Math.pow(Math.abs(cosA), 0.55);
+    } else if (isBurly) {
+      // Burly: wider chest and shoulders (upper half broader than waist)
+      yNorm = Math.sign(sinA) * Math.pow(Math.abs(sinA), 0.86);
+      const widthMod = 1.0 + 0.14 * sinA;
+      xScale = Math.sign(cosA) * Math.pow(Math.abs(cosA), 0.78) * widthMod;
     } else {
       // Bean: slightly pear-shaped, wider in lower third
       yNorm = sinA;

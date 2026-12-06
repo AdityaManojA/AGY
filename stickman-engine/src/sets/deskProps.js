@@ -4,7 +4,7 @@ import { painted } from '../materials/painted.js';
 import { emitter } from '../fx/particles.js';
 import { clamp, ease, lerp, rng } from '../core/time.js';
 
-const VALID_ITEMS = new Set(['newspaper', 'tally', 'letter']);
+const VALID_ITEMS = new Set(['newspaper', 'tally', 'letter', 'calendar']);
 
 function formatWithCommas(n) {
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -204,7 +204,39 @@ function drawGreyTextColumn(ctx, x, y, w, h, rand) {
   }
 }
 
-function buildNewspaperTexture(headlineText) {
+function fitTextPx(ctx, text, targetWidth, startPx, minPx, fontTemplate) {
+  let px = startPx;
+  while (px > minPx) {
+    ctx.font = fontTemplate(px);
+    if (ctx.measureText(text).width <= targetWidth) break;
+    px -= 4;
+  }
+  return px;
+}
+
+function fitTwoLineHeadline(ctx, text, maxWidth, startPx, minPx) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return { px: startPx, lines: [''] };
+  let px = startPx;
+  while (px > minPx) {
+    ctx.font = `900 ${px}px Georgia, "Times New Roman", serif`;
+    const lines = wrapTextLines(ctx, text, maxWidth);
+    if (lines.length <= 2) {
+      let widest = 0;
+      for (const l of lines) widest = Math.max(widest, ctx.measureText(l).width);
+      if (widest <= maxWidth) return { px, lines };
+    }
+    px -= 4;
+  }
+  ctx.font = `900 ${minPx}px Georgia, "Times New Roman", serif`;
+  const lines = wrapTextLines(ctx, text, maxWidth);
+  if (lines.length > 2) {
+    return { px: minPx, lines: [lines[0], lines.slice(1).join(' ')] };
+  }
+  return { px: minPx, lines };
+}
+
+function buildNewspaperTexture(headlineText, paperName, isCustomPaper) {
   const width = 1024;
   const height = 1376;
   const canvas = document.createElement('canvas');
@@ -220,12 +252,21 @@ function buildNewspaperTexture(headlineText) {
   ctx.lineWidth = 6;
   ctx.strokeRect(28, 28, width - 56, height - 56);
 
-  // Masthead: "THE WEST"
+  // Masthead
+  const masthead = isCustomPaper ? (paperName || 'THE NEW YORK DAILY') : 'THE WEST';
   ctx.fillStyle = '#14100d';
-  ctx.font = '900 76px Georgia, "Times New Roman", serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('THE WEST', width * 0.5, 92);
+  const mastPx = fitTextPx(
+    ctx,
+    masthead,
+    width - 112,
+    84,
+    36,
+    (px) => `900 ${px}px Georgia, "Times New Roman", serif`
+  );
+  ctx.font = `900 ${mastPx}px Georgia, "Times New Roman", serif`;
+  ctx.fillText(masthead, width * 0.5, 92);
 
   // Date line rules
   ctx.lineWidth = 4;
@@ -237,43 +278,132 @@ function buildNewspaperTexture(headlineText) {
   ctx.stroke();
 
   ctx.font = '700 30px Georgia, "Times New Roman", serif';
-  ctx.fillText('NOVEMBER 1932', width * 0.5, 164);
+  ctx.fillText(isCustomPaper ? 'SEPTEMBER 1922' : 'NOVEMBER 1932', width * 0.5, 164);
 
-  // Headline (>= 78 px on 1024 canvas -> >= 67 px on screen at 80% frame width)
-  ctx.font = '900 80px Georgia, "Times New Roman", serif';
-  const headlineLines = wrapTextLines(ctx, headlineText, width - 112);
-  let hy = 248;
-  for (const line of headlineLines.slice(0, 4)) {
+  // Headline: 2 lines max, sized to fill >= 60% of item width
+  const { px: headPx, lines: headlineLines } = fitTwoLineHeadline(
+    ctx,
+    headlineText,
+    width - 112,
+    118,
+    56
+  );
+  ctx.font = `900 ${headPx}px Georgia, "Times New Roman", serif`;
+  let hy = headlineLines.length === 1 ? 285 : 254;
+  for (const line of headlineLines.slice(0, 2)) {
     ctx.fillText(line, width * 0.5, hy);
-    hy += 86;
+    hy += headPx * 1.12;
   }
 
   // Divider below headline
-  const picTop = Math.max(hy + 14, 490);
+  const picTop = Math.max(hy + 18, 460);
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(52, picTop - 16);
   ctx.lineTo(width - 52, picTop - 16);
   ctx.stroke();
 
-  // Woodcut emu picture (left 52%) + right grey text column
-  const picW = 480;
-  const picH = 440;
-  drawWoodcutEmu(ctx, 54, picTop, picW, picH, rand);
-  ctx.font = '700 22px Georgia, "Times New Roman", serif';
-  ctx.fillStyle = '#241c15';
-  ctx.fillText('THE UNDEFEATED EMU', 54 + picW * 0.5, picTop + picH + 22);
+  if (isCustomPaper) {
+    drawGreyTextColumn(ctx, 54, picTop + 4, 440, 440, rand);
+    drawGreyTextColumn(ctx, 530, picTop + 4, 440, 440, rand);
+  } else {
+    // Woodcut emu picture (left 52%) + right grey text column
+    const picW = 480;
+    const picH = 440;
+    drawWoodcutEmu(ctx, 54, picTop, picW, picH, rand);
+    ctx.font = '700 22px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = '#241c15';
+    ctx.fillText('THE UNDEFEATED EMU', 54 + picW * 0.5, picTop + picH + 22);
 
-  drawGreyTextColumn(ctx, 566, picTop + 4, 404, picH + 26, rand);
+    drawGreyTextColumn(ctx, 566, picTop + 4, 404, picH + 26, rand);
+  }
 
   // Bottom 3 columns of grey text lines
-  const botTop = picTop + picH + 54;
+  const botTop = picTop + 440 + 54;
   const botH = height - botTop - 48;
   if (botH > 60) {
     const colW = 286;
     drawGreyTextColumn(ctx, 54, botTop, colW, botH, rand);
     drawGreyTextColumn(ctx, 369, botTop, colW, botH, rand);
     drawGreyTextColumn(ctx, 684, botTop, colW, botH, rand);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function buildCalendarPageTexture(text) {
+  const width = 768;
+  const height = 960;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const rand = rng(`deskProps:cal:${text}`);
+
+  // Cream tear-off sheet
+  ctx.fillStyle = '#f5ebd2';
+  ctx.fillRect(0, 0, width, height);
+  for (let i = 0; i < 240; i++) {
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(62, 48, 32, 0.04)' : 'rgba(255, 252, 240, 0.08)';
+    ctx.fillRect(rand() * width, rand() * height, 4 + rand() * 8, 2);
+  }
+
+  // Top header band
+  ctx.fillStyle = '#8c241c';
+  ctx.fillRect(0, 0, width, 130);
+  ctx.fillStyle = '#f5ebd2';
+  ctx.font = '800 54px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('1922', width * 0.5, 68);
+
+  // Outer border
+  ctx.strokeStyle = '#2a2018';
+  ctx.lineWidth = 12;
+  ctx.strokeRect(18, 18, width - 36, height - 36);
+
+  const parts = String(text || 'SEPT 15').trim().split(/\s+/).filter(Boolean);
+  const maxW = width - 110;
+  if (parts.length === 2) {
+    const monthPx = fitTextPx(
+      ctx,
+      parts[0],
+      maxW,
+      175,
+      72,
+      (px) => `900 ${px}px Georgia, "Times New Roman", serif`
+    );
+    ctx.fillStyle = '#8c241c';
+    ctx.font = `900 ${monthPx}px Georgia, "Times New Roman", serif`;
+    ctx.fillText(parts[0], width * 0.5, 320);
+
+    const dayPx = fitTextPx(
+      ctx,
+      parts[1],
+      maxW,
+      390,
+      120,
+      (px) => `900 ${px}px Georgia, "Times New Roman", serif`
+    );
+    ctx.fillStyle = '#18120e';
+    ctx.font = `900 ${dayPx}px Georgia, "Times New Roman", serif`;
+    ctx.fillText(parts[1], width * 0.5, 650);
+  } else {
+    const str = parts.join(' ') || 'SEPT 15';
+    const px = fitTextPx(
+      ctx,
+      str,
+      maxW,
+      190,
+      64,
+      (p) => `900 ${p}px Georgia, "Times New Roman", serif`
+    );
+    ctx.fillStyle = '#18120e';
+    ctx.font = `900 ${px}px Georgia, "Times New Roman", serif`;
+    ctx.fillText(str, width * 0.5, 520);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -547,7 +677,8 @@ export function buildDeskProps(opts = {}, ctx = {}) {
 
   if (item === 'newspaper') {
     const headline = opts.headline ?? 'THE EMU WAR: ROUND ONE TO THE BIRDS';
-    const newsTex = trackMat(buildNewspaperTexture(headline));
+    const isCustomPaper = opts.paper !== undefined;
+    const newsTex = trackMat(buildNewspaperTexture(headline, opts.paper, isCustomPaper));
     const newsGroup = new THREE.Group();
 
     const sheetGeo = trackGeo(new THREE.PlaneGeometry(0.64, 0.86));
@@ -751,6 +882,117 @@ export function buildDeskProps(opts = {}, ctx = {}) {
     letterGroup.userData.applyAnim = () => {};
     props.letter = letterGroup;
     props.item = letterGroup;
+  } else if (item === 'calendar') {
+    const startLabel = String(opts.calendar ?? 'SEPT 15');
+    const texCache = new Map();
+    const getCalTex = (label) => {
+      const key = String(label || '');
+      if (!texCache.has(key)) {
+        texCache.set(key, trackMat(buildCalendarPageTexture(key)));
+      }
+      return texCache.get(key);
+    };
+
+    const startTex = getCalTex(startLabel);
+    const calendarGroup = new THREE.Group();
+
+    // Wooden desk pad backing + top clamp bar
+    const backing = new THREE.Mesh(
+      trackGeo(new RoundedBoxGeometry(0.58, 0.032, 0.72, 2, 0.01)),
+      woodMat
+    );
+    backing.castShadow = true;
+    backing.receiveShadow = true;
+
+    const clampMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0x7a1f18,
+      roughness: 0.55,
+    }));
+    const clampBar = new THREE.Mesh(
+      trackGeo(new RoundedBoxGeometry(0.56, 0.026, 0.06, 2, 0.008)),
+      clampMat
+    );
+    clampBar.position.set(0, 0.024, -0.32);
+
+    const ringGeo = trackGeo(new THREE.TorusGeometry(0.022, 0.005, 8, 16));
+    for (const rx of [-0.16, 0.16]) {
+      const ring = new THREE.Mesh(ringGeo, brassMat);
+      ring.position.set(rx, 0.032, -0.32);
+      ring.rotation.y = Math.PI / 2;
+      calendarGroup.add(ring);
+    }
+
+    // Under page (revealed when top page flips off)
+    const pageGeo = trackGeo(new THREE.PlaneGeometry(0.54, 0.66));
+    pageGeo.rotateX(-Math.PI / 2);
+    const underMat = trackMat(new THREE.MeshStandardMaterial({
+      map: startTex,
+      roughness: 0.88,
+      metalness: 0.0,
+    }));
+    const underPage = new THREE.Mesh(pageGeo, underMat);
+    underPage.userData.readable = 'calendar';
+    underPage.position.set(0, 0.018, 0.01);
+    underPage.receiveShadow = true;
+
+    // Top tear-off page hinged at top edge (z = -0.32)
+    const topPivot = new THREE.Group();
+    topPivot.position.set(0, 0.022, -0.32);
+    const topMat = trackMat(new THREE.MeshStandardMaterial({
+      map: startTex,
+      roughness: 0.88,
+      metalness: 0.0,
+      side: THREE.FrontSide,
+    }));
+    const topPage = new THREE.Mesh(pageGeo, topMat);
+    topPage.position.set(0, 0, 0.33);
+    topPage.castShadow = true;
+    topPivot.add(topPage);
+    // blank paper back, so a flipped page never shows mirrored text
+    const backMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xf1e8d6, roughness: 0.9, side: THREE.BackSide }));
+    const backPage = new THREE.Mesh(pageGeo, backMat);
+    backPage.position.copy(topPage.position);
+    topPivot.add(backPage);
+
+    calendarGroup.add(backing, clampBar, underPage, topPivot);
+    calendarGroup.position.set(0, 0.024, 0.04);
+    calendarGroup.rotation.x = 0.08;
+    group.add(calendarGroup);
+
+    let lastUnderLabel = startLabel;
+    const defaultToLabel = opts.calendarTo !== undefined ? String(opts.calendarTo) : startLabel;
+    calendarGroup.userData.applyAnim = (animList, tRel) => {
+      let rotX = 0;
+      let liftY = 0.022;
+      let showTop = true;
+      let underLabel = startLabel;
+
+      for (const a of animList || []) {
+        if (a.do === 'flip') {
+          const t0 = a.t ?? 0;
+          const dur = Math.max(0.05, a.dur ?? 0.45);
+          underLabel = a.to !== undefined ? String(a.to) : defaultToLabel;
+          if (tRel >= t0) {
+            const p = clamp((tRel - t0) / dur, 0, 1);
+            rotX = -ease.outCubic(p) * Math.PI * 0.92;
+            liftY = 0.022 + Math.sin(p * Math.PI) * 0.04;
+            showTop = p < 1;
+          }
+        }
+      }
+
+      if (underLabel !== lastUnderLabel) {
+        lastUnderLabel = underLabel;
+        underMat.map = getCalTex(underLabel);
+        underMat.needsUpdate = true;
+      }
+      topPivot.visible = showTop;
+      topPivot.rotation.x = rotX;
+      topPivot.position.y = liftY;
+    };
+
+    props.calendar = calendarGroup;
+    props.item = calendarGroup;
   }
 
   function applyProps(propSpecs, tRel, fps = 30) {

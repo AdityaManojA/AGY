@@ -1,0 +1,5192 @@
+{
+ "slug": "straw-hat",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "audio": {
+  "vo": "audio/vo.wav",
+  "mix": "audio/mix.wav"
+ },
+ "captions": {
+  "font": "Poppins-ExtraBold",
+  "lineHeightPx": 82,
+  "centerY": 0.705,
+  "fill": "#FDFCFB",
+  "stroke": "#0a0204",
+  "strokePx": 4,
+  "maxWordsPerCard": 2
+ },
+ "cast": {
+  "walter": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#5b7fa6",
+   "hat": "strawhat",
+   "hair": "sidepart",
+   "extras": [
+    "suit",
+    "tie",
+    "collar",
+    "moustachecurl"
+   ]
+  },
+  "teen1": {
+   "body": "bean",
+   "bodyH": 0.85,
+   "color": "#c44536",
+   "hat": "flatcap",
+   "hair": "tuft",
+   "extras": [
+    "braces",
+    "hookstick"
+   ]
+  },
+  "teen2": {
+   "body": "bean",
+   "bodyH": 0.85,
+   "color": "#d99a38",
+   "hat": "flatcap",
+   "extras": [
+    "braces"
+   ]
+  },
+  "teen3": {
+   "body": "bean",
+   "bodyH": 0.85,
+   "color": "#4f6d7a",
+   "hat": "flatcap",
+   "extras": [
+    "collarv"
+   ]
+  },
+  "docker": {
+   "body": "burly",
+   "bodyH": 1.15,
+   "color": "#7c5334",
+   "hat": "strawhat",
+   "extras": [
+    "braces",
+    "sleeves",
+    "walrusmoustache"
+   ]
+  },
+  "offcop": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#2b4560",
+   "hat": "strawhat",
+   "extras": [
+    "coat",
+    "badge"
+   ]
+  },
+  "sergeant": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#1e2e44",
+   "hat": "copcap",
+   "extras": [
+    "coat",
+    "buttons",
+    "badge",
+    "walrusmoustache"
+   ]
+  },
+  "father": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#6b5b4a",
+   "hat": "flatcap",
+   "extras": [
+    "braces",
+    "walrusmoustache"
+   ]
+  },
+  "hatting": {
+   "body": "capsule-tall",
+   "bodyH": 1.0,
+   "color": "#1c1c22",
+   "hair": "greysidepart",
+   "extras": [
+    "robe",
+    "roundglasses"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0.0,
+   "t1": 1.43,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "bend.centre",
+     "radius": 3.0
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.1,
+       0.78,
+       3.8
+      ],
+      "target": [
+       -0.15,
+       1.12,
+       -0.1
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.6,
+      0.85,
+      3.2
+     ],
+     "target": [
+      -0.15,
+      1.15,
+      -0.1
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "orbitDeg": 6,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "walter",
+     "at": "bend.centre",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      },
+      {
+       "t": 0.5,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.28,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.56,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.84,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.12,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      }
+     ],
+     "hatKnocks": [
+      {
+       "t": 0.0,
+       "dir": [
+        0.2,
+        1.4,
+        2.2
+       ],
+       "stomp": false
+      }
+     ]
+    },
+    {
+     "id": "teen1",
+     "at": "bend.centre",
+     "offset": [
+      -0.85,
+      0,
+      -1.1
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "swingstick"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.28,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.56,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.84,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.12,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 14,
+       "dur": 1.4,
+       "at": "bend.centre"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "t0": 1.43,
+   "t1": 3.141,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "bend.centre",
+     "radius": 3.5
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.8754,
+       0.868,
+       2.9113
+      ],
+      "target": [
+       -0.15,
+       1.15,
+       -0.1
+      ],
+      "mm": 35,
+      "roll": 2.0
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.2,
+      4.2,
+      5.2
+     ],
+     "target": [
+      0,
+      1.0,
+      -0.5
+     ],
+     "mm": 28,
+     "roll": 0
+    },
+    "drift": {
+     "push": -0.04,
+     "pedestal": 0.25,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "walter",
+     "at": "bend.centre",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.4,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.8,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.2,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      }
+     ]
+    },
+    {
+     "id": "teen1",
+     "at": "bend.centre",
+     "offset": [
+      -1.2,
+      0,
+      -0.6
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.2,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "bend.centre",
+     "offset": [
+      1.2,
+      0,
+      -0.4
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.8,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "teen3",
+     "at": "bend.centre",
+     "offset": [
+      0.2,
+      0,
+      1.3
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.9,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.1,
+       "do": "fly",
+       "n": 16,
+       "dur": 1.5,
+       "from": "bend.centre"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "crowdMurmur"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "t0": 3.141,
+   "t1": 4.425,
+   "set": "hall",
+   "setOpts": {
+    "bannerText": "NIGHT COURT",
+    "scroll": false,
+    "nameplate": "MAGISTRATE PETER A. HATTING"
+   },
+   "light": "canteen-spotlight",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       4.3,
+       0.95,
+       -0.1
+      ],
+      "target": [
+       0,
+       1.25,
+       -1.0
+      ]
+     },
+     "frames": 8,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3.8,
+      1.0,
+      -0.25
+     ],
+     "target": [
+      0,
+      1.25,
+      -1.0
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "hatting",
+     "at": "hall.speaker",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "gavel"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.3,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.65,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.95,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "gavel",
+     "anim": [
+      {
+       "t": 0.35,
+       "do": "slam"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "slam"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "t0": 4.425,
+   "t1": 5.993,
+   "set": "hall",
+   "setOpts": {
+    "bannerText": "NIGHT COURT",
+    "scroll": false,
+    "nameplate": "MAGISTRATE PETER A. HATTING"
+   },
+   "light": "canteen-spotlight",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "snapZoom",
+    "mm": 35,
+    "snapAt": 0.25,
+    "arrive": {
+     "from": {
+      "pos": [
+       3.572,
+       1.015,
+       -0.295
+      ],
+      "target": [
+       0,
+       1.25,
+       -1.0
+      ],
+      "mm": 35,
+      "roll": 2.0
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.1,
+      1.55,
+      0.55
+     ],
+     "target": [
+      0.28,
+      1.24,
+      -0.7
+     ],
+     "mm": 85,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "hatting",
+     "at": "hall.speaker",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "gavel"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "gavel",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "slam"
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s05",
+   "t0": 5.993,
+   "t1": 8.402,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "crowd": {
+     "count": 40,
+     "area": "avenue.centre",
+     "radius": 2.2,
+     "behaviour": "mill",
+     "seed": "s05",
+     "mix": {
+      "strawhat": 0.85,
+      "flatcap": 0.05,
+      "copcap": 0.05,
+      "bare": 0.05
+     }
+    },
+    "hats": {
+     "area": "avenue.centre",
+     "radius": 2.5
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -0.3,
+       1.35,
+       -93.8
+      ],
+      "target": [
+       -0.8,
+       1.15,
+       -100.0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.5,
+      1.35,
+      -93.8
+     ],
+     "target": [
+      0,
+      1.15,
+      -100.0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "truck": 0.3,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "walter",
+     "at": "avenue.centre",
+     "offset": [
+      -0.8,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "tiphat"
+      },
+      {
+       "t": 1.1,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.6,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.2,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.8,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "offcop",
+     "at": "avenue.centre",
+     "offset": [
+      0.8,
+      0,
+      -0.6
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.8,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "closed"
+      },
+      {
+       "t": 1.6,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "crowd",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "mill"
+      }
+     ]
+    },
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.6,
+       "do": "fly",
+       "n": 8,
+       "dur": 1.5,
+       "from": "avenue.centre"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "flutter"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "t0": 8.402,
+   "t1": 10.834,
+   "set": "desk-props",
+   "setOpts": {
+    "item": "calendar",
+    "calendar": "SEPT 15"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 85,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       2.6,
+       1.8
+      ],
+      "target": [
+       0,
+       0.03,
+       0.04
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      2.35,
+      1.6
+     ],
+     "target": [
+      0,
+      0.03,
+      0.04
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 2
+    }
+   },
+   "actors": [],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s07",
+   "t0": 10.834,
+   "t1": 12.107,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "bend.corner",
+     "radius": 2.0
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "frames": 6
+   },
+   "camera": {
+    "move": "whip",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.2,
+       1.45,
+       -7.2
+      ],
+      "target": [
+       -0.3,
+       1.25,
+       -12.2
+      ]
+     },
+     "frames": 6,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.2,
+      1.45,
+      -7.2
+     ],
+     "target": [
+      -2.8,
+      1.25,
+      -12.2
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "walter",
+     "at": "bend.corner",
+     "offset": [
+      1.8,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      },
+      {
+       "t": 0.82,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.4,
+       "eyes": "side",
+       "brows": "raised",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.82,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      }
+     ],
+     "hatKnocks": [
+      {
+       "t": 0.82,
+       "dir": [
+        0.8,
+        1.2,
+        0.5
+       ],
+       "stomp": false
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "bend.corner",
+     "offset": [
+      0.8,
+      0,
+      -0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "run"
+      },
+      {
+       "t": 0.82,
+       "pose": "swingstick"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.82,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      }
+     ],
+     "leaps": [
+      0.82
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.82,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "t0": 12.107,
+   "t1": 13.63,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "bend.corner",
+     "radius": 2.0
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "snapZoom",
+    "mm": 28,
+    "snapAt": 0.46,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.0,
+       1.44,
+       -7.45
+      ],
+      "target": [
+       -2.8,
+       1.25,
+       -12.2
+      ],
+      "mm": 28,
+      "roll": 2.0
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.2,
+      0.75,
+      -8.5
+     ],
+     "target": [
+      -3.3,
+      1.05,
+      -12.2
+     ],
+     "mm": 50,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "teen2",
+     "at": "bend.corner",
+     "offset": [
+      1.2,
+      0,
+      -0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.35,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.7,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.05,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ],
+     "impacts": [
+      0.46
+     ]
+    },
+    {
+     "id": "walter",
+     "at": "bend.corner",
+     "offset": [
+      2.2,
+      0,
+      -0.4
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.46,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.9,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "o"
+      }
+     ],
+     "hatKnocks": [
+      {
+       "t": 0.0,
+       "dir": [
+        0.2,
+        0.2,
+        0.3
+       ],
+       "stomp": true
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.46,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "t0": 13.63,
+   "t1": 15.414,
+   "set": "desk-props",
+   "setOpts": {
+    "item": "newspaper",
+    "paper": "THE NEW YORK DAILY",
+    "headline": "FELT HAT DAY: PUT AWAY YOUR STRAW"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 85,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       3.1,
+       2.1
+      ],
+      "target": [
+       0,
+       0.024,
+       0.04
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      2.85,
+      1.9
+     ],
+     "target": [
+      0,
+      0.024,
+      0.04
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 2
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "newspaper",
+     "anim": [
+      {
+       "t": 0.25,
+       "do": "spin",
+       "dur": 0.75
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.25,
+     "name": "newspaperSpin"
+    },
+    {
+     "t": 1.0,
+     "name": "paper"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "t0": 15.414,
+   "t1": 17.266,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "bend.corner",
+     "radius": 1.5
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "frames": 6
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.4,
+       1.4,
+       8.2
+      ],
+      "target": [
+       -1.8,
+       1.15,
+       3.8
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.2,
+      1.5,
+      9.5
+     ],
+     "target": [
+      -1.8,
+      1.15,
+      3.8
+     ]
+    },
+    "drift": {
+     "push": -0.06,
+     "rollDeg": -2
+    }
+   },
+   "actors": [
+    {
+     "id": "walter",
+     "at": "bend.cart",
+     "offset": [
+      1.6,
+      0,
+      -0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "tiphat"
+      },
+      {
+       "t": 0.75,
+       "pose": "shrug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.75,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "line"
+      },
+      {
+       "t": 1.35,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "teen1",
+     "at": "bend.corner",
+     "offset": [
+      1.5,
+      0,
+      5.0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "bend.corner",
+     "offset": [
+      2.4,
+      0,
+      4.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "teen3",
+     "at": "bend.corner",
+     "offset": [
+      0.8,
+      0,
+      4.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 12,
+       "dur": 1.5,
+       "at": "bend.corner"
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s11",
+   "t0": 17.266,
+   "t1": 19.38,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "bend.centre",
+     "radius": 3.0
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6
+   },
+   "camera": {
+    "move": "track",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.4,
+       0.8,
+       2.8
+      ],
+      "target": [
+       0,
+       1.1,
+       0.0
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.4,
+      0.8,
+      3.4
+     ],
+     "target": [
+      0,
+      1.1,
+      0.0
+     ]
+    },
+    "drift": {
+     "push": -0.05,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "teen1",
+     "at": "bend.centre",
+     "offset": [
+      0,
+      0,
+      0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "run"
+      },
+      {
+       "t": 0.5,
+       "pose": "swingstick"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.35,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.7,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.05,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.4,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.75,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "bend.centre",
+     "offset": [
+      -1.0,
+      0,
+      -0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "run"
+      },
+      {
+       "t": 0.8,
+       "pose": "cheer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.6,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.2,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    },
+    {
+     "id": "teen3",
+     "at": "bend.centre",
+     "offset": [
+      1.0,
+      0,
+      -0.6
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "run"
+      },
+      {
+       "t": 0.9,
+       "pose": "cheer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.7,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.4,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.4,
+       "do": "fly",
+       "n": 14,
+       "dur": 1.4,
+       "from": "bend.centre"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "t0": 19.38,
+   "t1": 20.777,
+   "set": "desk-props",
+   "setOpts": {
+    "item": "calendar",
+    "calendar": "SEPT 15"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "snapZoom",
+    "mm": 75,
+    "snapAt": 0.63,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       2.5,
+       1.7
+      ],
+      "target": [
+       0,
+       0.03,
+       0.04
+      ],
+      "mm": 75
+     },
+     "frames": 8,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      2.35,
+      1.6
+     ],
+     "target": [
+      0,
+      0.03,
+      0.04
+     ],
+     "mm": 85
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 1
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "calendar",
+     "anim": [
+      {
+       "t": 0.63,
+       "do": "flip",
+       "to": "SEPT 13",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.63,
+     "name": "paper"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "t0": 20.777,
+   "t1": 22.232,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "crowd": {
+     "count": 24,
+     "area": "bend.centre",
+     "radius": 2.2,
+     "behaviour": "brawl",
+     "seed": "s13",
+     "mix": {
+      "strawhat": 0.7,
+      "flatcap": 0.3
+     }
+    },
+    "hats": {
+     "area": "bend.centre",
+     "radius": 2.5
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6
+   },
+   "camera": {
+    "move": "whip",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2.8,
+       1.6,
+       3.5
+      ],
+      "target": [
+       -1.5,
+       1.3,
+       -2.5
+      ]
+     },
+     "frames": 6,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -2.8,
+      1.6,
+      3.5
+     ],
+     "target": [
+      1.5,
+      1.3,
+      -2.5
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "teen1",
+     "at": "bend.door",
+     "offset": [
+      -1.6,
+      0,
+      -0.4
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "swingstick"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.6,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "bend.door",
+     "offset": [
+      -0.6,
+      0,
+      0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "punch"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.6,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      }
+     ]
+    },
+    {
+     "id": "walter",
+     "at": "bend.door",
+     "offset": [
+      -1.0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.5,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "openshout"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "crowd",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "brawl"
+      }
+     ]
+    },
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.2,
+       "do": "fly",
+       "n": 14,
+       "dur": 1.1,
+       "from": "bend.centre"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "crowdMurmur"
+    },
+    {
+     "t": 0.5,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "t0": 22.232,
+   "t1": 23.459,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "bend.centre",
+     "radius": 3.0
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 40,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2.585,
+       1.585,
+       3.2
+      ],
+      "target": [
+       1.5,
+       1.3,
+       -2.5
+      ],
+      "mm": 28,
+      "roll": 2.0
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -0.8,
+      1.25,
+      4.6
+     ],
+     "target": [
+      0,
+      1.15,
+      0
+     ],
+     "mm": 40,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "orbitDeg": 8,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "walter",
+     "at": "bend.centre",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.3,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.9,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.1,
+       "do": "fly",
+       "n": 12,
+       "dur": 1.1,
+       "from": "bend.centre"
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s15",
+   "t0": 23.459,
+   "t1": 24.891,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "bend.centre",
+     "radius": 1.15
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       -0.1459,
+       1.246,
+       4.4799
+      ],
+      "target": [
+       0,
+       1.15,
+       0
+      ],
+      "mm": 40,
+      "roll": 2.0
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.4,
+      0.65,
+      3.65
+     ],
+     "target": [
+      0,
+      0.85,
+      0
+     ],
+     "mm": 50,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "pedestal": -0.15,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "teen3",
+     "at": "bend.centre",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.35,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.7,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.05,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      }
+     ],
+     "impacts": [
+      0.4,
+      0.87
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 18,
+       "dur": 1.4,
+       "at": "bend.centre"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "thud"
+    },
+    {
+     "t": 0.87,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "t0": 24.891,
+   "t1": 26.789,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "docks.pier",
+     "radius": 1.2
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       100.4,
+       1.45,
+       -3.5
+      ],
+      "target": [
+       100.0,
+       1.35,
+       -9.8
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      100.2,
+      1.4,
+      -4.6
+     ],
+     "target": [
+      100.0,
+      1.35,
+      -9.8
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "docker",
+     "at": "docks.pier",
+     "offset": [
+      -0.6,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "armscrossed"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "closed"
+      },
+      {
+       "t": 1.2,
+       "eyes": "squint",
+       "brows": "oneup",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "teen1",
+     "at": "docks.pier",
+     "offset": [
+      0.7,
+      0,
+      0.4
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "swingstick"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.6,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.2,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 12,
+       "dur": 1.5,
+       "at": "docks.pier"
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s17",
+   "t0": 26.789,
+   "t1": 28.334,
+   "set": "street",
+   "setOpts": {
+    "time": "day",
+    "hats": {
+     "area": "docks.centre",
+     "radius": 2.5
+    }
+   },
+   "light": "street-day",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6
+   },
+   "camera": {
+    "move": "whip",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       100.2,
+       1.35,
+       2.65
+      ],
+      "target": [
+       101.8,
+       1.25,
+       0.05
+      ]
+     },
+     "frames": 6,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      100.2,
+      1.35,
+      2.65
+     ],
+     "target": [
+      100.0,
+      1.25,
+      0.05
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 3
+    }
+   },
+   "actors": [
+    {
+     "id": "docker",
+     "at": "docks.centre",
+     "offset": [
+      -0.55,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "armscrossed"
+      },
+      {
+       "t": 0.73,
+       "pose": "punch"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.35,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.73,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.1,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      }
+     ],
+     "impacts": [
+      0.73
+     ]
+    },
+    {
+     "id": "teen1",
+     "at": "docks.centre",
+     "offset": [
+      0.55,
+      0,
+      0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "swingstick"
+      },
+      {
+       "t": 0.73,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.4,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "line"
+      },
+      {
+       "t": 0.73,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.1,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "openshout"
+      }
+     ],
+     "leaps": [
+      0.73
+     ],
+     "hatKnocks": [
+      {
+       "t": 0.73,
+       "dir": [
+        0.8,
+        1.8,
+        0.4
+       ],
+       "stomp": false
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.73,
+       "do": "fly",
+       "n": 12,
+       "dur": 1.0,
+       "from": "docks.centre"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.73,
+     "name": "thud"
+    },
+    {
+     "t": 0.8,
+     "name": "slideWhistle"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "t0": 28.334,
+   "t1": 29.493,
+   "set": "street",
+   "setOpts": {
+    "time": "dusk",
+    "crowd": {
+     "count": 30,
+     "area": "bridge.road",
+     "radius": 2.5,
+     "behaviour": "brawl",
+     "seed": "s18",
+     "mix": {
+      "strawhat": 0.6,
+      "flatcap": 0.35,
+      "bare": 0.05
+     }
+    },
+    "hats": {
+     "area": "bridge.road",
+     "radius": 2.5
+    }
+   },
+   "light": "street-dusk",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       100.19,
+       1.345,
+       2.52
+      ],
+      "target": [
+       100.0,
+       1.25,
+       0.05
+      ],
+      "mm": 35,
+      "roll": 3.0
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      106.5,
+      1.6,
+      11.2
+     ],
+     "target": [
+      105.5,
+      1.1,
+      5.8
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "car",
+     "anim": [
+      {
+       "t": 0.47,
+       "do": "brake",
+       "dur": 0.55
+      },
+      {
+       "t": 0.65,
+       "do": "honk",
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "id": "crowd",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "brawl"
+      }
+     ]
+    },
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.2,
+       "do": "fly",
+       "n": 12,
+       "dur": 1.0,
+       "from": "bridge.road"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.65,
+     "name": "horn"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "t0": 29.493,
+   "t1": 30.914,
+   "set": "street",
+   "setOpts": {
+    "time": "dusk",
+    "crowd": {
+     "count": 90,
+     "area": "bridge.car",
+     "radius": 6.5,
+     "behaviour": "brawl",
+     "seed": "s19:crowd"
+    },
+    "hats": {
+     "seed": "s19:hats"
+    }
+   },
+   "light": "street-dusk",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       105.0,
+       5.5,
+       19.0
+      ],
+      "target": [
+       105.0,
+       2.2,
+       2.0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      105.0,
+      7.0,
+      22.0
+     ],
+     "target": [
+      105.0,
+      2.2,
+      2.0
+     ]
+    },
+    "drift": {
+     "push": -0.04,
+     "pedestal": 0.25,
+     "rollDeg": 1.5
+    }
+   },
+   "props": [
+    {
+     "id": "car",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "brake"
+      }
+     ]
+    },
+    {
+     "id": "crowd",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "brawl"
+      }
+     ]
+    },
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.15,
+       "do": "fly",
+       "n": 16,
+       "dur": 1.2,
+       "from": "bridge.car"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.15,
+     "name": "horn"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "t0": 30.914,
+   "t1": 32.482,
+   "set": "street",
+   "setOpts": {
+    "time": "night",
+    "hats": {
+     "seed": "s20:hats"
+    }
+   },
+   "light": "street-night",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.3,
+       0.72,
+       -119.3
+      ],
+      "target": [
+       0.0,
+       1.05,
+       -124.0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.2,
+      0.74,
+      -119.85
+     ],
+     "target": [
+      0.0,
+      1.05,
+      -124.0
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "teen1",
+     "at": "avenue.far",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.3,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.9,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.2,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "avenue.far",
+     "offset": [
+      -1.1,
+      0,
+      -0.8
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.3,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.9,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.2,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "teen3",
+     "at": "avenue.far",
+     "offset": [
+      1.1,
+      0,
+      -1.0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.3,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.6,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.9,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 1.2,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 12,
+       "dur": 1.4,
+       "at": "avenue.far",
+       "radius": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "t0": 32.482,
+   "t1": 33.811,
+   "set": "street",
+   "setOpts": {
+    "time": "night",
+    "hats": {
+     "seed": "s21:hats"
+    }
+   },
+   "light": "street-night",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 85,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.188,
+       0.7586,
+       -120.099
+      ],
+      "target": [
+       0.0,
+       1.05,
+       -124.0
+      ],
+      "mm": 35,
+      "roll": 2
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -7.2,
+      1.25,
+      -91.8
+     ],
+     "target": [
+      -7.9,
+      1.25,
+      -96.0
+     ],
+     "mm": 85,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.04,
+     "orbitDeg": 8,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "teen1",
+     "at": "avenue.lamp",
+     "offset": [
+      1.3,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "swingstick"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.3,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.6,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.9,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.15,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 10,
+       "dur": 1.2,
+       "at": "avenue.lamp",
+       "radius": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "t0": 33.811,
+   "t1": 35.277,
+   "set": "street",
+   "setOpts": {
+    "time": "night"
+   },
+   "light": "street-night",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "right"
+   },
+   "camera": {
+    "move": "whip",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       -0.2,
+       1.18,
+       -95.2
+      ],
+      "target": [
+       -2.5,
+       1.15,
+       -100.1
+      ]
+     },
+     "frames": 6,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -0.2,
+      1.18,
+      -95.35
+     ],
+     "target": [
+      0.0,
+      1.15,
+      -100.1
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "walter",
+     "at": "avenue.centre",
+     "offset": [
+      -0.5,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.125,
+       "pose": "grabhead"
+      }
+     ],
+     "impacts": [
+      0.125
+     ],
+     "hatKnocks": [
+      {
+       "t": 0.125,
+       "dir": [
+        -0.8,
+        1.2,
+        0.4
+       ],
+       "stomp": false
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "line"
+      },
+      {
+       "t": 0.125,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.45,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.75,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.05,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      }
+     ]
+    },
+    {
+     "id": "teen1",
+     "at": "avenue.centre",
+     "offset": [
+      0.7,
+      0,
+      -0.3
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "swingstick"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.3,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.9,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.2,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.125,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "t0": 35.277,
+   "t1": 37.811,
+   "set": "street",
+   "setOpts": {
+    "time": "night",
+    "crowd": {
+     "count": 1000,
+     "area": "avenue.centre",
+     "radius": 7.5,
+     "behaviour": "surge",
+     "target": "avenue.sign",
+     "seed": "s23:crowd"
+    },
+    "hats": {
+     "seed": "s23:hats",
+     "area": "avenue.centre",
+     "radius": 6.5
+    }
+   },
+   "light": "street-night",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2.0,
+       9.5,
+       -75.0
+      ],
+      "target": [
+       2.0,
+       1.5,
+       -98.0
+      ]
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -1.5,
+      10.5,
+      -73.0
+     ],
+     "target": [
+      3.0,
+      1.5,
+      -97.0
+     ]
+    },
+    "drift": {
+     "push": -0.04,
+     "pedestal": 0.25,
+     "rollDeg": 1.5
+    }
+   },
+   "props": [
+    {
+     "id": "crowd",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "surge",
+       "target": "avenue.sign"
+      }
+     ]
+    },
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "rain",
+       "n": 36,
+       "dur": 2.3,
+       "area": "avenue.centre",
+       "radius": 6.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.05,
+     "name": "crowdMurmur"
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "t0": 37.811,
+   "t1": 40.039,
+   "set": "street",
+   "setOpts": {
+    "time": "night",
+    "crowd": {
+     "count": 45,
+     "area": "avenue.centre",
+     "radius": 5.5,
+     "behaviour": "brawl",
+     "seed": "s24:crowd"
+    }
+   },
+   "light": "street-night",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "left"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 40,
+    "arrive": {
+     "from": {
+      "pos": [
+       -7.2,
+       1.32,
+       -90.4
+      ],
+      "target": [
+       -7.8,
+       1.3,
+       -95.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -7.3,
+      1.32,
+      -90.8
+     ],
+     "target": [
+      -7.8,
+      1.3,
+      -95.5
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "offcop",
+     "at": "avenue.lamp",
+     "offset": [
+      1.5,
+      0,
+      0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      },
+      {
+       "t": 1.125,
+       "pose": "grabhead"
+      }
+     ],
+     "impacts": [
+      1.125
+     ],
+     "hatKnocks": [
+      {
+       "t": 1.125,
+       "dir": [
+        0.9,
+        1.3,
+        0.3
+       ],
+       "stomp": false
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.3,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "line"
+      },
+      {
+       "t": 0.6,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.9,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 1.125,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.45,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.8,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "grimace"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "crowd",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "brawl"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.125,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "t0": 40.039,
+   "t1": 42.561,
+   "set": "street",
+   "setOpts": {
+    "time": "night",
+    "hats": {
+     "seed": "s25:hats"
+    }
+   },
+   "light": "street-night",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       98.5,
+       1.65,
+       -89.4
+      ],
+      "target": [
+       99.6,
+       1.6,
+       -96.0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      99.6,
+      1.75,
+      -89.5
+     ],
+     "target": [
+      100.1,
+      1.65,
+      -96.0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "truck": 0.3,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "docker",
+     "at": "station.steps",
+     "offset": [
+      -0.6,
+      0,
+      0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.5,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 1.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.5,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 2.0,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "grimace"
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "station.steps",
+     "offset": [
+      0.5,
+      0,
+      -0.1
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.5,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.5,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 2.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 8,
+       "dur": 1.5,
+       "at": "station.steps",
+       "radius": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "t0": 42.561,
+   "t1": 44.107,
+   "set": "street",
+   "setOpts": {
+    "time": "night",
+    "hats": {
+     "seed": "s26:hats"
+    }
+   },
+   "light": "street-night",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       99.9141,
+       1.747,
+       -89.672
+      ],
+      "target": [
+       100.3991,
+       1.65,
+       -95.977
+      ],
+      "mm": 28,
+      "roll": 1
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      100.0,
+      2.45,
+      -93.1
+     ],
+     "target": [
+      100.0,
+      1.98,
+      -97.8
+     ],
+     "mm": 50,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "teen2",
+     "at": "station.door",
+     "offset": [
+      -0.6,
+      0,
+      0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.3,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.6,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.9,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.2,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "teen3",
+     "at": "station.door",
+     "offset": [
+      0.1,
+      0,
+      0.3
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.3,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.9,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.2,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sergeant",
+     "at": "station.door",
+     "offset": [
+      0.85,
+      0,
+      -0.1
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "sternpoint"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.3,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.9,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 1.2,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "grimace"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 6,
+       "dur": 1.2,
+       "at": "station.door",
+       "radius": 0.9
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "groan"
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "t0": 44.107,
+   "t1": 46.323,
+   "set": "street",
+   "setOpts": {
+    "time": "night",
+    "hats": {
+     "seed": "s27:hats"
+    }
+   },
+   "light": "street-night",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       100.0,
+       2.4218,
+       -93.382
+      ],
+      "target": [
+       100.0,
+       1.98,
+       -97.8
+      ],
+      "mm": 50,
+      "roll": 2
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      100.0,
+      1.68,
+      -90.7
+     ],
+     "target": [
+      100.0,
+      1.58,
+      -96.0
+     ],
+     "mm": 35,
+     "roll": 0
+    },
+    "drift": {
+     "push": -0.08,
+     "rollDeg": -2
+    }
+   },
+   "actors": [
+    {
+     "id": "father",
+     "at": "station.steps",
+     "offset": [
+      -0.8,
+      0,
+      0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "sternpoint"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.4,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.8,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.2,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 2.0,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "station.steps",
+     "offset": [
+      0.1,
+      0,
+      0.1
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.45,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.9,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.35,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.8,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace"
+      }
+     ]
+    },
+    {
+     "id": "sergeant",
+     "at": "station.steps",
+     "offset": [
+      1.1,
+      0,
+      -0.3
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "armscrossed"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.5,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.0,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.5,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.0,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": 0.0,
+       "do": "pile",
+       "n": 8,
+       "dur": 1.5,
+       "at": "station.steps",
+       "radius": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "t0": 46.323,
+   "t1": 47.766,
+   "set": "desk-props",
+   "setOpts": {
+    "item": "calendar",
+    "calendar": "SEPT 13",
+    "calendarTo": "SEPT 20"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 85,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       3.35,
+       0.75
+      ],
+      "target": [
+       0.0,
+       0.03,
+       0.04
+      ],
+      "roll": -2
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.0,
+      3.22,
+      0.7
+     ],
+     "target": [
+      0.0,
+      0.03,
+      0.04
+     ],
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "props": [
+    {
+     "id": "calendar",
+     "anim": [
+      {
+       "t": 0.28,
+       "do": "flip",
+       "dur": 0.55,
+       "to": "SEPT 20"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.28,
+     "name": "paper"
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "t0": 47.766,
+   "t1": 49.686,
+   "set": "hall",
+   "setOpts": {
+    "bannerText": "NIGHT COURT",
+    "scroll": false,
+    "nameplate": "MAGISTRATE PETER A. HATTING"
+   },
+   "light": "canteen-spotlight",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.2,
+       2.8,
+       5.8
+      ],
+      "target": [
+       0.0,
+       1.45,
+       -1.8
+      ]
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.2,
+      2.1,
+      5.5
+     ],
+     "target": [
+      0.0,
+      1.35,
+      -1.8
+     ]
+    },
+    "drift": {
+     "push": -0.04,
+     "pedestal": -0.2,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "sergeant",
+     "at": "hall.benches",
+     "offset": [
+      1.2,
+      0,
+      0.5
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.5,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 1.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.5,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "teen1",
+     "at": "hall.benches",
+     "offset": [
+      2.0,
+      0,
+      0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.5,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.0,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.5,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "line"
+      }
+     ]
+    },
+    {
+     "id": "teen2",
+     "at": "hall.benches",
+     "offset": [
+      2.6,
+      0,
+      0.0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 0.5,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.5,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "o"
+      }
+     ]
+    },
+    {
+     "id": "teen3",
+     "at": "hall.benches",
+     "offset": [
+      3.2,
+      0,
+      -0.2
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.5,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.0,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.5,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "t0": 49.686,
+   "t1": 50.891,
+   "set": "office-desk",
+   "setOpts": {
+    "paperTitle": "NIGHT COURT",
+    "stampText": "FINED"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "snapZoom",
+    "mm": 70,
+    "snapAt": 0.45,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       3.45,
+       0.85
+      ],
+      "target": [
+       0.02,
+       0.025,
+       0.12
+      ],
+      "mm": 70
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.0,
+      3.45,
+      0.85
+     ],
+     "target": [
+      0.02,
+      0.025,
+      0.12
+     ],
+     "mm": 85
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 1
+    }
+   },
+   "props": [
+    {
+     "id": "stamp",
+     "anim": [
+      {
+       "t": 0.45,
+       "do": "slam"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.55,
+     "name": "stampSlam"
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "t0": 50.891,
+   "t1": 53.198,
+   "set": "hall",
+   "setOpts": {
+    "bannerText": "NIGHT COURT",
+    "scroll": false,
+    "nameplate": "MAGISTRATE PETER A. HATTING"
+   },
+   "light": "canteen-spotlight",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -0.8,
+       0.85,
+       4.1
+      ],
+      "target": [
+       0.25,
+       1.1,
+       -0.6
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -0.3,
+      0.85,
+      4.2
+     ],
+     "target": [
+      0.25,
+      1.1,
+      -0.6
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "orbitDeg": 8,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "hatting",
+     "at": "hall.speaker",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 1.0,
+       "pose": "sternpoint"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.35,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.7,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.4,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.8,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      }
+     ]
+    },
+    {
+     "id": "teen1",
+     "at": "hall.lectern",
+     "offset": [
+      0.95,
+      0,
+      0.7
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.4,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.8,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.2,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 2.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "t0": 53.198,
+   "t1": 55.209,
+   "set": "hall",
+   "setOpts": {
+    "bannerText": "NIGHT COURT",
+    "scroll": false,
+    "nameplate": "MAGISTRATE PETER A. HATTING"
+   },
+   "light": "canteen-spotlight",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.3685,
+       0.86,
+       4.0366
+      ],
+      "target": [
+       0.25,
+       1.1,
+       -0.6
+      ],
+      "mm": 35,
+      "roll": 2
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.15,
+      0.92,
+      3.65
+     ],
+     "target": [
+      0.0,
+      1.15,
+      -1.0
+     ],
+     "mm": 50,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 2
+    }
+   },
+   "actors": [
+    {
+     "id": "hatting",
+     "at": "hall.speaker",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.85,
+       "pose": "gavel"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.3,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.85,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.2,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 1.5,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 1.8,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "closed"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "gavel",
+     "anim": [
+      {
+       "t": 0.85,
+       "do": "slam"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.12,
+     "name": "slam"
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "t0": 55.209,
+   "t1": 56.116,
+   "set": "hall",
+   "setOpts": {
+    "bannerText": "NIGHT COURT",
+    "scroll": false,
+    "nameplate": "MAGISTRATE PETER A. HATTING"
+   },
+   "light": "canteen-spotlight",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 85,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.141,
+       0.9338,
+       3.371
+      ],
+      "target": [
+       0.0,
+       1.15,
+       -1.0
+      ],
+      "mm": 50,
+      "roll": 2
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.0,
+      0.86,
+      4.135
+     ],
+     "target": [
+      0.0,
+      0.86,
+      -0.065
+     ],
+     "mm": 85,
+     "roll": 0
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "hatting",
+     "at": "hall.speaker",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.45,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "t0": 56.116,
+   "t1": 57.834,
+   "set": "hall",
+   "setOpts": {
+    "bannerText": "NIGHT COURT",
+    "scroll": false,
+    "nameplate": "MAGISTRATE PETER A. HATTING"
+   },
+   "light": "canteen-spotlight",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       1.16,
+       2.95
+      ],
+      "target": [
+       0.0,
+       1.12,
+       -1.0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.0,
+      1.16,
+      2.75
+     ],
+     "target": [
+      0.0,
+      1.12,
+      -1.0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "hatting",
+     "at": "hall.speaker",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line"
+      },
+      {
+       "t": 0.85,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "t0": 57.834,
+   "t1": 58.9,
+   "set": "hall",
+   "setOpts": {
+    "bannerText": "NIGHT COURT",
+    "scroll": false,
+    "nameplate": "MAGISTRATE PETER A. HATTING",
+    "hats": {}
+   },
+   "light": "canteen-spotlight",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 50,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       1.1588,
+       2.6375
+      ],
+      "target": [
+       0.0,
+       1.12,
+       -1.0
+      ],
+      "mm": 50,
+      "roll": 1
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -0.08,
+      1.18,
+      2.75
+     ],
+     "target": [
+      -0.05,
+      1.14,
+      -0.85
+     ],
+     "mm": 50,
+     "roll": 0
+    },
+    "drift": {
+     "push": -0.05,
+     "rollDeg": -1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "hatting",
+     "at": "hall.speaker",
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1,
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.35,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.7,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "hats",
+     "anim": [
+      {
+       "t": -0.55,
+       "do": "rain",
+       "n": 1,
+       "dur": 0.4,
+       "area": "hall.lectern.top",
+       "radius": 0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "flutter"
+    }
+   ]
+  }
+ ]
+}

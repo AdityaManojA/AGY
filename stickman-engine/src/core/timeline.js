@@ -32,12 +32,12 @@ export const CAM_POSE_KEYS = new Set(['pos', 'target', 'mm', 'roll']);
 
 export const ACTOR_KEYS = new Set([
   'id', 'at', 'offset', 'scale', 'poses', 'faces',
-  'talk', 'impacts', 'leaps', 'holds',
+  'talk', 'impacts', 'leaps', 'holds', 'hatKnocks',
 ]);
 export const POSE_KEYS = new Set(['t', 'pose']);
 export const FACE_KEYS = new Set(['t', 'eyes', 'brows', 'mouth', 'extras']);
 export const PROP_KEYS = new Set(['id', 'anim']);
-export const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n']);
+export const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n', 'to', 'at', 'from', 'area', 'radius', 'target']);
 export const SFX_KEYS = new Set(['t', 'name', 'gain']);
 
 export const DEFAULT_TRANSITION_FRAMES = {

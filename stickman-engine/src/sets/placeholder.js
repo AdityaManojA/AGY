@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { createCrowd } from './crowd.js';
+import { createLooseHats } from './looseHats.js';
 
 export function buildPlaceholder(opts = {}, ctx = {}) {
   const group = new THREE.Group();
@@ -21,17 +23,48 @@ export function buildPlaceholder(opts = {}, ctx = {}) {
   box.castShadow = true;
   group.add(box);
 
-  function applyProps() {}
+  const anchors = {
+    center: [0, 0, 0],
+    box: [0.6, 0.5, -0.4],
+  };
+  const props = {};
+
+  const crowd = opts.crowd ? createCrowd(opts.crowd, { anchors }) : null;
+  if (crowd) {
+    group.add(crowd.group);
+    props.crowd = crowd.group;
+    disposables.push(crowd);
+  }
+
+  const hats = opts.hats ? createLooseHats(opts.hats, { anchors }) : null;
+  if (hats) {
+    group.add(hats.group);
+    props.hats = hats.group;
+    disposables.push(hats);
+  }
+
+  function applyProps(propSpecs, tRel) {
+    let crowdAnimated = false;
+    let hatsAnimated = false;
+    for (const ps of propSpecs || []) {
+      if (ps.id === 'crowd' && crowd) {
+        crowd.applyAnim(ps.anim, tRel);
+        crowdAnimated = true;
+      } else if (ps.id === 'hats' && hats) {
+        hats.applyAnim(ps.anim, tRel);
+        hatsAnimated = true;
+      }
+    }
+    if (crowd && !crowdAnimated) crowd.applyAnim([], tRel);
+    if (hats && !hatsAnimated) hats.applyAnim([], tRel);
+  }
 
   function update(tSec, frameIndex) {}
 
   return {
     group,
-    anchors: {
-      center: [0, 0, 0],
-      box: [0.6, 0.5, -0.4],
-    },
-    props: {},
+    anchors,
+    props,
     applyProps,
     update,
     dispose() {

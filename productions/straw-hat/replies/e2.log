@@ -1,0 +1,4 @@
+E2_street.md: SUCCESS counted 185041 (cumulative 185041)
+  gate: FAIL (attempt 1)
+  fix 1: SUCCESS counted 13124 (cumulative 198165)
+  gate: pass

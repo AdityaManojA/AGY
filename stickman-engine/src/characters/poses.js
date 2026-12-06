@@ -2,6 +2,11 @@ import { ease, lerp, clamp, rng } from '../core/time.js';
 
 const POSE_TRANSITION_FRAMES = 4;
 
+function cyclePhase(frame, seed, hz) {
+  const offset = seed ? rng(`pose:${seed}`)() * Math.PI * 2 : 0;
+  return (frame / 30) * hz * Math.PI * 2 + offset;
+}
+
 export function normPoseName(name) {
   return String(name || 'stand').trim().toLowerCase().replace(/[-_\s]+/g, '');
 }
@@ -184,15 +189,130 @@ export const BUILDERS = {
     armL: { root: [-0.38, shY], ctrl: [-0.62, shY + 0.14], end: [-0.24, bodyH + 0.398] },
     armR: { root: [0.38, shY], ctrl: [0.62, shY + 0.14], end: [0.24, bodyH + 0.398] },
   }),
+
+  walk: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 1.8);
+    const s = Math.sin(p);
+    const bob = Math.abs(Math.cos(p)) * 0.04;
+    const liftL = Math.max(0, s) * 0.18;
+    const liftR = Math.max(0, -s) * 0.18;
+    return makePose(shY, {
+      bodyOffset: [0, bob],
+      bodyTilt: -0.05,
+      armL: { root: [-0.38, shY], ctrl: [-0.46 - s * 0.18, shY - 0.30], end: [-0.38 - s * 0.36, shY - 0.64 + Math.abs(s) * 0.08] },
+      armR: { root: [0.38, shY], ctrl: [0.46 + s * 0.18, shY - 0.30], end: [0.38 + s * 0.36, shY - 0.64 + Math.abs(s) * 0.08] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.16 + s * 0.24, -0.44 + liftL * 0.5], end: [-0.16 + s * 0.42, -1.0 + liftL] },
+      legR: { root: [0.16, 0.02], ctrl: [0.16 - s * 0.24, -0.44 + liftR * 0.5], end: [0.16 - s * 0.42, -1.0 + liftR] },
+    });
+  },
+
+  run: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 3.1);
+    const s = Math.sin(p);
+    const bob = Math.abs(Math.cos(p)) * 0.09;
+    const liftL = Math.max(0, s) * 0.34;
+    const liftR = Math.max(0, -s) * 0.34;
+    return makePose(shY, {
+      bodyOffset: [0, bob],
+      bodyTilt: -0.16,
+      headTilt: 0.06,
+      armL: { root: [-0.38, shY], ctrl: [-0.52 - s * 0.28, shY - 0.28], end: [-0.22 - s * 0.44, shY - 0.18 + Math.abs(s) * 0.16] },
+      armR: { root: [0.38, shY], ctrl: [0.52 + s * 0.28, shY - 0.28], end: [0.22 + s * 0.44, shY - 0.18 + Math.abs(s) * 0.16] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.14 + s * 0.38, -0.36 + liftL * 0.6], end: [-0.14 + s * 0.58, -1.0 + liftL] },
+      legR: { root: [0.16, 0.02], ctrl: [0.14 - s * 0.38, -0.36 + liftR * 0.6], end: [0.14 - s * 0.58, -1.0 + liftR] },
+    });
+  },
+
+  stomp: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 2.2);
+    const lift = Math.max(0, Math.sin(p));
+    const stamp = Math.pow(lift, 0.65);
+    return makePose(shY, {
+      bodyOffset: [0, stamp * 0.05 - (1 - stamp) * 0.04],
+      bodyTilt: 0.05 * stamp,
+      squash: stamp > 0.1 ? 1.03 : 0.93,
+      armL: { root: [-0.38, shY], ctrl: [-0.62, shY - 0.18], end: [-0.48, shY - 0.42 + stamp * 0.12] }, // fists down: reads as stomping, not cheering
+      armR: { root: [0.38, shY], ctrl: [0.62, shY - 0.18], end: [0.48, shY - 0.42 + stamp * 0.12] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.22, -0.46], end: [-0.22, -1.0] },
+      legR: { root: [0.16, 0.02], ctrl: [0.44 * stamp + 0.18 * (1 - stamp), -0.14 * stamp - 0.46 * (1 - stamp)], end: [0.24, -1.0 + 0.52 * stamp] },
+    });
+  },
+
+  punch: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 2.8);
+    const s = Math.sin(p);
+    const jabR = Math.max(0, s);
+    const jabL = Math.max(0, -s);
+    return makePose(shY, {
+      bodyTilt: -0.08 - jabR * 0.06 + jabL * 0.06,
+      armL: { root: [-0.38, shY], ctrl: [-0.48 + jabL * 0.54, shY + 0.02], end: [-0.26 + jabL * 1.18, shY + 0.10] },
+      armR: { root: [0.38, shY], ctrl: [0.48 + jabR * 0.54, shY + 0.02], end: [0.26 + jabR * 0.92, shY + 0.10] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.28, -0.46], end: [-0.30, -1.0] },
+      legR: { root: [0.16, 0.02], ctrl: [0.28, -0.46], end: [0.30, -1.0] },
+    });
+  },
+
+  swingstick: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 2.2);
+    const s = Math.sin(p);
+    return makePose(shY, {
+      bodyTilt: -0.08 + s * 0.08,
+      headTilt: -0.04,
+      armL: { root: [-0.38, shY], ctrl: [-0.62, shY - 0.18], end: [-0.52, shY - 0.52] },
+      armR: { root: [0.38, shY], ctrl: [0.68, shY + 0.24 + s * 0.26], end: [0.42 - s * 0.24, shY + 0.58 + s * 0.22] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.24, -0.46], end: [-0.26, -1.0] },
+      legR: { root: [0.16, 0.02], ctrl: [0.26, -0.46], end: [0.28, -1.0] },
+    });
+  },
+
+  grabhead: (shY, bodyH = 1.0) => makePose(shY, {
+    bodyTilt: 0.06,
+    squash: 0.95,
+    headOffset: [0, -0.03],
+    headTilt: -0.05,
+    armL: { root: [-0.38, shY], ctrl: [-0.72, shY + 0.34], end: [-0.34, bodyH + 0.72] },
+    armR: { root: [0.38, shY], ctrl: [0.72, shY + 0.34], end: [0.34, bodyH + 0.72] },
+  }),
+
+  tiphat: (shY, bodyH = 1.0) => makePose(shY, {
+    bodyTilt: 0.03,
+    headTilt: 0.06,
+    armL: { root: [-0.38, shY], ctrl: [-0.50, shY - 0.32], end: [-0.42, shY - 0.70] },
+    armR: { root: [0.38, shY], ctrl: [0.72, shY + 0.22], end: [0.42, bodyH + 0.76] },
+  }),
+
+  cheer: (shY) => makePose(shY, {
+    squash: 1.04,
+    headTilt: 0.05,
+    armL: { root: [-0.38, shY], ctrl: [-0.70, shY + 0.26], end: [-0.74, shY + 0.72] },
+    armR: { root: [0.38, shY], ctrl: [0.70, shY + 0.26], end: [0.74, shY + 0.72] },
+  }),
+
+  gavel: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 1.8);
+    const raise = Math.max(0, Math.sin(p));
+    return makePose(shY, {
+      bodyTilt: -0.08 + raise * 0.06,
+      armL: { root: [-0.38, shY], ctrl: [-0.54, shY - 0.28], end: [-0.36, 0.22] },
+      armR: { root: [0.38, shY], ctrl: [0.68, shY + 0.08 + raise * 0.36], end: [0.54, shY - 0.16 + raise * 0.72] },
+    });
+  },
+
+  sternpoint: (shY) => makePose(shY, {
+    bodyTilt: -0.14,
+    headTilt: -0.06,
+    armL: { root: [-0.38, shY], ctrl: [-0.66, shY - 0.22], end: [-0.36, 0.24] },
+    armR: { root: [0.38, shY], ctrl: [0.72, shY - 0.12], end: [0.98, shY - 0.36] },
+  }),
 };
 
 export const POSE_NAMES = Object.keys(BUILDERS);
 
-export function getPose(name, bodyH = 1.0) {
+export function getPose(name, bodyH = 1.0, frame = 0, seed = '') {
   const shY = bodyH * 0.72;
   const key = normPoseName(name);
   const fn = BUILDERS[key] || BUILDERS.stand;
-  return fn(shY, bodyH);
+  return fn(shY, bodyH, frame, seed);
 }
 
 function lerpVec2(a, b, k) {
@@ -221,9 +341,9 @@ export function interpolatePose(a, b, k) {
   };
 }
 
-export function evaluatePoseSchedule(schedule, frame, bodyH = 1.0) {
+export function evaluatePoseSchedule(schedule, frame, bodyH = 1.0, seed = '') {
   if (!schedule || schedule.length === 0) {
-    return { pose: getPose('stand', bodyH), activeName: 'stand' };
+    return { pose: getPose('stand', bodyH, frame, seed), activeName: 'stand' };
   }
 
   let idx = 0;
@@ -233,7 +353,7 @@ export function evaluatePoseSchedule(schedule, frame, bodyH = 1.0) {
   }
 
   const curr = schedule[idx];
-  const currPose = getPose(curr.name, bodyH);
+  const currPose = getPose(curr.name, bodyH, frame, seed);
   if (idx === 0) {
     return { pose: currPose, activeName: curr.name };
   }
@@ -244,7 +364,7 @@ export function evaluatePoseSchedule(schedule, frame, bodyH = 1.0) {
   }
 
   const prev = schedule[idx - 1];
-  const prevPose = getPose(prev.name, bodyH);
+  const prevPose = getPose(prev.name, bodyH, frame, seed);
   const k = ease.outBack(clamp(elapsed / POSE_TRANSITION_FRAMES, 0, 1));
   return {
     pose: interpolatePose(prevPose, currPose, k),

@@ -1,0 +1,160 @@
+{
+  "slug": "sh-e3",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {},
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 4.0,
+      "set": "placeholder",
+      "setOpts": {
+        "crowd": {
+          "count": 400,
+          "area": "center",
+          "radius": 5.5,
+          "behaviour": "mill",
+          "seed": "sh-e3:crowd",
+          "mix": {
+            "strawhat": 0.5,
+            "flatcap": 0.5
+          }
+        },
+        "hats": {
+          "seed": "sh-e3:hats"
+        }
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "open"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 4.2, 12.5],
+            "target": [0.0, 1.0, 0.0]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.8, 3.6, 11.0],
+          "target": [0.0, 1.0, 0.0]
+        },
+        "drift": {
+          "push": 0.05,
+          "orbitDeg": 2,
+          "rollDeg": 0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "crowd",
+          "anim": [
+            { "t": 1.5, "do": "brawl" }
+          ]
+        },
+        {
+          "id": "hats",
+          "anim": [
+            { "t": 2.0, "do": "fly", "n": 12, "dur": 1.2 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 4.0,
+      "t1": 6.0,
+      "set": "desk-props",
+      "setOpts": {
+        "item": "calendar",
+        "calendar": "SEPT 15",
+        "calendarTo": "SEPT 13"
+      },
+      "light": "day-interior-window",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 1.52, 1.32],
+            "target": [0.0, 0.08, 0.04]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 1.45, 1.25],
+          "target": [0.0, 0.08, 0.04]
+        },
+        "drift": {
+          "push": 0.03,
+          "orbitDeg": 0,
+          "rollDeg": 0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "calendar",
+          "anim": [
+            { "t": 0.5, "do": "flip" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 6.0,
+      "t1": 9.0,
+      "set": "hall",
+      "setOpts": {
+        "nameplate": "MAGISTRATE PETER A. HATTING",
+        "bannerText": "NIGHT COURT"
+      },
+      "light": "day-interior-window",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [0.35, 1.60, 5.4],
+            "target": [0.0, 1.45, -1.0]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.25, 1.55, 5.2],
+          "target": [0.0, 1.45, -1.0]
+        },
+        "drift": {
+          "push": 0.04,
+          "orbitDeg": 1,
+          "rollDeg": 0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "gavel",
+          "anim": [
+            { "t": 1.0, "do": "slam" }
+          ]
+        }
+      ]
+    }
+  ]
+}

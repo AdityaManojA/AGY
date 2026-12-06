@@ -1,0 +1,6 @@
+E1_characters.md: SUCCESS counted 172982 (cumulative 172982)
+  gate: FAIL (attempt 1)
+  fix 1: SUCCESS counted 60076 (cumulative 233058)
+  gate: FAIL (attempt 2)
+  fix 2: SUCCESS counted 10260 (cumulative 243318)
+  gate: FAIL (attempt 3)

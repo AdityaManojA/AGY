@@ -1,0 +1,2707 @@
+{
+  "film": "straw-hat",
+  "frames": [
+    {
+      "frame": 21,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s01",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 2466.906675765461,
+            "y0": -187.93571988714268,
+            "x1": 4178.751451439109,
+            "y1": 676.846220639701,
+            "w": 1711.8447756736477,
+            "h": 864.7819405268436
+          },
+          "insideFraction": 0,
+          "minMarginPx": -3098.7514514391087,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -6153.997563515554,
+            "y0": 1285.6917346501639,
+            "x1": -5064.364801928942,
+            "y1": 1373.1788379377153,
+            "w": 1089.632761586612,
+            "h": 87.48710328755146
+          },
+          "insideFraction": 0,
+          "minMarginPx": -6153.997563515554,
+          "captionOverlapPx": 87.48710328755146,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 1175.3156337290109,
+            "y0": 1067.7027364841176,
+            "x1": 1209.8788098022646,
+            "y1": 1076.3281219725088,
+            "w": 34.56317607325377,
+            "h": 8.625385488391203
+          },
+          "insideFraction": 0,
+          "minMarginPx": -129.87880980226464,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 3497.1594051852703,
+            "y0": 1022.2739392319108,
+            "x1": 3644.7840182908285,
+            "y1": 1042.2858297854639,
+            "w": 147.62461310555818,
+            "h": 20.01189055355303
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2564.7840182908285,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 585.1989729093971,
+            "y": 984.3095413431671
+          },
+          "headDiameterPx": 289.6742575447733,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 395.02526001948837,
+            "y": 1029.032106704618
+          },
+          "headDiameterPx": 207.60033957773493,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 69,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s02",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 1871.021976886358,
+            "y0": 223.11999455360854,
+            "x1": 2561.8047523212563,
+            "y1": 559.0072737637556,
+            "w": 690.7827754348982,
+            "h": 335.8872792101471
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1481.8047523212563,
+          "captionOverlapPx": 0,
+          "occluded": 0.2
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -8693.897417326294,
+            "y0": -110.32727468804843,
+            "x1": -6703.113651820067,
+            "y1": -8.25240766863466,
+            "w": 1990.7837655062267,
+            "h": 102.07486701941377
+          },
+          "insideFraction": 0,
+          "minMarginPx": -8693.897417326294,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 1087.6148454481577,
+            "y0": 56.196944084047225,
+            "x1": 1121.8996657409189,
+            "y1": 65.01930453377263,
+            "w": 34.2848202927612,
+            "h": 8.822360449725402
+          },
+          "insideFraction": 0,
+          "minMarginPx": -41.89966574091886,
+          "captionOverlapPx": 0,
+          "occluded": 0.2
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 3239.2860677657404,
+            "y0": 26.514582292634827,
+            "x1": 3380.3243348299015,
+            "y1": 46.48001259021399,
+            "w": 141.03826706416112,
+            "h": 19.96543029757916
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2300.3243348299015,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 501.20412157323494,
+            "y": 1008.2286779461201
+          },
+          "headDiameterPx": 134.14227394006895,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 254.66018739548784,
+            "y": 895.3913906732835
+          },
+          "headDiameterPx": 120.66653019094397,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 840.4012313078188,
+            "y": 985.4998323703687
+          },
+          "headDiameterPx": 131.4661194816388,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        },
+        {
+          "id": "teen3",
+          "headCenter": {
+            "x": 483.38427249865555,
+            "y": 1260.4412792876592
+          },
+          "headDiameterPx": 162.44330623625734,
+          "insideFrame": true,
+          "insideCaptionBand": true,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 113,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s03",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 48.34804567459672,
+            "y0": 1110.5284585983177,
+            "x1": 71.7653656765055,
+            "y1": 1220.708497058723,
+            "w": 23.417320001908777,
+            "h": 110.18003846040529
+          },
+          "insideFraction": 1,
+          "minMarginPx": 48.34804567459672,
+          "captionOverlapPx": 0,
+          "occluded": 0.4
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": 1117.3540938752333,
+            "y0": -1278.1778620446182,
+            "x1": 3940.5755933967166,
+            "y1": 705.7137731116414,
+            "w": 2823.2214995214836,
+            "h": 1983.8916351562598
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2860.5755933967166,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 545.1422459397731,
+            "y": 992.7063355397241
+          },
+          "headDiameterPx": 244.84808447042116,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 156,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s04",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": -2398.1654058321274,
+            "y0": 2021.2353947247361,
+            "x1": -666.7076859801743,
+            "y1": 3537.166586630791,
+            "w": 1731.457719851953,
+            "h": 1515.9311919060547
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2398.1654058321274,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": -158.57048623248266,
+            "y0": -3502.2977329820005,
+            "x1": 7765.517559222719,
+            "y1": -706.8764500513513,
+            "w": 7924.088045455202,
+            "h": 2795.4212829306493
+          },
+          "insideFraction": 0,
+          "minMarginPx": -6685.517559222719,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 512.9924312369687,
+            "y": 881.2811259883661
+          },
+          "headDiameterPx": 1182.148386578424,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 216,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s05",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 562.3259787446211,
+            "y0": 925.9882697131102,
+            "x1": 568.2828486187423,
+            "y1": 942.5631774168838,
+            "w": 5.956869874121139,
+            "h": 16.574907703773647
+          },
+          "insideFraction": 0,
+          "minMarginPx": 511.71715138125774,
+          "captionOverlapPx": 0,
+          "occluded": 0.26666666666666666
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -833.3096790512046,
+            "y0": 929.7265243474332,
+            "x1": -774.636588065806,
+            "y1": 943.5789216306121,
+            "w": 58.67309098539863,
+            "h": 13.852397283178902
+          },
+          "insideFraction": 0,
+          "minMarginPx": -833.3096790512046,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -5967.898485373212,
+            "y0": 1980.477035683259,
+            "x1": -5263.2411331712,
+            "y1": 2621.606461149543,
+            "w": 704.6573522020117,
+            "h": 641.1294254662841
+          },
+          "insideFraction": 0,
+          "minMarginPx": -5967.898485373212,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": -52724.783207853085,
+            "y0": 2216.2559621359514,
+            "x1": -49672.83078728581,
+            "y1": 2716.053604811922,
+            "w": 3051.9524205672715,
+            "h": 499.79764267597056
+          },
+          "insideFraction": 0,
+          "minMarginPx": -52724.783207853085,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 281.4935006650619,
+            "y": 943.6215894714672
+          },
+          "headDiameterPx": 149.88686992152066,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        },
+        {
+          "id": "offcop",
+          "headCenter": {
+            "x": 756.010495823375,
+            "y": 936.141294137857
+          },
+          "headDiameterPx": 139.5808683453466,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 289,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s06",
+      "texts": [
+        {
+          "label": "calendar",
+          "bbox": {
+            "x0": 69.8742316610493,
+            "y0": 508.748574566997,
+            "x1": 1023.0422732804673,
+            "y1": 1479.5309677416408,
+            "w": 953.168041619418,
+            "h": 970.7823931746439
+          },
+          "insideFraction": 1,
+          "minMarginPx": 56.95772671953273,
+          "captionOverlapPx": 190,
+          "occluded": 0
+        }
+      ],
+      "faces": [],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 344,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s07",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": -668.3671801188,
+            "y0": 1147.5162899109512,
+            "x1": 370.36553137269897,
+            "y1": 1579.424327008675,
+            "w": 1038.732711491499,
+            "h": 431.90803709772376
+          },
+          "insideFraction": 0,
+          "minMarginPx": -668.3671801188,
+          "captionOverlapPx": 190,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -834.9324512762098,
+            "y0": 956.0758676506491,
+            "x1": -707.7369952576803,
+            "y1": 975.8735915668808,
+            "w": 127.19545601852951,
+            "h": 19.79772391623169
+          },
+          "insideFraction": 0,
+          "minMarginPx": -834.9324512762098,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 1968.3483835901677,
+            "y0": 845.5798820651983,
+            "x1": 2022.0745447789768,
+            "y1": 856.5933306471774,
+            "w": 53.7261611888091,
+            "h": 11.013448581979105
+          },
+          "insideFraction": 0,
+          "minMarginPx": -942.0745447789768,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 19180.28063175184,
+            "y0": 81.02541664071069,
+            "x1": 26093.625236534273,
+            "y1": 398.51419803047895,
+            "w": 6913.344604782433,
+            "h": 317.4887813897683
+          },
+          "insideFraction": 0,
+          "minMarginPx": -25013.625236534273,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 517.9566901673472,
+            "y": 936.7124644089306
+          },
+          "headDiameterPx": 121.83779682711223,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 434.81104986150336,
+            "y": 940.3548093235895
+          },
+          "headDiameterPx": 104.41855572486142,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 386,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s08",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": -790.98995003625,
+            "y0": 1667.773901976024,
+            "x1": 514.4517902661208,
+            "y1": 2279.106149757865,
+            "w": 1305.4417403023708,
+            "h": 611.3322477818408
+          },
+          "insideFraction": 0,
+          "minMarginPx": -790.98995003625,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -1489.0712008986977,
+            "y0": 1195.7399463933282,
+            "x1": -1295.905261581835,
+            "y1": 1227.3278605742858,
+            "w": 193.1659393168627,
+            "h": 31.58791418095757
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1489.0712008986977,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 3625.46742938497,
+            "y0": 968.2358347127781,
+            "x1": 3745.7514583457405,
+            "y1": 990.7228103458464,
+            "w": 120.28402896077068,
+            "h": 22.486975633068255
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2665.7514583457405,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": -207161.85269918467,
+            "y0": 3033.7805781776074,
+            "x1": -77134.9193205546,
+            "y1": 7465.055721968976,
+            "w": 130026.93337863007,
+            "h": 4431.2751437913685
+          },
+          "insideFraction": 0,
+          "minMarginPx": -207161.85269918467,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 486.83037806592506,
+            "y": 827.2414357047531
+          },
+          "headDiameterPx": 260.2393128278393,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 977.7732281520391,
+            "y": 816.1360601552622
+          },
+          "headDiameterPx": 290.6917723627848,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 436,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s09",
+      "texts": [
+        {
+          "label": "newspaper",
+          "bbox": {
+            "x0": 86.98986626145216,
+            "y0": 495.6179857019097,
+            "x1": 1021.7497697849574,
+            "y1": 1495.3857258896428,
+            "w": 934.7599035235053,
+            "h": 999.7677401877331
+          },
+          "insideFraction": 1,
+          "minMarginPx": 58.25023021504262,
+          "captionOverlapPx": 190,
+          "occluded": 0
+        }
+      ],
+      "faces": [],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 490,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s10",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 2130.78760275476,
+            "y0": 531.8898304460116,
+            "x1": 2539.962797838636,
+            "y1": 745.5639585314628,
+            "w": 409.17519508387613,
+            "h": 213.67412808545123
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1459.962797838636,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -2621.555935188832,
+            "y0": 892.2385777739436,
+            "x1": -2252.6293287957733,
+            "y1": 922.0679153219145,
+            "w": 368.9266063930586,
+            "h": 29.82933754797091
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2621.555935188832,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 1473.045299933188,
+            "y0": 855.4822614158214,
+            "x1": 1505.4199203459166,
+            "y1": 862.2056109436421,
+            "w": 32.37462041272852,
+            "h": 6.723349527820687
+          },
+          "insideFraction": 0,
+          "minMarginPx": -425.4199203459166,
+          "captionOverlapPx": 0,
+          "occluded": 0.2
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 4567.7892693204985,
+            "y0": 842.6013236037358,
+            "x1": 4852.08561855588,
+            "y1": 864.8855540820508,
+            "w": 284.29634923538106,
+            "h": 22.284230478315067
+          },
+          "insideFraction": 0,
+          "minMarginPx": -3772.0856185558796,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 560.8156955537121,
+            "y": 972.5812711201224
+          },
+          "headDiameterPx": 118.59102175479106,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 890.6852158531881,
+            "y": 903.2899333524202
+          },
+          "headDiameterPx": 44.7191230194783,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 981.3297040612049,
+            "y": 902.1954154202755
+          },
+          "headDiameterPx": 44.65852957032054,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen3",
+          "headCenter": {
+            "x": 849.20963355964,
+            "y": 899.3221979097976
+          },
+          "headDiameterPx": 42.11437587814339,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 550,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s11",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 1746.7534313720146,
+            "y0": 266.3735896626769,
+            "x1": 2681.8227624493747,
+            "y1": 769.14147096804,
+            "w": 935.0693310773602,
+            "h": 502.7678813053631
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1601.8227624493747,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -9914.707814901209,
+            "y0": 1332.6114966738614,
+            "x1": -7170.290700487078,
+            "y1": 1505.407611002304,
+            "w": 2744.417114414131,
+            "h": 172.79611432844263
+          },
+          "insideFraction": 0,
+          "minMarginPx": -9914.707814901209,
+          "captionOverlapPx": 107.38850332613856,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 848.4969148214427,
+            "y0": 1045.7599708830958,
+            "x1": 874.1602809345884,
+            "y1": 1052.389775854114,
+            "w": 25.663366113145685,
+            "h": 6.629804971018302
+          },
+          "insideFraction": 1,
+          "minMarginPx": 205.8397190654116,
+          "captionOverlapPx": 0,
+          "occluded": 0.6
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 2350.5886082364727,
+            "y0": 1017.0752716826053,
+            "x1": 2432.7432852727397,
+            "y1": 1030.1514774481113,
+            "w": 82.154677036267,
+            "h": 13.076205765506074
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1352.7432852727397,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 545.0755239102641,
+            "y": 956.6049981083542
+          },
+          "headDiameterPx": 226.1707498893882,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 202.49062832933797,
+            "y": 964.4356151693006
+          },
+          "headDiameterPx": 181.3923166903585,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen3",
+          "headCenter": {
+            "x": 938.5749537056921,
+            "y": 945.099434691108
+          },
+          "headDiameterPx": 187.45175193082497,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 602,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s12",
+      "texts": [
+        {
+          "label": "calendar",
+          "bbox": {
+            "x0": 69.50908169019846,
+            "y0": 514.2653486414939,
+            "x1": 1016.4684134276265,
+            "y1": 1472.9660627140531,
+            "w": 946.9593317374281,
+            "h": 958.7007140725592
+          },
+          "insideFraction": 1,
+          "minMarginPx": 63.5315865723735,
+          "captionOverlapPx": 190,
+          "occluded": 0
+        }
+      ],
+      "faces": [],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 645,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s13",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 769.5458221607427,
+            "y0": 615.562086627777,
+            "x1": 1236.1924094993296,
+            "y1": 776.8778429883693,
+            "w": 466.646587338587,
+            "h": 161.31575636059222
+          },
+          "insideFraction": 0.6652875779288612,
+          "minMarginPx": -156.19240949932964,
+          "captionOverlapPx": 0,
+          "occluded": 0.4666666666666667
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": 2752.952427799928,
+            "y0": 809.201510787359,
+            "x1": 2996.5339281011566,
+            "y1": 837.8739852263382,
+            "w": 243.58150030122852,
+            "h": 28.67247443897918
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1916.5339281011566,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -285.489939656219,
+            "y0": 878.2847885758317,
+            "x1": -253.62016473910415,
+            "y1": 885.3125041373095,
+            "w": 31.869774917114853,
+            "h": 7.0277155614777485
+          },
+          "insideFraction": 0,
+          "minMarginPx": -285.489939656219,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 776.9001471396026,
+            "y0": 869.5093000089303,
+            "x1": 808.7845622555369,
+            "y1": 877.1409207907466,
+            "w": 31.884415115934303,
+            "h": 7.631620781816309
+          },
+          "insideFraction": 1,
+          "minMarginPx": 271.2154377444631,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 701.130272728312,
+            "y": 945.0167446341375
+          },
+          "headDiameterPx": 72.101444541254,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 906.5834060324877,
+            "y": 940.1992775582764
+          },
+          "headDiameterPx": 73.26899304575218,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        },
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 794.4782004912906,
+            "y": 943.337482774313
+          },
+          "headDiameterPx": 71.86612519578124,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 685,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s14",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 1404.12222586619,
+            "y0": 403.4476565693053,
+            "x1": 2048.6504995298615,
+            "y1": 702.2371665575221,
+            "w": 644.5282736636714,
+            "h": 298.78950998821676
+          },
+          "insideFraction": 0,
+          "minMarginPx": -968.6504995298615,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": 13507.494933021455,
+            "y0": 343.9442087443108,
+            "x1": 20578.47308314547,
+            "y1": 652.7090535674903,
+            "w": 7070.978150124014,
+            "h": 308.7648448231795
+          },
+          "insideFraction": 0,
+          "minMarginPx": -19498.47308314547,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 436.5037639397658,
+            "y0": 881.5747720003562,
+            "x1": 465.74346953206856,
+            "y1": 888.9293945921424,
+            "w": 29.239705592302755,
+            "h": 7.35462259178621
+          },
+          "insideFraction": 1,
+          "minMarginPx": 436.5037639397658,
+          "captionOverlapPx": 0,
+          "occluded": 0.9333333333333333
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 1803.0258591775212,
+            "y0": 871.2532831476365,
+            "x1": 1860.7468647821574,
+            "y1": 882.4234246312818,
+            "w": 57.721005604636275,
+            "h": 11.170141483645352
+          },
+          "insideFraction": 0,
+          "minMarginPx": -780.7468647821574,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 522.3540836099162,
+            "y": 976.1809866470552
+          },
+          "headDiameterPx": 194.23213365818106,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 725,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s15",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 2431.094465961393,
+            "y0": -257.7949755042146,
+            "x1": 3852.2677071013986,
+            "y1": 549.7030530778446,
+            "w": 1421.1732411400058,
+            "h": 807.4980285820593
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2772.2677071013986,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -17317.704671445288,
+            "y0": 1462.742174752998,
+            "x1": -12429.911578410183,
+            "y1": 1750.5995892962053,
+            "w": 4887.793093035105,
+            "h": 287.85741454320737
+          },
+          "insideFraction": 0,
+          "minMarginPx": -17317.704671445288,
+          "captionOverlapPx": 0,
+          "occluded": 0.2
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 1012.8110586818524,
+            "y0": 1016.7200777845569,
+            "x1": 1053.567420541285,
+            "y1": 1027.125010065172,
+            "w": 40.75636185943256,
+            "h": 10.404932280615185
+          },
+          "insideFraction": 1,
+          "minMarginPx": 26.432579458715054,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 3387.27465615908,
+            "y0": 983.0126061946355,
+            "x1": 3515.1595928079096,
+            "y1": 1003.0943599413896,
+            "w": 127.88493664882935,
+            "h": 20.08175374675409
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2435.1595928079096,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "teen3",
+          "headCenter": {
+            "x": 536.4428554793176,
+            "y": 837.4789992682045
+          },
+          "headDiameterPx": 327.11377640027916,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 775,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s16",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": -227231.76975746578,
+            "y0": -1595.2054101553244,
+            "x1": -34209.6897302998,
+            "y1": 821.3463800646463,
+            "w": 193022.080027166,
+            "h": 2416.551790219971
+          },
+          "insideFraction": 0,
+          "minMarginPx": -227231.76975746578,
+          "captionOverlapPx": 0,
+          "occluded": 0.4
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": 2317.3600430364195,
+            "y0": 1086.5050591957022,
+            "x1": 3037.0915210032836,
+            "y1": 1281.053769257137,
+            "w": 719.7314779668641,
+            "h": 194.5487100614348
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1957.0915210032836,
+          "captionOverlapPx": 31.05376925713699,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -1268.409298500849,
+            "y0": 918.2829838499393,
+            "x1": -1248.2343233555882,
+            "y1": 926.5404500061397,
+            "w": 20.17497514526076,
+            "h": 8.257466156200394
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1268.409298500849,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 564.8095869629897,
+            "y0": 887.062629720307,
+            "x1": 649.7688192642828,
+            "y1": 902.3405447929083,
+            "w": 84.95923230129313,
+            "h": 15.277915072601331
+          },
+          "insideFraction": 1,
+          "minMarginPx": 430.2311807357172,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "docker",
+          "headCenter": {
+            "x": 338.8118069417029,
+            "y": 865.6334418357828
+          },
+          "headDiameterPx": 174.82087469508923,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 826.9393937773865,
+            "y": 924.2924172738876
+          },
+          "headDiameterPx": 191.24034445685072,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 827,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s17",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": -14487.157234987415,
+            "y0": 875.9042379801351,
+            "x1": -10397.461397430494,
+            "y1": 992.0584746530305,
+            "w": 4089.695837556921,
+            "h": 116.15423667289542
+          },
+          "insideFraction": 0,
+          "minMarginPx": -14487.157234987415,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": 4408.906687686428,
+            "y0": 1176.2543475829455,
+            "x1": 11263.845298495327,
+            "y1": 2273.2341475257213,
+            "w": 6854.938610808899,
+            "h": 1096.9797999427758
+          },
+          "insideFraction": 0,
+          "minMarginPx": -10183.845298495327,
+          "captionOverlapPx": 190,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -1008.0303652383631,
+            "y0": 882.233878898225,
+            "x1": -989.5584064793181,
+            "y1": 889.8350003492336,
+            "w": 18.471958759044924,
+            "h": 7.6011214510085665
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1008.0303652383631,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 638.1013399838946,
+            "y0": 833.4618779826649,
+            "x1": 717.4740099338445,
+            "y1": 848.6455315527078,
+            "w": 79.37266994994991,
+            "h": 15.183653570042907
+          },
+          "insideFraction": 1,
+          "minMarginPx": 362.5259900661555,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "docker",
+          "headCenter": {
+            "x": 198.61972816419748,
+            "y": 1133.3844422580792
+          },
+          "headDiameterPx": 349.630058478588,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 952.2309434573904,
+            "y": 1104.5259232848946
+          },
+          "headDiameterPx": 628.2638827668235,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 867,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s18",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": -5281.8675408206145,
+            "y0": 699.6637632905641,
+            "x1": -4536.574136803001,
+            "y1": 749.0737338309297,
+            "w": 745.2934040176133,
+            "h": 49.40997054036552
+          },
+          "insideFraction": 0,
+          "minMarginPx": -5281.8675408206145,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -7493.830629874226,
+            "y0": 59.337318413741826,
+            "x1": -3379.8244579346183,
+            "y1": 574.5588853210119,
+            "w": 4114.006171939608,
+            "h": 515.22156690727
+          },
+          "insideFraction": 0,
+          "minMarginPx": -7493.830629874226,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -675.9977989455854,
+            "y0": 764.9630026695153,
+            "x1": -661.1725889739605,
+            "y1": 771.2023518626282,
+            "w": 14.825209971624872,
+            "h": 6.239349193112957
+          },
+          "insideFraction": 0,
+          "minMarginPx": -675.9977989455854,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 736.4290039337887,
+            "y0": 745.7582667322456,
+            "x1": 810.26361552397,
+            "y1": 758.7294556754421,
+            "w": 73.83461159018123,
+            "h": 12.971188943196466
+          },
+          "insideFraction": 1,
+          "minMarginPx": 269.73638447603,
+          "captionOverlapPx": 0,
+          "occluded": 0.6666666666666666
+        }
+      ],
+      "faces": [],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 906,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s19",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": -4654.539738845738,
+            "y0": 849.8097043569098,
+            "x1": -3872.0538341343636,
+            "y1": 920.6193720196862,
+            "w": 782.4859047113741,
+            "h": 70.8096676627764
+          },
+          "insideFraction": 0,
+          "minMarginPx": -4654.539738845738,
+          "captionOverlapPx": 0,
+          "occluded": 0.6
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -1277.02233147126,
+            "y0": 954.0888029949265,
+            "x1": -814.1703294875757,
+            "y1": 1122.1572580768097,
+            "w": 462.8520019836843,
+            "h": 168.06845508188326
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1277.02233147126,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -561.5730533515,
+            "y0": 702.0528995747131,
+            "x1": -547.9333275692393,
+            "y1": 706.6609288782643,
+            "w": 13.639725782260712,
+            "h": 4.60802930355112
+          },
+          "insideFraction": 0,
+          "minMarginPx": -561.5730533515,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 461.1666961839869,
+            "y0": 686.369338774859,
+            "x1": 507.3962971722035,
+            "y1": 694.5977492414082,
+            "w": 46.22960098821659,
+            "h": 8.228410466549235
+          },
+          "insideFraction": 1,
+          "minMarginPx": 461.1666961839869,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 951,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s20",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 526.3023779661569,
+            "y0": 1129.5021723568025,
+            "x1": 530.1841282853921,
+            "y1": 1142.5537143947279,
+            "w": 3.881750319235266,
+            "h": 13.051542037925401
+          },
+          "insideFraction": 0,
+          "minMarginPx": 526.3023779661569,
+          "captionOverlapPx": 0,
+          "occluded": 0.3333333333333333
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -624.8476004592801,
+            "y0": 1136.1704046273956,
+            "x1": -584.6525949145513,
+            "y1": 1147.8460389655115,
+            "w": 40.195005544728815,
+            "h": 11.67563433811597
+          },
+          "insideFraction": 0,
+          "minMarginPx": -624.8476004592801,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -23.55834397951517,
+            "y0": 1254.3090363007648,
+            "x1": 65.93150629999114,
+            "y1": 1283.0043946740761,
+            "w": 89.48985027950631,
+            "h": 28.695358373311365
+          },
+          "insideFraction": 0,
+          "minMarginPx": -23.55834397951517,
+          "captionOverlapPx": 28.695358373311365,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": -6659.53725552871,
+            "y0": 1352.966781590982,
+            "x1": -6396.549847980901,
+            "y1": 1405.898962595805,
+            "w": 262.9874075478092,
+            "h": 52.93218100482295
+          },
+          "insideFraction": 0,
+          "minMarginPx": -6659.53725552871,
+          "captionOverlapPx": 52.93218100482295,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 551.3611842010357,
+            "y": 928.0648484823225
+          },
+          "headDiameterPx": 227.31918919253508,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 153.49437537744797,
+            "y": 952.5052660618157
+          },
+          "headDiameterPx": 188.01303761543107,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen3",
+          "headCenter": {
+            "x": 974.8072524989879,
+            "y": 956.5845494716554
+          },
+          "headDiameterPx": 185.087387032699,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 994,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s21",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 645.6379658225468,
+            "y0": 1008.0628521204878,
+            "x1": 669.4112653552536,
+            "y1": 1037.122956428576,
+            "w": 23.7732995327068,
+            "h": 29.060104308088057
+          },
+          "insideFraction": 0,
+          "minMarginPx": 410.5887346447464,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -1537.00616662268,
+            "y0": 1010.7042854686418,
+            "x1": -1441.5435397104752,
+            "y1": 1032.9444446205275,
+            "w": 95.46262691220477,
+            "h": 22.240159151885678
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1537.00616662268,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -18926.51322484902,
+            "y0": 2714.4945056946667,
+            "x1": -15203.61469172958,
+            "y1": 3781.0618858420626,
+            "w": 3722.89853311944,
+            "h": 1066.5673801473959
+          },
+          "insideFraction": 0,
+          "minMarginPx": -18926.51322484902,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": -24026.61978849362,
+            "y0": 1592.091176596309,
+            "x1": -23572.92508375921,
+            "y1": 1792.8862089435372,
+            "w": 453.6947047344074,
+            "h": 200.79503234722824
+          },
+          "insideFraction": 0,
+          "minMarginPx": -24026.61978849362,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 498.89062955651235,
+            "y": 956.2475967141299
+          },
+          "headDiameterPx": 376.83348982545226,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1036,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s22",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 223.99449384749258,
+            "y0": 989.160020981336,
+            "x1": 233.56047734712115,
+            "y1": 1012.8541170989203,
+            "w": 9.565983499628572,
+            "h": 23.69409611758431
+          },
+          "insideFraction": 0,
+          "minMarginPx": 223.99449384749258,
+          "captionOverlapPx": 0,
+          "occluded": 0.26666666666666666
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -1960.5265913677536,
+            "y0": 1014.3127147654307,
+            "x1": -1860.5809689625412,
+            "y1": 1037.0116144038516,
+            "w": 99.94562240521236,
+            "h": 22.698899638420926
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1960.5265913677536,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -8000.389035904006,
+            "y0": 2528.43545040676,
+            "x1": -7800.351867593837,
+            "y1": 3176.6803357429285,
+            "w": 200.03716831016936,
+            "h": 648.2448853361684
+          },
+          "insideFraction": 0,
+          "minMarginPx": -8000.389035904006,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 37767.03538743493,
+            "y0": -679.3271641817146,
+            "x1": 38436.73069653671,
+            "y1": -392.3470022416634,
+            "w": 669.6953091017785,
+            "h": 286.9801619400512
+          },
+          "insideFraction": 0,
+          "minMarginPx": -37356.73069653671,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "walter",
+          "headCenter": {
+            "x": 226.2319068949783,
+            "y": 979.7690307443809
+          },
+          "headDiameterPx": 295.1425383793726,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 928.9378246378361,
+            "y": 967.4143958559131
+          },
+          "headDiameterPx": 273.83462403111594,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1096,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s23",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 80.06346692397375,
+            "y0": 299.8745376930889,
+            "x1": 94.83554990542062,
+            "y1": 328.82019901658845,
+            "w": 14.772082981446871,
+            "h": 28.945661323499564
+          },
+          "insideFraction": 0,
+          "minMarginPx": 80.06346692397375,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -1860.8326729526161,
+            "y0": 306.342078532286,
+            "x1": -1707.0279912337046,
+            "y1": 336.24125658621426,
+            "w": 153.80468171891152,
+            "h": 29.899178053928267
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1860.8326729526161,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 905.3830178233684,
+            "y0": 929.9732015642653,
+            "x1": 1003.3546984616985,
+            "y1": 955.9240059196513,
+            "w": 97.9716806383301,
+            "h": 25.950804355386026
+          },
+          "insideFraction": 1,
+          "minMarginPx": 76.64530153830151,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 3280.5765848293436,
+            "y0": 669.138994718729,
+            "x1": 3371.8246182260946,
+            "y1": 694.846639034663,
+            "w": 91.248033396751,
+            "h": 25.707644315933976
+          },
+          "insideFraction": 0,
+          "minMarginPx": -2291.8246182260946,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1168,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s24",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 419.05941824357114,
+            "y0": 983.5350995708809,
+            "x1": 435.5987826721386,
+            "y1": 1003.1787598042409,
+            "w": 16.539364428567467,
+            "h": 19.643660233360038
+          },
+          "insideFraction": 0,
+          "minMarginPx": 419.05941824357114,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": -1140.2806644661975,
+            "y0": 995.8626533965405,
+            "x1": -1067.098674721041,
+            "y1": 1012.21453733201,
+            "w": 73.18198974515644,
+            "h": 16.35188393546946
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1140.2806644661975,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -113543.01754439666,
+            "y0": 4804.446470995437,
+            "x1": -34524.681206096306,
+            "y1": 17068.802297073824,
+            "w": 79018.33633830035,
+            "h": 12264.355826078387
+          },
+          "insideFraction": 0,
+          "minMarginPx": -113543.01754439666,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": -59956.244656896684,
+            "y0": 2683.4438952729292,
+            "x1": -55544.77879818584,
+            "y1": 3275.344601257164,
+            "w": 4411.465858710842,
+            "h": 591.9007059842347
+          },
+          "insideFraction": 0,
+          "minMarginPx": -59956.244656896684,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        }
+      ],
+      "faces": [
+        {
+          "id": "offcop",
+          "headCenter": {
+            "x": 561.1812336629313,
+            "y": 1041.087854944409
+          },
+          "headDiameterPx": 230.41487036365973,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1239,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s25",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 1899.4360731777836,
+            "y0": 942.7450358677672,
+            "x1": 1968.6860742451981,
+            "y1": 954.878238923248,
+            "w": 69.25000106741459,
+            "h": 12.133203055480749
+          },
+          "insideFraction": 0,
+          "minMarginPx": -888.6860742451981,
+          "captionOverlapPx": 0,
+          "occluded": 0.6
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": 612.6851874754129,
+            "y0": 949.903546770536,
+            "x1": 621.0193133733414,
+            "y1": 961.6209619421539,
+            "w": 8.334125897928516,
+            "h": 11.717415171617972
+          },
+          "insideFraction": 0,
+          "minMarginPx": 458.98068662665855,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 28586.210004238324,
+            "y0": 1162.1268112309456,
+            "x1": 32372.570637093686,
+            "y1": 1317.0460279379085,
+            "w": 3786.3606328553615,
+            "h": 154.91921670696297
+          },
+          "insideFraction": 0,
+          "minMarginPx": -31292.570637093686,
+          "captionOverlapPx": 67.04602793790855,
+          "occluded": 1
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": 101.95521867812019,
+            "y0": 531.2715865486163,
+            "x1": 827.6609818553001,
+            "y1": 662.5803959735478,
+            "w": 725.7057631771798,
+            "h": 131.3088094249315
+          },
+          "insideFraction": 1,
+          "minMarginPx": 101.95521867812019,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "docker",
+          "headCenter": {
+            "x": 357.77997560889077,
+            "y": 946.6409862507691
+          },
+          "headDiameterPx": 120.41681089082105,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 610.8778812765563,
+            "y": 975.3302473009378
+          },
+          "headDiameterPx": 113.46057729393212,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1300,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s26",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 2674.655725721605,
+            "y0": 738.2194648806759,
+            "x1": 2780.5684056254636,
+            "y1": 755.589570898332,
+            "w": 105.91267990385859,
+            "h": 17.3701060176561
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1700.5684056254636,
+          "captionOverlapPx": 0,
+          "occluded": 0.6
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": 798.4502538523325,
+            "y0": 753.8556710653197,
+            "x1": 809.6751103364327,
+            "y1": 769.191038141976,
+            "w": 11.2248564841002,
+            "h": 15.335367076656325
+          },
+          "insideFraction": 0,
+          "minMarginPx": 270.3248896635673,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": 120573.97253642575,
+            "y0": 354.2624355653065,
+            "x1": 207645.59088571835,
+            "y1": 1201.5965010406458,
+            "w": 87071.6183492926,
+            "h": 847.3340654753392
+          },
+          "insideFraction": 0,
+          "minMarginPx": -206565.59088571835,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": -350.94969928112783,
+            "y0": 52.47415247386126,
+            "x1": 1416.0680983922102,
+            "y1": 373.34889791837674,
+            "w": 1767.017797673338,
+            "h": 320.8747454445155
+          },
+          "insideFraction": 0.6111992767826413,
+          "minMarginPx": -350.94969928112783,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 256.9282084862454,
+            "y": 982.0876553972416
+          },
+          "headDiameterPx": 223.35228679707387,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen3",
+          "headCenter": {
+            "x": 571.5215388826629,
+            "y": 975.7781575677297
+          },
+          "headDiameterPx": 228.06797096673813,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "sergeant",
+          "headCenter": {
+            "x": 936.0043370885245,
+            "y": 908.373680038741
+          },
+          "headDiameterPx": 210.9178598494289,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1356,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s27",
+      "texts": [
+        {
+          "label": "sign:factory:SHIRT FACTORY",
+          "bbox": {
+            "x0": 2932.497218409015,
+            "y0": 968.271555441676,
+            "x1": 3053.4660764316823,
+            "y1": 990.2134668712704,
+            "w": 120.96885802266706,
+            "h": 21.94191142959437
+          },
+          "insideFraction": 0,
+          "minMarginPx": -1973.4660764316823,
+          "captionOverlapPx": 0,
+          "occluded": 0.6
+        },
+        {
+          "label": "sign:pier:PIER 14",
+          "bbox": {
+            "x0": 830.256841570592,
+            "y0": 941.9634109193124,
+            "x1": 843.254263758861,
+            "y1": 960.0207045685164,
+            "w": 12.99742218826907,
+            "h": 18.057293649203984
+          },
+          "insideFraction": 0,
+          "minMarginPx": 236.74573624113896,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "sign:avenue:AMSTERDAM AV",
+          "bbox": {
+            "x0": -185062.40230203955,
+            "y0": -4696.282945939092,
+            "x1": -120682.2763367649,
+            "y1": -2206.8760326134584,
+            "w": 64380.12596527465,
+            "h": 2489.406913325634
+          },
+          "insideFraction": 0,
+          "minMarginPx": -185062.40230203955,
+          "captionOverlapPx": 0,
+          "occluded": 1
+        },
+        {
+          "label": "sign:police:POLICE",
+          "bbox": {
+            "x0": -76.16136232617389,
+            "y0": 201.03256572945898,
+            "x1": 1171.6209571676698,
+            "y1": 426.96677929048735,
+            "w": 1247.7823194938437,
+            "h": 225.93421356102837
+          },
+          "insideFraction": 0.8655355851155964,
+          "minMarginPx": -91.62095716766976,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "father",
+          "headCenter": {
+            "x": 234.75155791802027,
+            "y": 939.8408808158598
+          },
+          "headDiameterPx": 216.45330877633447,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 566.3879448940891,
+            "y": 1006.7671684358232
+          },
+          "headDiameterPx": 212.84218311429544,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "sergeant",
+          "headCenter": {
+            "x": 983.1743830334927,
+            "y": 947.1151727182407
+          },
+          "headDiameterPx": 198.24342941309865,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1411,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s28",
+      "texts": [
+        {
+          "label": "calendar",
+          "bbox": {
+            "x0": 156.61450479409848,
+            "y0": 512.74118922454,
+            "x1": 929.9078555889629,
+            "y1": 1444.3188302575252,
+            "w": 773.2933507948644,
+            "h": 931.5776410329852
+          },
+          "insideFraction": 1,
+          "minMarginPx": 150.0921444110371,
+          "captionOverlapPx": 190,
+          "occluded": 0
+        }
+      ],
+      "faces": [],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1462,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s29",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 430.69553112262474,
+            "y0": 1096.9674575498636,
+            "x1": 626.5639744579863,
+            "y1": 1143.371061915627,
+            "w": 195.86844333536158,
+            "h": 46.403604365763385
+          },
+          "insideFraction": 1,
+          "minMarginPx": 430.69553112262474,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": 111.87588792525908,
+            "y0": 598.9458414490595,
+            "x1": 988.0475100571899,
+            "y1": 754.3403864732169,
+            "w": 876.1716221319308,
+            "h": 155.39454502415742
+          },
+          "insideFraction": 1,
+          "minMarginPx": 91.95248994281008,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "sergeant",
+          "headCenter": {
+            "x": 295.20004825640723,
+            "y": 985.1386891851893
+          },
+          "headDiameterPx": 104.19212118437721,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        },
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 465.25194805475195,
+            "y": 999.0555743715183
+          },
+          "headDiameterPx": 100.22688074043755,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        },
+        {
+          "id": "teen2",
+          "headCenter": {
+            "x": 587.2317927059348,
+            "y": 988.8995598825057
+          },
+          "headDiameterPx": 97.89193685267567,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        },
+        {
+          "id": "teen3",
+          "headCenter": {
+            "x": 701.0657180344266,
+            "y": 984.2370036641491
+          },
+          "headDiameterPx": 95.62930880520031,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1509,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s30",
+      "texts": [
+        {
+          "label": "policy",
+          "bbox": {
+            "x0": 127.6038806642253,
+            "y0": 365.5169484274003,
+            "x1": 964.963449596461,
+            "y1": 1376.9539581037689,
+            "w": 837.3595689322358,
+            "h": 1011.4370096763686
+          },
+          "insideFraction": 1,
+          "minMarginPx": 115.03655040353897,
+          "captionOverlapPx": 126.95395810376885,
+          "occluded": 0.06666666666666667
+        },
+        {
+          "label": "stamp",
+          "bbox": {
+            "x0": 301.5475364219084,
+            "y0": 948.6568195909874,
+            "x1": 782.4647345858194,
+            "y1": 1151.4118470859235,
+            "w": 480.91719816391105,
+            "h": 202.75502749493603
+          },
+          "insideFraction": 1,
+          "minMarginPx": 297.53526541418057,
+          "captionOverlapPx": 0,
+          "occluded": 0.6
+        }
+      ],
+      "faces": [],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1561,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s31",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 278.919119433967,
+            "y0": 1013.0306919226773,
+            "x1": 613.2644784273039,
+            "y1": 1096.867610365075,
+            "w": 334.34535899333684,
+            "h": 83.83691844239775
+          },
+          "insideFraction": 1,
+          "minMarginPx": 278.919119433967,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": -217.2590063413719,
+            "y0": 484.33572853744647,
+            "x1": 1043.5224283656994,
+            "y1": 698.2238969835414,
+            "w": 1260.7814347070712,
+            "h": 213.88816844609494
+          },
+          "insideFraction": 0.827679088253826,
+          "minMarginPx": -217.2590063413719,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 473.50210472575696,
+            "y": 945.0398730747098
+          },
+          "headDiameterPx": 180.71364295136914,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        },
+        {
+          "id": "teen1",
+          "headCenter": {
+            "x": 884.3891562110856,
+            "y": 957.195625622814
+          },
+          "headDiameterPx": 237.44187411703993,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1626,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s32",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 287.8532854351614,
+            "y0": 1053.511973253054,
+            "x1": 759.2705457809212,
+            "y1": 1171.492102852208,
+            "w": 471.4172603457598,
+            "h": 117.980129599154
+          },
+          "insideFraction": 1,
+          "minMarginPx": 287.8532854351614,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": -250.2010929676846,
+            "y0": 332.9150679462979,
+            "x1": 1397.270366206799,
+            "y1": 634.9336529227022,
+            "w": 1647.4714591744837,
+            "h": 302.0185849764043
+          },
+          "insideFraction": 0.6555500515566851,
+          "minMarginPx": -317.27036620679905,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 560.8106287724365,
+            "y": 950.6652867874315
+          },
+          "headDiameterPx": 247.84538410556027,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1670,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s33",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 211.71245624426086,
+            "y0": 880.1548993010795,
+            "x1": 868.2875437557391,
+            "y1": 1039.8451006989208,
+            "w": 656.5750875114782,
+            "h": 159.6902013978413
+          },
+          "insideFraction": 1,
+          "minMarginPx": 211.71245624426086,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": -705.6884686668974,
+            "y0": -166.51101756390815,
+            "x1": 1779.4344962467565,
+            "y1": 255.92571186962948,
+            "w": 2485.122964913654,
+            "h": 422.4367294335376
+          },
+          "insideFraction": 0.2632862150322528,
+          "minMarginPx": -705.6884686668974,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 535.6362098872055,
+            "y": 717.5318922278062
+          },
+          "headDiameterPx": 356.18246680129454,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1709,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s34",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 180.3861249979802,
+            "y0": 1131.3806644345664,
+            "x1": 901.8373844269562,
+            "y1": 1307.5757478150736,
+            "w": 721.451259428976,
+            "h": 176.19508338050719
+          },
+          "insideFraction": 1,
+          "minMarginPx": 178.1626155730438,
+          "captionOverlapPx": 57.575747815073555,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": -572.6691266761273,
+            "y0": 47.62273966941635,
+            "x1": 1644.1533766707364,
+            "y1": 428.39850143895467,
+            "w": 2216.822503346864,
+            "h": 380.77576176953835
+          },
+          "insideFraction": 0.48718379499010955,
+          "minMarginPx": -572.6691266761273,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 540.9103247241476,
+            "y": 925.6228830060895
+          },
+          "headDiameterPx": 358.5205468855199,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1751,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s35",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 239.04294140880248,
+            "y0": 1145.7821434431949,
+            "x1": 944.4155895771964,
+            "y1": 1317.23143237787,
+            "w": 705.372648168394,
+            "h": 171.44928893467522
+          },
+          "insideFraction": 1,
+          "minMarginPx": 135.58441042280356,
+          "captionOverlapPx": 67.23143237787008,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": -547.2892403212189,
+            "y0": 60.458563887101135,
+            "x1": 1648.483373071396,
+            "y1": 441.79424287130496,
+            "w": 2195.772613392615,
+            "h": 381.3356789842038
+          },
+          "insideFraction": 0.4918542081328395,
+          "minMarginPx": -568.483373071396,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 577.1217749014293,
+            "y": 918.4063866892297
+          },
+          "headDiameterPx": 352.6283751486064,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": true
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    }
+  ]
+}

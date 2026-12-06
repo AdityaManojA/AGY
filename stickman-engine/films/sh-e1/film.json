@@ -1,0 +1,176 @@
+{
+  "slug": "sh-e1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {
+    "walter": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#919ba4",
+      "hair": "sidepart",
+      "hat": "strawhat",
+      "extras": ["suit", "tie", "collar", "moustachecurl"]
+    },
+    "teen1": {
+      "body": "bean",
+      "bodyH": 0.85,
+      "color": "#bd2f2e",
+      "hair": "tuft",
+      "hat": "flatcap",
+      "extras": ["braces", "hookstick"]
+    },
+    "teen2": {
+      "body": "bean",
+      "bodyH": 0.85,
+      "color": "#4e7a6e",
+      "hat": "flatcap",
+      "extras": ["braces"]
+    },
+    "teen3": {
+      "body": "bean",
+      "bodyH": 0.85,
+      "color": "#8d5cda",
+      "hat": "flatcap",
+      "extras": ["collarv"]
+    },
+    "docker": {
+      "body": "burly",
+      "bodyH": 1.15,
+      "color": "#c98b3b",
+      "hat": "strawhat",
+      "extras": ["braces", "sleeves", "walrusmoustache"]
+    },
+    "offcop": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#4c6b8a",
+      "hat": "strawhat",
+      "extras": ["coat", "badge"]
+    },
+    "sergeant": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#3b4c6b",
+      "hat": "copcap",
+      "extras": ["coat", "buttons", "badge", "walrusmoustache"]
+    },
+    "father": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#7a6a58",
+      "hat": "flatcap",
+      "extras": ["braces", "walrusmoustache"]
+    },
+    "hatting": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#22242a",
+      "hair": "greysidepart",
+      "extras": ["robe", "roundglasses"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "t0": 0,
+      "t1": 3.0,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "to": { "pos": [0, 1.15, 4.95], "target": [0, 1.05, 0.8] }
+      },
+      "actors": [
+        {
+          "id": "walter",
+          "at": "center",
+          "offset": [-0.35, 0, 0.8],
+          "poses": [
+            { "t": 0, "pose": "stand" },
+            { "t": 1.2, "pose": "grabhead" }
+          ],
+          "faces": [
+            { "t": 0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 1.0, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ],
+          "hatKnocks": [
+            { "t": 1.0, "dir": [-0.8, 1.0, 0.2], "stomp": true }
+          ]
+        },
+        {
+          "id": "teen1",
+          "at": "center",
+          "offset": [0.35, 0, 0.8],
+          "poses": [
+            { "t": 0, "pose": "swingstick" }
+          ],
+          "faces": [
+            { "t": 0, "eyes": "smug", "brows": "angryv", "mouth": "smirk" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "t0": 3.0,
+      "t1": 5.5,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "truck",
+        "mm": 35,
+        "to": { "pos": [0, 1.25, 9.6], "target": [0, 1.10, 0.8] }
+      },
+      "actors": [
+        { "id": "walter", "at": "center", "offset": [-1.96, 0, 0.8], "poses": [{ "t": 0, "pose": "grabhead" }] },
+        { "id": "teen1", "at": "center", "offset": [-1.40, 0, 0.8], "poses": [{ "t": 0, "pose": "swingstick" }] },
+        { "id": "teen2", "at": "center", "offset": [-0.84, 0, 0.8], "poses": [{ "t": 0, "pose": "walk" }] },
+        { "id": "docker", "at": "center", "offset": [-0.28, 0, 0.8], "poses": [{ "t": 0, "pose": "stomp" }] },
+        { "id": "offcop", "at": "center", "offset": [0.28, 0, 0.8], "poses": [{ "t": 0, "pose": "tiphat" }] },
+        { "id": "sergeant", "at": "center", "offset": [0.84, 0, 0.8], "poses": [{ "t": 0, "pose": "sternpoint" }] },
+        { "id": "father", "at": "center", "offset": [1.40, 0, 0.8], "poses": [{ "t": 0, "pose": "cheer" }] },
+        { "id": "hatting", "at": "center", "offset": [1.96, 0, 0.8], "poses": [{ "t": 0, "pose": "gavel" }] }
+      ]
+    },
+    {
+      "id": "s3",
+      "t0": 5.5,
+      "t1": 8.0,
+      "set": "placeholder",
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "to": { "pos": [0, 1.15, 4.95], "target": [0, 1.05, 0.8] }
+      },
+      "actors": [
+        {
+          "id": "docker",
+          "at": "center",
+          "offset": [-0.4, 0, 0.8],
+          "poses": [{ "t": 0, "pose": "punch" }],
+          "faces": [{ "t": 0, "eyes": "squint", "brows": "angryv", "mouth": "grimace" }]
+        },
+        {
+          "id": "teen2",
+          "at": "center",
+          "offset": [0.4, 0, 0.8],
+          "poses": [{ "t": 0, "pose": "run" }],
+          "faces": [{ "t": 0, "eyes": "wide", "brows": "worried", "mouth": "openshout" }]
+        },
+        {
+          "id": "hatting",
+          "at": "center",
+          "offset": [0, 0, -0.2],
+          "poses": [{ "t": 0, "pose": "gavel" }],
+          "faces": [{ "t": 0, "eyes": "dot", "brows": "angryv", "mouth": "line" }]
+        }
+      ]
+    }
+  ]
+}

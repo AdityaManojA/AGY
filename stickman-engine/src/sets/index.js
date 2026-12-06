@@ -3,6 +3,7 @@ import { buildOfficeDesk, buildHall } from './inserts.js';
 import { buildPlaceholder } from './placeholder.js';
 import { buildOutback } from './outback.js';
 import { buildDeskProps } from './deskProps.js';
+import { buildStreet } from './street.js';
 
 export const BUILDERS = {
   harbour: buildHarbour,
@@ -11,6 +12,7 @@ export const BUILDERS = {
   placeholder: buildPlaceholder,
   outback: buildOutback,
   'desk-props': buildDeskProps,
+  street: buildStreet,
 };
 
 const setCache = new Map();

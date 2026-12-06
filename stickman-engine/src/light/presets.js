@@ -8,6 +8,9 @@ export const PRESET_NAMES = [
   'day-interior-window',
   'outback-noon',
   'outback-dusk',
+  'street-day',
+  'street-dusk',
+  'street-night',
 ];
 
 function createGodRayShaderMaterial() {
@@ -409,6 +412,232 @@ export function applyPreset(scene, name, opts = {}) {
     grade.lift = [0.015, 0.008, 0.015];
     grade.gamma = [1.0, 1.0, 1.0];
     grade.gain = [1.08, 1.0, 0.95];
+    grade.saturation = 1.05;
+    grade.vignette = vignette;
+  } else if (name === 'street-day') {
+    keyDir.set(-0.48, 0.78, 0.40).normalize();
+    keyLight = new THREE.DirectionalLight(0xffe4b8, 3.1);
+    keyLight.target.position.set(50, 0, -50);
+    keyLight.position.copy(keyDir).multiplyScalar(90).add(keyLight.target.position);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -95;
+    keyLight.shadow.camera.right = 95;
+    keyLight.shadow.camera.top = 95;
+    keyLight.shadow.camera.bottom = -95;
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 240;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.03;
+    scene.add(keyLight, keyLight.target);
+    added.push(keyLight, keyLight.target);
+
+    hemiLight = new THREE.HemisphereLight(0xa8ccf0, 0xc88a58, 1.0);
+    scene.add(hemiLight);
+    added.push(hemiLight);
+
+    const skyGeo = new THREE.SphereGeometry(280, 24, 16);
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTop: { value: new THREE.Color(0x7db2e8) },
+        uHorizon: { value: new THREE.Color(0xdceaf5) },
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uTop;
+        uniform vec3 uHorizon;
+        varying vec3 vWorldPos;
+        void main() {
+          float h = clamp(normalize(vWorldPos).y, 0.0, 1.0);
+          vec3 col = mix(uHorizon, uTop, smoothstep(0.0, 0.45, h));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+    });
+    const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+    skyMesh.position.set(50, 0, -50);
+    scene.add(skyMesh);
+    added.push(skyMesh);
+    disposables.push(skyGeo, skyMat);
+
+    ambientColor.set(0xa8ccf0);
+    scene.background = new THREE.Color(0xdceaf5);
+    scene.fog = new THREE.Fog(0xdceaf5, 38, 115);
+
+    bloom = 0.28;
+    vignette = 0.20;
+    grade.lift = [0.008, 0.004, 0.0];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.04, 1.01, 0.94];
+    grade.saturation = 1.04;
+    grade.vignette = vignette;
+  } else if (name === 'street-dusk') {
+    keyDir.set(-0.72, 0.28, -0.63).normalize();
+    keyLight = new THREE.DirectionalLight(0xff9448, 2.5);
+    keyLight.target.position.set(50, 0, -50);
+    keyLight.position.copy(keyDir).multiplyScalar(95).add(keyLight.target.position);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -95;
+    keyLight.shadow.camera.right = 95;
+    keyLight.shadow.camera.top = 95;
+    keyLight.shadow.camera.bottom = -95;
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 250;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.03;
+    scene.add(keyLight, keyLight.target);
+    added.push(keyLight, keyLight.target);
+
+    const fillLight = new THREE.DirectionalLight(0x8a98d8, 0.75);
+    fillLight.position.set(110, 26, 20);
+    scene.add(fillLight);
+    added.push(fillLight);
+
+    hemiLight = new THREE.HemisphereLight(0x6e6aa8, 0xb86644, 0.95);
+    scene.add(hemiLight);
+    added.push(hemiLight);
+
+    const skyGeo = new THREE.SphereGeometry(280, 24, 16);
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTop: { value: new THREE.Color(0x3d3c6e) },
+        uHorizon: { value: new THREE.Color(0xf09854) },
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uTop;
+        uniform vec3 uHorizon;
+        varying vec3 vWorldPos;
+        void main() {
+          float h = clamp(normalize(vWorldPos).y, 0.0, 1.0);
+          vec3 col = mix(uHorizon, uTop, smoothstep(0.0, 0.48, h));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+    });
+    const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+    skyMesh.position.set(50, 0, -50);
+    scene.add(skyMesh);
+    added.push(skyMesh);
+    disposables.push(skyGeo, skyMat);
+
+    ambientColor.set(0x6e6aa8);
+    scene.background = new THREE.Color(0xc98062);
+    scene.fog = new THREE.Fog(0xc98062, 35, 110);
+
+    bloom = 0.35;
+    vignette = 0.25;
+    grade.lift = [0.012, 0.006, 0.014];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.06, 0.99, 0.95];
+    grade.saturation = 1.08;
+    grade.vignette = vignette;
+  } else if (name === 'street-night') {
+    keyDir.set(0.45, 0.75, 0.48).normalize();
+    keyLight = new THREE.DirectionalLight(0x5a7ec5, 1.7);
+    keyLight.target.position.set(50, 0, -50);
+    keyLight.position.copy(keyDir).multiplyScalar(90).add(keyLight.target.position);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -95;
+    keyLight.shadow.camera.right = 95;
+    keyLight.shadow.camera.top = 95;
+    keyLight.shadow.camera.bottom = -95;
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 240;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.03;
+    scene.add(keyLight, keyLight.target);
+    added.push(keyLight, keyLight.target);
+
+    hemiLight = new THREE.HemisphereLight(0x3a5088, 0x2a3250, 1.6);
+    ambientLight = new THREE.AmbientLight(0x2a3c6a, 0.7);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    // Warm sodium-orange lamp pools across avenue, station, bend, and docks
+    const lampPools = [
+      [-9.3, 4.2, -96, 0xffa838, 22, 22],
+      [9.3, 4.2, -96, 0xffa838, 22, 22],
+      [-9.3, 4.2, -112, 0xffa838, 22, 22],
+      [9.3, 4.2, -112, 0xffa838, 22, 22],
+      [96.5, 3.4, -95.5, 0x72f09c, 16, 16],
+      [103.5, 3.4, -95.5, 0x72f09c, 16, 16],
+      [4.5, 4.2, 0, 0xffa838, 18, 18],
+      [104, 4.2, 3, 0xffa838, 18, 18],
+    ];
+    for (const [lx, ly, lz, lcol, lint, ldist] of lampPools) {
+      const pt = new THREE.PointLight(lcol, lint, ldist, 1.5);
+      pt.position.set(lx, ly, lz);
+      scene.add(pt);
+      added.push(pt);
+    }
+
+    const skyGeo = new THREE.SphereGeometry(280, 24, 16);
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTop: { value: new THREE.Color(0x070d1f) },
+        uHorizon: { value: new THREE.Color(0x162448) },
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uTop;
+        uniform vec3 uHorizon;
+        varying vec3 vWorldPos;
+        void main() {
+          float h = clamp(normalize(vWorldPos).y, 0.0, 1.0);
+          vec3 col = mix(uHorizon, uTop, smoothstep(0.0, 0.48, h));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+    });
+    const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+    skyMesh.position.set(50, 0, -50);
+    scene.add(skyMesh);
+    added.push(skyMesh);
+    disposables.push(skyGeo, skyMat);
+
+    ambientColor.set(0x1b2d5c);
+    scene.background = new THREE.Color(0x111c3a);
+    scene.fog = new THREE.Fog(0x111c3a, 28, 95);
+
+    bloom = 0.42;
+    vignette = 0.24;
+    // Unlit heads (0xfbfaf5) stay >= 230/255 sRGB across the frame
+    grade.lift = [0.0, 0.0, 0.015];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [0.95, 0.96, 1.06];
     grade.saturation = 1.05;
     grade.vignette = vignette;
   }

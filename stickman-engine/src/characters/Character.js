@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clamp } from '../core/time.js';
+import { clamp, lerp } from '../core/time.js';
 import {
   OUTLINE_COLOR,
   LIMB_COLOR,
@@ -153,6 +153,9 @@ export function createCharacter(def = {}) {
   const hairHat = createHairOrHat(def, H, outlineMat);
   hairHat.group.position.z = 0.010;
   headGroup.add(hairHat.group);
+  if (hairHat.hasHat) {
+    rigGroup.add(hairHat.hatGroup);
+  }
 
   const faceLayer = createFaceLayer(H);
   faceLayer.group.position.z = 0.015;
@@ -185,7 +188,7 @@ export function createCharacter(def = {}) {
   rigGroup.add(handL, handR, footL, footR);
 
   // Held props (z = +0.022)
-  const props = createPropsSet(H, outlineMat);
+  const props = createPropsSet(H, outlineMat, def);
   props.group.position.z = 0.022;
   rigGroup.add(props.group);
 
@@ -216,6 +219,7 @@ export function createCharacter(def = {}) {
   const impacts = [];
   const leaps = [];
   const holds = [];
+  const hatKnocks = [];
   let currentFace = { eyes: 'dot', brows: 'flat', mouth: 'line', extras: [] };
   const sampleIdle = createIdleSampler(id);
 
@@ -264,6 +268,53 @@ export function createCharacter(def = {}) {
     if (!holds.some((h) => h.start === start && h.end === end)) {
       holds.push({ start, end });
     }
+  }
+
+  function hatKnock(spec = {}) {
+    const at = Math.round(spec.at ?? 0);
+    const endFrame = typeof spec.endFrame === 'number' ? Math.round(spec.endFrame) : Infinity;
+    const dir = Array.isArray(spec.dir) ? spec.dir : [1, 1, 0];
+    const stomp = Boolean(spec.stomp);
+    const fps = typeof spec.fps === 'number' && spec.fps > 0 ? spec.fps : 30;
+    if (!hatKnocks.some((k) => k.at === at && k.endFrame === endFrame)) {
+      hatKnocks.push({ at, endFrame, dir, stomp, fps });
+      hatKnocks.sort((a, b) => a.at - b.at);
+    }
+  }
+
+  function evalHatKnockAt(frame, headWorldY, groundY, charScale, originWorld) {
+    let active = null;
+    for (let i = 0; i < hatKnocks.length; i++) {
+      const k = hatKnocks[i];
+      if (frame >= k.at && frame < k.endFrame) active = k;
+    }
+    if (!active) return null;
+
+    const dt = (frame - active.at) / active.fps;
+    const brimOffset = 0.3864 * H * charScale;
+    const y0 = headWorldY + brimOffset;
+    const yLand = groundY + 0.03 * H * charScale;
+    const vx = (active.dir[0] ?? 1) * 1.4;
+    const vy = Math.max(0.8, active.dir[1] ?? 1) * 2.6;
+    const vz = (active.dir[2] ?? 0) * 1.4;
+    const g = 9.8;
+    const disc = vy * vy + 2 * g * (y0 - yLand);
+    const tLand = (vy + Math.sqrt(Math.max(0, disc))) / g;
+    const tAir = Math.min(dt, tLand);
+
+    const wx = originWorld.x + vx * tAir;
+    const wz = originWorld.z + vz * tAir;
+    const wy = dt < tLand ? (y0 + vy * dt - 0.5 * g * dt * dt) : yLand;
+    const spinZ = dt < tLand ? -Math.sign(vx || 1) * dt * 8.5 : 0;
+
+    let scaleX = 1;
+    let scaleY = 1;
+    if (active.stomp && dt >= tLand + 0.5) {
+      const s = clamp((dt - (tLand + 0.5)) / 0.1, 0, 1);
+      scaleX = lerp(1, 1.35, s);
+      scaleY = lerp(1, 0.15, s);
+    }
+    return { wx, wy, wz, spinZ, scaleX, scaleY };
   }
 
   function applyHeadTint(light) {
@@ -315,7 +366,7 @@ export function createCharacter(def = {}) {
     const idleAmp = activeHold ? 0.3 : 1.0;
 
     // 3. Evaluate pose + squash/leap
-    const { pose, activeName } = evaluatePoseSchedule(poseSchedule, poseFrame, bodyH);
+    const { pose, activeName } = evaluatePoseSchedule(poseSchedule, poseFrame, bodyH, id);
     const headRestLocalY = (bodyH - 0.092 + 0.46) * H; // 10% head overlap over body top
 
     // Compute worldPerPx at head position
@@ -365,6 +416,24 @@ export function createCharacter(def = {}) {
     headGroup.rotation.z = pose.bodyTilt * 0.5 + pose.headTilt;
     headGroup.scale.setScalar(leapScale);
 
+    // Hat placement (on head before knock, or world-space ballistic arc after knock)
+    let hatKnocked = false;
+    if (hairHat.hasHat) {
+      const originWorld = group.position;
+      const knock = evalHatKnockAt(frame, originWorld.y + (hipBaseY + headRestLocalY) * charScale, originWorld.y, charScale, originWorld);
+      if (knock) {
+        hatKnocked = true;
+        const localPos = group.worldToLocal(new THREE.Vector3(knock.wx, knock.wy, knock.wz));
+        hairHat.hatGroup.position.set(localPos.x, localPos.y - 0.3864 * H * knock.scaleY, localPos.z + 0.010);
+        hairHat.hatGroup.rotation.set(0, 0, knock.spinZ);
+        hairHat.hatGroup.scale.set(knock.scaleX, knock.scaleY, 1);
+      } else {
+        hairHat.hatGroup.position.set(headGroup.position.x, headGroup.position.y, 0.010);
+        hairHat.hatGroup.rotation.set(0, 0, headGroup.rotation.z);
+        hairHat.hatGroup.scale.setScalar(leapScale);
+      }
+    }
+
     // 5. Face + talk mouth cycling
     let faceToShow = currentFace;
     for (let i = 0; i < talkRanges.length; i++) {
@@ -412,6 +481,10 @@ export function createCharacter(def = {}) {
     for (let i = 0; i < hairHat.outlineMeshes.length; i++) {
       updateOutlineRibbon(hairHat.outlineMeshes[i], outlineLocal / leapScale);
     }
+    const hatOutlineW = hatKnocked ? outlineLocal : outlineLocal / leapScale;
+    for (let i = 0; i < hairHat.hatOutlineMeshes.length; i++) {
+      updateOutlineRibbon(hairHat.hatOutlineMeshes[i], hatOutlineW);
+    }
     for (let i = 0; i < props.outlineMeshes.length; i++) {
       updateOutlineRibbon(props.outlineMeshes[i], outlineLocal);
     }
@@ -431,11 +504,18 @@ export function createCharacter(def = {}) {
       for (let i = 0; i < hairHat.rimMeshes.length; i++) {
         updateRimRibbon(hairHat.rimMeshes[i], dirWorld.x, dirWorld.y, light.rim.color, strength, outlineLocal / leapScale, rimLocal / leapScale);
       }
+      const hatRimW = hatKnocked ? rimLocal : rimLocal / leapScale;
+      for (let i = 0; i < hairHat.hatRimMeshes.length; i++) {
+        updateRimRibbon(hairHat.hatRimMeshes[i], dirWorld.x, dirWorld.y, light.rim.color, strength, hatOutlineW, hatRimW);
+      }
     } else {
       bodyRim.visible = false;
       headRim.visible = false;
       for (let i = 0; i < hairHat.rimMeshes.length; i++) {
         hairHat.rimMeshes[i].visible = false;
+      }
+      for (let i = 0; i < hairHat.hatRimMeshes.length; i++) {
+        hairHat.hatRimMeshes[i].visible = false;
       }
     }
 
@@ -483,6 +563,7 @@ export function createCharacter(def = {}) {
     impact,
     leap,
     holdFrom,
+    hatKnock,
     update,
     dispose,
   };

@@ -1,0 +1,113 @@
+{
+  "film": "straw-hat",
+  "frames": [
+    {
+      "frame": 1660,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s33",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 163.1456139039696,
+            "y0": 1034.8599604084695,
+            "x1": 916.5115802282141,
+            "y1": 1220.8458164717435,
+            "w": 753.3659663242445,
+            "h": 185.985856063274
+          },
+          "insideFraction": 1,
+          "minMarginPx": 163.1456139039696,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": -630.6754324130952,
+            "y0": -24.246126328380058,
+            "x1": 1740.5129894022816,
+            "y1": 393.0923246918428,
+            "w": 2371.188421815377,
+            "h": 417.33845102022286
+          },
+          "insideFraction": 0.42900648195352803,
+          "minMarginPx": -660.5129894022816,
+          "captionOverlapPx": 0,
+          "occluded": 0.2
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 535.965479668932,
+            "y": 353.3937071781131
+          },
+          "headDiameterPx": 547.6158260192835,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    },
+    {
+      "frame": 1683,
+      "width": 1080,
+      "height": 1920,
+      "transition": null,
+      "shotId": "s34",
+      "texts": [
+        {
+          "label": "nameplate",
+          "bbox": {
+            "x0": 207.77800916708455,
+            "y0": 1562.0349975049014,
+            "x1": 872.2219908329155,
+            "y1": 1721.0325493469556,
+            "w": 664.443981665831,
+            "h": 158.99755184205424
+          },
+          "insideFraction": 1,
+          "minMarginPx": 198.96745065304435,
+          "captionOverlapPx": 0,
+          "occluded": 0
+        },
+        {
+          "label": "banner",
+          "bbox": {
+            "x0": -529.3523941605926,
+            "y0": 283.42992827070316,
+            "x1": 1609.3523941605927,
+            "y1": 640.2951690433174,
+            "w": 2138.7047883211853,
+            "h": 356.86524077261424
+          },
+          "insideFraction": 0.5049785299483831,
+          "minMarginPx": -529.3523941605927,
+          "captionOverlapPx": 0,
+          "occluded": 0.06666666666666667
+        }
+      ],
+      "faces": [
+        {
+          "id": "hatting",
+          "headCenter": {
+            "x": 536.0272658678623,
+            "y": 814.4632813687741
+          },
+          "headDiameterPx": 489.69687447847,
+          "insideFrame": true,
+          "insideCaptionBand": false,
+          "occluded": false
+        }
+      ],
+      "flock": null,
+      "incoming": null
+    }
+  ]
+}

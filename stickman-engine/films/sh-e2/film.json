@@ -1,0 +1,223 @@
+{
+  "slug": "sh-e2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {},
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.0,
+      "set": "street",
+      "setOpts": {
+        "time": "day",
+        "crowd": {
+          "count": 120,
+          "area": "bend.centre",
+          "radius": 4.0,
+          "behaviour": "mill",
+          "seed": "sh-e2:bend:crowd",
+          "mix": {
+            "strawhat": 0.6,
+            "flatcap": 0.3,
+            "bare": 0.1
+          }
+        },
+        "hats": {
+          "seed": "sh-e2:bend:hats"
+        }
+      },
+      "light": "street-day",
+      "transitionIn": {
+        "type": "open"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [1.2, 2.2, 11.5],
+            "target": [0.0, 1.25, 0.0]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.6, 2.0, 9.8],
+          "target": [0.0, 1.25, 0.0]
+        },
+        "drift": {
+          "push": 0.04,
+          "orbitDeg": 1.5,
+          "rollDeg": 0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "hats",
+          "anim": [
+            { "t": 0.5, "do": "fly", "n": 8, "dur": 1.2 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 2.0,
+      "t1": 4.0,
+      "set": "street",
+      "setOpts": {
+        "time": "dusk",
+        "crowd": {
+          "count": 200,
+          "area": "docks.centre",
+          "radius": 6.5,
+          "behaviour": "brawl",
+          "seed": "sh-e2:docks:crowd",
+          "mix": {
+            "strawhat": 0.55,
+            "flatcap": 0.35,
+            "bare": 0.1
+          }
+        }
+      },
+      "light": "street-dusk",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": {
+            "pos": [104.0, 5.2, 22.0],
+            "target": [102.0, 3.5, -12.0]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [102.0, 4.8, 19.5],
+          "target": [102.0, 3.5, -12.0]
+        },
+        "drift": {
+          "push": 0.03,
+          "orbitDeg": -1.5,
+          "rollDeg": 0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "car",
+          "anim": [
+            { "t": 0.5, "do": "brake", "dur": 0.65 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 4.0,
+      "t1": 6.0,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "crowd": {
+          "count": 1000,
+          "area": "avenue.centre",
+          "radius": 8.5,
+          "behaviour": "surge",
+          "target": "avenue.sign",
+          "seed": "sh-e2:avenue:crowd",
+          "mix": {
+            "strawhat": 0.45,
+            "flatcap": 0.45,
+            "copcap": 0.04,
+            "bare": 0.06
+          }
+        },
+        "hats": {
+          "seed": "sh-e2:avenue:hats",
+          "area": "avenue.centre",
+          "radius": 6.5
+        }
+      },
+      "light": "street-night",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": {
+            "pos": [-5.5, 9.5, -78.0],
+            "target": [2.0, 1.25, -98.0]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-4.0, 8.8, -81.0],
+          "target": [2.0, 1.25, -98.0]
+        },
+        "drift": {
+          "push": 0.04,
+          "orbitDeg": 1.5,
+          "rollDeg": 0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "hats",
+          "anim": [
+            { "t": 0.1, "do": "rain", "n": 20, "dur": 1.6 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.0,
+      "t1": 8.0,
+      "set": "street",
+      "setOpts": {
+        "time": "night"
+      },
+      "light": "street-night",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [100.0, 2.1, -83.5],
+            "target": [100.0, 2.2, -97.5]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [100.0, 2.0, -85.2],
+          "target": [100.0, 2.2, -97.5]
+        },
+        "drift": {
+          "push": 0.03,
+          "orbitDeg": 0,
+          "rollDeg": 0
+        }
+      },
+      "actors": [],
+      "props": []
+    }
+  ]
+}

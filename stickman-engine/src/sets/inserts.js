@@ -2,8 +2,9 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { painted, inkContour } from '../materials/painted.js';
 import { emitter } from '../fx/particles.js';
-import { clamp, ease } from '../core/time.js';
+import { clamp, ease, lerp, rng } from '../core/time.js';
 import { makeSignTexture } from './sign.js';
+import { createLooseHats } from './looseHats.js';
 
 export function buildOfficeDesk(opts = {}, ctx = {}) {
   const group = new THREE.Group();
@@ -540,6 +541,124 @@ export function buildHall(opts = {}, ctx = {}) {
   lecternGroup.position.set(0, 0, -0.4);
   group.add(lecternGroup);
 
+  // Optional brass nameplate on lectern front
+  let nameplateGroup = null;
+  if (opts.nameplate) {
+    const plateStr = String(opts.nameplate);
+    const measureCtx = document.createElement('canvas').getContext('2d');
+    let platePx = 68;
+    const maxPlateW = (1024 - 24 * 2) * 0.88;
+    while (platePx > 20) {
+      measureCtx.font = `800 ${platePx}px sans-serif`;
+      if (measureCtx.measureText(plateStr).width <= maxPlateW) break;
+      platePx -= 2;
+    }
+    const plateTex = trackMat(makeSignTexture({
+      width: 1024,
+      height: 256,
+      bg: '#d9a83e',
+      border: '#3b2416',
+      borderWidth: 16,
+      lines: [{ text: plateStr, px: platePx, y: 128, color: '#1c120d', weight: '800' }],
+    }));
+    const plateBrassMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xd9a83e,
+      roughness: 0.34,
+      metalness: 0.35,
+    }));
+    const plateFaceMat = trackMat(new THREE.MeshStandardMaterial({
+      map: plateTex,
+      roughness: 0.38,
+      metalness: 0.25,
+    }));
+
+    nameplateGroup = new THREE.Group();
+    const plateBack = new THREE.Mesh(
+      trackGeo(new RoundedBoxGeometry(0.78, 0.2, 0.022, 2, 0.005)),
+      plateBrassMat
+    );
+    plateBack.castShadow = true;
+    const plateFace = new THREE.Mesh(
+      trackGeo(new THREE.PlaneGeometry(0.75, 0.18)),
+      plateFaceMat
+    );
+    plateFace.position.z = 0.012;
+    plateFace.userData.readable = 'nameplate';
+    nameplateGroup.add(plateBack, plateFace);
+    nameplateGroup.position.set(0, 0.86, 0.335);
+    lecternGroup.add(nameplateGroup);
+  }
+
+  // Gavel prop on lectern top (id: "gavel") with slam anim + dust puff
+  const gavelGroup = new THREE.Group();
+  const gavelWoodMat = painted({
+    base: '#7a3d1e',
+    variation: 0.45,
+    pattern: 'planks',
+    grime: 0.3,
+    size: 512,
+    seed: 'hall:gavel',
+    roughness: 0.58,
+  });
+  const soundBlockGeo = trackGeo(new THREE.CylinderGeometry(0.085, 0.095, 0.032, 16));
+  const soundBlock = new THREE.Mesh(soundBlockGeo, gavelWoodMat);
+  soundBlock.position.set(0, 0.016, -0.14);
+  soundBlock.castShadow = true;
+  soundBlock.receiveShadow = true;
+  gavelGroup.add(soundBlock);
+
+  const gavelPivot = new THREE.Group();
+  gavelPivot.position.set(0, 0.055, 0.08);
+  const handleGeo = trackGeo(new THREE.CylinderGeometry(0.014, 0.017, 0.24, 10));
+  handleGeo.rotateX(Math.PI / 2);
+  const handleMesh = new THREE.Mesh(handleGeo, gavelWoodMat);
+  handleMesh.position.set(0, 0, -0.1);
+  handleMesh.castShadow = true;
+  const handleOut = inkContour(handleGeo, 0.004);
+  handleOut.position.copy(handleMesh.position);
+
+  const headGeo = trackGeo(new THREE.CylinderGeometry(0.036, 0.036, 0.12, 12));
+  headGeo.rotateZ(Math.PI / 2);
+  const headMesh = new THREE.Mesh(headGeo, gavelWoodMat);
+  headMesh.position.set(0, 0, -0.22);
+  headMesh.castShadow = true;
+  const headOut = inkContour(headGeo, 0.005);
+  headOut.position.copy(headMesh.position);
+
+  gavelPivot.add(handleMesh, handleOut, headMesh, headOut);
+  gavelGroup.add(gavelPivot);
+
+  // Dust puff on gavel hit (14 instanced specks)
+  const puffCount = 14;
+  const puffGeo = trackGeo(new THREE.IcosahedronGeometry(0.028, 0));
+  const puffMat = trackMat(new THREE.MeshBasicMaterial({
+    color: 0xeae0cc,
+    transparent: true,
+    opacity: 0.65,
+    depthWrite: false,
+  }));
+  const puffMesh = new THREE.InstancedMesh(puffGeo, puffMat, puffCount);
+  puffMesh.frustumCulled = false;
+  puffMesh.visible = false;
+  gavelGroup.add(puffMesh);
+
+  const puffRand = rng('hall:gavelPuff');
+  const puffSeeds = [];
+  for (let i = 0; i < puffCount; i++) {
+    const a = (i / puffCount) * Math.PI * 2 + (puffRand() - 0.5) * 0.3;
+    puffSeeds.push({
+      dx: Math.cos(a) * (0.14 + puffRand() * 0.14),
+      dz: Math.sin(a) * (0.14 + puffRand() * 0.14),
+      vy: 0.06 + puffRand() * 0.09,
+      sc: 0.65 + puffRand() * 0.7,
+    });
+  }
+  const puffDummy = new THREE.Object3D();
+
+  gavelGroup.position.set(0.28, 1.24, -0.30);
+  gavelGroup.rotation.x = 0.18;
+  if (opts.gavel) group.add(gavelGroup); // opt-in: older films have no gavel
+
   // Scroll prop (id: "scroll") with inkContour and "unroll" animation
   const scrollGroup = new THREE.Group();
   const scrollLines = opts.scrollText
@@ -613,7 +732,7 @@ export function buildHall(opts = {}, ctx = {}) {
   scrollGroup.children[2].position.y = 0.26;
   scrollGroup.position.set(0, 1.32, 0.02);
   scrollGroup.rotation.x = -0.22;
-  group.add(scrollGroup);
+  if (opts.scroll !== false) group.add(scrollGroup); // straw-hat hides the plimsoll scroll
 
   // Optional banner over the benches (default none)
   let bannerGroup = null;
@@ -660,9 +779,65 @@ export function buildHall(opts = {}, ctx = {}) {
     botRod.position.y = 0.26 - 0.52 * Math.max(0.08, unroll);
   };
 
-  function applyProps(propSpecs, tRel) {
+  gavelGroup.userData.applyAnim = (animList, tRel, fps = 30) => {
+    const fRate = fps || 30;
+    let rotX = 0;
+    let hitFrames = -1;
+
+    for (const a of animList || []) {
+      if (a.do === 'slam') {
+        const fRel = (tRel - (a.t ?? 0)) * fRate;
+        if (fRel >= 0 && fRel < 6) {
+          // Raise 6 frames
+          rotX = ease.outCubic(fRel / 6) * 0.95;
+        } else if (fRel >= 6 && fRel < 8) {
+          // Hit in 2 frames
+          const k = (fRel - 6) / 2;
+          rotX = lerp(0.95, 0, k * k);
+        } else if (fRel >= 8 && fRel < 13) {
+          // Small bounce
+          const k = (fRel - 8) / 5;
+          rotX = Math.sin(k * Math.PI) * 0.16;
+          hitFrames = fRel - 8;
+        } else if (fRel >= 13) {
+          rotX = 0;
+          hitFrames = fRel - 8;
+        }
+      }
+    }
+
+    gavelPivot.rotation.x = rotX;
+    if (hitFrames >= 0 && hitFrames < 14) {
+      puffMesh.visible = true;
+      const p = clamp(hitFrames / 14, 0, 1);
+      for (let i = 0; i < puffCount; i++) {
+        const ps = puffSeeds[i];
+        const sc = ps.sc * (1.0 - p * 0.85) * Math.sin(Math.min(1, p * 2.5) * Math.PI * 0.5);
+        puffDummy.position.set(ps.dx * p, 0.03 + ps.vy * Math.sin(p * Math.PI), -0.14 + ps.dz * p);
+        puffDummy.scale.setScalar(Math.max(0.001, sc));
+        puffDummy.updateMatrix();
+        puffMesh.setMatrixAt(i, puffDummy.matrix);
+      }
+      puffMesh.instanceMatrix.needsUpdate = true;
+    } else {
+      puffMesh.visible = false;
+    }
+  };
+
+  const hallAnchors = {
+      'hall.lectern': [0, 0, -0.4],
+      'hall.speaker': [0, 0, -1.0],
+      'hall.benches': [-2.4, 0, -2.0],
+      'hall.lectern.top': [-0.15, 1.25, -0.35],
+  };
+  const hats = opts.hats ? createLooseHats(opts.hats, { anchors: hallAnchors }) : null;
+  if (hats) group.add(hats.group);
+
+  function applyProps(propSpecs, tRel, fps = 30) {
     for (const ps of propSpecs || []) {
+      if (ps.id === 'hats' && hats) hats.applyAnim(ps.anim, tRel);
       if (ps.id === 'scroll') scrollGroup.userData.applyAnim(ps.anim, tRel);
+      if (ps.id === 'gavel') gavelGroup.userData.applyAnim(ps.anim, tRel, fps);
     }
   }
 
@@ -670,14 +845,12 @@ export function buildHall(opts = {}, ctx = {}) {
 
   return {
     group,
-    anchors: {
-      'hall.lectern': [0, 0, -0.4],
-      'hall.speaker': [0, 0, -1.0],
-      'hall.benches': [-2.4, 0, -2.0],
-    },
+    anchors: hallAnchors,
     props: {
       scroll: scrollGroup,
       lectern: lecternGroup,
+      gavel: gavelGroup,
+      ...(nameplateGroup ? { nameplate: nameplateGroup } : {}),
       ...(bannerGroup ? { banner: bannerGroup } : {}),
     },
     applyProps,

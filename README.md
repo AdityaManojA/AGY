@@ -11,6 +11,6 @@ Short comic-history films made by Antigravity (agy) workers, planned and checked
 | `Inbounds/` | The reference library: 3D styles pack, craft notes, agy setup. |
 | `videos/<film>/` | Finished videos. Local only: videos and renders are not in git. |
 
-Films so far: `plimsoll-demo`, `emu-war`, `straw-hat` (in progress).
+Films so far: `plimsoll-demo`, `emu-war`, `straw-hat`.
 
 The agy worker skill and its chain script live in their own repo, `claude-agy-subagent`.
