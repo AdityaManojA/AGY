@@ -558,6 +558,7 @@ export function buildDeskProps(opts = {}, ctx = {}) {
       metalness: 0.0,
     }));
     const sheet = new THREE.Mesh(sheetGeo, sheetMat);
+    sheet.userData.readable = 'newspaper';
     sheet.receiveShadow = true;
 
     const backingMat = trackMat(new THREE.MeshStandardMaterial({
@@ -668,6 +669,7 @@ export function buildDeskProps(opts = {}, ctx = {}) {
       metalness: 0.0,
     }));
     const boardMesh = new THREE.Mesh(boardGeo, boardMat);
+    boardMesh.userData.readable = 'tally';
     boardMesh.position.y = 0.019;
     boardMesh.receiveShadow = true;
 
@@ -728,6 +730,7 @@ export function buildDeskProps(opts = {}, ctx = {}) {
       metalness: 0.0,
     }));
     const letterMesh = new THREE.Mesh(letterGeo, letterMat);
+    letterMesh.userData.readable = 'letter';
     letterMesh.receiveShadow = true;
 
     const backingMat = trackMat(new THREE.MeshStandardMaterial({

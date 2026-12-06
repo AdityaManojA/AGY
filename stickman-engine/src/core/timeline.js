@@ -1,46 +1,46 @@
 import { validateContinuous } from '../camera/transitions.js';
 
-const TOP_KEYS = new Set([
+export const TOP_KEYS = new Set([
   'slug', 'fps', 'width', 'height', 'audio', 'captions', 'cast', 'shots',
 ]);
 
-const AUDIO_KEYS = new Set(['vo', 'mix']);
+export const AUDIO_KEYS = new Set(['vo', 'mix']);
 
-const CAPTION_KEYS = new Set([
+export const CAPTION_KEYS = new Set([
   'font', 'lineHeightPx', 'centerY', 'fill', 'stroke', 'strokePx', 'maxWordsPerCard',
 ]);
 
-const CAST_KEYS = new Set(['species', 'body', 'bodyH', 'color', 'hair', 'hat', 'extras']);
+export const CAST_KEYS = new Set(['species', 'body', 'bodyH', 'color', 'hair', 'hat', 'extras']);
 
-const SHOT_KEYS = new Set([
+export const SHOT_KEYS = new Set([
   'id', 't0', 't1', 'set', 'setOpts', 'light', 'transitionIn',
   'camera', 'actors', 'props', 'fx', 'sfx',
 ]);
 
-const TRANSITION_TYPES = new Set([
+export const TRANSITION_TYPES = new Set([
   'open', 'cut', 'dissolve', 'wipeForeground', 'whip', 'continuous',
 ]);
 
-const TRANSITION_KEYS = new Set(['type', 'frames', 'dir', 'ease', 'opts']);
+export const TRANSITION_KEYS = new Set(['type', 'frames', 'dir', 'ease', 'opts']);
 
-const CAMERA_KEYS = new Set([
+export const CAMERA_KEYS = new Set([
   'move', 'mm', 'arrive', 'to', 'drift',
   'revealFrom', 'snapAt', 'shake', 'follow', 'targetId',
 ]);
-const ARRIVE_KEYS = new Set(['from', 'frames', 'ease']);
-const CAM_POSE_KEYS = new Set(['pos', 'target', 'mm', 'roll']);
+export const ARRIVE_KEYS = new Set(['from', 'frames', 'ease']);
+export const CAM_POSE_KEYS = new Set(['pos', 'target', 'mm', 'roll']);
 
-const ACTOR_KEYS = new Set([
+export const ACTOR_KEYS = new Set([
   'id', 'at', 'offset', 'scale', 'poses', 'faces',
   'talk', 'impacts', 'leaps', 'holds',
 ]);
-const POSE_KEYS = new Set(['t', 'pose']);
-const FACE_KEYS = new Set(['t', 'eyes', 'brows', 'mouth', 'extras']);
-const PROP_KEYS = new Set(['id', 'anim']);
-const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n']);
-const SFX_KEYS = new Set(['t', 'name', 'gain']);
+export const POSE_KEYS = new Set(['t', 'pose']);
+export const FACE_KEYS = new Set(['t', 'eyes', 'brows', 'mouth', 'extras']);
+export const PROP_KEYS = new Set(['id', 'anim']);
+export const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n']);
+export const SFX_KEYS = new Set(['t', 'name', 'gain']);
 
-const DEFAULT_TRANSITION_FRAMES = {
+export const DEFAULT_TRANSITION_FRAMES = {
   open: 0,
   cut: 0,
   continuous: 0,

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { evalCamera } from './rig.js';
 
-const TYPE_MAP = {
+export const TYPE_MAP = {
   cut: 0,
   dissolve: 1,
   wipeForeground: 2,

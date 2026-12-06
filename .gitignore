@@ -12,3 +12,6 @@ node_modules/
 __pycache__/
 # secrets
 .env*
+stickman-engine/test/fc*.json
+stickman-engine/test/names_gate.md
+stickman-engine/test/reg/

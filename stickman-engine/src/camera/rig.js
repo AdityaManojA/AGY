@@ -76,7 +76,7 @@ function evalDriftCurve(t) {
   return ease.inOutSine(t);
 }
 
-const MOVE_DEFAULTS = {
+export const MOVE_DEFAULTS = {
   pushIn: { arriveFrames: 12, drift: { push: 0.06, orbitDeg: 0, rollDeg: 2, pedestal: 0, truck: 0 } },
   pullOut: { arriveFrames: 12, drift: { push: -0.08, orbitDeg: 0, rollDeg: -2, pedestal: 0, truck: 0 } },
   orbit: { arriveFrames: 12, drift: { push: 0.04, orbitDeg: 8, rollDeg: 2, pedestal: 0, truck: 0 } },

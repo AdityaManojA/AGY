@@ -172,6 +172,7 @@ export function buildOfficeDesk(opts = {}, ctx = {}) {
   policyGeo.rotateX(-Math.PI / 2);
   const policyMat = trackMat(new THREE.MeshStandardMaterial({ map: policyTex, roughness: 0.78 }));
   const policyMesh = new THREE.Mesh(policyGeo, policyMat);
+  policyMesh.userData.readable = 'policy';
   policyMesh.position.set(0.02, 0.022, 0.04);
   policyMesh.receiveShadow = true;
   group.add(policyMesh);
@@ -202,6 +203,7 @@ export function buildOfficeDesk(opts = {}, ctx = {}) {
     depthWrite: false,
   }));
   const imprintMesh = new THREE.Mesh(imprintGeo, imprintMat);
+  imprintMesh.userData.readable = 'stamp';
   imprintMesh.position.set(0.02, 0.026, 0.19);
   imprintMesh.rotation.y = -0.08;
   imprintMesh.visible = false;
@@ -592,6 +594,7 @@ export function buildHall(opts = {}, ctx = {}) {
     side: THREE.DoubleSide,
   }));
   const scrollSheet = new THREE.Mesh(scrollSheetGeo, scrollSheetMat);
+  scrollSheet.userData.readable = 'scroll';
   scrollSheet.castShadow = true;
 
   const rodGeo = trackGeo(new THREE.CylinderGeometry(0.032, 0.032, 0.92, 12));
@@ -632,6 +635,7 @@ export function buildHall(opts = {}, ctx = {}) {
       side: THREE.DoubleSide,
     }));
     const bannerMesh = new THREE.Mesh(bannerGeo, bannerMat);
+    bannerMesh.userData.readable = 'banner';
     bannerMesh.castShadow = true;
 
     const bannerRodGeo = trackGeo(new THREE.CylinderGeometry(0.035, 0.035, 5.65, 12));

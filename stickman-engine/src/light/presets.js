@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { clamp, lerp } from '../core/time.js';
 import { emitter } from '../fx/particles.js';
 
-const PRESET_NAMES = [
+export const PRESET_NAMES = [
   'exterior-sunny',
   'canteen-spotlight',
   'day-interior-window',

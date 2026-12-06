@@ -28,7 +28,7 @@ function makePose(shY, overrides = {}) {
   };
 }
 
-const BUILDERS = {
+export const BUILDERS = {
   stand: (shY) => makePose(shY),
 
   handonhip: (shY) => makePose(shY, {

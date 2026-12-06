@@ -4,7 +4,7 @@ import { buildPlaceholder } from './placeholder.js';
 import { buildOutback } from './outback.js';
 import { buildDeskProps } from './deskProps.js';
 
-const BUILDERS = {
+export const BUILDERS = {
   harbour: buildHarbour,
   'office-desk': buildOfficeDesk,
   hall: buildHall,

@@ -880,6 +880,7 @@ export function buildOutback(opts = {}) {
     const bFaceGeo = trackGeo(new THREE.PlaneGeometry(1.52, 0.64));
     const bFaceMat = trackMat(new THREE.MeshStandardMaterial({ map: bTex, roughness: 0.65 }));
     const bFace = new THREE.Mesh(bFaceGeo, bFaceMat);
+    bFace.userData.readable = 'board';
     bFace.position.set(0, 1.35, 0.075);
     boardGroup.add(bFace);
 
@@ -899,6 +900,7 @@ export function buildOutback(opts = {}) {
       const tex = trackMat(createPosterTexture(p.text, p.kind));
       const pMat = trackMat(new THREE.MeshStandardMaterial({ map: tex, roughness: 0.65 }));
       const face = new THREE.Mesh(pFaceGeo, pMat);
+      face.userData.readable = `poster:${p.text || (p.kind === 'wanted' ? 'EMU: 1/-' : '57,034')}`;
       face.position.z = 0.035;
       pGroup.add(back, face);
       pGroup.position.set(aPos[0], aPos[1] + 0.92, aPos[2] + 0.14);
