@@ -1,0 +1,455 @@
+{
+ "duration": 60,
+ "vo": [
+  [
+   0.3,
+   "L01"
+  ],
+  [
+   5.1,
+   "L02"
+  ],
+  [
+   8.6,
+   "L03"
+  ],
+  [
+   13.4,
+   "L04"
+  ],
+  [
+   16.6,
+   "L05"
+  ],
+  [
+   21.4,
+   "L06"
+  ],
+  [
+   26.4,
+   "L07"
+  ],
+  [
+   29.6,
+   "L08"
+  ],
+  [
+   34.4,
+   "L09"
+  ],
+  [
+   40.8,
+   "L10"
+  ],
+  [
+   44.4,
+   "L11"
+  ],
+  [
+   48.8,
+   "L12"
+  ],
+  [
+   51.8,
+   "L13"
+  ],
+  [
+   55.9,
+   "L14"
+  ]
+ ],
+ "labels": [
+  {
+   "t": 1.5,
+   "until": 7.9,
+   "text": "EXPENSIVE MARBLE",
+   "anchor": [
+    2.5,
+    0.9,
+    2.2
+   ],
+   "off": [
+    150,
+    230
+   ]
+  },
+  {
+   "t": 2.6,
+   "until": 7.9,
+   "text": "DESIGNER HANDLES",
+   "anchor": [
+    1.55,
+    1.52,
+    0.36
+   ],
+   "pos": [
+    330,
+    525
+   ]
+  },
+  {
+   "t": 3.9,
+   "until": 7.9,
+   "text": "STILL NOT PREMIUM",
+   "pos": [
+    540,
+    1640
+   ],
+   "mark": "x"
+  },
+  {
+   "t": 6.0,
+   "until": 8.3,
+   "text": "5 THINGS TO FIX",
+   "pos": [
+    540,
+    440
+   ],
+   "title": true
+  },
+  {
+   "t": 9.0,
+   "until": 16.1,
+   "text": "1. COLOURS",
+   "pos": [
+    540,
+    440
+   ],
+   "title": true
+  },
+  {
+   "t": 10.6,
+   "until": 12.9,
+   "text": "TOO MANY FINISHES",
+   "pos": [
+    540,
+    1560
+   ],
+   "mark": "x"
+  },
+  {
+   "t": 14.0,
+   "until": 16.1,
+   "text": "2-3 COLOURS",
+   "pos": [
+    540,
+    1560
+   ],
+   "mark": "tick"
+  },
+  {
+   "t": 17.0,
+   "until": 25.5,
+   "text": "2. HANDLES",
+   "pos": [
+    540,
+    440
+   ],
+   "title": true
+  },
+  {
+   "t": 18.8,
+   "until": 20.5,
+   "text": "BULKY HANDLE",
+   "anchor": [
+    40.64,
+    0.7,
+    0.5
+   ],
+   "mark": "x",
+   "pos": [
+    470,
+    760
+   ]
+  },
+  {
+   "t": 21.6,
+   "until": 22.5,
+   "text": "HANDLELESS",
+   "anchor": [
+    40.53,
+    0.8,
+    0.5
+   ],
+   "mark": "tick",
+   "pos": [
+    470,
+    760
+   ]
+  },
+  {
+   "t": 23.2,
+   "until": 25.5,
+   "text": "OR SLIM PROFILE",
+   "pos": [
+    540,
+    1640
+   ]
+  },
+  {
+   "t": 26.6,
+   "until": 33.5,
+   "text": "3. DON'T OVERFILL",
+   "pos": [
+    540,
+    440
+   ],
+   "title": true
+  },
+  {
+   "t": 27.8,
+   "until": 29.4,
+   "text": "CABINETS EVERYWHERE",
+   "anchor": [
+    0.3,
+    1.8,
+    1.5
+   ],
+   "mark": "x",
+   "pos": [
+    420,
+    540
+   ]
+  },
+  {
+   "t": 30.6,
+   "until": 33.5,
+   "text": "OPEN SPACE",
+   "anchor": [
+    0.05,
+    1.3,
+    1.9
+   ],
+   "mark": "tick",
+   "pos": [
+    430,
+    560
+   ]
+  },
+  {
+   "t": 31.8,
+   "until": 33.5,
+   "text": "FEELS BIGGER",
+   "pos": [
+    540,
+    1640
+   ]
+  },
+  {
+   "t": 34.6,
+   "until": 44.0,
+   "text": "4. MATCH THE FINISHES",
+   "pos": [
+    540,
+    440
+   ],
+   "title": true
+  },
+  {
+   "t": 36.4,
+   "until": 40.5,
+   "text": "CABINET",
+   "anchor": {
+    "part": "cab",
+    "p": [
+     0.1,
+     0.4,
+     0.58
+    ]
+   },
+   "off": [
+    -170,
+    150
+   ]
+  },
+  {
+   "t": 36.9,
+   "until": 40.5,
+   "text": "COUNTERTOP",
+   "anchor": {
+    "part": "counter",
+    "p": [
+     0.15,
+     0.9,
+     0.6
+    ]
+   },
+   "off": [
+    -160,
+    -40
+   ]
+  },
+  {
+   "t": 37.4,
+   "until": 40.5,
+   "text": "BACKSPLASH",
+   "anchor": {
+    "part": "splash",
+    "p": [
+     0.3,
+     1.4,
+     0.0
+    ]
+   },
+   "pos": [
+    850,
+    1000
+   ]
+  },
+  {
+   "t": 37.9,
+   "until": 40.5,
+   "text": "HANDLE",
+   "anchor": {
+    "part": "handle",
+    "p": [
+     0.3,
+     0.78,
+     0.62
+    ]
+   },
+   "pos": [
+    200,
+    1000
+   ]
+  },
+  {
+   "t": 38.4,
+   "until": 40.5,
+   "text": "APPLIANCE",
+   "anchor": {
+    "part": "oven",
+    "p": [
+     1.2,
+     0.6,
+     0.4
+    ]
+   },
+   "off": [
+    90,
+    200
+   ]
+  },
+  {
+   "t": 39.0,
+   "until": 40.5,
+   "text": "PICKED SEPARATELY",
+   "pos": [
+    540,
+    1640
+   ],
+   "mark": "x"
+  },
+  {
+   "t": 42.2,
+   "until": 44.0,
+   "text": "ONE DESIGN",
+   "pos": [
+    540,
+    1640
+   ],
+   "mark": "tick"
+  },
+  {
+   "t": 44.6,
+   "until": 51.5,
+   "text": "5. LIGHTING",
+   "pos": [
+    540,
+    440
+   ],
+   "title": true
+  },
+  {
+   "t": 45.6,
+   "until": 48.9,
+   "text": "WARM",
+   "anchor": [
+    0.02,
+    1.45,
+    1.7
+   ],
+   "pos": [
+    190,
+    540
+   ]
+  },
+  {
+   "t": 46.6,
+   "until": 48.9,
+   "text": "TASK",
+   "anchor": [
+    2.1,
+    1.7,
+    1.95
+   ],
+   "pos": [
+    470,
+    540
+   ]
+  },
+  {
+   "t": 47.6,
+   "until": 48.9,
+   "text": "UNDER-CABINET",
+   "anchor": [
+    3.0,
+    1.3,
+    0.05
+   ],
+   "pos": [
+    800,
+    540
+   ]
+  },
+  {
+   "t": 48.0,
+   "until": 48.9,
+   "text": "2700-3000 K",
+   "pos": [
+    540,
+    1640
+   ],
+   "dim": true
+  },
+  {
+   "t": 50.0,
+   "until": 51.5,
+   "text": "SAME KITCHEN",
+   "pos": [
+    540,
+    1640
+   ],
+   "mark": "tick"
+  },
+  {
+   "t": 52.4,
+   "until": 55.5,
+   "text": "NOT A PRICE TAG",
+   "pos": [
+    540,
+    1540
+   ]
+  },
+  {
+   "t": 53.8,
+   "until": 55.5,
+   "text": "THOUGHTFUL DESIGN",
+   "pos": [
+    540,
+    1650
+   ],
+   "mark": "tick"
+  }
+ ],
+ "sfx": [
+  [
+   3.9,
+   "ding"
+  ],
+  [
+   56.4,
+   "ding"
+  ]
+ ]
+}

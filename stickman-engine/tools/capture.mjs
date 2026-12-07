@@ -70,7 +70,7 @@ const server = http.createServer((req, res) => {
 
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const port = server.address().port;
-const baseUrl = `http://127.0.0.1:${port}/index.html?film=${encodeURIComponent(slug)}`;
+const baseUrl = `http://127.0.0.1:${port}/${getOpt('--page') || 'index.html'}?film=${encodeURIComponent(slug)}`;
 
 const W = Math.round(1080 * scale);
 const H = Math.round(1920 * scale);
@@ -116,8 +116,8 @@ async function launchBrowser() {
       });
       const probePage = await openReadyPage(browser, false);
       const hasWebGL = await probePage.evaluate(() => {
-        const c = document.getElementById('c');
-        return Boolean(c && (c.getContext('webgl2') || c.getContext('webgl')));
+        const c = document.createElement('canvas'); // #c may be a 2D compositing canvas
+        return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
       });
       await probePage.close();
       if (hasWebGL) {
