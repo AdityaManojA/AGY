@@ -516,7 +516,7 @@ function create1920sCar(mats, trackGeo, trackMat) {
   root.add(bodyGroup);
 
   const carPaint = painted({
-    base: '#1e2128',
+    base: '#2c4f40', // bottle green: black read as a hole at dusk
     variation: 0.35,
     pattern: 'plates',
     grime: 0.2,

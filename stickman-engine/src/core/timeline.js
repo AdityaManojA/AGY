@@ -7,7 +7,7 @@ export const TOP_KEYS = new Set([
 export const AUDIO_KEYS = new Set(['vo', 'mix']);
 
 export const CAPTION_KEYS = new Set([
-  'font', 'lineHeightPx', 'centerY', 'fill', 'stroke', 'strokePx', 'maxWordsPerCard',
+  'font', 'lineHeightPx', 'centerY', 'fill', 'stroke', 'strokePx', 'shadowPx', 'maxWordsPerCard',
 ]);
 
 export const CAST_KEYS = new Set(['species', 'body', 'bodyH', 'color', 'hair', 'hat', 'extras']);

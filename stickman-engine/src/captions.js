@@ -64,6 +64,7 @@ export function createCaptions(wordsInput, style = {}) {
   const fill = style.fill || '#FDFCFB';
   const stroke = style.stroke || '#0a0204';
   const strokePx = style.strokePx ?? 4;
+  const shadowPx = style.shadowPx ?? 0; // opt-in: older films have no caption shadow
   const maxWordsPerCard = style.maxWordsPerCard ?? 2;
 
   tryRegisterLocalFont(fontName);
@@ -122,9 +123,17 @@ export function createCaptions(wordsInput, style = {}) {
     const cy = stripH * 0.5;
 
     if (strokePx > 0) {
+      if (shadowPx > 0) {
+        ctx.shadowColor = 'rgba(0,0,0,0.8)';
+        ctx.shadowBlur = shadowPx * 2;
+        ctx.shadowOffsetY = shadowPx * 0.5;
+      }
       ctx.strokeStyle = stroke;
       ctx.lineWidth = strokePx * 2;
       ctx.strokeText(text, cx, cy);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.shadowColor = 'transparent';
     }
 
     ctx.fillStyle = fill;
