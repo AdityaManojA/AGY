@@ -1001,24 +1001,29 @@ export function createCalendarProp(opts = {}, helpers = {}) {
   calendarGroup.add(backing, clampBar, underPage, topPivot);
 
   let lastUnderLabel = startLabel;
+  let lastTopLabel = startLabel;
   const defaultToLabel = opts.calendarTo !== undefined ? String(opts.calendarTo) : startLabel;
   const applyAnim = (animList, tRel) => {
     let rotX = 0;
     let liftY = 0.022;
     let showTop = true;
+    // flips run in time order: the page on top is the previous flip's label, under it the active flip's
+    const flips = (animList || []).filter((a) => a.do === 'flip').sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+    let topLabel = startLabel;
     let underLabel = startLabel;
-
-    for (const a of animList || []) {
-      if (a.do === 'flip') {
-        const t0 = a.t ?? 0;
-        const dur = Math.max(0.05, a.dur ?? 0.45);
-        underLabel = a.to !== undefined ? String(a.to) : defaultToLabel;
-        if (tRel >= t0) {
-          const p = clamp((tRel - t0) / dur, 0, 1);
-          rotX = -ease.outCubic(p) * Math.PI * 0.92;
-          liftY = 0.022 + Math.sin(p * Math.PI) * 0.04;
-          showTop = p < 1;
-        }
+    for (let i = 0; i < flips.length; i++) {
+      const a = flips[i];
+      const t0 = a.t ?? 0;
+      const to = a.to !== undefined ? String(a.to) : defaultToLabel;
+      if (i > 0 && tRel < t0) break;
+      topLabel = i === 0 ? startLabel : underLabel;
+      underLabel = to;
+      const dur = Math.max(0.05, a.dur ?? 0.45);
+      if (tRel >= t0) {
+        const p = clamp((tRel - t0) / dur, 0, 1);
+        rotX = -ease.outCubic(p) * Math.PI * 0.92;
+        liftY = 0.022 + Math.sin(p * Math.PI) * 0.04;
+        showTop = p < 1;
       }
     }
 
@@ -1026,6 +1031,11 @@ export function createCalendarProp(opts = {}, helpers = {}) {
       lastUnderLabel = underLabel;
       underMat.map = getCalTex(underLabel);
       underMat.needsUpdate = true;
+    }
+    if (topLabel !== lastTopLabel) {
+      lastTopLabel = topLabel;
+      topMat.map = getCalTex(topLabel);
+      topMat.needsUpdate = true;
     }
     topPivot.visible = showTop;
     topPivot.rotation.x = rotX;

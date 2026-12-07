@@ -731,7 +731,8 @@ function buildAisleZone(parent, opts, anchors, mats, rollAssets, trackGeo, track
 
   // Dedicated hero Last Roll at aisle.lastroll [-1.32, 1.03, -0.4]
   const lastRollGroup = new THREE.Group();
-  const lastBodyMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xf6bfd0, roughness: 0.65 }));
+  // hero roll must read pink inside the shelf shadow
+  const lastBodyMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xf6bfd0, roughness: 0.65, emissive: 0xf6bfd0, emissiveIntensity: 0.45 }));
   const lastBody = addSolid(lastRollGroup, new THREE.Mesh(rollBodyGeo, lastBodyMat));
   const lastTop = new THREE.Mesh(rollTopGeo, rollTopMat);
   lastRollGroup.add(lastTop);
