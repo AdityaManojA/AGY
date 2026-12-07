@@ -1,0 +1,792 @@
+{
+  "slug": "bar-bet",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": {
+    "vo": "films/bar-bet/audio/vo.wav",
+    "mix": "films/bar-bet/audio/mix.wav"
+  },
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 7,
+    "maxWordsPerCard": 2,
+    "shadowPx": 10
+  },
+  "cast": {
+    "tommy": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#5c768d",
+      "hat": "flatcap",
+      "hair": "tuft",
+      "extras": ["collar", "braces", "sleeves"]
+    },
+    "doubter": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#3b4a5e",
+      "hat": "fedora",
+      "extras": ["suit", "tie"]
+    },
+    "barman": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#919ba4",
+      "hair": "sidepart",
+      "extras": ["apron", "collar"]
+    },
+    "patron1": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#8c7654",
+      "hat": "fedora",
+      "extras": ["coat"]
+    },
+    "patron2": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#bd2f2e",
+      "hat": "flatcap",
+      "extras": ["braces"]
+    },
+    "mullen": {
+      "body": "capsule-tall",
+      "bodyH": 1.0,
+      "color": "#1c1c22",
+      "hair": "greysidepart",
+      "extras": ["robe", "roundglasses"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.28,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": "heights.land",
+          "heading": 0,
+          "variant": "140",
+          "seed": "bar-bet-s01"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-125.0, 1.25, 0.5], "target": [-117.2, 2.35, -6.2] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-124.2, 1.22, 0.8], "target": [-117.6, 2.05, -5.0] },
+        "drift": { "push": 0.05, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "heights.land",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 0.42, "eyes": "wide", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 0.84, "eyes": "happy", "brows": "oneup", "mouth": "smirk", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": -2.25, "do": "land", "from": [-120, 14, -32], "at": "heights.land", "dur": 3.6 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.0, "name": "thud", "gain": 0.85 }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.28,
+      "t1": 2.58,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": "heights.land",
+          "heading": 0,
+          "variant": "140",
+          "seed": "bar-bet-s02"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "truck",
+        "mm": 40,
+        "arrive": {
+          "from": { "pos": [-115.2, 1.35, 0.6], "target": [-112.4, 2.05, -7.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-114.8, 1.35, 0.4], "target": [-112.0, 2.05, -7.8] },
+        "drift": { "push": 0.04, "rollDeg": 1.5, "truck": 0.25 }
+      },
+      "actors": [
+        {
+          "id": "patron1",
+          "at": "heights.bar",
+          "offset": [-1.4, 0, 1.2],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.32, "pose": "jawdrop" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 0.32, "eyes": "wide", "brows": "raised", "mouth": "openshout" },
+            { "t": 0.65, "eyes": "wide", "brows": "worried", "mouth": "o" },
+            { "t": 0.98, "eyes": "wide", "brows": "raised", "mouth": "grimace" }
+          ]
+        },
+        {
+          "id": "patron2",
+          "at": "heights.bar",
+          "offset": [-1.8, 0, -0.4],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.32, "pose": "jawdrop" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 0.32, "eyes": "wide", "brows": "raised", "mouth": "openshout" },
+            { "t": 0.65, "eyes": "wide", "brows": "worried", "mouth": "grimace" },
+            { "t": 0.98, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": -3.53, "do": "land", "from": [-120, 14, -32], "at": "heights.land", "dur": 4.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 2.58,
+      "t1": 3.38,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": "heights.land",
+          "heading": 0,
+          "variant": "140",
+          "seed": "bar-bet-s03-p1"
+        },
+        "plane2": {
+          "at": "heights.land",
+          "heading": 0,
+          "variant": "120",
+          "seed": "bar-bet-s03-p2"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-123.3, 1.22, 5.1], "target": [-119.8, 2.50, -7.5] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-122.8, 1.20, 4.6], "target": [-119.8, 2.45, -7.5] },
+        "drift": { "push": 0.06, "rollDeg": 2.0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "heights.land",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["blush"] },
+            { "t": 0.27, "eyes": "wide", "brows": "raised", "mouth": "openshout", "extras": ["blush"] },
+            { "t": 0.54, "eyes": "wide", "brows": "worried", "mouth": "grimace", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane2",
+          "anim": [
+            { "t": 0.0, "do": "land", "from": [-120, 10, -26], "at": [-120, 0, -9], "dur": 0.78 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.05, "name": "sting", "gain": 0.7 },
+        { "t": 0.35, "name": "thud", "gain": 0.9 }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 3.38,
+      "t1": 5.47,
+      "set": "bar",
+      "setOpts": {
+        "calendar": "1956",
+        "neon": true
+      },
+      "light": "bar-warm",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "truck",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [-2.0, 1.42, 0.6], "target": [0.80, 1.40, -3.15] },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-1.4, 1.42, 0.6], "target": [1.40, 1.40, -3.15] },
+        "drift": { "push": 0.04, "orbitDeg": 0, "rollDeg": 1.5, "pedestal": 0, "truck": 0.25 }
+      },
+      "actors": [
+        {
+          "id": "barman",
+          "at": "bar.counter",
+          "offset": [0.85, 0, 0],
+          "poses": [
+            { "t": 0.0, "pose": "wipeglass" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["walrusmoustache"] },
+            { "t": 0.30, "eyes": "happy", "brows": "flat", "mouth": "grinteeth", "extras": ["walrusmoustache"] },
+            { "t": 0.60, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["walrusmoustache"] },
+            { "t": 0.90, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["walrusmoustache"] },
+            { "t": 1.20, "eyes": "dot", "brows": "raised", "mouth": "smirk", "extras": ["walrusmoustache"] },
+            { "t": 1.50, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["walrusmoustache"] },
+            { "t": 1.80, "eyes": "smug", "brows": "flat", "mouth": "smirk", "extras": ["walrusmoustache"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s05",
+      "t0": 5.47,
+      "t1": 6.85,
+      "set": "bar",
+      "setOpts": {
+        "calendar": "1956",
+        "neon": true
+      },
+      "light": "bar-warm",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": {
+            "pos": [-1.0877, 1.4192, 0.5996],
+            "target": [1.6003, 1.4000, -3.0004],
+            "mm": 35,
+            "roll": 1.5
+          },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-1.5, 1.75, 2.85], "target": [-1.2, 1.85, -0.82], "mm": 50, "roll": 0 },
+        "drift": { "push": 0.05, "orbitDeg": 0, "rollDeg": 1.5, "pedestal": 0, "truck": 0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "bar.stool1",
+          "poses": [
+            { "t": 0.0, "pose": "drink" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "o", "extras": ["blush"] },
+            { "t": 0.28, "eyes": "sleep", "brows": "raised", "mouth": "smirk", "extras": ["blush"] },
+            { "t": 0.56, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 0.84, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["blush"] },
+            { "t": 1.12, "eyes": "happy", "brows": "raised", "mouth": "o", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s06",
+      "t0": 6.85,
+      "t1": 8.98,
+      "set": "bar",
+      "setOpts": {
+        "calendar": "1956",
+        "neon": true
+      },
+      "light": "bar-warm",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "snapZoom",
+        "snapAt": 0.0,
+        "arrive": {
+          "from": {
+            "pos": [-1.4850, 1.7550, 2.6665],
+            "target": [-1.2000, 1.8500, -0.8200],
+            "mm": 50,
+            "roll": 1.5
+          },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.8, 1.75, 3.55], "target": [-0.35, 1.55, -0.95], "mm": 35, "roll": 0 },
+        "drift": { "push": 0.05, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "bar.stool1",
+          "poses": [
+            { "t": 0.0, "pose": "slapcounter" }
+          ],
+          "impacts": [1.50],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["blush"] },
+            { "t": 0.30, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 0.60, "eyes": "wide", "brows": "raised", "mouth": "openshout", "extras": ["blush"] },
+            { "t": 0.90, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 1.20, "eyes": "smug", "brows": "raised", "mouth": "openshout", "extras": ["blush"] },
+            { "t": 1.50, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 1.80, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["blush"] }
+          ]
+        },
+        {
+          "id": "patron1",
+          "at": "bar.stool2",
+          "poses": [
+            { "t": 0.0, "pose": "sit" },
+            { "t": 1.53, "pose": "jawdrop" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.45, "eyes": "side", "brows": "oneup", "mouth": "o" },
+            { "t": 0.90, "eyes": "dot", "brows": "raised", "mouth": "smirk" },
+            { "t": 1.50, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 1.82, "eyes": "wide", "brows": "raised", "mouth": "openshout" }
+          ]
+        },
+        {
+          "id": "patron2",
+          "at": "bar.stool3",
+          "poses": [
+            { "t": 0.0, "pose": "sit" },
+            { "t": 1.53, "pose": "jawdrop" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "side", "brows": "flat", "mouth": "line" },
+            { "t": 0.45, "eyes": "dot", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.90, "eyes": "smug", "brows": "oneup", "mouth": "line" },
+            { "t": 1.50, "eyes": "wide", "brows": "raised", "mouth": "openshout" },
+            { "t": 1.82, "eyes": "wide", "brows": "worried", "mouth": "o" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "coins",
+          "anim": [
+            { "t": 1.50, "do": "drop", "n": 6 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 1.50, "name": "slam", "gain": 0.75 },
+        { "t": 1.54, "name": "coins", "gain": 0.85 }
+      ]
+    },
+    {
+      "id": "s07",
+      "t0": 8.98,
+      "t1": 11.61,
+      "set": "desk-props",
+      "setOpts": {
+        "item": "map"
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "wipeForeground", "frames": 6, "dir": "left" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 85,
+        "arrive": {
+          "from": { "pos": [0.0, 4.35, 1.50], "target": [0.0, 0.024, 0.14] },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.0, 3.95, 1.35], "target": [0.0, 0.024, 0.14] },
+        "drift": { "push": 0.04, "rollDeg": 1.0 }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "map",
+          "anim": [
+            { "t": 0.30, "do": "draw", "dur": 1.72 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 1.60, "name": "paper", "gain": 0.65 }
+      ]
+    },
+    {
+      "id": "s08",
+      "t0": 11.61,
+      "t1": 12.53,
+      "set": "desk-props",
+      "setOpts": {
+        "item": "clock",
+        "clock": "3:00"
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "snapZoom",
+        "mm": 85,
+        "snapAt": 0.15,
+        "arrive": {
+          "from": { "pos": [0.12, 0.56, 2.55], "target": [0.0, 0.17, 0.04] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.08, 0.50, 2.35], "target": [0.0, 0.17, 0.04], "mm": 105 },
+        "drift": { "push": 0.04, "rollDeg": 1.0 }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "clock",
+          "anim": [
+            { "t": 0.20, "do": "ring", "dur": 0.70 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.20, "name": "sting", "gain": 0.7 }
+      ]
+    },
+    {
+      "id": "s09",
+      "t0": 12.53,
+      "t1": 13.69,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": "field.plane",
+          "heading": 0,
+          "variant": "140",
+          "seed": "bar-bet-field"
+        },
+        "plane2": {
+          "at": "field.plane2",
+          "heading": 0,
+          "variant": "120",
+          "seed": "bar-bet-field2"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "wipeForeground", "frames": 6, "dir": "left" },
+      "camera": {
+        "move": "truck",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-161.2, 1.20, -136.5], "target": [-151.0, 2.45, -146.5] },
+          "frames": 18,
+          "ease": "linear"
+        },
+        "to": { "pos": [-159.8, 1.20, -135.4], "target": [-149.6, 2.45, -145.4] },
+        "drift": { "push": 0.03, "orbitDeg": 0, "rollDeg": 1.0, "pedestal": 0, "truck": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "field.gate",
+          "offset": [4.0, 0, 1.5],
+          "travel": [2.5, 0, 0.8],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.07, "pose": "tiptoe" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "side", "brows": "raised", "mouth": "o" },
+            { "t": 0.38, "eyes": "side", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.76, "eyes": "wide", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s10",
+      "t0": 13.69,
+      "t1": 15.38,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": "field.plane",
+          "heading": 0,
+          "variant": "140",
+          "seed": "bar-bet-field"
+        },
+        "plane2": {
+          "at": "field.plane2",
+          "heading": 0,
+          "variant": "120",
+          "seed": "bar-bet-field2"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [-159.2140, 1.2375, -135.4144],
+            "target": [-149.3200, 2.4500, -145.1144],
+            "mm": 28,
+            "roll": 1.0
+          },
+          "frames": 20,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-147.8, 1.35, -134.5], "target": [-143.8, 1.38, -137.5], "mm": 35, "roll": 0 },
+        "drift": { "push": 0.08, "orbitDeg": -20, "rollDeg": 1.5, "pedestal": 0, "truck": 7.5 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "field.plane",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 0.28, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["blush"] },
+            { "t": 0.56, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 0.80, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["blush"] },
+            { "t": 1.12, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] },
+            { "t": 1.40, "eyes": "happy", "brows": "flat", "mouth": "smirk", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": 0.0, "do": "engine", "on": true },
+            { "t": 0.80, "do": "taxi", "to": "field.runway", "dur": 2.4 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.0, "name": "truckEngine", "gain": 0.5 }
+      ]
+    },
+    {
+      "id": "s11",
+      "t0": 15.38,
+      "t1": 16.26,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": [-18, 120, 152],
+          "heading": 124,
+          "variant": "140",
+          "seed": "bar-bet-river"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "truck",
+        "mm": 24,
+        "arrive": {
+          "from": { "pos": [-16.0, 128.0, 168.0], "target": [18.0, 88.0, 120.0] },
+          "frames": 27,
+          "ease": "linear"
+        },
+        "to": { "pos": [-12.0, 127.0, 164.0], "target": [18.0, 88.0, 120.0] },
+        "drift": { "push": 0.02, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "river.centre",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "grimace", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": 0.0, "do": "fly", "path": [[-18, 120, 152], [0, 121, 140], [18, 120, 128]], "dur": 1.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "t0": 16.26,
+      "t1": 17.19,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": [16, 120, 129],
+          "heading": 126.87,
+          "variant": "140",
+          "seed": "bar-bet-river-cu"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": { "pos": [15.40, 121.42, 125.20], "target": [16.32, 121.46, 128.76], "mm": 50, "roll": 0 },
+          "frames": 28,
+          "ease": "linear"
+        },
+        "to": { "pos": [19.17, 121.70, 122.56], "target": [20.04, 121.74, 125.97], "mm": 50, "roll": 0 },
+        "drift": { "push": 0.02, "rollDeg": 0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "river.centre",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["blush"] },
+            { "t": 0.24, "eyes": "side", "brows": "raised", "mouth": "line", "extras": ["blush"] },
+            { "t": 0.50, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["blush"] },
+            { "t": 0.72, "eyes": "dot", "brows": "worried", "mouth": "grimace", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": 0.0, "do": "fly", "path": [[16, 120, 129], [20, 120.3, 126]], "dur": 1.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "t0": 17.19,
+      "t1": 18.26,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": [19.72, 120.28, 126.21],
+          "heading": 126.87,
+          "variant": "140",
+          "seed": "bar-bet-river-wobble"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "orbit",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [19.17, 121.70, 122.56],
+            "target": [20.04, 121.74, 125.97],
+            "mm": 50,
+            "roll": 0
+          },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [23.2, 121.8, 118.8], "target": [24.5, 122.1, 123.2], "mm": 35, "roll": 0 },
+        "drift": { "push": 0.03, "orbitDeg": 8, "rollDeg": 2.0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "river.centre",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "poses": [
+            { "t": 0.04, "pose": "hiccup" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "sleep", "brows": "worried", "mouth": "o", "extras": ["blush"] },
+            { "t": 0.27, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["blush"] },
+            { "t": 0.54, "eyes": "sleep", "brows": "oneup", "mouth": "o", "extras": ["blush"] },
+            { "t": 0.80, "eyes": "wide", "brows": "worried", "mouth": "grimace", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": 0.0, "do": "fly", "path": [[19.72, 120.28, 126.21], [25.0, 120.7, 122.25]], "dur": 1.07 },
+            { "t": 0.0, "do": "wobble", "dur": 1.07 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.05, "name": "slideWhistle", "gain": 0.75 }
+      ]
+    },
+    {
+      "id": "s14",
+      "t0": 18.26,
+      "t1": 20.37,
+      "set": "street",
+      "setOpts": {
+        "time": "night"
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": { "pos": [-120.5, 13.5, -56.0], "target": [-115.5, 3.6, -8.0], "roll": -2.0 },
+          "frames": 37,
+          "ease": "inOutCubic"
+        },
+        "to": { "pos": [-120.0, 5.2, -32.0], "target": [-114.5, 3.2, -8.0], "roll": 0 },
+        "drift": { "push": 0.48, "orbitDeg": 0, "rollDeg": 2.5, "pedestal": 0, "truck": 0 }
+      },
+      "actors": [],
+      "props": [],
+      "sfx": [
+        { "t": 1.25, "name": "whoosh", "gain": 0.75 }
+      ]
+    }
+  ]
+}

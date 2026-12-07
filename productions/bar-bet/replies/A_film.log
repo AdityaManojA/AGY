@@ -1,0 +1,6 @@
+A_film_part1.md: SUCCESS counted 453355 (cumulative 453355)
+  gate: FAIL (attempt 1)
+  fix 1: SUCCESS counted 16776 (cumulative 470131)
+  gate: FAIL (attempt 2)
+  fix 2: SUCCESS counted 4726 (cumulative 474857)
+  gate: FAIL (attempt 3)
