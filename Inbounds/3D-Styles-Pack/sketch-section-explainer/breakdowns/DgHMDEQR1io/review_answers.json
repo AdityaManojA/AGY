@@ -1,0 +1,558 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-17.80",
+   "label_probs": {
+    "cg_3d": 0.92,
+    "anim_2d": 0.05,
+    "code_render": 0.03
+   },
+   "image_source": "rendered",
+   "evidence": [
+    "Clean straight-edged geometry with consistent hand-drawn style outlines; no warping or texture boiling between frames",
+    "Red vertical section-plane lines visible at 15.5s and 17.7s: SketchUp section planes left visible",
+    "Camera glides between fixed viewpoints with ease-in/out, typical of SketchUp scene-tab transitions",
+    "Person is a flat 2D cut-out figure placed in the 3D room (SketchUp 2D face-me component style)"
+   ],
+   "description": "Isometric cutaway of a bathroom in a sketchy SketchUp style: a flat cut-out man showers behind a glass partition while a blue water plane spreads into the dry area (labelled 'WATER IN DRY AREA' with a red X). Cuts to an orthographic SECTION elevation ('SAME FLOOR LEVEL' X), pushes into the threshold detail where the shower floor drops 10 mm ('WATER STAYS IN' tick), then glides to an iso view of the shower floor with a round drain ('OUTDATED ROUND DRAIN' X).",
+   "narrative": {
+    "role": "hook",
+    "point": "Name a common, visible household failure and promise the reason"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "17.80-18.23",
+   "label_probs": {
+    "cg_3d": 0.9,
+    "code_render": 0.1
+   },
+   "image_source": "rendered",
+   "evidence": [
+    "Clean straight-edged geometry with consistent hand-drawn style outlines; no warping or texture boiling between frames",
+    "Red vertical section-plane lines visible at 15.5s and 17.7s: SketchUp section planes left visible",
+    "Camera glides between fixed viewpoints with ease-in/out, typical of SketchUp scene-tab transitions",
+    "Person is a flat 2D cut-out figure placed in the 3D room (SketchUp 2D face-me component style)"
+   ],
+   "description": "0.4 s bridge: the round drain view cuts to an exploded cut-away of the drain and floor slab (graphic pop with sound effect).",
+   "narrative": {
+    "role": "info",
+    "point": "Quick bridge from problem to the second mistake"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "18.23-31.47",
+   "label_probs": {
+    "cg_3d": 0.93,
+    "code_render": 0.04,
+    "anim_2d": 0.03
+   },
+   "image_source": "rendered",
+   "evidence": [
+    "Clean straight-edged geometry with consistent hand-drawn style outlines; no warping or texture boiling between frames",
+    "Red vertical section-plane lines visible at 15.5s and 17.7s: SketchUp section planes left visible",
+    "Camera glides between fixed viewpoints with ease-in/out, typical of SketchUp scene-tab transitions",
+    "Person is a flat 2D cut-out figure placed in the 3D room (SketchUp 2D face-me component style)"
+   ],
+   "description": "Round drain shown in section with its pipe ('CLOGS' X), water pooling around it; camera orbits to an iso view, the round drain swaps for a linear drain along the wall, pooled water drains away evenly; ends on 'EASY TO CLEAN' tick, then fades through white.",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the bad option failing, then the better option working, in the same view"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "31.47-40.00",
+   "label_probs": {
+    "cg_3d": 0.94,
+    "code_render": 0.06
+   },
+   "image_source": "rendered",
+   "evidence": [
+    "Clean straight-edged geometry with consistent hand-drawn style outlines; no warping or texture boiling between frames",
+    "Red vertical section-plane lines visible at 15.5s and 17.7s: SketchUp section planes left visible",
+    "Camera glides between fixed viewpoints with ease-in/out, typical of SketchUp scene-tab transitions",
+    "Person is a flat 2D cut-out figure placed in the 3D room (SketchUp 2D face-me component style)"
+   ],
+   "description": "Isolated linear drain on a floor slab with tiled upstand: grate lifts off in an exploded view, dimension callouts appear (914 mm (36\") long, 80 mm (3\") wide, 22 mm deep, 50 mm (2\") outlet), camera rotates to orthographic top/front views.",
+   "narrative": {
+    "role": "info",
+    "point": "Give concrete, saveable numbers the viewer can use"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "40.00-41.37",
+   "label_probs": {
+    "code_render": 0.85,
+    "still_motion": 0.15
+   },
+   "image_source": "mixed",
+   "evidence": [
+    "Flat product mock-up images moving as rigid layers on a white card; no 3D lighting change",
+    "Marker-font text with a highlight block, typical editor template"
+   ],
+   "description": "White card with mock-ups of the creator's ebook pages and covers sliding in; 'COMMENT READ for the ebook link' in a marker font with yellow highlight.",
+   "narrative": {
+    "role": "cta",
+    "point": "Trade a freebie for a keyword comment"
+   },
+   "embedded_assets": [
+    "ebook page and cover mock-ups (creator's own product images)"
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "41.37-43.00",
+   "label_probs": {
+    "code_render": 0.85,
+    "still_motion": 0.15
+   },
+   "image_source": "mixed",
+   "evidence": [
+    "Rigid image layers with an editor shake/zoom effect",
+    "Text pop-in animation from an editor preset"
+   ],
+   "description": "Ebook covers ('100 Home Design Mistakes and Fixes' and two others) stack and scale with a shake/zoom effect; 'COMMENT READ' text pops in.",
+   "narrative": {
+    "role": "cta",
+    "point": "Repeat the comment keyword on the final frame"
+   },
+   "embedded_assets": [
+    "ebook cover images (creator's own product)"
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "",
+   "gear_guess": ""
+  },
+  "lighting": {
+   "lighting_overall": ""
+  },
+  "grade": {
+   "grade_overall": ""
+  },
+  "editing": {
+   "editing": ""
+  },
+  "format": {
+   "format": ""
+  }
+ },
+ "story": {
+  "summary": "A 43 s architecture explainer that fixes two bathroom mistakes (flooding past a glass partition, a round drain) using animated SketchUp-style cutaways, then turns viewers into comments with a free ebook.",
+  "hook": "0-4 s: the very first frame already shows water spreading across the dry floor next to a showering figure, with the line 'Glass partition is there, and the bathroom floor still floods. Here's why.' The problem is visible before it is explained.",
+  "highlights": [
+   "0-17 s: problem shown, then the fix shown in the same model (section view + 10 mm drop + tick): the viewer sees cause and cure without a cut to a new place",
+   "Red X / green tick labels on every claim (3 s, 7 s, 14 s, 17 s, 20 s, 31 s): each point is judged visually so it reads with the sound off",
+   "31-40 s: exact dimensions in mm and inches: saveable reference info drives saves and shares",
+   "40-43 s: 'Comment READ for the ebook link' keyword CTA: comments boost reach and feed a DM funnel (2,193 comments on 23.7k likes)"
+  ]
+ },
+ "cast": {
+  "characters": [
+   {
+    "id": "C1",
+    "name": "showering man",
+    "kind": "cartoon",
+    "look": "flat 2D cut-out adult male, red t-shirt, grey trousers, dark hair, no facial detail beyond outline",
+    "role": "scale and context in the bathroom",
+    "voice": "",
+    "shots": [
+     1
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "modern bathroom cutaway: tiled shower with glass partition, wood vanity, mirror, toilet",
+    "when": "neutral daylight",
+    "look": "isometric and orthographic section views on a white page",
+    "shots": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "isolated linear drain detail on a floor slab with tiled upstand",
+    "when": "neutral",
+    "look": "white background exploded detail",
+    "shots": [
+     4
+    ]
+   },
+   {
+    "id": "S3",
+    "where": "white end card with ebook mock-ups",
+    "when": "",
+    "look": "flat graphic card",
+    "shots": [
+     5,
+     6
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "round point drain",
+    "note": "shown as the bad option",
+    "shots": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "name": "linear drain",
+    "note": "recommended option with dimensions",
+    "shots": [
+     3,
+     4
+    ]
+   },
+   {
+    "name": "ebook \"100 Home Design Mistakes and Fixes\"",
+    "note": "creator's own product, CTA",
+    "shots": [
+     5,
+     6
+    ]
+   },
+   {
+    "name": "BATHROOM DESIGN @07sketches header",
+    "note": "persistent title card",
+    "shots": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "style": "2.5D architectural illustration: SketchUp-style 3D model with sketchy hand-drawn edge lines, flat pastel fills with light watercolour texture, no realistic lighting or shadows beyond flat shading, no depth of field or bloom; isometric and orthographic section views on white."
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

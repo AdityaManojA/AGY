@@ -2,7 +2,7 @@
 
 Reference library for code-rendered and AI-assisted short-form video. Start here.
 
-Last updated 2026-12-06.
+Last updated 2026-12-07.
 
 ---
 
@@ -34,7 +34,7 @@ Precedence when files disagree: measured index, then field notes, then the style
 
 ## 2. Style packs
 
-Seven of the eight guides are **build prompts**: they tell Gemini in Antigravity to write a deterministic code renderer (three.js, or Python for the evidence board) driven by a `film.json`, captured with Puppeteer and encoded with ffmpeg. Only `ink-story-shorts` uses generative image and video models.
+Eight of the nine guides are **build prompts**: they tell Gemini in Antigravity to write a deterministic code renderer (three.js, or Python for the evidence board) driven by a `film.json`, captured with Puppeteer and encoded with ffmpeg. Only `ink-story-shorts` uses generative image and video models.
 
 | Pack | Look | Format | Renderer | Refs | Words/s | Best for |
 |---|---|---|---|---|---|---|
@@ -45,10 +45,11 @@ Seven of the eight guides are **build prompts**: they tell Gemini in Antigravity
 | `roblox-style-story-reels` | Blocky toy avatars, boxed karaoke captions | 9:16 | three.js | 36 stills | ~3.6 | Comedy feuds, "real fact as a game" |
 | `documentary-evidence-board` | Investigator's board: cards, red string, stamps, one gliding camera | 16:9 long form | Python / canvas | 25 stills | ~2.3 | Investigations, business and mystery documentaries |
 | `mannequin-doc-3d` | Faceless lacquered mannequins in photoreal sets, 2.35:1 | 16:9 long form, ~23 min | three.js, path tracer for finals | 61 stills | ~2.75 | True-crime and narrative documentary |
+| `sketch-section-explainer` | Hand-sketched architectural 3D model on a white page: sketchy edges, flat pastels, section cuts, in-scene labels with X / tick verdicts | 9:16, 30 to 45 s | three.js | 14 stills, 1 source video, measured index, rea-video breakdown | ~2.9 | "Mistake and fix" explainers: home design, building details, how a hidden layout works |
 | `ink-story-shorts` | Flat ligne-claire 2D with a continuously travelling camera | 9:16, 85 to 105 s | Previs in three.js, then GPT Image + Seedance on kie.ai | Moves, stills, style crops, approved example, failures | 2.7 | Cinematic character stories; costs credits |
 
 Choosing:
-- **Free, fully code-rendered, vertical:** stickman, mascot, pixel, blocky, photoreal.
+- **Free, fully code-rendered, vertical:** stickman, mascot, pixel, blocky, photoreal, sketch section.
 - **Needs paid generation:** ink-story-shorts (about 20,000 kie.ai credits for a 90 s short, by its own guide).
 - **Long form, 16:9:** evidence board, mannequin.
 - **Fastest to a first result:** stickman or pixel, because every asset is procedural.
@@ -63,6 +64,7 @@ Every guide follows roughly the same skeleton: how to use, role, non-negotiables
 |---|---|---|
 | `stickman-3d-style` | `ANTIGRAVITY_PROMPT.md` | **`STYLE_SPEC.md` (measured from 3 full videos; the build spec, wins on every number)**, `REF_INDEX.md` (measured stills), `RICKS_CLIPS_FIELD_NOTES.md` (cross-checked spec), `source_videos/`, `breakdowns/` (rea-video output), `Stickman-3D-Style-Bible.pdf` |
 | `photoreal-3d-explainer-shorts` | `PHOTOREAL_3D_SHORTS_PROMPT.md` | |
+| `sketch-section-explainer` | `SKETCH_SECTION_EXPLAINER_PROMPT.md` | `REF_INDEX.md` (measured; wins on numbers), `refs/` (14 stills), `source_videos/` (local only), `breakdowns/DgHMDEQR1io/` (rea-video output after visual review) |
 | `mascot-explainer-reels` | `MASCOT_EXPLAINER_PROMPT.md` | |
 | `pixel-explainer-reels` | `PIXEL_EXPLAINER_PROMPT.md` | |
 | `roblox-style-story-reels` | `BLOCKY_STORY_REELS_PROMPT.md` | |
@@ -81,7 +83,7 @@ Worth reading even when working in another style:
 ## 4. Known issues in the packs
 
 - **Captions sit low.** Several packs place captions at 69 to 78 % of height to match their references. See `craft/REELS_CRAFT.md` section 4.1 before publishing to more than one platform.
-- **Numbers were eyeballed in places.** Only `stickman-3d-style` has a measured index so far. Build one for a pack before relying on its pixel values.
+- **Numbers were eyeballed in places.** Only `stickman-3d-style` and `sketch-section-explainer` have a measured index so far (the sketch one from a single reel). Build one for a pack before relying on its pixel values.
 - **The ink pack cites files it does not include**: `refs/videos/`, `pilot/`, `.env`, and an `ink-shot-qc` agent.
 - **Burned-in handles and captions** appear in some reference stills. They are for study; never reproduce them.
 - **Emoji in "mistakes" lists** in three guides. New documents in this library do not use emoji.
