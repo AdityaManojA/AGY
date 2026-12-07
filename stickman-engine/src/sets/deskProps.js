@@ -4,7 +4,7 @@ import { painted } from '../materials/painted.js';
 import { emitter } from '../fx/particles.js';
 import { clamp, ease, lerp, rng } from '../core/time.js';
 
-const VALID_ITEMS = new Set(['newspaper', 'tally', 'letter', 'calendar']);
+const VALID_ITEMS = new Set(['newspaper', 'tally', 'letter', 'calendar', 'map', 'clock']);
 
 function formatWithCommas(n) {
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -334,14 +334,14 @@ function buildNewspaperTexture(headlineText, paperName, isCustomPaper) {
   return tex;
 }
 
-function buildCalendarPageTexture(text) {
+function buildCalendarPageTexture(text, headerText = '1922') {
   const width = 768;
   const height = 960;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-  const rand = rng(`deskProps:cal:${text}`);
+  const rand = rng(`deskProps:cal:${text}:${headerText}`);
 
   // Cream tear-off sheet
   ctx.fillStyle = '#f5ebd2';
@@ -351,6 +351,10 @@ function buildCalendarPageTexture(text) {
     ctx.fillRect(rand() * width, rand() * height, 4 + rand() * 8, 2);
   }
 
+  const trimmed = String(text || 'SEPT 15').trim();
+  const isYearOnly = /^\d{4}$/.test(trimmed);
+  const bandLabel = isYearOnly ? (headerText === '1922' ? 'NEW YORK' : headerText) : headerText;
+
   // Top header band
   ctx.fillStyle = '#8c241c';
   ctx.fillRect(0, 0, width, 130);
@@ -358,16 +362,28 @@ function buildCalendarPageTexture(text) {
   ctx.font = '800 54px Georgia, "Times New Roman", serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('1922', width * 0.5, 68);
+  ctx.fillText(bandLabel, width * 0.5, 68);
 
   // Outer border
   ctx.strokeStyle = '#2a2018';
   ctx.lineWidth = 12;
   ctx.strokeRect(18, 18, width - 36, height - 36);
 
-  const parts = String(text || 'SEPT 15').trim().split(/\s+/).filter(Boolean);
+  const parts = trimmed.split(/\s+/).filter(Boolean);
   const maxW = width - 110;
-  if (parts.length === 2) {
+  if (isYearOnly) {
+    const yearPx = fitTextPx(
+      ctx,
+      trimmed,
+      maxW,
+      280,
+      120,
+      (p) => `900 ${p}px Georgia, "Times New Roman", serif`
+    );
+    ctx.fillStyle = '#18120e';
+    ctx.font = `900 ${yearPx}px Georgia, "Times New Roman", serif`;
+    ctx.fillText(trimmed, width * 0.5, 530);
+  } else if (parts.length === 2) {
     const monthPx = fitTextPx(
       ctx,
       parts[0],
@@ -563,6 +579,304 @@ function buildLetterTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
+}
+
+function buildMapTexture() {
+  const width = 1024;
+  const height = 756;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const rand = rng('deskProps:map');
+
+  addNewsprintGrain(ctx, width, height, rand);
+
+  // New Jersey (left), Hudson River (center band), Manhattan (right)
+  ctx.fillStyle = '#dfd0a8';
+  ctx.fillRect(28, 28, 336, height - 56);
+
+  ctx.fillStyle = '#3f73a8';
+  ctx.fillRect(364, 28, 246, height - 56);
+
+  ctx.fillStyle = '#e6d5ad';
+  ctx.fillRect(610, 28, width - 638, height - 56);
+
+  // Subtle river ripples
+  ctx.strokeStyle = 'rgba(235, 244, 252, 0.32)';
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 24; i++) {
+    const rx = 385 + rand() * 170;
+    const ry = 60 + rand() * (height - 120);
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(rx + 28 + rand() * 24, ry + (rand() - 0.5) * 6);
+    ctx.stroke();
+  }
+
+  // River bank lines
+  ctx.strokeStyle = '#241c15';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(364, 28);
+  ctx.lineTo(364, height - 28);
+  ctx.moveTo(610, 28);
+  ctx.lineTo(610, height - 28);
+  ctx.stroke();
+
+  // Manhattan street grid lines
+  ctx.strokeStyle = 'rgba(62, 48, 32, 0.22)';
+  ctx.lineWidth = 2;
+  for (let gx = 650; gx < width - 48; gx += 46) {
+    ctx.beginPath();
+    ctx.moveTo(gx, 48);
+    ctx.lineTo(gx, height - 48);
+    ctx.stroke();
+  }
+  for (let gy = 80; gy < height - 48; gy += 54) {
+    ctx.beginPath();
+    ctx.moveTo(624, gy);
+    ctx.lineTo(width - 42, gy);
+    ctx.stroke();
+  }
+
+  // Outer border
+  ctx.strokeStyle = '#2a2018';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(24, 24, width - 48, height - 48);
+
+  // Region labels (all well inside 8% margin)
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#1b1410';
+  ctx.font = '900 42px Georgia, "Times New Roman", serif';
+  ctx.fillText('NEW JERSEY', 196, 130);
+  ctx.fillText('MANHATTAN', 803, 130);
+
+  ctx.fillStyle = '#f5ebd2';
+  ctx.font = '900 42px Georgia, "Times New Roman", serif';
+  ctx.fillText('HUDSON', 487, 390);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function buildMapBadgeTexture(label = '15 MIN') {
+  const width = 384;
+  const height = 192;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#fdf8ea';
+  ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = '#18120e';
+  ctx.lineWidth = 12;
+  ctx.strokeRect(10, 10, width - 20, height - 20);
+
+  ctx.fillStyle = '#b5241c';
+  ctx.font = '900 76px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, width * 0.5, height * 0.52);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function buildClockDialTexture() {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const c = size * 0.5;
+
+  ctx.fillStyle = '#f6eed8';
+  ctx.fillRect(0, 0, size, size);
+
+  // Chapter ring
+  ctx.strokeStyle = '#1b1410';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.arc(c, c, size * 0.44, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Minute ticks
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+    const isHour = i % 5 === 0;
+    const r0 = size * (isHour ? 0.39 : 0.415);
+    const r1 = size * 0.435;
+    ctx.lineWidth = isHour ? 5 : 2;
+    ctx.beginPath();
+    ctx.moveTo(c + Math.cos(a) * r0, c + Math.sin(a) * r0);
+    ctx.lineTo(c + Math.cos(a) * r1, c + Math.sin(a) * r1);
+    ctx.stroke();
+  }
+
+  // Numerals 1..12
+  ctx.fillStyle = '#18120e';
+  ctx.font = '900 44px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let h = 1; h <= 12; h++) {
+    const a = (h / 12) * Math.PI * 2 - Math.PI / 2;
+    const r = size * 0.315;
+    ctx.fillText(String(h), c + Math.cos(a) * r, c + Math.sin(a) * r);
+  }
+
+  ctx.font = '700 22px sans-serif';
+  ctx.fillStyle = '#7a2018';
+  ctx.fillText('ALARM', c, c + size * 0.14);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+export function createCalendarProp(opts = {}, helpers = {}) {
+  const disposables = [];
+  const trackGeo = helpers.trackGeo || ((g) => { disposables.push(g); return g; });
+  const trackMat = helpers.trackMat || ((m) => { disposables.push(m); return m; });
+
+  const woodMat = helpers.woodMat || painted({
+    base: '#61301c',
+    variation: 0.55,
+    pattern: 'planks',
+    grime: 0.4,
+    ink: 0,
+    size: 512,
+    seed: 'deskProps:calWood',
+    roughness: 0.65,
+  });
+  const brassMat = helpers.brassMat || trackMat(new THREE.MeshStandardMaterial({
+    color: 0xd9a83e,
+    roughness: 0.32,
+    metalness: 0.3,
+  }));
+
+  const startLabel = String(opts.calendar ?? 'SEPT 15');
+  const headerText = opts.calendarHeader !== undefined ? String(opts.calendarHeader) : '1922';
+  const texCache = new Map();
+  const getCalTex = (label) => {
+    const key = String(label || '');
+    if (!texCache.has(key)) {
+      texCache.set(key, trackMat(buildCalendarPageTexture(key, headerText)));
+    }
+    return texCache.get(key);
+  };
+
+  const startTex = getCalTex(startLabel);
+  const calendarGroup = new THREE.Group();
+
+  const backing = new THREE.Mesh(
+    trackGeo(new RoundedBoxGeometry(0.58, 0.032, 0.72, 2, 0.01)),
+    woodMat
+  );
+  backing.castShadow = true;
+  backing.receiveShadow = true;
+
+  const clampMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0x7a1f18,
+    roughness: 0.55,
+  }));
+  const clampBar = new THREE.Mesh(
+    trackGeo(new RoundedBoxGeometry(0.56, 0.026, 0.06, 2, 0.008)),
+    clampMat
+  );
+  clampBar.position.set(0, 0.024, -0.32);
+
+  const ringGeo = trackGeo(new THREE.TorusGeometry(0.022, 0.005, 8, 16));
+  for (const rx of [-0.16, 0.16]) {
+    const ring = new THREE.Mesh(ringGeo, brassMat);
+    ring.position.set(rx, 0.032, -0.32);
+    ring.rotation.y = Math.PI / 2;
+    calendarGroup.add(ring);
+  }
+
+  const pageGeo = trackGeo(new THREE.PlaneGeometry(0.54, 0.66));
+  pageGeo.rotateX(-Math.PI / 2);
+  const underMat = trackMat(new THREE.MeshStandardMaterial({
+    map: startTex,
+    roughness: 0.88,
+    metalness: 0.0,
+  }));
+  const underPage = new THREE.Mesh(pageGeo, underMat);
+  underPage.userData.readable = 'calendar';
+  underPage.position.set(0, 0.018, 0.01);
+  underPage.receiveShadow = true;
+
+  const topPivot = new THREE.Group();
+  topPivot.position.set(0, 0.022, -0.32);
+  const topMat = trackMat(new THREE.MeshStandardMaterial({
+    map: startTex,
+    roughness: 0.88,
+    metalness: 0.0,
+    side: THREE.FrontSide,
+  }));
+  const topPage = new THREE.Mesh(pageGeo, topMat);
+  topPage.position.set(0, 0, 0.33);
+  topPage.castShadow = true;
+  topPivot.add(topPage);
+
+  const backMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0xf1e8d6,
+    roughness: 0.9,
+    side: THREE.BackSide,
+  }));
+  const backPage = new THREE.Mesh(pageGeo, backMat);
+  backPage.position.copy(topPage.position);
+  topPivot.add(backPage);
+
+  calendarGroup.add(backing, clampBar, underPage, topPivot);
+
+  let lastUnderLabel = startLabel;
+  const defaultToLabel = opts.calendarTo !== undefined ? String(opts.calendarTo) : startLabel;
+  const applyAnim = (animList, tRel) => {
+    let rotX = 0;
+    let liftY = 0.022;
+    let showTop = true;
+    let underLabel = startLabel;
+
+    for (const a of animList || []) {
+      if (a.do === 'flip') {
+        const t0 = a.t ?? 0;
+        const dur = Math.max(0.05, a.dur ?? 0.45);
+        underLabel = a.to !== undefined ? String(a.to) : defaultToLabel;
+        if (tRel >= t0) {
+          const p = clamp((tRel - t0) / dur, 0, 1);
+          rotX = -ease.outCubic(p) * Math.PI * 0.92;
+          liftY = 0.022 + Math.sin(p * Math.PI) * 0.04;
+          showTop = p < 1;
+        }
+      }
+    }
+
+    if (underLabel !== lastUnderLabel) {
+      lastUnderLabel = underLabel;
+      underMat.map = getCalTex(underLabel);
+      underMat.needsUpdate = true;
+    }
+    topPivot.visible = showTop;
+    topPivot.rotation.x = rotX;
+    topPivot.position.y = liftY;
+  };
+
+  calendarGroup.userData.applyAnim = applyAnim;
+  return {
+    group: calendarGroup,
+    applyAnim,
+    dispose() {
+      for (const d of disposables) d.dispose?.();
+    },
+  };
 }
 
 export function buildDeskProps(opts = {}, ctx = {}) {
@@ -883,116 +1197,268 @@ export function buildDeskProps(opts = {}, ctx = {}) {
     props.letter = letterGroup;
     props.item = letterGroup;
   } else if (item === 'calendar') {
-    const startLabel = String(opts.calendar ?? 'SEPT 15');
-    const texCache = new Map();
-    const getCalTex = (label) => {
-      const key = String(label || '');
-      if (!texCache.has(key)) {
-        texCache.set(key, trackMat(buildCalendarPageTexture(key)));
-      }
-      return texCache.get(key);
-    };
-
-    const startTex = getCalTex(startLabel);
-    const calendarGroup = new THREE.Group();
-
-    // Wooden desk pad backing + top clamp bar
-    const backing = new THREE.Mesh(
-      trackGeo(new RoundedBoxGeometry(0.58, 0.032, 0.72, 2, 0.01)),
-      woodMat
-    );
-    backing.castShadow = true;
-    backing.receiveShadow = true;
-
-    const clampMat = trackMat(new THREE.MeshStandardMaterial({
-      color: 0x7a1f18,
-      roughness: 0.55,
-    }));
-    const clampBar = new THREE.Mesh(
-      trackGeo(new RoundedBoxGeometry(0.56, 0.026, 0.06, 2, 0.008)),
-      clampMat
-    );
-    clampBar.position.set(0, 0.024, -0.32);
-
-    const ringGeo = trackGeo(new THREE.TorusGeometry(0.022, 0.005, 8, 16));
-    for (const rx of [-0.16, 0.16]) {
-      const ring = new THREE.Mesh(ringGeo, brassMat);
-      ring.position.set(rx, 0.032, -0.32);
-      ring.rotation.y = Math.PI / 2;
-      calendarGroup.add(ring);
-    }
-
-    // Under page (revealed when top page flips off)
-    const pageGeo = trackGeo(new THREE.PlaneGeometry(0.54, 0.66));
-    pageGeo.rotateX(-Math.PI / 2);
-    const underMat = trackMat(new THREE.MeshStandardMaterial({
-      map: startTex,
-      roughness: 0.88,
-      metalness: 0.0,
-    }));
-    const underPage = new THREE.Mesh(pageGeo, underMat);
-    underPage.userData.readable = 'calendar';
-    underPage.position.set(0, 0.018, 0.01);
-    underPage.receiveShadow = true;
-
-    // Top tear-off page hinged at top edge (z = -0.32)
-    const topPivot = new THREE.Group();
-    topPivot.position.set(0, 0.022, -0.32);
-    const topMat = trackMat(new THREE.MeshStandardMaterial({
-      map: startTex,
-      roughness: 0.88,
-      metalness: 0.0,
-      side: THREE.FrontSide,
-    }));
-    const topPage = new THREE.Mesh(pageGeo, topMat);
-    topPage.position.set(0, 0, 0.33);
-    topPage.castShadow = true;
-    topPivot.add(topPage);
-    // blank paper back, so a flipped page never shows mirrored text
-    const backMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xf1e8d6, roughness: 0.9, side: THREE.BackSide }));
-    const backPage = new THREE.Mesh(pageGeo, backMat);
-    backPage.position.copy(topPage.position);
-    topPivot.add(backPage);
-
-    calendarGroup.add(backing, clampBar, underPage, topPivot);
+    const cal = createCalendarProp(opts, { woodMat, brassMat, trackGeo, trackMat });
+    const calendarGroup = cal.group;
     calendarGroup.position.set(0, 0.024, 0.04);
     calendarGroup.rotation.x = 0.08;
     group.add(calendarGroup);
 
-    let lastUnderLabel = startLabel;
-    const defaultToLabel = opts.calendarTo !== undefined ? String(opts.calendarTo) : startLabel;
-    calendarGroup.userData.applyAnim = (animList, tRel) => {
-      let rotX = 0;
-      let liftY = 0.022;
-      let showTop = true;
-      let underLabel = startLabel;
+    props.calendar = calendarGroup;
+    props.item = calendarGroup;
+  } else if (item === 'map') {
+    const mapTex = trackMat(buildMapTexture());
+    const mapGroup = new THREE.Group();
 
+    const sheetGeo = trackGeo(new THREE.PlaneGeometry(0.76, 0.56));
+    sheetGeo.rotateX(-Math.PI / 2);
+    const sheetMat = trackMat(new THREE.MeshStandardMaterial({
+      map: mapTex,
+      roughness: 0.88,
+      metalness: 0.0,
+    }));
+    const sheet = new THREE.Mesh(sheetGeo, sheetMat);
+    sheet.userData.readable = 'map';
+    sheet.receiveShadow = true;
+
+    const backingMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0x9e8e6e,
+      roughness: 0.92,
+    }));
+    const backing = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.764, 0.004, 0.564)),
+      backingMat
+    );
+    backing.position.y = -0.003;
+    backing.castShadow = true;
+    mapGroup.add(backing, sheet);
+
+    // Red pin marked BAR on Manhattan side
+    const pinGroup = new THREE.Group();
+    const needleMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xd0d4dc, roughness: 0.25, metalness: 0.5 }));
+    const pinRedMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xc82820, roughness: 0.35 }));
+    const needle = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.003, 0.001, 0.055, 8)), needleMat);
+    needle.position.y = 0.027;
+    const pinHead = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.018, 12, 12)), pinRedMat);
+    pinHead.position.y = 0.058;
+    pinHead.castShadow = true;
+    pinGroup.add(needle, pinHead);
+    pinGroup.position.set(0.21, 0.002, -0.01);
+    mapGroup.add(pinGroup);
+
+    const barTagTex = trackMat(buildMapBadgeTexture('BAR'));
+    const barTagGeo = trackGeo(new THREE.PlaneGeometry(0.11, 0.055));
+    barTagGeo.rotateX(-Math.PI / 2);
+    const barTag = new THREE.Mesh(
+      barTagGeo,
+      trackMat(new THREE.MeshStandardMaterial({ map: barTagTex, roughness: 0.7 }))
+    );
+    barTag.userData.readable = 'map-pin';
+    barTag.position.set(0.21, 0.003, -0.055);
+    mapGroup.add(barTag);
+
+    // Red dashed path from New Jersey across Hudson to BAR pin
+    const dashCount = 14;
+    const dashes = [];
+    const dashGeo = trackGeo(new RoundedBoxGeometry(0.022, 0.004, 0.009, 1, 0.002));
+    for (let i = 0; i < dashCount; i++) {
+      const u = (i + 0.5) / dashCount;
+      const dx = lerp(-0.22, 0.20, u);
+      const dz = lerp(0.07, -0.01, u) - Math.sin(u * Math.PI) * 0.045;
+      const dxNext = lerp(-0.22, 0.20, u + 0.02);
+      const dzNext = lerp(0.07, -0.01, u + 0.02) - Math.sin((u + 0.02) * Math.PI) * 0.045;
+      const dash = new THREE.Mesh(dashGeo, pinRedMat);
+      dash.position.set(dx, 0.004, dz);
+      dash.rotation.y = -Math.atan2(dzNext - dz, dxNext - dx);
+      mapGroup.add(dash);
+      dashes.push(dash);
+    }
+
+    // Stopwatch badge "15 MIN" near the pin
+    const badgeGroup = new THREE.Group();
+    const badgeRing = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.088, 0.088, 0.012, 24)),
+      brassMat
+    );
+    const badgeFaceGeo = trackGeo(new THREE.PlaneGeometry(0.155, 0.078));
+    badgeFaceGeo.rotateX(-Math.PI / 2);
+    const badgeTex = trackMat(buildMapBadgeTexture('15 MIN'));
+    const badgeFace = new THREE.Mesh(
+      badgeFaceGeo,
+      trackMat(new THREE.MeshStandardMaterial({ map: badgeTex, roughness: 0.72 }))
+    );
+    badgeFace.userData.readable = 'stopwatch';
+    badgeFace.position.y = 0.008;
+    const badgeCrown = new THREE.Mesh(
+      trackGeo(new THREE.CylinderGeometry(0.014, 0.014, 0.022, 10)),
+      brassMat
+    );
+    badgeCrown.rotation.x = Math.PI / 2;
+    badgeCrown.position.set(0, 0.002, -0.095);
+    badgeGroup.add(badgeRing, badgeFace, badgeCrown);
+    badgeGroup.position.set(0.21, 0.008, 0.11);
+    mapGroup.add(badgeGroup);
+
+    mapGroup.position.set(0, 0.024, 0.04);
+    group.add(mapGroup);
+
+    mapGroup.userData.applyAnim = (animList, tRel) => {
+      let drawProgress = 1;
+      let hasDraw = false;
       for (const a of animList || []) {
-        if (a.do === 'flip') {
+        if (a.do === 'draw') {
+          hasDraw = true;
+          const dur = Math.max(0.001, a.dur ?? 1.4);
+          drawProgress = clamp((tRel - (a.t ?? 0)) / dur, 0, 1);
+        }
+      }
+      if (!hasDraw) drawProgress = 1;
+
+      const lineP = clamp(drawProgress / 0.75, 0, 1);
+      for (let i = 0; i < dashCount; i++) {
+        dashes[i].visible = (i + 0.5) / dashCount <= lineP;
+      }
+
+      const badgeP = clamp((drawProgress - 0.75) / 0.25, 0, 1);
+      badgeGroup.visible = badgeP > 0.01;
+      badgeGroup.scale.setScalar(Math.max(0.001, ease.outBack(badgeP)));
+    };
+
+    props.map = mapGroup;
+    props.item = mapGroup;
+  } else if (item === 'clock') {
+    const clockGroup = new THREE.Group();
+    const clockBody = new THREE.Group();
+    clockGroup.add(clockBody);
+
+    const caseGeo = trackGeo(new THREE.CylinderGeometry(0.165, 0.165, 0.088, 28));
+    caseGeo.rotateX(Math.PI / 2);
+    const caseMesh = new THREE.Mesh(caseGeo, brassMat);
+    caseMesh.position.y = 0.19;
+    caseMesh.castShadow = true;
+    caseMesh.receiveShadow = true;
+    clockBody.add(caseMesh);
+
+    const dialTex = trackMat(buildClockDialTexture());
+    const dialGeo = trackGeo(new THREE.CircleGeometry(0.15, 28));
+    const dialMat = trackMat(new THREE.MeshStandardMaterial({
+      map: dialTex,
+      emissiveMap: dialTex, // dial reads even when the key light is behind the clock
+      emissive: new THREE.Color(0xffffff),
+      emissiveIntensity: 0.55,
+      roughness: 0.65,
+      metalness: 0.0,
+    }));
+    const dialMesh = new THREE.Mesh(dialGeo, dialMat);
+    dialMesh.userData.readable = 'clock';
+    dialMesh.position.set(0, 0.19, 0.045);
+    clockBody.add(dialMesh);
+
+    // Two brass feet
+    const footGeo = trackGeo(new THREE.CylinderGeometry(0.016, 0.022, 0.045, 10));
+    for (const sx of [-1, 1]) {
+      const foot = new THREE.Mesh(footGeo, brassMat);
+      foot.position.set(sx * 0.095, 0.022, 0);
+      foot.rotation.z = sx * 0.45;
+      foot.castShadow = true;
+      clockBody.add(foot);
+    }
+
+    // Two twin bells + blur halos + central hammer
+    const bellGeo = trackGeo(new THREE.SphereGeometry(0.056, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55));
+    const blurMat = trackMat(new THREE.MeshBasicMaterial({
+      color: 0xf2ca6b,
+      transparent: true,
+      opacity: 0.36,
+      depthWrite: false,
+    }));
+    const bells = [];
+    const bellBlurs = [];
+    for (const sx of [-1, 1]) {
+      const bellGroup = new THREE.Group();
+      bellGroup.position.set(sx * 0.115, 0.345, 0);
+      bellGroup.rotation.z = -sx * 0.55;
+      const bell = new THREE.Mesh(bellGeo, brassMat);
+      bell.castShadow = true;
+      const bellBlur = new THREE.Mesh(bellGeo, blurMat);
+      bellBlur.scale.setScalar(1.18);
+      bellBlur.visible = false;
+      bellGroup.add(bell, bellBlur);
+      clockBody.add(bellGroup);
+      bells.push(bellGroup);
+      bellBlurs.push(bellBlur);
+    }
+
+    const hammerPivot = new THREE.Group();
+    hammerPivot.position.set(0, 0.32, 0);
+    const hammerStem = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 8)), brassMat);
+    hammerStem.position.y = 0.03;
+    const hammerHead = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.015, 10, 10)), brassMat);
+    hammerHead.position.y = 0.06;
+    hammerPivot.add(hammerStem, hammerHead);
+    clockBody.add(hammerPivot);
+
+    // Hands from opts.clock (default "3:00")
+    const timeStr = String(opts.clock ?? '3:00').trim();
+    const parts = timeStr.split(':');
+    const hh = parseInt(parts[0], 10) || 3;
+    const mm = parseInt(parts[1], 10) || 0;
+    const handMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x16120e, roughness: 0.5 }));
+
+    const hourPivot = new THREE.Group();
+    hourPivot.position.set(0, 0.19, 0.049);
+    const hourHand = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.014, 0.075, 0.004)), handMat);
+    hourHand.position.y = 0.032;
+    hourPivot.add(hourHand);
+    hourPivot.rotation.z = -(((hh % 12) + mm / 60) / 12) * Math.PI * 2;
+
+    const minPivot = new THREE.Group();
+    minPivot.position.set(0, 0.19, 0.052);
+    const minHand = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.01, 0.112, 0.004)), handMat);
+    minHand.position.y = 0.05;
+    minPivot.add(minHand);
+    minPivot.rotation.z = -(mm / 60) * Math.PI * 2;
+
+    const centerCap = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.012, 0.012, 0.01, 12)), brassMat);
+    centerCap.rotation.x = Math.PI / 2;
+    centerCap.position.set(0, 0.19, 0.054);
+    clockBody.add(hourPivot, minPivot, centerCap);
+
+    clockGroup.position.set(0, 0.015, 0.04);
+    group.add(clockGroup);
+
+    clockGroup.userData.applyAnim = (animList, tRel) => {
+      let ringing = false;
+      for (const a of animList || []) {
+        if (a.do === 'ring') {
           const t0 = a.t ?? 0;
-          const dur = Math.max(0.05, a.dur ?? 0.45);
-          underLabel = a.to !== undefined ? String(a.to) : defaultToLabel;
-          if (tRel >= t0) {
-            const p = clamp((tRel - t0) / dur, 0, 1);
-            rotX = -ease.outCubic(p) * Math.PI * 0.92;
-            liftY = 0.022 + Math.sin(p * Math.PI) * 0.04;
-            showTop = p < 1;
+          const dur = Math.max(0.05, a.dur ?? 0.8);
+          if (tRel >= t0 && tRel <= t0 + dur) {
+            ringing = true;
           }
         }
       }
-
-      if (underLabel !== lastUnderLabel) {
-        lastUnderLabel = underLabel;
-        underMat.map = getCalTex(underLabel);
-        underMat.needsUpdate = true;
+      if (ringing) {
+        clockBody.rotation.z = Math.sin(tRel * 65) * 0.07;
+        clockBody.position.y = Math.abs(Math.sin(tRel * 45)) * 0.014;
+        hammerPivot.rotation.z = Math.sin(tRel * 90) * 0.48;
+        for (let i = 0; i < bells.length; i++) {
+          const sx = i === 0 ? -1 : 1;
+          bells[i].position.x = sx * 0.115 + Math.sin(tRel * 80 + i) * 0.008;
+          bellBlurs[i].visible = true;
+        }
+      } else {
+        clockBody.rotation.z = 0;
+        clockBody.position.y = 0;
+        hammerPivot.rotation.z = 0;
+        bells[0].position.x = -0.115;
+        bells[1].position.x = 0.115;
+        bellBlurs[0].visible = false;
+        bellBlurs[1].visible = false;
       }
-      topPivot.visible = showTop;
-      topPivot.rotation.x = rotX;
-      topPivot.position.y = liftY;
     };
 
-    props.calendar = calendarGroup;
-    props.item = calendarGroup;
+    props.clock = clockGroup;
+    props.item = clockGroup;
   }
 
   function applyProps(propSpecs, tRel, fps = 30) {

@@ -101,6 +101,9 @@ async function init() {
       for (const p of actorSpec.poses || []) {
         char.setPose(p.pose, { at: shot.f0 + Math.round(p.t * film.fps) });
       }
+      if (actorSpec.ride) {
+        char.setPose('pilot', { at: shot.f0 });
+      }
       for (const tk of actorSpec.talk || []) {
         char.talk(shot.f0 + Math.round(tk.t0 * film.fps), shot.f0 + Math.round(tk.t1 * film.fps));
       }
@@ -129,6 +132,42 @@ async function init() {
   }
 
   const captions = createCaptions(wordsData || { words: [] }, film.captions || {});
+
+  const _ridePos = new THREE.Vector3();
+  const _rideQuat = new THREE.Quaternion();
+  const _rideScale = new THREE.Vector3();
+
+  function applyActorTransform(char, actorSpec, shot, entry, tRel) {
+    const scale = typeof actorSpec.scale === 'number' ? actorSpec.scale : 1;
+    if (actorSpec.ride) {
+      const propObj = entry.set.props?.[actorSpec.ride.prop];
+      const seatKey = actorSpec.ride.seat || 'pilot';
+      const seatObj = propObj?.getObjectByName(`seat.${seatKey}`) || propObj?.getObjectByName(seatKey);
+      if (!propObj || !seatObj) {
+        throw new Error(`src/main.js: shot "${shot.id}" actor "${actorSpec.id}" ride target "${actorSpec.ride.prop}.${seatKey}" not found`);
+      }
+      propObj.updateMatrixWorld(true);
+      seatObj.matrixWorld.decompose(_ridePos, _rideQuat, _rideScale);
+      char.group.position.copy(_ridePos);
+      char.group.quaternion.copy(_rideQuat);
+      char.group.scale.copy(_rideScale).multiplyScalar(scale);
+      char.group.userData.riding = true;
+    } else {
+      const anchor = entry.set.anchors?.[actorSpec.at] || [0, 0, 0];
+      const offset = actorSpec.offset || [0, 0, 0];
+      // travel: [dx, dy, dz] covered linearly over the shot, so walks go somewhere
+      const travel = actorSpec.travel || [0, 0, 0];
+      const u = Math.min(1, Math.max(0, tRel / Math.max(1e-6, shot.t1 - shot.t0)));
+      char.group.quaternion.identity();
+      char.group.position.set(
+        anchor[0] + offset[0] + travel[0] * u,
+        anchor[1] + offset[1] + travel[1] * u,
+        anchor[2] + offset[2] + travel[2] * u
+      );
+      char.group.scale.setScalar(scale);
+      char.group.userData.riding = false;
+    }
+  }
 
   function resolvePoseOrFace(list, tRel) {
     if (!Array.isArray(list) || list.length === 0) return null;
@@ -165,18 +204,7 @@ async function init() {
     for (const actorSpec of shot.actors || []) {
       const char = castMap.get(actorSpec.id);
       if (!char) continue;
-      const anchor = entry.set.anchors?.[actorSpec.at] || [0, 0, 0];
-      const offset = actorSpec.offset || [0, 0, 0];
-      const scale = typeof actorSpec.scale === 'number' ? actorSpec.scale : 1;
-      // travel: [dx, dy, dz] covered linearly over the shot, so walks go somewhere
-      const travel = actorSpec.travel || [0, 0, 0];
-      const u = Math.min(1, Math.max(0, tRel / Math.max(1e-6, shot.t1 - shot.t0)));
-      char.group.position.set(
-        anchor[0] + offset[0] + travel[0] * u,
-        anchor[1] + offset[1] + travel[1] * u,
-        anchor[2] + offset[2] + travel[2] * u
-      );
-      char.group.scale.setScalar(scale);
+      applyActorTransform(char, actorSpec, shot, entry, tRel);
 
       const face = resolvePoseOrFace(actorSpec.faces, tRel);
       char.setFace(face || {});
@@ -318,18 +346,7 @@ async function init() {
     for (const actorSpec of shot.actors || []) {
       const char = castMap.get(actorSpec.id);
       if (!char) continue;
-      const anchor = entry.set.anchors?.[actorSpec.at] || [0, 0, 0];
-      const offset = actorSpec.offset || [0, 0, 0];
-      const scale = typeof actorSpec.scale === 'number' ? actorSpec.scale : 1;
-      // travel: [dx, dy, dz] covered linearly over the shot, so walks go somewhere
-      const travel = actorSpec.travel || [0, 0, 0];
-      const u = Math.min(1, Math.max(0, tRel / Math.max(1e-6, shot.t1 - shot.t0)));
-      char.group.position.set(
-        anchor[0] + offset[0] + travel[0] * u,
-        anchor[1] + offset[1] + travel[1] * u,
-        anchor[2] + offset[2] + travel[2] * u
-      );
-      char.group.scale.setScalar(scale);
+      applyActorTransform(char, actorSpec, shot, entry, tRel);
 
       const face = resolvePoseOrFace(actorSpec.faces, tRel);
       char.setFace(face || {});

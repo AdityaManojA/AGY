@@ -11,6 +11,7 @@ export const PRESET_NAMES = [
   'street-day',
   'street-dusk',
   'street-night',
+  'bar-warm',
 ];
 
 function createGodRayShaderMaterial() {
@@ -414,6 +415,58 @@ export function applyPreset(scene, name, opts = {}) {
     grade.gain = [1.08, 1.0, 0.95];
     grade.saturation = 1.05;
     grade.vignette = vignette;
+  } else if (name === 'bar-warm') {
+    keyDir.set(0.25, 0.85, 0.46).normalize();
+    keyLight = new THREE.DirectionalLight(0xffbe6b, 2.1);
+    keyLight.position.copy(keyDir).multiplyScalar(10);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -6;
+    keyLight.shadow.camera.right = 6;
+    keyLight.shadow.camera.top = 6;
+    keyLight.shadow.camera.bottom = -6;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 24;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+    added.push(keyLight);
+
+    // Warm amber lamp pool over the bar counter
+    const barLamp = new THREE.PointLight(0xffaa44, 8.0, 9.5, 1.5);
+    barLamp.position.set(-0.35, 2.25, -1.65);
+    scene.add(barLamp);
+    added.push(barLamp);
+
+    // Subtle warm back-bar accent light
+    const backLamp = new THREE.PointLight(0xff9838, 4.5, 7.5, 1.5);
+    backLamp.position.set(1.2, 2.15, -3.1);
+    scene.add(backLamp);
+    added.push(backLamp);
+
+    // Cool blue fill from the front window
+    const windowFill = new THREE.DirectionalLight(0x6d98e6, 0.95);
+    windowFill.position.set(2.2, 2.6, 5.5);
+    scene.add(windowFill);
+    added.push(windowFill);
+
+    hemiLight = new THREE.HemisphereLight(0x7aa0e8, 0x3b2214, 0.7);
+    ambientLight = new THREE.AmbientLight(0x3d2a1c, 0.38);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    ambientColor.set(0x7aa0e8);
+    scene.background = new THREE.Color(0x16110e);
+    scene.fog = new THREE.Fog(0x211813, 8, 24);
+
+    bloom = 0.36;
+    vignette = 0.24;
+    // Unlit heads (0xfbfaf5) stay >= 215/255 sRGB (~233 center, >=219 mid)
+    grade.lift = [0.015, 0.008, 0.0];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.04, 1.0, 0.94];
+    grade.saturation = 1.1;
+    grade.vignette = vignette;
   } else if (name === 'street-day') {
     keyDir.set(-0.48, 0.78, 0.40).normalize();
     keyLight = new THREE.DirectionalLight(0xffe4b8, 3.1);
@@ -639,6 +692,58 @@ export function applyPreset(scene, name, opts = {}) {
     grade.gamma = [1.0, 1.0, 1.0];
     grade.gain = [0.95, 0.96, 1.06];
     grade.saturation = 1.05;
+    grade.vignette = vignette;
+  } else if (name === 'bar-warm') {
+    keyDir.set(0.25, 0.85, 0.46).normalize();
+    keyLight = new THREE.DirectionalLight(0xffbe6b, 2.1);
+    keyLight.position.copy(keyDir).multiplyScalar(10);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -6;
+    keyLight.shadow.camera.right = 6;
+    keyLight.shadow.camera.top = 6;
+    keyLight.shadow.camera.bottom = -6;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 24;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+    added.push(keyLight);
+
+    // Warm amber lamp pool over the bar counter
+    const barLamp = new THREE.PointLight(0xffaa44, 8.0, 9.5, 1.5);
+    barLamp.position.set(-0.35, 2.25, -1.65);
+    scene.add(barLamp);
+    added.push(barLamp);
+
+    // Subtle warm back-bar accent light
+    const backLamp = new THREE.PointLight(0xff9838, 4.5, 7.5, 1.5);
+    backLamp.position.set(1.2, 2.15, -3.1);
+    scene.add(backLamp);
+    added.push(backLamp);
+
+    // Cool blue fill from the front window
+    const windowFill = new THREE.DirectionalLight(0x6d98e6, 0.95);
+    windowFill.position.set(2.2, 2.6, 5.5);
+    scene.add(windowFill);
+    added.push(windowFill);
+
+    hemiLight = new THREE.HemisphereLight(0x7aa0e8, 0x3b2214, 0.7);
+    ambientLight = new THREE.AmbientLight(0x3d2a1c, 0.38);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    ambientColor.set(0x7aa0e8);
+    scene.background = new THREE.Color(0x16110e);
+    scene.fog = new THREE.Fog(0x211813, 8, 24);
+
+    bloom = 0.36;
+    vignette = 0.24;
+    // Unlit heads (0xfbfaf5) stay >= 215/255 sRGB (~233 center, >=219 mid)
+    grade.lift = [0.015, 0.008, 0.0];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.04, 1.0, 0.94];
+    grade.saturation = 1.1;
     grade.vignette = vignette;
   }
 

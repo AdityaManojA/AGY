@@ -32,12 +32,13 @@ export const CAM_POSE_KEYS = new Set(['pos', 'target', 'mm', 'roll']);
 
 export const ACTOR_KEYS = new Set([
   'id', 'at', 'offset', 'scale', 'poses', 'faces',
-  'talk', 'impacts', 'leaps', 'holds', 'hatKnocks', 'travel',
+  'talk', 'impacts', 'leaps', 'holds', 'hatKnocks', 'travel', 'ride',
 ]);
+export const RIDE_KEYS = new Set(['prop', 'seat']);
 export const POSE_KEYS = new Set(['t', 'pose']);
 export const FACE_KEYS = new Set(['t', 'eyes', 'brows', 'mouth', 'extras']);
 export const PROP_KEYS = new Set(['id', 'anim']);
-export const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n', 'to', 'at', 'from', 'area', 'radius', 'target']);
+export const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n', 'to', 'at', 'from', 'area', 'radius', 'target', 'path', 'on']);
 export const SFX_KEYS = new Set(['t', 'name', 'gain']);
 
 export const DEFAULT_TRANSITION_FRAMES = {
@@ -205,6 +206,9 @@ export function validateFilm(film) {
           checkUnknownKeys(a, ACTOR_KEYS, `${sid}.actors[${ai}]`, problems);
           if (!a || typeof a.id !== 'string' || !a.id) {
             problems.push(`[${sid}] actors[${ai}] missing required field "id"`);
+          }
+          if (a?.ride !== undefined) {
+            checkUnknownKeys(a.ride, RIDE_KEYS, `${sid}.actors[${ai}].ride`, problems);
           }
           if (Array.isArray(a?.poses)) {
             a.poses.forEach((p, pi) => checkUnknownKeys(p, POSE_KEYS, `${sid}.actors[${ai}].poses[${pi}]`, problems));

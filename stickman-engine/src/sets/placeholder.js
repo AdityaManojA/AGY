@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createCrowd } from './crowd.js';
 import { createLooseHats } from './looseHats.js';
+import { createPlane } from './plane.js';
 
 export function buildPlaceholder(opts = {}, ctx = {}) {
   const group = new THREE.Group();
@@ -15,6 +16,15 @@ export function buildPlaceholder(opts = {}, ctx = {}) {
   ground.position.set(0, 0, 0);
   ground.receiveShadow = true;
   group.add(ground);
+
+  if (opts.plane || opts.plane2) {
+    const extGeo = trackGeo(new THREE.PlaneGeometry(80, 120));
+    extGeo.rotateX(-Math.PI / 2);
+    const extGround = new THREE.Mesh(extGeo, groundMat);
+    extGround.position.set(0, -0.002, -30);
+    extGround.receiveShadow = true;
+    group.add(extGround);
+  }
 
   const boxGeo = trackGeo(new THREE.BoxGeometry(1, 1, 1));
   const boxMat = trackMat(new THREE.MeshStandardMaterial({ color: '#c8704a' }));
@@ -43,9 +53,25 @@ export function buildPlaceholder(opts = {}, ctx = {}) {
     disposables.push(hats);
   }
 
+  const plane = opts.plane ? createPlane(opts.plane, { anchors }) : null;
+  if (plane) {
+    group.add(plane.group);
+    props.plane = plane.group;
+    disposables.push(plane);
+  }
+
+  const plane2 = opts.plane2 ? createPlane(opts.plane2, { anchors }) : null;
+  if (plane2) {
+    group.add(plane2.group);
+    props.plane2 = plane2.group;
+    disposables.push(plane2);
+  }
+
   function applyProps(propSpecs, tRel) {
     let crowdAnimated = false;
     let hatsAnimated = false;
+    let planeAnimated = false;
+    let plane2Animated = false;
     for (const ps of propSpecs || []) {
       if (ps.id === 'crowd' && crowd) {
         crowd.applyAnim(ps.anim, tRel);
@@ -53,10 +79,18 @@ export function buildPlaceholder(opts = {}, ctx = {}) {
       } else if (ps.id === 'hats' && hats) {
         hats.applyAnim(ps.anim, tRel);
         hatsAnimated = true;
+      } else if (ps.id === 'plane' && plane) {
+        plane.applyAnim(ps.anim, tRel);
+        planeAnimated = true;
+      } else if (ps.id === 'plane2' && plane2) {
+        plane2.applyAnim(ps.anim, tRel);
+        plane2Animated = true;
       }
     }
     if (crowd && !crowdAnimated) crowd.applyAnim([], tRel);
     if (hats && !hatsAnimated) hats.applyAnim([], tRel);
+    if (plane && !planeAnimated) plane.applyAnim([], tRel);
+    if (plane2 && !plane2Animated) plane2.applyAnim([], tRel);
   }
 
   function update(tSec, frameIndex) {}

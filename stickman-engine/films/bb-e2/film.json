@@ -1,0 +1,221 @@
+{
+  "slug": "bb-e2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {
+    "tommy": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#5c768d",
+      "hat": "flatcap",
+      "hair": "tuft",
+      "extras": ["collar", "braces", "sleeves"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.5,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": "heights.land",
+          "heading": 0,
+          "variant": "140",
+          "seed": "bb-e2-p1"
+        },
+        "plane2": {
+          "at": "field.plane2",
+          "heading": 0,
+          "variant": "120",
+          "seed": "bb-e2-p2"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 26,
+        "arrive": {
+          "from": { "pos": [-124.5, 1.4, 12.0], "target": [-117.5, 3.0, -10.0] },
+          "frames": 75,
+          "ease": "inOutSine"
+        },
+        "to": { "pos": [-124.0, 1.5, 9.5], "target": [-117.5, 2.6, -8.5] },
+        "drift": { "push": 0.02, "rollDeg": 0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "heights.land",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "openshout", "extras": ["blush"] },
+            { "t": 1.35, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": 0.0, "do": "land", "from": "heights.approach", "at": "heights.land", "dur": 2.4 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 2.5,
+      "t1": 4.5,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": "field.plane",
+          "heading": 0,
+          "variant": "140",
+          "seed": "bb-e2-p1-field"
+        },
+        "plane2": {
+          "at": "field.plane2",
+          "heading": 0,
+          "variant": "120",
+          "seed": "bb-e2-p2"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "truck",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-120.0, 3.2, -104.0], "target": [-142.0, 2.2, -136.0] },
+          "frames": 60,
+          "ease": "linear"
+        },
+        "to": { "pos": [-121.5, 3.0, -106.0], "target": [-141.0, 2.0, -124.0] },
+        "drift": { "push": 0.02, "rollDeg": 0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "field.plane",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grin", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": 0.0, "do": "taxi", "to": "field.runway", "dur": 2.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 4.5,
+      "t1": 6.5,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane": {
+          "at": [-14, 120, 156],
+          "heading": 135,
+          "variant": "140",
+          "seed": "bb-e2-p1-river"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "truck",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-18.0, 122.0, 144.0], "target": [10.0, 118.0, 136.0] },
+          "frames": 60,
+          "ease": "linear"
+        },
+        "to": { "pos": [-15.0, 122.5, 141.0], "target": [14.0, 118.0, 132.0] },
+        "drift": { "push": 0.02, "rollDeg": 1 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "river.centre",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "dizzy", "brows": "worried", "mouth": "grin", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            {
+              "t": 0.0,
+              "do": "fly",
+              "dur": 2.0,
+              "path": [[-14, 120, 156], [0, 121, 140], [14, 120, 124]]
+            },
+            { "t": 0.0, "do": "wobble", "dur": 2.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.5,
+      "t1": 8.0,
+      "set": "street",
+      "setOpts": {
+        "time": "night",
+        "plane2": {
+          "at": "avenue.land",
+          "heading": 0,
+          "variant": "120",
+          "seed": "bb-e2-p2-av"
+        }
+      },
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-5.5, 1.5, -76.0], "target": [1.5, 2.2, -96.0] },
+          "frames": 45,
+          "ease": "inOutSine"
+        },
+        "to": { "pos": [-5.0, 1.5, -78.0], "target": [1.2, 2.0, -94.0] },
+        "drift": { "push": 0.02, "rollDeg": 0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "avenue.land",
+          "ride": { "prop": "plane2", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane2",
+          "anim": [
+            { "t": 0.0, "do": "land", "from": [0, 14, -132], "at": "avenue.land", "dur": 1.5 }
+          ]
+        }
+      ]
+    }
+  ]
+}

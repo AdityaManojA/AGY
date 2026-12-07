@@ -343,12 +343,25 @@ export function createCharacter(def = {}) {
 
   function update(frame, camera, light) {
     group.updateWorldMatrix(true, false);
+    contactShadow.visible = !group.userData.riding;
 
-    // 1. Billboard around world Y only
+    // 1. Billboard toward camera (preserving seat up-axis when riding a vehicle)
     if (camera) {
       const wp = new THREE.Vector3();
       group.getWorldPosition(wp);
-      group.rotation.y = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);
+      if (group.userData.riding) {
+        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(group.quaternion).normalize();
+        const fwd = camera.position.clone().sub(wp).normalize();
+        const right = new THREE.Vector3().crossVectors(up, fwd);
+        if (right.lengthSq() < 1e-6) {
+          right.set(1, 0, 0).applyQuaternion(group.quaternion);
+        }
+        right.normalize();
+        const fwdOrtho = new THREE.Vector3().crossVectors(right, up).normalize();
+        group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, fwdOrtho));
+      } else {
+        group.rotation.y = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);
+      }
       group.updateWorldMatrix(true, false);
     }
 

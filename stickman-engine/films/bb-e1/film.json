@@ -1,0 +1,200 @@
+{
+  "slug": "bb-e1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {
+    "tommy": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#5c768d",
+      "hat": "flatcap",
+      "hair": "tuft",
+      "extras": ["collar", "braces", "sleeves", "mug"]
+    },
+    "barman": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#919ba4",
+      "hair": "sidepart",
+      "extras": ["apron", "collar"]
+    },
+    "doubter": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#3b4a5e",
+      "hat": "fedora",
+      "extras": ["suit", "tie"]
+    },
+    "patron1": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#8c7654",
+      "hat": "fedora",
+      "extras": ["coat"]
+    },
+    "patron2": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#bd2f2e",
+      "hat": "flatcap",
+      "extras": ["braces"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 3.0,
+      "set": "placeholder",
+      "setOpts": {
+        "plane": {
+          "at": [0, 0, 0],
+          "heading": 0,
+          "variant": "140",
+          "seed": "bb-e1-s01"
+        }
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "followObject",
+        "mm": 38,
+        "targetId": "plane",
+        "arrive": {
+          "from": { "pos": [9.5, 2.6, 5.0], "target": [0, 12, -60] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [8.2, 2.3, 3.2], "target": [0, 0, 0] },
+        "drift": { "push": 0.04, "rollDeg": 1 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "center",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "openshout", "extras": ["blush"] },
+            { "t": 1.65, "eyes": "squint", "brows": "worried", "mouth": "grimace", "extras": ["blush"] },
+            { "t": 2.4, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": 0.0, "do": "land", "from": [0, 12, -60], "at": [0, 0, 0], "dur": 3.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 3.0,
+      "t1": 5.0,
+      "set": "placeholder",
+      "setOpts": {
+        "plane": {
+          "at": [0, 18, -6],
+          "heading": 0,
+          "variant": "140",
+          "seed": "bb-e1-s02"
+        }
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "truck",
+        "mm": 65,
+        "arrive": {
+          "from": { "pos": [6.08, 19.46, -5.6], "target": [0, 19.46, -5.6] },
+          "frames": 60,
+          "ease": "linear"
+        },
+        "to": { "pos": [7.88, 20.66, 6.4], "target": [1.8, 20.66, 6.4] },
+        "drift": { "push": 0.02, "rollDeg": 0 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "center",
+          "ride": { "prop": "plane", "seat": "pilot" },
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["blush"] },
+            { "t": 0.7, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["blush"] },
+            { "t": 1.4, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["blush"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "plane",
+          "anim": [
+            { "t": 0.0, "do": "fly", "path": [[0, 18, -6], [1.2, 18.6, 0], [1.8, 19.2, 6]], "dur": 2.0 },
+            { "t": 0.0, "do": "wobble", "dur": 2.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 5.0,
+      "t1": 8.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.5], "target": [0, 1.15, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.15, 7.0], "target": [0, 1.15, 1.6] },
+        "drift": { "push": 0.04, "rollDeg": 1 }
+      },
+      "actors": [
+        {
+          "id": "tommy",
+          "at": "center",
+          "offset": [-0.88, 0, 1.75],
+          "poses": [{ "t": 0.0, "pose": "drink" }],
+          "faces": [{ "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["blush"] }]
+        },
+        {
+          "id": "barman",
+          "at": "center",
+          "offset": [-0.44, 0, 1.30],
+          "poses": [{ "t": 0.0, "pose": "wipeglass" }],
+          "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["walrusmoustache"] }]
+        },
+        {
+          "id": "doubter",
+          "at": "center",
+          "offset": [0.0, 0, 1.75],
+          "poses": [{ "t": 0.0, "pose": "jawdrop" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "oneup", "mouth": "openshout" }]
+        },
+        {
+          "id": "patron1",
+          "at": "center",
+          "offset": [0.44, 0, 1.30],
+          "poses": [{ "t": 0.0, "pose": "hiccup" }],
+          "faces": [{ "t": 0.0, "eyes": "sleep", "brows": "worried", "mouth": "o", "extras": ["blush"] }]
+        },
+        {
+          "id": "patron2",
+          "at": "center",
+          "offset": [0.88, 0, 1.75],
+          "poses": [{ "t": 0.0, "pose": "slapcounter" }],
+          "faces": [{ "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

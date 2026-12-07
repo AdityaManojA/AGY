@@ -4,6 +4,7 @@ import { buildPlaceholder } from './placeholder.js';
 import { buildOutback } from './outback.js';
 import { buildDeskProps } from './deskProps.js';
 import { buildStreet } from './street.js';
+import { buildBar } from './bar.js';
 
 export const BUILDERS = {
   harbour: buildHarbour,
@@ -13,6 +14,7 @@ export const BUILDERS = {
   outback: buildOutback,
   'desk-props': buildDeskProps,
   street: buildStreet,
+  bar: buildBar,
 };
 
 const setCache = new Map();

@@ -196,6 +196,38 @@ export function createHairOrHat(def, H, outlineMat) {
     );
     badgeDot.position.set(0, brimCenterY + 0.165 * H, 0.0025);
     hatGroup.add(badgeOut, badgeDot);
+  } else if (hatKey === 'fedora') {
+    // 1950s grey felt fedora with black band and pinched crown
+    const brimCenterY = 0.3864 * H;
+    const crownPts = [
+      [-0.31 * H, brimCenterY],
+      [0.31 * H, brimCenterY],
+      [0.26 * H, brimCenterY + 0.35 * H],
+      [0.12 * H, brimCenterY + 0.37 * H],
+      [0, brimCenterY + 0.30 * H],
+      [-0.12 * H, brimCenterY + 0.37 * H],
+      [-0.26 * H, brimCenterY + 0.35 * H],
+    ];
+    addOutlinedPart(hatGroup, crownPts, 0x6e737b, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
+
+    const band = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.60 * H, 0.068 * H),
+      makeInkMaterial(0x16161a, { offsetFactor: -2, offsetUnits: -2 })
+    );
+    band.position.set(0, brimCenterY + 0.055 * H, 0.002);
+    hatGroup.add(band);
+
+    const brimPts = [
+      [-0.56 * H, brimCenterY - 0.045 * H],
+      [-0.22 * H, brimCenterY - 0.025 * H],
+      [0.22 * H, brimCenterY - 0.025 * H],
+      [0.56 * H, brimCenterY - 0.045 * H],
+      [0.54 * H, brimCenterY + 0.01 * H],
+      [0.22 * H, brimCenterY + 0.028 * H],
+      [-0.22 * H, brimCenterY + 0.028 * H],
+      [-0.54 * H, brimCenterY + 0.01 * H],
+    ];
+    addOutlinedPart(hatGroup, brimPts, 0x6e737b, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -459,6 +491,33 @@ export function createBodyDetails(def, bodyH, H) {
     }
   }
 
+  if (has('apron')) {
+    // White bar apron from waist to knees (sits in front of legs at z = 0.003 + 0.002 = 0.005)
+    const waistY = h * 0.46;
+    const kneeY = -0.42 * H;
+    const apronShape = new THREE.Shape();
+    apronShape.moveTo(-0.42 * H, waistY);
+    apronShape.lineTo(0.42 * H, waistY);
+    apronShape.lineTo(0.46 * H, kneeY);
+    apronShape.lineTo(-0.46 * H, kneeY);
+    apronShape.closePath();
+    const apronMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(apronShape),
+      makeInkMaterial(0xf5f2e8, { offsetFactor: -2.2, offsetUnits: -2.2 })
+    );
+    apronMesh.position.z = 0.003;
+    group.add(apronMesh);
+
+    const apronInk = new THREE.Group();
+    apronInk.position.z = 0.0035;
+    addInkBar(apronInk, -0.42 * H, waistY, 0.42 * H, waistY, strokeW * 1.05, inkMat);
+    addInkBar(apronInk, -0.42 * H, waistY, -0.46 * H, kneeY, strokeW * 0.9, inkMat);
+    addInkBar(apronInk, 0.42 * H, waistY, 0.46 * H, kneeY, strokeW * 0.9, inkMat);
+    addInkBar(apronInk, -0.46 * H, kneeY, 0.46 * H, kneeY, strokeW * 0.9, inkMat);
+    addInkBar(apronInk, -0.42 * H, waistY - 0.04 * H, 0.42 * H, waistY - 0.04 * H, strokeW * 0.6, inkMat);
+    group.add(apronInk);
+  }
+
   return group;
 }
 
@@ -468,6 +527,7 @@ export function createPropsSet(H, outlineMat, def = {}) {
   const inkMat = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2, offsetUnits: -2 });
   const extras = Array.isArray(def.extras) ? def.extras.map(normKey) : [];
   const hasHookstick = extras.includes('hookstick');
+  const hasMug = extras.includes('mug');
 
   // 1. Coin purse + falling coins
   const purseGroup = new THREE.Group();
@@ -633,6 +693,44 @@ export function createPropsSet(H, outlineMat, def = {}) {
   addOutlinedPart(hookstick, nailPts, 0x3a3f45, outlineMat, 0.0005, outlineMeshes);
   root.add(hookstick);
 
+  // 8. Glass beer mug (held in right hand, follows the hand like hookstick)
+  const mug = new THREE.Group();
+  const mugHandlePts = [
+    [-0.04 * H, -0.02 * H],
+    [0.045 * H, -0.02 * H],
+    [0.045 * H, 0.10 * H],
+    [-0.04 * H, 0.10 * H],
+    [-0.04 * H, 0.075 * H],
+    [0.02 * H, 0.075 * H],
+    [0.02 * H, 0.005 * H],
+    [-0.04 * H, 0.005 * H],
+  ];
+  addOutlinedPart(mug, mugHandlePts, 0xd8eef5, outlineMat, 0, outlineMeshes);
+  const mugBodyPts = [
+    [-0.22 * H, -0.09 * H],
+    [-0.04 * H, -0.09 * H],
+    [-0.04 * H, 0.17 * H],
+    [-0.22 * H, 0.17 * H],
+  ];
+  addOutlinedPart(mug, mugBodyPts, 0xd8eef5, outlineMat, 0.0002, outlineMeshes);
+  const beerMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.14 * H, 0.16 * H),
+    makeInkMaterial(0xd98a26, { offsetFactor: -2.1, offsetUnits: -2.1 })
+  );
+  beerMesh.position.set(-0.13 * H, 0.015 * H, 0.0006);
+  const foamMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.15 * H, 0.075 * H),
+    makeInkMaterial(0xfbfaf5, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  foamMesh.position.set(-0.13 * H, 0.13 * H, 0.0008);
+  const foamPuff = new THREE.Mesh(
+    new THREE.CircleGeometry(0.042 * H, 12),
+    makeInkMaterial(0xfbfaf5, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  foamPuff.position.set(-0.15 * H, 0.165 * H, 0.0008);
+  mug.add(beerMesh, foamMesh, foamPuff);
+  root.add(mug);
+
   function hideAll() {
     purseGroup.visible = false;
     coinsGroup.visible = false;
@@ -642,6 +740,7 @@ export function createPropsSet(H, outlineMat, def = {}) {
     paintBrush.visible = false;
     binocularsHeld.visible = false;
     hookstick.visible = false;
+    mug.visible = false;
   }
 
   function updateForPose(poseName, armLWorld, armRWorld, frame) {
@@ -655,6 +754,16 @@ export function createPropsSet(H, outlineMat, def = {}) {
         hookstick.rotation.z = -0.35 + Math.sin(phase) * 0.95;
       } else {
         hookstick.rotation.z = -0.45;
+      }
+    }
+    if (k === 'drink' || (hasMug && k !== 'pilot')) {
+      mug.visible = true;
+      if (k === 'drink') {
+        mug.position.set(armRWorld[0] - 0.02 * H, armRWorld[1] + 0.02 * H, 0.002);
+        mug.rotation.z = 0.42;
+      } else {
+        mug.position.set(armRWorld[0], armRWorld[1], 0.002);
+        mug.rotation.z = 0;
       }
     }
     if (k === 'holdpurse') {

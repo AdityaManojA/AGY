@@ -1,0 +1,190 @@
+{
+  "slug": "bb-e3",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {},
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 3.0,
+      "set": "bar",
+      "setOpts": {
+        "calendar": "1956",
+        "neon": true
+      },
+      "light": "bar-warm",
+      "transitionIn": {
+        "type": "open"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": {
+            "pos": [-2.0, 1.65, 3.45],
+            "target": [0.35, 1.35, -2.2]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-1.85, 1.62, 3.15],
+          "target": [0.35, 1.35, -2.2]
+        },
+        "drift": {
+          "push": 0.05
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "coins",
+          "anim": [
+            {
+              "t": 1.0,
+              "do": "drop",
+              "n": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 3.0,
+      "t1": 5.0,
+      "set": "desk-props",
+      "setOpts": {
+        "item": "map"
+      },
+      "light": "canteen-spotlight",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 38,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 1.55, 0.92],
+            "target": [0.0, 0.03, 0.04]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 1.50, 0.88],
+          "target": [0.0, 0.03, 0.04]
+        },
+        "drift": {
+          "push": 0.03
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "map",
+          "anim": [
+            {
+              "t": 0.3,
+              "do": "draw",
+              "dur": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 5.0,
+      "t1": 6.5,
+      "set": "desk-props",
+      "setOpts": {
+        "item": "clock",
+        "clock": "3:00"
+      },
+      "light": "canteen-spotlight",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": {
+            "pos": [0.08, 0.42, 1.05],
+            "target": [0.0, 0.19, 0.04]
+          },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.05, 0.40, 1.00],
+          "target": [0.0, 0.19, 0.04]
+        },
+        "drift": {
+          "push": 0.02
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "clock",
+          "anim": [
+            {
+              "t": 0.5,
+              "do": "ring",
+              "dur": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.5,
+      "t1": 8.0,
+      "set": "office-desk",
+      "setOpts": {
+        "stampText": "$100 FINE"
+      },
+      "light": "canteen-spotlight",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "camera": {
+        "move": "snapZoom",
+        "mm": 40,
+        "arrive": {
+          "from": {
+            "pos": [0.05, 1.05, 0.82],
+            "target": [0.02, 0.03, 0.14]
+          },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.04, 0.98, 0.76],
+          "target": [0.02, 0.03, 0.14]
+        },
+        "drift": {
+          "push": 0.02
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "stamp",
+          "anim": [
+            {
+              "t": 0.4,
+              "do": "slam"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+E1_plane.md: SUCCESS counted 620484 (cumulative 620484)
+  gate: FAIL (attempt 1)
+  fix 1: SUCCESS counted 10485 (cumulative 630969)
+  gate: pass

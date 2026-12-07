@@ -5,6 +5,7 @@ import { rng, clamp, lerp } from '../core/time.js';
 import { makeSignTexture } from './sign.js';
 import { createCrowd } from './crowd.js';
 import { createLooseHats } from './looseHats.js';
+import { createPlane } from './plane.js';
 
 function addSolid(parent, mesh, cast = true, receive = true) {
   mesh.castShadow = cast;
@@ -747,6 +748,629 @@ function buildManhattanBridge(parent, mats, trackGeo) {
   parent.add(g);
 }
 
+function create1950sCar(mats, trackGeo, trackMat, colorHex, seed) {
+  const g = new THREE.Group();
+  const bodyPaint = painted({
+    base: colorHex,
+    variation: 0.35,
+    pattern: 'plates',
+    grime: 0.2,
+    size: 512,
+    seed,
+    roughness: 0.42,
+    metalness: 0.28,
+  });
+  const chromeMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0xd4dce4,
+    roughness: 0.28,
+    metalness: 0.72,
+  }));
+  const headMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0xffe8b0,
+    emissive: new THREE.Color(0xffd888),
+    emissiveIntensity: mats.isNight ? 0.65 : 0.0,
+    roughness: 0.3,
+  }));
+  const tailMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0xc82828,
+    emissive: new THREE.Color(0xff2222),
+    emissiveIntensity: mats.isNight ? 0.9 : 0.0,
+    roughness: 0.35,
+  }));
+
+  const lowerGeo = trackGeo(new RoundedBoxGeometry(1.86, 0.72, 4.5, 3, 0.14));
+  const lower = addSolid(g, new THREE.Mesh(lowerGeo, bodyPaint));
+  lower.position.set(0, 0.68, 0);
+
+  const cabinGeo = trackGeo(new RoundedBoxGeometry(1.58, 0.64, 2.1, 3, 0.12));
+  const cabin = addSolid(g, new THREE.Mesh(cabinGeo, bodyPaint));
+  cabin.position.set(0, 1.24, -0.18);
+
+  const glassGeo = trackGeo(new RoundedBoxGeometry(1.62, 0.42, 1.82, 2, 0.06));
+  const glass = new THREE.Mesh(glassGeo, mats.windowDark);
+  glass.position.set(0, 1.24, -0.18);
+  g.add(glass);
+
+  // Tailfins + chrome bumpers
+  const finGeo = trackGeo(new RoundedBoxGeometry(0.12, 0.34, 0.95, 2, 0.03));
+  const bumpGeo = trackGeo(new RoundedBoxGeometry(1.92, 0.16, 0.16, 2, 0.04));
+  for (const fx of [-0.82, 0.82]) {
+    const fin = addSolid(g, new THREE.Mesh(finGeo, bodyPaint));
+    fin.position.set(fx, 1.06, -1.78);
+    const hl = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.11, 0.11, 0.12, 10)), headMat);
+    hl.rotation.x = Math.PI / 2;
+    hl.position.set(fx * 0.8, 0.76, 2.24);
+    const tl = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.14, 0.16, 0.1)), tailMat);
+    tl.position.set(fx, 0.96, -2.26);
+    g.add(hl, tl);
+  }
+  for (const bz of [2.26, -2.26]) {
+    const bump = addSolid(g, new THREE.Mesh(bumpGeo, chromeMat));
+    bump.position.set(0, 0.44, bz);
+  }
+
+  const wheelGeo = trackGeo(new THREE.CylinderGeometry(0.34, 0.34, 0.22, 14));
+  wheelGeo.rotateZ(Math.PI / 2);
+  for (const [wx, wz] of [[-0.88, 1.38], [0.88, 1.38], [-0.88, -1.38], [0.88, -1.38]]) {
+    const w = addSolid(g, new THREE.Mesh(wheelGeo, mats.iron));
+    w.position.set(wx, 0.34, wz);
+  }
+  return g;
+}
+
+function createChainLinkTexture() {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size, size);
+  ctx.strokeStyle = '#9aa6b4';
+  ctx.lineWidth = 4;
+  const step = 32;
+  for (let i = -size; i < size * 2; i += step) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + size, size);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(i, size);
+    ctx.lineTo(i + size, 0);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1.5);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function buildHeightsZone(parent, mats, signs, trackGeo, trackMat) {
+  const hGroup = new THREE.Group();
+  const hRand = rng('street:heights');
+  const cx = -120;
+
+  // Wet asphalt avenue (12 m wide x 104 m long)
+  const asphaltMat = painted({
+    base: '#1e2430',
+    variation: 0.45,
+    pattern: 'cobbles',
+    grime: 0.3,
+    ink: 0,
+    size: 1024,
+    seed: 'street:heightsAsphalt',
+    roughness: 0.28,
+    metalness: 0.18,
+    repeat: [4, 18],
+  });
+  const roadGeo = trackGeo(new THREE.PlaneGeometry(12.0, 104));
+  roadGeo.rotateX(-Math.PI / 2);
+  const road = new THREE.Mesh(roadGeo, asphaltMat);
+  road.position.set(cx, 0, -20);
+  road.receiveShadow = true;
+  hGroup.add(road);
+
+  // Sidewalks (3.5 m wide each side)
+  const swGeo = trackGeo(new RoundedBoxGeometry(3.5, 0.16, 104, 2, 0.02));
+  for (const sx of [cx - 7.75, cx + 7.75]) {
+    const sw = addSolid(hGroup, new THREE.Mesh(swGeo, mats.sidewalk), false, true);
+    sw.position.set(sx, 0.08, -20);
+  }
+
+  // 6-storey brick apartment blocks along both sides (18-20 m tall)
+  const leftSpecs = [
+    { z: 18, h: 19.0, wall: mats.brickRed, fe: true, sign: 'LAUNDRY', awn: '#2b4560' },
+    { z: 4, h: 20.5, wall: mats.brickBrown, fe: true, sign: null, awn: null },
+    { z: -10, h: 18.5, wall: mats.brickRed, fe: true, sign: 'DELI', awn: '#8c3228' },
+    { z: -24, h: 19.5, wall: mats.brickCream, fe: false, sign: 'HARDWARE', awn: '#3d6346' },
+    { z: -38, h: 18.8, wall: mats.brickBrown, fe: true, sign: null, awn: null },
+    { z: -52, h: 20.0, wall: mats.brickRed, fe: true, sign: null, awn: null },
+  ];
+  for (const b of leftSpecs) {
+    const t = createTenement({
+      w: 13.4, h: b.h, d: 6.0, wallMat: b.wall, mats, rand: hRand, trackGeo, trackMat,
+      fireEscape: b.fe, signText: b.sign, awningColor: b.awn,
+    });
+    t.rotation.y = Math.PI / 2;
+    t.position.set(cx - 12.5, 0, b.z);
+    hGroup.add(t);
+  }
+
+  const rightSpecs = [
+    { z: 18, h: 19.2, wall: mats.brickBrown, fe: true, sign: 'BAKERY', awn: '#a84a2a' },
+    { z: 4, h: 18.6, wall: mats.brickCream, fe: false, sign: null, awn: '#2f5a7a' },
+    { z: -8, h: 19.8, wall: mats.brickRed, fe: true, sign: null, awn: '#7a1c1c', isBar: true },
+    { z: -22, h: 18.5, wall: mats.brickBrown, fe: true, sign: 'TAILOR', awn: '#3a5a40' },
+    { z: -36, h: 20.2, wall: mats.brickRed, fe: true, sign: null, awn: null },
+    { z: -50, h: 19.0, wall: mats.brickBrown, fe: true, sign: null, awn: null },
+  ];
+  for (const b of rightSpecs) {
+    const t = createTenement({
+      w: 11.8, h: b.h, d: 6.0, wallMat: b.wall, mats, rand: hRand, trackGeo, trackMat,
+      fireEscape: b.fe, signText: b.sign, awningColor: b.awn,
+    });
+    t.rotation.y = -Math.PI / 2;
+    t.position.set(cx + 12.5, 0, b.z);
+    hGroup.add(t);
+  }
+
+  // Blocks closing both ends of the avenue, so the airfield (140 m up -z) never shows at the end of the street
+  for (const [z, rotY] of [[-76, 0], [36, Math.PI]]) {
+    const t = createTenement({
+      w: 38, h: 22.5, d: 6.0, wallMat: mats.brickBrown, mats, rand: hRand, trackGeo, trackMat,
+      fireEscape: true, signText: null, awningColor: null,
+    });
+    t.rotation.y = rotY;
+    t.position.set(cx, 0, z);
+    hGroup.add(t);
+  }
+
+  // Red neon "BAR" sign on the corner bar front (at x = cx + 9.5 = -110.5, z = -8)
+  const neonTex = trackMat(makeSignTexture({
+    width: 512,
+    height: 256,
+    bg: '#1c0508',
+    border: '#ff2828',
+    borderWidth: 16,
+    lines: [{ text: 'BAR', px: 148, y: 128, color: '#ff3838', stroke: '#ff9090', strokePx: 4 }],
+  }));
+  const neonMat = trackMat(new THREE.MeshStandardMaterial({
+    map: neonTex,
+    emissiveMap: neonTex,
+    emissive: new THREE.Color(0xff2424),
+    emissiveIntensity: mats.isNight ? 1.85 : (mats.isDusk ? 1.0 : 0.25),
+    roughness: 0.35,
+  }));
+  const neonBoxGeo = trackGeo(new RoundedBoxGeometry(2.6, 1.25, 0.24, 2, 0.04));
+  const neonBox = addSolid(hGroup, new THREE.Mesh(neonBoxGeo, mats.iron));
+  neonBox.position.set(cx + 9.36, 4.4, -8.0);
+  neonBox.rotation.y = -Math.PI / 2;
+
+  const neonFaceGeo = trackGeo(new THREE.PlaneGeometry(2.42, 1.12));
+  const neonFace = new THREE.Mesh(neonFaceGeo, neonMat);
+  neonFace.position.set(cx + 9.22, 4.4, -8.0);
+  neonFace.rotation.y = -Math.PI / 2;
+  neonFace.userData.readable = 'sign:bar:BAR';
+  hGroup.add(neonFace);
+
+  if (mats.isNight || mats.isDusk) {
+    const barGlow = new THREE.PointLight(0xff4830, 14, 18, 1.5);
+    barGlow.position.set(cx + 8.2, 4.0, -8.0);
+    hGroup.add(barGlow);
+  }
+
+  // "ST NICHOLAS AV" street sign at heights.sign [-114.4, 0.16, -14]
+  const signPostGroup = new THREE.Group();
+  const postGeo = trackGeo(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 10));
+  const post = addSolid(signPostGroup, new THREE.Mesh(postGeo, mats.iron));
+  post.position.y = 1.6;
+  const stText = signs.heights || 'ST NICHOLAS AV';
+  const stTex = trackMat(makeSignTexture({
+    width: 512,
+    height: 128,
+    bg: '#1c3b68',
+    border: '#f2ead4',
+    borderWidth: 8,
+    lines: [{ text: stText, px: 46, y: 64, color: '#f6f2e8' }],
+  }));
+  const stMat = trackMat(new THREE.MeshStandardMaterial({ map: stTex, roughness: 0.6 }));
+  const bladeGeo = trackGeo(new THREE.BoxGeometry(1.7, 0.38, 0.06));
+  const blade = addSolid(signPostGroup, new THREE.Mesh(bladeGeo, stMat));
+  blade.position.y = 3.05;
+  blade.userData.readable = `sign:heights:${stText}`;
+  signPostGroup.position.set(cx + 5.6, 0.16, -14);
+  signPostGroup.rotation.y = -0.35;
+  hGroup.add(signPostGroup);
+
+  // Lampposts on both sides + sodium-orange pools at night
+  for (const lz of [14, 2, -10, -22, -34, -46]) {
+    const lpL = createLamppost(mats, trackGeo);
+    lpL.position.set(cx - 5.6, 0.16, lz);
+    hGroup.add(lpL);
+
+    const lpR = createLamppost(mats, trackGeo);
+    lpR.position.set(cx + 5.6, 0.16, lz);
+    lpR.rotation.y = Math.PI;
+    hGroup.add(lpR);
+  }
+  if (mats.isNight) {
+    for (const [lx, lz] of [
+      [cx - 5.6, -10], [cx + 5.6, -10], [cx - 5.6, -22], [cx + 5.6, -22], [cx + 5.6, 2],
+    ]) {
+      const pool = new THREE.PointLight(0xffa838, 22, 22, 1.5);
+      pool.position.set(lx, 4.2, lz);
+      hGroup.add(pool);
+    }
+  }
+
+  // Two parked 1950s cars at the kerb (clear of camera LoS & landing corridor)
+  const carA = create1950sCar(mats, trackGeo, trackMat, '#2f5878', 'street:50scarA');
+  carA.position.set(cx + 4.6, 0, 4.5);
+  carA.rotation.y = Math.PI;
+  hGroup.add(carA);
+
+  const carB = create1950sCar(mats, trackGeo, trackMat, '#9e3832', 'street:50scarB');
+  carB.position.set(cx - 4.6, 0, -32.0);
+  hGroup.add(carB);
+
+  // Hydrants, barrels, crate stacks, bollards for dense 1956 street dressing
+  for (const [hx, hz] of [[cx - 6.4, -4], [cx + 6.4, -20], [cx - 6.4, -30], [cx + 6.4, 10]]) {
+    const hy = createHydrant(mats, trackGeo);
+    hy.position.set(hx, 0.16, hz);
+    hGroup.add(hy);
+  }
+  for (const [bx, bz] of [
+    [cx + 6.8, -5], [cx + 6.8, -12], [cx - 6.8, -8], [cx - 6.8, -16], [cx + 6.8, -26], [cx - 6.8, 6],
+  ]) {
+    const bar = createBarrel(mats, trackGeo);
+    bar.position.set(bx, 0.16, bz);
+    hGroup.add(bar);
+  }
+  for (const [cxOff, cz, cs] of [
+    [7.4, -15, 'hc1'], [-7.4, -12, 'hc2'], [7.4, -28, 'hc3'], [-7.4, -26, 'hc4'], [7.4, 8, 'hc5'],
+  ]) {
+    const csMesh = createCrateStack(mats, trackGeo, `street:${cs}`);
+    csMesh.position.set(cx + cxOff, 0.16, cz);
+    hGroup.add(csMesh);
+  }
+  for (const [bx, bz] of [[cx - 6.2, -14], [cx + 6.2, -4], [cx + 6.2, -18], [cx - 6.2, 2]]) {
+    const bol = createBollard(mats, trackGeo);
+    bol.position.set(bx, 0.16 + 0.375, bz);
+    hGroup.add(bol);
+  }
+
+  parent.add(hGroup);
+}
+
+function buildFieldZone(parent, mats, signs, trackGeo, trackMat) {
+  const fGroup = new THREE.Group();
+  const cx = -140;
+  const cz = -140;
+
+  // Dark grass airfield + mown runway strip
+  const grassMat = painted({
+    base: '#192a1c',
+    variation: 0.55,
+    pattern: 'plaster',
+    grime: 0.2,
+    ink: 0,
+    size: 1024,
+    seed: 'street:fieldGrass',
+    roughness: 0.9,
+    repeat: [10, 10],
+  });
+  const grassGeo = trackGeo(new THREE.PlaneGeometry(110, 110));
+  grassGeo.rotateX(-Math.PI / 2);
+  const grass = new THREE.Mesh(grassGeo, grassMat);
+  grass.position.set(cx, -0.02, cz);
+  grass.receiveShadow = true;
+  fGroup.add(grass);
+
+  const stripMat = painted({
+    base: '#243826',
+    variation: 0.4,
+    pattern: 'plaster',
+    grime: 0.25,
+    ink: 0,
+    size: 512,
+    seed: 'street:fieldStrip',
+    roughness: 0.88,
+    repeat: [2, 8],
+  });
+  const stripGeo = trackGeo(new THREE.PlaneGeometry(18, 84));
+  stripGeo.rotateX(-Math.PI / 2);
+  const strip = new THREE.Mesh(stripGeo, stripMat);
+  strip.position.set(cx, 0, cz + 14);
+  strip.receiveShadow = true;
+  fGroup.add(strip);
+
+  // Runway edge marker lights so the strip reads clearly at night
+  const markerMat = trackMat(new THREE.MeshBasicMaterial({ color: 0xffc858, toneMapped: false }));
+  const markerGeo = trackGeo(new THREE.SphereGeometry(0.14, 8, 6));
+  for (let mz = -160; mz <= -96; mz += 8) {
+    for (const mx of [cx - 9.2, cx + 9.2]) {
+      const m = new THREE.Mesh(markerGeo, markerMat);
+      m.position.set(mx, 0.14, mz);
+      fGroup.add(m);
+    }
+  }
+
+  // Hangar at [cx, 0, -162] facing +Z
+  const hangarMat = painted({
+    base: '#4c5864',
+    variation: 0.45,
+    pattern: 'plates',
+    grime: 0.35,
+    ink: 0,
+    size: 1024,
+    seed: 'street:hangar',
+    roughness: 0.65,
+    metalness: 0.25,
+  });
+  const hangarWallGeo = trackGeo(new RoundedBoxGeometry(18, 6.6, 14, 2, 0.05));
+  const hangarBody = addSolid(fGroup, new THREE.Mesh(hangarWallGeo, hangarMat));
+  hangarBody.position.set(cx, 3.3, -162);
+
+  const roofGeo = trackGeo(new THREE.CylinderGeometry(9.2, 9.2, 14.4, 16, 1, false, 0, Math.PI));
+  roofGeo.rotateZ(Math.PI / 2);
+  roofGeo.rotateY(Math.PI / 2);
+  const hangarRoof = addSolid(fGroup, new THREE.Mesh(roofGeo, hangarMat));
+  hangarRoof.scale.set(1.0, 0.32, 1.0);
+  hangarRoof.position.set(cx, 6.4, -162);
+
+  // Open hangar doors & dark interior bay
+  const bayMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x10141c, roughness: 0.9 }));
+  const bay = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(11.5, 5.2)), bayMat);
+  bay.position.set(cx, 2.6, -154.92);
+  fGroup.add(bay);
+
+  // "TETERBORO" sign on hangar front
+  const tetText = signs.field || 'TETERBORO';
+  const tetTex = trackMat(makeSignTexture({
+    width: 1024,
+    height: 256,
+    bg: '#1c2838',
+    border: '#e8dcc0',
+    borderWidth: 12,
+    lines: [{ text: tetText, px: 106, y: 128, color: '#f6f0dc' }],
+  }));
+  const tetMat = trackMat(new THREE.MeshStandardMaterial({ map: tetTex, roughness: 0.55 }));
+  const tetFace = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(8.2, 1.8)), tetMat);
+  tetFace.position.set(cx, 6.1, -154.9);
+  tetFace.userData.readable = `sign:teterboro:${tetText}`;
+  fGroup.add(tetFace);
+
+  // One hangar lamp above door + light pool
+  const lampHood = addSolid(fGroup, new THREE.Mesh(trackGeo(new THREE.ConeGeometry(0.45, 0.38, 12)), mats.iron));
+  lampHood.position.set(cx, 7.25, -154.2);
+  const lampBulb = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.22, 10, 8)), mats.lampGlobe);
+  lampBulb.position.set(cx, 7.08, -154.2);
+  fGroup.add(lampBulb);
+
+  if (mats.isNight || mats.isDusk) {
+    const hangarLight = new THREE.PointLight(0xffcb74, 34, 42, 1.35);
+    hangarLight.position.set(cx, 6.6, -152.5);
+    fGroup.add(hangarLight);
+
+    const coneMat = trackMat(new THREE.MeshBasicMaterial({
+      color: 0xffd890,
+      transparent: true,
+      opacity: 0.08,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    }));
+    const cone = new THREE.Mesh(trackGeo(new THREE.ConeGeometry(5.5, 7.2, 18, 1, true)), coneMat);
+    cone.position.set(cx, 3.5, -152.5);
+    fGroup.add(cone);
+  }
+
+  // Chain-link fence along x = -162 (with open gate at field.gate [-162, 0, -142]) and z = -168
+  const chainTex = trackMat(createChainLinkTexture());
+  const chainMat = trackMat(new THREE.MeshStandardMaterial({
+    map: chainTex,
+    transparent: true,
+    alphaTest: 0.25,
+    side: THREE.DoubleSide,
+    roughness: 0.6,
+    metalness: 0.35,
+  }));
+  const postGeo = trackGeo(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 8));
+  const railGeo = trackGeo(new THREE.CylinderGeometry(0.03, 0.03, 4.0, 6));
+  railGeo.rotateX(Math.PI / 2);
+  const panelGeo = trackGeo(new THREE.PlaneGeometry(4.0, 2.2));
+
+  for (let fz = -168; fz <= -104; fz += 4) {
+    const p = addSolid(fGroup, new THREE.Mesh(postGeo, mats.iron));
+    p.position.set(-162, 1.2, fz);
+    if (fz === -144) continue; // open gate gap at field.gate [-162, 0, -142]
+    const panel = new THREE.Mesh(panelGeo, chainMat);
+    panel.position.set(-162, 1.15, fz + 2);
+    panel.rotation.y = Math.PI / 2;
+    fGroup.add(panel);
+    const rail = new THREE.Mesh(railGeo, mats.iron);
+    rail.position.set(-162, 2.3, fz + 2);
+    fGroup.add(rail);
+  }
+  // Open gate leaf swung inward
+  const gateLeaf = new THREE.Mesh(panelGeo, chainMat);
+  gateLeaf.position.set(-160.4, 1.15, -143.6);
+  gateLeaf.rotation.y = 0.65;
+  fGroup.add(gateLeaf);
+
+  // Windsock on mast at [-127, 0, -146]
+  const sockMast = addSolid(fGroup, new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.05, 0.07, 5.5, 8)), mats.iron));
+  sockMast.position.set(cx + 13, 2.75, -146);
+  const windsockPivot = new THREE.Group();
+  windsockPivot.position.set(cx + 13, 5.4, -146);
+  const sockMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0xf26828,
+    emissive: new THREE.Color(0x602008),
+    emissiveIntensity: mats.isNight ? 0.35 : 0.0,
+    roughness: 0.7,
+  }));
+  const sockGeo = trackGeo(new THREE.CylinderGeometry(0.32, 0.14, 1.85, 10, 1, true));
+  sockGeo.rotateZ(-Math.PI / 2);
+  sockGeo.translate(0.95, 0, 0);
+  const sockMesh = addSolid(windsockPivot, new THREE.Mesh(sockGeo, sockMat));
+  sockMesh.rotation.z = -0.12;
+  const sockBandMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xf6f0dc, roughness: 0.7 }));
+  const bandGeo = trackGeo(new THREE.CylinderGeometry(0.25, 0.21, 0.45, 10, 1, true));
+  bandGeo.rotateZ(-Math.PI / 2);
+  bandGeo.translate(0.95, 0, 0);
+  windsockPivot.add(new THREE.Mesh(bandGeo, sockBandMat));
+  fGroup.add(windsockPivot);
+
+  // Fuel drums & crate stack by hangar
+  for (const [bx, bz] of [[cx - 10.5, -152], [cx - 11.3, -152.4], [cx + 10.5, -153]]) {
+    const bar = createBarrel(mats, trackGeo);
+    bar.position.set(bx, 0, bz);
+    fGroup.add(bar);
+  }
+  const fCrates = createCrateStack(mats, trackGeo, 'street:fieldCrates');
+  fCrates.position.set(cx + 10.8, 0, -150);
+  fGroup.add(fCrates);
+
+  parent.add(fGroup);
+  return { windsockPivot };
+}
+
+function buildRiverZone(parent, mats, trackGeo, trackMat) {
+  const rGroup = new THREE.Group();
+  const rRand = rng('street:river');
+  const cz = 140;
+
+  // Black water (fog: false so it remains visible from river.centre at y=120)
+  const riverWaterMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0x071022,
+    roughness: 0.35,
+    metalness: 0.25,
+    fog: false,
+  }));
+  const waterGeo = trackGeo(new THREE.PlaneGeometry(340, 340));
+  waterGeo.rotateX(-Math.PI / 2);
+  const water = new THREE.Mesh(waterGeo, riverWaterMat);
+  water.position.set(0, 0, cz);
+  rGroup.add(water);
+
+  // Moon glints on water
+  const glintMat = trackMat(new THREE.MeshBasicMaterial({
+    color: 0xdce8ff,
+    toneMapped: false,
+    fog: false,
+  }));
+  const glintMeshes = [];
+  for (let i = 0; i < 28; i++) {
+    const gw = 3.5 + rRand() * 7.5;
+    const gGeo = trackGeo(new THREE.PlaneGeometry(gw, 0.75));
+    gGeo.rotateX(-Math.PI / 2);
+    const gm = new THREE.Mesh(gGeo, glintMat);
+    const gx = 10 + (rRand() - 0.3) * 65;
+    const gz = 60 + rRand() * 140;
+    gm.position.set(gx, 0.12, gz);
+    gm.userData.phase = rRand() * Math.PI * 2;
+    gm.userData.baseScale = 0.7 + rRand() * 0.6;
+    rGroup.add(gm);
+    glintMeshes.push(gm);
+  }
+
+  // Low New Jersey shore / Palisades at x = -105 (river.nj [-95, 0, 140])
+  const njMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0x0b1220,
+    roughness: 0.9,
+    fog: false,
+  }));
+  const njBank = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(36, 10, 260)), njMat);
+  njBank.position.set(-112, 4.5, cz);
+  rGroup.add(njBank);
+
+  // George Washington Bridge at z = 82 spanning x = -95 to +95
+  const gwMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0x1e283a,
+    roughness: 0.6,
+    metalness: 0.3,
+    fog: false,
+  }));
+  const gwDeck = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(196, 2.2, 6.0)), gwMat);
+  gwDeck.position.set(0, 22, 82);
+  rGroup.add(gwDeck);
+
+  for (const tx of [-52, 52]) {
+    const tower = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(4.5, 56, 6.5)), gwMat);
+    tower.position.set(tx, 28, 82);
+    rGroup.add(tower);
+    const beacon = new THREE.Mesh(
+      trackGeo(new THREE.SphereGeometry(0.9, 8, 6)),
+      trackMat(new THREE.MeshBasicMaterial({ color: 0xff3030, toneMapped: false, fog: false }))
+    );
+    beacon.position.set(tx, 57, 82);
+    rGroup.add(beacon);
+  }
+
+  // Line of lights across the GW Bridge
+  const gwLightMat = trackMat(new THREE.MeshBasicMaterial({
+    color: 0xffd480,
+    toneMapped: false,
+    fog: false,
+  }));
+  const gwLightGeo = trackGeo(new THREE.SphereGeometry(0.65, 6, 6));
+  for (let lx = -90; lx <= 90; lx += 5) {
+    const gl = new THREE.Mesh(gwLightGeo, gwLightMat);
+    gl.position.set(lx, 24.0, 82);
+    rGroup.add(gl);
+  }
+
+  // Manhattan skyline at x = +95..+145 (band of lit windows)
+  const skyMat = trackMat(new THREE.MeshStandardMaterial({
+    color: 0x0a1020,
+    roughness: 0.85,
+    fog: false,
+  }));
+  const winBandMat = trackMat(new THREE.MeshBasicMaterial({
+    color: 0xffcc66,
+    toneMapped: false,
+    fog: false,
+  }));
+  const landStrip = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(60, 4, 260)), njMat);
+  landStrip.position.set(125, 2, cz);
+  rGroup.add(landStrip);
+
+  for (let i = 0; i < 24; i++) {
+    const bz = 35 + i * 9.5 + (rRand() - 0.5) * 3;
+    const bx = 102 + rRand() * 28;
+    const bw = 7 + rRand() * 7;
+    const bh = 22 + rRand() * 44;
+    const bldg = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(bw, bh, bw)), skyMat);
+    bldg.position.set(bx, bh * 0.5, bz);
+    rGroup.add(bldg);
+
+    const bands = Math.max(2, Math.floor(bh / 8));
+    for (let bi = 0; bi < bands; bi++) {
+      if (rRand() < 0.25) continue;
+      const wy = 6 + bi * 7.2;
+      const band = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(bw * 0.72, 1.3)), winBandMat);
+      band.position.set(bx - bw * 0.5 - 0.08, wy, bz);
+      band.rotation.y = -Math.PI / 2;
+      rGroup.add(band);
+    }
+  }
+
+  // Moon high above the Manhattan skyline
+  const moonMat = trackMat(new THREE.MeshBasicMaterial({
+    color: 0xf6f0d8,
+    toneMapped: false,
+    fog: false,
+  }));
+  const moon = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(7.5, 18, 14)), moonMat);
+  moon.position.set(85, 162, 55);
+  rGroup.add(moon);
+
+  parent.add(rGroup);
+  return { glintMeshes };
+}
+
 export function buildStreet(opts = {}, ctx = {}) {
   const time = opts.time || 'day';
   const signs = opts.signs || {};
@@ -774,6 +1398,20 @@ export function buildStreet(opts = {}, ctx = {}) {
     'station.door': [100, 0.90, -98.0],
     'station.steps': [100, 0.45, -96],
     'board.pos': [4.4, 0.16, 2.5],
+    'avenue.land': [0, 0, -92],
+    'heights.centre': [-120, 0, 0],
+    'heights.bar': [-110.8, 0.16, -8],
+    'heights.land': [-120, 0, -2],
+    'heights.approach': [-120, 25, -62],
+    'heights.sign': [-114.4, 0.16, -14],
+    'field.gate': [-162, 0, -142],
+    'field.plane': [-144, 0, -138],
+    'field.plane2': [-132, 0, -138],
+    'field.hangar': [-140, 0, -154],
+    'field.runway': [-140, 0, -110],
+    'river.centre': [0, 120, 140],
+    'river.nj': [-95, 0, 140],
+    'river.manhattan': [95, 0, 140],
   };
 
   // --- ZONE 1: BEND (Mulberry Bend, around 0,0,0) ---
@@ -1207,7 +1845,11 @@ export function buildStreet(opts = {}, ctx = {}) {
     group.add(boardGroup);
   }
 
-  // --- PROPS: car, crowd, hats ---
+  // --- PROPS: car, crowd, hats, plane, plane2 ---
+  buildHeightsZone(group, mats, signs, trackGeo, trackMat);
+  const { windsockPivot } = buildFieldZone(group, mats, signs, trackGeo, trackMat);
+  const { glintMeshes } = buildRiverZone(group, mats, trackGeo, trackMat);
+
   const car = create1920sCar(mats, trackGeo, trackMat);
   car.userData.setParking(anchors['bridge.car'], -Math.PI * 0.5);
   group.add(car);
@@ -1224,9 +1866,27 @@ export function buildStreet(opts = {}, ctx = {}) {
     disposables.push(hats);
   }
 
+  const plane = opts.plane
+    ? createPlane({ at: 'field.plane', ...opts.plane }, { anchors })
+    : null;
+  if (plane) {
+    group.add(plane.group);
+    disposables.push(plane);
+  }
+
+  const plane2 = opts.plane2
+    ? createPlane({ at: 'field.plane2', variant: '120', ...opts.plane2 }, { anchors })
+    : null;
+  if (plane2) {
+    group.add(plane2.group);
+    disposables.push(plane2);
+  }
+
   const propMap = { car };
   if (crowd) propMap.crowd = crowd.group;
   if (hats) propMap.hats = hats.group;
+  if (plane) propMap.plane = plane.group;
+  if (plane2) propMap.plane2 = plane2.group;
 
   let lastGlobalFrame = 0;
   let shotOffsetFrames = 0;
@@ -1239,6 +1899,8 @@ export function buildStreet(opts = {}, ctx = {}) {
     let crowdAnimated = false;
     let hatsAnimated = false;
     let carAnimated = false;
+    let planeAnimated = false;
+    let plane2Animated = false;
 
     for (const ps of propSpecs || []) {
       if (ps.id === 'crowd' && crowd) {
@@ -1258,11 +1920,19 @@ export function buildStreet(opts = {}, ctx = {}) {
       } else if (ps.id === 'car') {
         car.userData.applyAnim(ps.anim, tRel);
         carAnimated = true;
+      } else if (ps.id === 'plane' && plane) {
+        plane.applyAnim(ps.anim, tRel);
+        planeAnimated = true;
+      } else if (ps.id === 'plane2' && plane2) {
+        plane2.applyAnim(ps.anim, tRel);
+        plane2Animated = true;
       }
     }
     if (crowd && !crowdAnimated) crowd.applyAnim([], tRel);
     if (hats && !hatsAnimated) hats.applyAnim([], tRel);
     if (!carAnimated) car.userData.applyAnim([], tRel);
+    if (plane && !planeAnimated) plane.applyAnim([], tRel);
+    if (plane2 && !plane2Animated) plane2.applyAnim([], tRel);
   }
 
   function update(tSec, frame) {
@@ -1270,6 +1940,12 @@ export function buildStreet(opts = {}, ctx = {}) {
     lastGlobalFrame = f;
     if (crowd) crowd.update(Math.max(0, f - shotOffsetFrames));
     if (hats) hats.update(Math.max(0, f - shotOffsetFrames));
+    windsockPivot.rotation.y = 0.25 + Math.sin(f * 0.08) * 0.14;
+    for (let i = 0; i < glintMeshes.length; i++) {
+      const gm = glintMeshes[i];
+      const s = gm.userData.baseScale * (0.75 + 0.35 * Math.sin(f * 0.15 + gm.userData.phase));
+      gm.scale.set(s, 1, 1);
+    }
   }
 
   function dispose() {

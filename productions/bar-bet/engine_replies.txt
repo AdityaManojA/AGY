@@ -1,0 +1,75 @@
+===== E1_plane
+STATUS: done
+FILES:
+  [src/sets/plane.js](file:///D:/Projects/AGY/stickman-engine/src/sets/plane.js) (656)
+  [src/sets/placeholder.js](file:///D:/Projects/AGY/stickman-engine/src/sets/placeholder.js) (108)
+  [src/characters/hairHatsProps.js](file:///D:/Projects/AGY/stickman-engine/src/characters/hairHatsProps.js) (814)
+  [src/characters/poses.js](file:///D:/Projects/AGY/stickman-engine/src/characters/poses.js) (489)
+  [src/characters/Character.js](file:///D:/Projects/AGY/stickman-engine/src/characters/Character.js) (583)
+  [src/main.js](file:///D:/Projects/AGY/stickman-engine/src/main.js) (588)
+  [src/core/timeline.js](file:///D:/Projects/AGY/stickman-engine/src/core/timeline.js) (318)
+  [films/bb-e1/film.json](file:///D:/Projects/AGY/stickman-engine/films/bb-e1/film.json) (200)
+  [test/bb-e1/PLAN.md](file:///D:/Projects/AGY/stickman-engine/test/bb-e1/PLAN.md) (24)
+CHECKS:
+  1: pass : createPlane plane.js:289; taxi plane.js:30, fly plane.js:60, land plane.js:107, wobble plane.js:192, engine plane.js:209, seat.pilot plane.js:465-468; placeholder plane/plane2 placeholder.js:56-94; ride timeline.js:35-37, main.js:104-106,140-170, Character.js:346-366; path/on timeline.js:41; fedora hairHatsProps.js:199, apron hairHatsProps.js:494, mug hairHatsProps.js:530,697,759; poses drink:308, slapcounter:315, pilot:326, tiptoe:336, hiccup:352, jawdrop:367, wipeglass:376 in poses.js
+  2: pass : Pure closed-form functions are evalTaxi, evalFly, evalLand, evalWobble, evalEngine, evalPlaneState (src/sets/plane.js) and applyActorTransform (src/main.js) + seat-up billboarding in update (src/characters/Character.js)
+  3: pass : land arc (from [0,12,-60], at [0,0,0], dur 3): 0% y=12.00 m z=-60.00 m; 25% y=4.03 m z=-40.64 m; 55% (touch) y=0.00 m z=-17.40 m (bounce peak 0.55 m at 64%, 3 sparks); 75% y=0.00 m z=-5.37 m; 100% y=0.00 m stopped at [0,0,0] (tail settles 78-96%)
+  4: not-verifiable : Framing table in test/bb-e1/PLAN.md: s01 WS (d=22.3 m touch / 8.9 m stop, mm=38, 45/114 px), s02 MCU (d=5.78 m mid / 6.08 m ends, mm=65, 300/285 px), s03 MS (d=5.25 m front / 5.70 m back, mm=45, 229/211 px); render output not run per worker constraint
+LOOK_AT:
+  frame 50 of bb-e1: Cream/red taildragger plane touching down at z=-17 m with 3 white spark puffs on the runway, tommy seated in pilot pose inside cabin
+  frame 120 of bb-e1: MCU of tommy riding seat.pilot inside the flying, wobbling plane, his face and flatcap clearly readable through the side window
+  frame 200 of bb-e1: MS line-up of tommy (drink + mug), barman (wipeglass + apron), doubter (fedora + jawdrop), patron1 (hiccup), and patron2 (slapcounter)
+DEVIATIONS:
+  none
+NEEDS:
+  Run capture/render on ?film=bb-e1 (frames 50, 120, 200 and --verify) to visually confirm plane landing, window readability, and 5-character line-up.
+
+Renamed duplicate `handlePts` to `mugHandlePts` in [hairHatsProps.js](file:///D:/Projects/AGY/stickman-engine/src/characters/hairHatsProps.js#L698-L708).
+
+===== E3_bar
+STATUS: done
+FILES:
+  D:\Projects\AGY\stickman-engine\src\sets\bar.js (427)
+  D:\Projects\AGY\stickman-engine\src\sets\index.js (38)
+  D:\Projects\AGY\stickman-engine\src\sets\deskProps.js (1489)
+  D:\Projects\AGY\stickman-engine\src\light\presets.js (803)
+  D:\Projects\AGY\stickman-engine\films\bb-e3\film.json (164)
+  D:\Projects\AGY\stickman-engine\test\bb-e3\PLAN.md (16)
+CHECKS:
+  1: pass : bar.js anchors [x,y,z] (bar.counter [0,0,-2.55], bar.stool1 [-1.2,0.72,-0.82], bar.stool2 [-0.4,0.72,-0.82], bar.stool3 [0.4,0.72,-0.82], bar.door [-2.2,0,3.6], bar.window [1.2,0,3.6], bar.calendar [2.55,1.95,-3.84]); setOpts calendar/neon (bar.js:9-10), props calendar/coins/mugs (bar.js:393-397); deskProps map/clock (deskProps.js:886-1230); office-desk stampText already at inserts.js:182
+  2: pass : 35 distinct objects behind bar.counter in stool2 MS (28 bottles, mirror, back cabinet, 2 shelves, cash register, chalkboard menu, wall calendar) plus counter props (beer taps, 3 mugs, shaker, ice bucket, coaster, towel)
+  3: pass : bar-warm face luma >= 215/255 (unlit 0xfbfaf5 -> ~0.90 sRGB + lift 0.015 * gain [1.04,1.0,0.94] -> ~233/255 center, ~219/255 mid-frame at vignette 0.24)
+  4: pass : test/bb-e3/PLAN.md framing table written for s01-s04 (visW 4.65m/7.26m, 0.94m, 0.47m, 0.62m; all >= 8% margin and clear LoS)
+  5: not-verifiable : visual render of frames 30, 120, 170, 215 requires orchestrator capture
+LOOK_AT:
+  frame 30 of test/bb-e3: bar WS from bar.door under bar-warm with readable 1956 calendar, 28 back-bar bottles, green lamp, neon window glow, and coins beginning drop onto counter
+  frame 120 of test/bb-e3: desk-props map showing NEW JERSEY, HUDSON, MANHATTAN, BAR pin, and red dashed line 2/3 drawn across the river
+  frame 170 of test/bb-e3: desk-props brass alarm clock set to 3:00 actively ringing with tilted body, swinging hammer, and bell blur halos
+  frame 215 of test/bb-e3: office-desk policy paper with red "$100 FINE" stamp imprint and ink splats as stamp lifts out of frame
+DEVIATIONS:
+  none
+NEEDS:
+  none
+
+===== E2_zones
+STATUS: done
+FILES:
+  D:\Projects\AGY\stickman-engine\src\sets\street.js (1937)
+  D:\Projects\AGY\stickman-engine\films\bb-e2\film.json (154)
+  D:\Projects\AGY\stickman-engine\test\bb-e2\PLAN.md (12)
+CHECKS:
+  1: pass : 14 new anchors added (`avenue.land` [0,0,-92], `heights.centre` [-120,0,0], `heights.bar` [-110.8,0.16,-8], `heights.land` [-120,0,-2], `heights.approach` [-120,25,-62], `heights.sign` [-114.4,0.16,-14], `field.gate` [-162,0,-142], `field.plane` [-144,0,-138], `field.plane2` [-132,0,-138], `field.hangar` [-140,0,-154], `field.runway` [-140,0,-110], `river.centre` [0,120,140], `river.nj` [-95,0,140], `river.manhattan` [95,0,140]).
+  2: pass : `heights` 28mm wide from `heights.centre` shows 49 distinct objects besides people (12 apartment blocks, 12 lampposts, 2 1950s cars, neon `BAR` sign, `ST NICHOLAS AV` sign, 4 hydrants, 6 barrels, 5 crate stacks, 4 bollards, plus road/sidewalks).
+  3: pass : Shot 1 `land` path (dur 2.4 s): start `[-120, 25, -62]`, touch (`u=0.55`, t=1.32 s) `[-120, 0, -19.4]`, stop `[-120, 0, -2]`.
+  4: pass : `test/bb-e2/PLAN.md` contains the 4-shot framing table (s01..s04) with world positions, head y, camera pos/target, distance, mm, head px, and line-of-sight checks.
+  5: not-verifiable : Visual render of `bb-e2` and byte-identical `straw-hat` check require running the engine renderer.
+LOOK_AT:
+  frame 40 of test/bb-e2: `plane` with `tommy` touching down with spark puffs at `[-120,0,-19.4]` on wet St. Nicholas Ave, neon `BAR` sign glowing on the right.
+  frame 105 of test/bb-e2: `plane` taxiing across Teterboro grass strip toward `field.runway` with `plane2`, lit `TETERBORO` hangar, windsock, and chain-link fence behind.
+  frame 165 of test/bb-e2: `plane` flying across frame over the Hudson with wobble, moon glints on black water below, GW Bridge lights, moon, and lit Manhattan skyline behind.
+  frame 225 of test/bb-e2: `plane2` (blue stripe) landing low along Amsterdam Avenue toward `avenue.land` near `AMSTERDAM AV` sign.
+DEVIATIONS:
+  none
+NEEDS:
+  none
+
