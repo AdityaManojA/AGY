@@ -572,7 +572,7 @@ export function applyPreset(scene, name, opts = {}) {
     added.push(keyLight, keyLight.target);
 
     hemiLight = new THREE.HemisphereLight(0x3a5088, 0x2a3250, 1.6);
-    ambientLight = new THREE.AmbientLight(0x2a3c6a, 0.7);
+    ambientLight = new THREE.AmbientLight(0x2a3c6a, 1.0);
     scene.add(hemiLight, ambientLight);
     added.push(hemiLight, ambientLight);
 

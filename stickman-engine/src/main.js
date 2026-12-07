@@ -168,10 +168,13 @@ async function init() {
       const anchor = entry.set.anchors?.[actorSpec.at] || [0, 0, 0];
       const offset = actorSpec.offset || [0, 0, 0];
       const scale = typeof actorSpec.scale === 'number' ? actorSpec.scale : 1;
+      // travel: [dx, dy, dz] covered linearly over the shot, so walks go somewhere
+      const travel = actorSpec.travel || [0, 0, 0];
+      const u = Math.min(1, Math.max(0, tRel / Math.max(1e-6, shot.t1 - shot.t0)));
       char.group.position.set(
-        anchor[0] + offset[0],
-        anchor[1] + offset[1],
-        anchor[2] + offset[2]
+        anchor[0] + offset[0] + travel[0] * u,
+        anchor[1] + offset[1] + travel[1] * u,
+        anchor[2] + offset[2] + travel[2] * u
       );
       char.group.scale.setScalar(scale);
 
@@ -318,10 +321,13 @@ async function init() {
       const anchor = entry.set.anchors?.[actorSpec.at] || [0, 0, 0];
       const offset = actorSpec.offset || [0, 0, 0];
       const scale = typeof actorSpec.scale === 'number' ? actorSpec.scale : 1;
+      // travel: [dx, dy, dz] covered linearly over the shot, so walks go somewhere
+      const travel = actorSpec.travel || [0, 0, 0];
+      const u = Math.min(1, Math.max(0, tRel / Math.max(1e-6, shot.t1 - shot.t0)));
       char.group.position.set(
-        anchor[0] + offset[0],
-        anchor[1] + offset[1],
-        anchor[2] + offset[2]
+        anchor[0] + offset[0] + travel[0] * u,
+        anchor[1] + offset[1] + travel[1] * u,
+        anchor[2] + offset[2] + travel[2] * u
       );
       char.group.scale.setScalar(scale);
 

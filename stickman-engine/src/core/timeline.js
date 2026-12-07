@@ -32,7 +32,7 @@ export const CAM_POSE_KEYS = new Set(['pos', 'target', 'mm', 'roll']);
 
 export const ACTOR_KEYS = new Set([
   'id', 'at', 'offset', 'scale', 'poses', 'faces',
-  'talk', 'impacts', 'leaps', 'holds', 'hatKnocks',
+  'talk', 'impacts', 'leaps', 'holds', 'hatKnocks', 'travel',
 ]);
 export const POSE_KEYS = new Set(['t', 'pose']);
 export const FACE_KEYS = new Set(['t', 'eyes', 'brows', 'mouth', 'extras']);
