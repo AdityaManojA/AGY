@@ -80,14 +80,14 @@ Legal note: Carson is a real, dead public figure shown as a generic stickman hos
 | 1 | "One TV joke emptied" | Frame 0: CU, a hand grabs the last roll off a bare shelf. Whip. |
 | 2 | "America's toilet paper shelves." | WS dolly down an aisle of empty shelves, shoppers fighting at the end. |
 | 3 | "December 1973." | Insert: calendar page DEC 1973 flips onto the desk. |
-| 4 | "short on gas, meat and paper" | Three quick inserts in one shot: gas line sign, empty meat case, empty newsstand. |
+| 4 | "short on gas, meat and paper" | Insert: newspaper spins in, headline `SHORTAGES: GAS, MEAT, PAPER`. |
 | 5 | "A congressman from Wisconsin" | MS congressman at an office desk, glasses on. |
 | 6 | "can't get enough bids" | Insert: paper "BIDS: TOILET TISSUE" with a red stamp "SHORT". |
 | 7 | "So he warns" | MCU congressman at a podium, finger raised. |
 | 8 | "may face a shortage" | Insert: press release, "MAY" circled. |
 | 9 | "Remember that word. May." | ECU on the circled "MAY"; push-in, hold. Re-hook 1. |
 | 10 | "Eight days later, Johnny Carson" | WS late-night studio: desk, curtain, "LATE NIGHT" sign, host at desk. |
-| 11 | "Twenty million people are watching." | WS living room, viewer on sofa lit by the TV; counter pops "20,000,000". |
+| 11 | "Twenty million people are watching." | WS living room, viewer on sofa lit by the TV, pull back to reveal the window and the city. |
 | 12 | "I'm not kidding" | MCU host, newspaper in hand, eyebrows up. |
 | 13 | "There's a shortage of toilet paper!" | CU host punchline; audience laugh, viewer's jaw drops. |
 | 14 | "Nobody heard 'may.'" | Insert: the circled "MAY" tears off the press release and blows away. Re-hook 2. |

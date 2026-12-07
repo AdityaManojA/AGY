@@ -5,6 +5,8 @@ import { buildOutback } from './outback.js';
 import { buildDeskProps } from './deskProps.js';
 import { buildStreet } from './street.js';
 import { buildBar } from './bar.js';
+import { buildStudio } from './studio.js';
+import { buildStore } from './store.js';
 
 export const BUILDERS = {
   harbour: buildHarbour,
@@ -15,6 +17,8 @@ export const BUILDERS = {
   'desk-props': buildDeskProps,
   street: buildStreet,
   bar: buildBar,
+  studio: buildStudio,
+  store: buildStore,
 };
 
 const setCache = new Map();

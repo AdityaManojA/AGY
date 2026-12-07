@@ -1,0 +1,172 @@
+{
+  "slug": "tp-c1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {
+    "shopper1": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#8d5cda",
+      "hat": "headscarf",
+      "extras": ["coat"]
+    },
+    "shopper2": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#f2a362",
+      "hair": "tuft",
+      "extras": ["cardigan", "armful"]
+    },
+    "grocer": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#919ba4",
+      "hair": "sidepart",
+      "extras": ["apron", "collar", "pricegun"]
+    },
+    "viewer": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#5c768d",
+      "hair": "tuft",
+      "extras": ["bathrobe"]
+    },
+    "host": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#3b4a5e",
+      "hair": "sidepart",
+      "extras": ["suit", "tie", "newspaper"]
+    },
+    "congressman": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#6b737d",
+      "hair": "greysidepart",
+      "extras": ["suit", "tie"]
+    },
+    "grabber": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#bd2f2e",
+      "hair": "tuft",
+      "extras": ["roll"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 3.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.5], "target": [0, 1.15, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.15, 7.0], "target": [0, 1.15, 1.6] },
+        "drift": { "push": 0.04, "rollDeg": 1 }
+      },
+      "actors": [
+        {
+          "id": "shopper1",
+          "at": "center",
+          "offset": [-0.78, 0, 1.65],
+          "poses": [{ "t": 0.0, "pose": "pushcart" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        },
+        {
+          "id": "shopper2",
+          "at": "center",
+          "offset": [-0.26, 0, 1.40],
+          "poses": [{ "t": 0.0, "pose": "hug" }],
+          "faces": [{ "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }]
+        },
+        {
+          "id": "grocer",
+          "at": "center",
+          "offset": [0.26, 0, 1.65],
+          "poses": [{ "t": 0.0, "pose": "tagprice" }],
+          "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["walrusmoustache"] }]
+        },
+        {
+          "id": "viewer",
+          "at": "center",
+          "offset": [0.78, 0, 1.40],
+          "poses": [{ "t": 0.0, "pose": "sofa" }],
+          "faces": [{ "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk" }]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 3.0,
+      "t1": 6.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.5], "target": [0, 1.15, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.15, 7.0], "target": [0, 1.15, 1.6] },
+        "drift": { "push": 0.04, "rollDeg": 1 }
+      },
+      "actors": [
+        {
+          "id": "host",
+          "at": "center",
+          "offset": [-0.62, 0, 1.65],
+          "poses": [
+            { "t": 0.0, "pose": "readpaper" },
+            { "t": 1.5, "pose": "laugh" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "o" },
+            { "t": 1.5, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        },
+        {
+          "id": "congressman",
+          "at": "center",
+          "offset": [0.0, 0, 1.40],
+          "poses": [
+            { "t": 0.0, "pose": "shrug" },
+            { "t": 1.5, "pose": "apologize" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "grimace", "extras": ["roundglasses"] },
+            { "t": 1.5, "eyes": "sleep", "brows": "worried", "mouth": "line", "extras": ["roundglasses"] }
+          ]
+        },
+        {
+          "id": "grabber",
+          "at": "center",
+          "offset": [0.62, 0, 1.65],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.5, "pose": "grab" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.5, "eyes": "wide", "brows": "raised", "mouth": "openshout" }
+          ]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

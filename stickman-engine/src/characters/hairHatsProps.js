@@ -228,6 +228,72 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.54 * H, brimCenterY + 0.01 * H],
     ];
     addOutlinedPart(hatGroup, brimPts, 0x6e737b, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
+  } else if (hatKey === 'headscarf') {
+    // 70s burnt-orange headscarf knotted under the chin with white pattern dots, face open
+    const scarfPts = [
+      [-0.22 * H, -0.46 * H],
+      [-0.54 * H, -0.18 * H],
+      [-0.56 * H, 0.14 * H],
+      [-0.36 * H, 0.46 * H],
+      [0, 0.54 * H],
+      [0.36 * H, 0.46 * H],
+      [0.56 * H, 0.14 * H],
+      [0.54 * H, -0.18 * H],
+      [0.22 * H, -0.46 * H],
+      [0.38 * H, -0.22 * H],
+      [0.42 * H, 0.12 * H],
+      [0.28 * H, 0.30 * H],
+      [0, 0.34 * H],
+      [-0.28 * H, 0.30 * H],
+      [-0.42 * H, 0.12 * H],
+      [-0.38 * H, -0.22 * H],
+    ];
+    addOutlinedPart(hatGroup, scarfPts, 0xd45a1a, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Knot and tails under the chin
+    const tailLPts = [
+      [-0.03 * H, -0.46 * H],
+      [-0.19 * H, -0.60 * H],
+      [-0.10 * H, -0.64 * H],
+      [0.01 * H, -0.50 * H],
+    ];
+    addOutlinedPart(hatGroup, tailLPts, 0xc24e14, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+    const tailRPts = [
+      [-0.01 * H, -0.50 * H],
+      [0.10 * H, -0.64 * H],
+      [0.19 * H, -0.60 * H],
+      [0.03 * H, -0.46 * H],
+    ];
+    addOutlinedPart(hatGroup, tailRPts, 0xc24e14, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+
+    const knotOut = new THREE.Mesh(
+      new THREE.CircleGeometry(0.068 * H, 14),
+      makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2.2, offsetUnits: -2.2 })
+    );
+    knotOut.position.set(0, -0.48 * H, 0.0025);
+    const knotFill = new THREE.Mesh(
+      new THREE.CircleGeometry(0.052 * H, 14),
+      makeInkMaterial(0xd45a1a, { offsetFactor: -2.4, offsetUnits: -2.4 })
+    );
+    knotFill.position.set(0, -0.48 * H, 0.0028);
+    hatGroup.add(knotOut, knotFill);
+
+    // White 70s pattern dots along the scarf band
+    const dotMat = makeInkMaterial(0xfbfaf5, { offsetFactor: -2.3, offsetUnits: -2.3 });
+    const dotPos = [
+      [-0.32 * H, 0.37 * H],
+      [0, 0.44 * H],
+      [0.32 * H, 0.37 * H],
+      [-0.48 * H, 0.05 * H],
+      [0.48 * H, 0.05 * H],
+      [-0.42 * H, -0.24 * H],
+      [0.42 * H, -0.24 * H],
+    ];
+    for (const [dx, dy] of dotPos) {
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(0.026 * H, 10), dotMat);
+      dot.position.set(dx, dy, 0.0022);
+      hatGroup.add(dot);
+    }
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -518,6 +584,113 @@ export function createBodyDetails(def, bodyH, H) {
     group.add(apronInk);
   }
 
+  if (has('cardigan')) {
+    // Mustard knit cardigan with V-neck undershirt, placket, buttons, and pockets
+    const shirtShape = new THREE.Shape();
+    shirtShape.moveTo(-0.14 * H, h * 0.94);
+    shirtShape.lineTo(0.14 * H, h * 0.94);
+    shirtShape.lineTo(0, h * 0.64);
+    shirtShape.closePath();
+    const shirtMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(shirtShape),
+      makeInkMaterial(0xfbfaf5, { offsetFactor: -1.5, offsetUnits: -1.5 })
+    );
+    shirtMesh.position.z = -0.0002;
+    group.add(shirtMesh);
+
+    const knitMat = makeInkMaterial(0xd49b24, { offsetFactor: -1.6, offsetUnits: -1.6 });
+    for (const s of [-1, 1]) {
+      const panel = new THREE.Shape();
+      panel.moveTo(s * 0.14 * H, h * 0.94);
+      panel.lineTo(s * 0.38 * H, h * 0.86);
+      panel.lineTo(s * 0.44 * H, h * 0.16);
+      panel.lineTo(0, h * 0.16);
+      panel.lineTo(0, h * 0.64);
+      panel.closePath();
+      const pMesh = new THREE.Mesh(new THREE.ShapeGeometry(panel), knitMat);
+      pMesh.position.z = 0.0001;
+      group.add(pMesh);
+
+      addInkBar(group, s * 0.14 * H, h * 0.94, 0, h * 0.64, strokeW * 0.9, inkMat);
+      const px = s * 0.22 * H;
+      const py = h * 0.32;
+      addInkBar(group, px - 0.08 * H, py + 0.06 * H, px + 0.08 * H, py + 0.06 * H, strokeW * 0.7, inkMat);
+      addInkBar(group, px - 0.08 * H, py - 0.06 * H, px + 0.08 * H, py - 0.06 * H, strokeW * 0.7, inkMat);
+      addInkBar(group, px - 0.08 * H, py - 0.06 * H, px - 0.08 * H, py + 0.06 * H, strokeW * 0.7, inkMat);
+      addInkBar(group, px + 0.08 * H, py - 0.06 * H, px + 0.08 * H, py + 0.06 * H, strokeW * 0.7, inkMat);
+    }
+    addInkBar(group, 0, h * 0.64, 0, h * 0.16, strokeW * 0.75, inkMat);
+    addInkBar(group, -0.44 * H, h * 0.16, 0.44 * H, h * 0.16, strokeW * 0.85, inkMat);
+
+    const btnGeo = new THREE.CircleGeometry(0.026 * H, 12);
+    for (let i = 0; i < 3; i++) {
+      const btn = new THREE.Mesh(btnGeo, inkMat);
+      btn.position.set(0.02 * H, h * (0.56 - i * 0.14), 0.0004);
+      group.add(btn);
+    }
+  }
+
+  if (has('bathrobe')) {
+    // Maroon bathrobe with shawl collar and tied belt
+    const robeShape = new THREE.Shape();
+    robeShape.moveTo(-0.36 * H, h * 0.94);
+    robeShape.lineTo(0.36 * H, h * 0.94);
+    robeShape.lineTo(0.48 * H, -0.20 * H);
+    robeShape.lineTo(-0.48 * H, -0.20 * H);
+    robeShape.closePath();
+    const robeMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(robeShape),
+      makeInkMaterial(0x7c2230, { offsetFactor: -1.4, offsetUnits: -1.4 })
+    );
+    robeMesh.position.z = 0.0001;
+    group.add(robeMesh);
+
+    const collarShape = new THREE.Shape();
+    collarShape.moveTo(-0.18 * H, h * 0.94);
+    collarShape.lineTo(0.18 * H, h * 0.94);
+    collarShape.lineTo(0, h * 0.62);
+    collarShape.closePath();
+    const undershirt = new THREE.Mesh(
+      new THREE.ShapeGeometry(collarShape),
+      makeInkMaterial(0xfbfaf5, { offsetFactor: -1.6, offsetUnits: -1.6 })
+    );
+    undershirt.position.z = 0.0003;
+    group.add(undershirt);
+
+    const lapelMat = makeInkMaterial(0x9a2f40, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    for (const s of [-1, 1]) {
+      const lapel = new THREE.Shape();
+      lapel.moveTo(s * 0.18 * H, h * 0.94);
+      lapel.lineTo(s * 0.27 * H, h * 0.90);
+      lapel.lineTo(s * 0.04 * H, h * 0.56);
+      lapel.lineTo(0, h * 0.62);
+      lapel.closePath();
+      const lMesh = new THREE.Mesh(new THREE.ShapeGeometry(lapel), lapelMat);
+      lMesh.position.z = 0.0005;
+      group.add(lMesh);
+    }
+
+    addInkBar(group, -0.36 * H, h * 0.94, -0.48 * H, -0.20 * H, strokeW * 0.9, inkMat);
+    addInkBar(group, 0.36 * H, h * 0.94, 0.48 * H, -0.20 * H, strokeW * 0.9, inkMat);
+    addInkBar(group, -0.48 * H, -0.20 * H, 0.48 * H, -0.20 * H, strokeW * 0.9, inkMat);
+    addInkBar(group, -0.18 * H, h * 0.94, 0, h * 0.62, strokeW * 0.85, inkMat);
+    addInkBar(group, 0.18 * H, h * 0.94, 0, h * 0.62, strokeW * 0.85, inkMat);
+    addInkBar(group, 0, h * 0.62, 0, -0.20 * H, strokeW * 0.7, inkMat);
+
+    // Tied robe belt
+    const beltMat = makeInkMaterial(0x5c1722, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    const belt = new THREE.Mesh(new THREE.PlaneGeometry(0.90 * H, 0.08 * H), beltMat);
+    belt.position.set(0, h * 0.38, 0.0007);
+    group.add(belt);
+    addInkBar(group, -0.45 * H, h * 0.42, 0.45 * H, h * 0.42, strokeW * 0.6, inkMat);
+    addInkBar(group, -0.45 * H, h * 0.34, 0.45 * H, h * 0.34, strokeW * 0.6, inkMat);
+    addInkBar(group, -0.02 * H, h * 0.38, -0.10 * H, h * 0.14, 0.05 * H, beltMat);
+    addInkBar(group, 0.02 * H, h * 0.38, 0.10 * H, h * 0.14, 0.05 * H, beltMat);
+    const knot = new THREE.Mesh(new THREE.CircleGeometry(0.05 * H, 12), inkMat);
+    knot.position.set(0, h * 0.38, 0.0009);
+    group.add(knot);
+  }
+
   return group;
 }
 
@@ -528,6 +701,10 @@ export function createPropsSet(H, outlineMat, def = {}) {
   const extras = Array.isArray(def.extras) ? def.extras.map(normKey) : [];
   const hasHookstick = extras.includes('hookstick');
   const hasMug = extras.includes('mug');
+  const hasRoll = extras.includes('roll');
+  const hasArmful = extras.includes('armful');
+  const hasNewspaper = extras.includes('newspaper');
+  const hasPricegun = extras.includes('pricegun');
 
   // 1. Coin purse + falling coins
   const purseGroup = new THREE.Group();
@@ -731,6 +908,132 @@ export function createPropsSet(H, outlineMat, def = {}) {
   mug.add(beerMesh, foamMesh, foamPuff);
   root.add(mug);
 
+  // Helper: single toilet paper roll in a pastel wrapper (shared by roll & armful)
+  function buildTpRollGroup(wrapperColor, zBase = 0) {
+    const g = new THREE.Group();
+    const rPts = [
+      [-0.085 * H, -0.095 * H],
+      [0.085 * H, -0.095 * H],
+      [0.085 * H, 0.095 * H],
+      [-0.085 * H, 0.095 * H],
+    ];
+    addOutlinedPart(g, rPts, wrapperColor, outlineMat, zBase, outlineMeshes);
+    const topBand = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.16 * H, 0.045 * H),
+      makeInkMaterial(0xfbfaf5, { offsetFactor: -2.1, offsetUnits: -2.1 })
+    );
+    topBand.position.set(0, 0.068 * H, zBase + 0.0004);
+    const botBand = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.16 * H, 0.03 * H),
+      makeInkMaterial(0xfbfaf5, { offsetFactor: -2.1, offsetUnits: -2.1 })
+    );
+    botBand.position.set(0, -0.072 * H, zBase + 0.0004);
+    const tubeHole = new THREE.Mesh(
+      new THREE.CircleGeometry(0.022 * H, 12),
+      makeInkMaterial(0x4a3b2c, { offsetFactor: -2.2, offsetUnits: -2.2 })
+    );
+    tubeHole.scale.set(1.2, 0.55, 1);
+    tubeHole.position.set(0, 0.072 * H, zBase + 0.0006);
+    g.add(topBand, botBand, tubeHole);
+    return g;
+  }
+
+  // 9. Single toilet roll (follows right hand)
+  const rollProp = buildTpRollGroup(0xa8e6cf, 0);
+  root.add(rollProp);
+
+  // 10. Armful of ~8 stacked rolls (two-handed against chest)
+  const armfulProp = new THREE.Group();
+  const stackOffsets = [
+    [-0.16 * H, -0.10 * H, 0xf5b8c8, 0.05],
+    [0.0 * H, -0.10 * H, 0xa8e6cf, -0.03],
+    [0.16 * H, -0.10 * H, 0x9cd3f5, -0.06],
+    [-0.15 * H, 0.05 * H, 0x9cd3f5, -0.04],
+    [0.01 * H, 0.06 * H, 0xf5b8c8, 0.04],
+    [0.16 * H, 0.05 * H, 0xa8e6cf, 0.02],
+    [-0.08 * H, 0.20 * H, 0xa8e6cf, 0.06],
+    [0.08 * H, 0.20 * H, 0xf5b8c8, -0.05],
+  ];
+  for (let i = 0; i < stackOffsets.length; i++) {
+    const [sx, sy, col, rot] = stackOffsets[i];
+    const r = buildTpRollGroup(col, i * 0.0002);
+    r.position.set(sx, sy, 0);
+    r.rotation.z = rot;
+    r.scale.setScalar(0.88);
+    armfulProp.add(r);
+  }
+  root.add(armfulProp);
+
+  // 11. Folded newspaper with front page "SHORTAGE!" (two-handed)
+  const newspaperProp = new THREE.Group();
+  const npPts = [
+    [-0.25 * H, -0.18 * H],
+    [0.25 * H, -0.18 * H],
+    [0.26 * H, 0.19 * H],
+    [-0.26 * H, 0.19 * H],
+  ];
+  addOutlinedPart(newspaperProp, npPts, 0xf4efe2, outlineMat, 0, outlineMeshes);
+  const npCanvas = document.createElement('canvas');
+  npCanvas.width = 256;
+  npCanvas.height = 192;
+  const nCtx = npCanvas.getContext('2d');
+  nCtx.fillStyle = '#f4efe2';
+  nCtx.fillRect(0, 0, 256, 192);
+  nCtx.fillStyle = '#181414';
+  nCtx.fillRect(14, 14, 228, 4);
+  nCtx.font = 'bold 34px sans-serif';
+  nCtx.textAlign = 'center';
+  nCtx.fillText('SHORTAGE!', 128, 52);
+  nCtx.fillRect(14, 60, 228, 3);
+  nCtx.fillStyle = '#5c554c';
+  nCtx.fillRect(18, 74, 100, 56);
+  for (let row = 0; row < 4; row++) {
+    nCtx.fillRect(130, 76 + row * 14, 108, 7);
+  }
+  for (let row = 0; row < 3; row++) {
+    nCtx.fillRect(18, 142 + row * 13, 220, 7);
+  }
+  const npTex = new THREE.CanvasTexture(npCanvas);
+  npTex.colorSpace = THREE.SRGBColorSpace;
+  const npFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.49 * H, 0.35 * H),
+    new THREE.MeshBasicMaterial({ map: npTex, toneMapped: false, side: THREE.DoubleSide })
+  );
+  npFace.position.set(0, 0.005 * H, 0.001);
+  newspaperProp.add(npFace);
+  root.add(newspaperProp);
+
+  // 12. Orange price gun (follows right hand)
+  const pricegunProp = new THREE.Group();
+  const pgBodyPts = [
+    [-0.08 * H, -0.02 * H],
+    [0.14 * H, -0.02 * H],
+    [0.15 * H, 0.07 * H],
+    [-0.09 * H, 0.08 * H],
+  ];
+  addOutlinedPart(pricegunProp, pgBodyPts, 0xe86a24, outlineMat, 0.0002, outlineMeshes);
+  const pgGripPts = [
+    [-0.07 * H, -0.13 * H],
+    [0.01 * H, -0.13 * H],
+    [0.03 * H, -0.01 * H],
+    [-0.05 * H, -0.01 * H],
+  ];
+  addOutlinedPart(pricegunProp, pgGripPts, 0xd45617, outlineMat, 0, outlineMeshes);
+  const pgRollOut = new THREE.Mesh(new THREE.CircleGeometry(0.052 * H, 14), inkMat);
+  pgRollOut.position.set(-0.01 * H, 0.09 * H, 0.0004);
+  const pgRollIn = new THREE.Mesh(
+    new THREE.CircleGeometry(0.038 * H, 14),
+    makeInkMaterial(0x2b2826, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  pgRollIn.position.set(-0.01 * H, 0.09 * H, 0.0006);
+  const pgTag = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.045 * H, 0.032 * H),
+    makeInkMaterial(0xfbfaf5, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  pgTag.position.set(0.16 * H, 0.025 * H, 0.0005);
+  pricegunProp.add(pgRollOut, pgRollIn, pgTag);
+  root.add(pricegunProp);
+
   function hideAll() {
     purseGroup.visible = false;
     coinsGroup.visible = false;
@@ -741,6 +1044,10 @@ export function createPropsSet(H, outlineMat, def = {}) {
     binocularsHeld.visible = false;
     hookstick.visible = false;
     mug.visible = false;
+    rollProp.visible = false;
+    armfulProp.visible = false;
+    newspaperProp.visible = false;
+    pricegunProp.visible = false;
   }
 
   function updateForPose(poseName, armLWorld, armRWorld, frame) {
@@ -766,6 +1073,30 @@ export function createPropsSet(H, outlineMat, def = {}) {
         mug.rotation.z = 0;
       }
     }
+    if (hasRoll) {
+      rollProp.visible = true;
+      rollProp.position.set(armRWorld[0], armRWorld[1] + 0.04 * H, 0.002);
+    }
+    if (hasArmful) {
+      armfulProp.visible = true;
+      const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+      const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+      armfulProp.position.set(mx, my + 0.08 * H, 0.002);
+    }
+    if (hasNewspaper) {
+      newspaperProp.visible = true;
+      if (Math.abs(armRWorld[0] - armLWorld[0]) > 0.75 * H) {
+        newspaperProp.position.set(armRWorld[0], armRWorld[1] + 0.04 * H, 0.002);
+      } else {
+        const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+        const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+        newspaperProp.position.set(mx, my + 0.06 * H, 0.002);
+      }
+    }
+    if (hasPricegun) {
+      pricegunProp.visible = true;
+      pricegunProp.position.set(armRWorld[0] + 0.03 * H, armRWorld[1] + 0.02 * H, 0.002);
+    }
     if (k === 'holdpurse') {
       purseGroup.visible = true;
       purseGroup.position.set(armRWorld[0], armRWorld[1] - 0.10 * H, 0);
@@ -783,7 +1114,7 @@ export function createPropsSet(H, outlineMat, def = {}) {
       rolledPaper.visible = true;
       rolledPaper.position.set(armRWorld[0], armRWorld[1], 0);
       rolledPaper.rotation.z = k === 'slamlectern' ? -1.15 : -0.35;
-    } else if (k === 'readpaper') {
+    } else if (k === 'readpaper' && !hasNewspaper) {
       openPaper.visible = true;
       const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
       const my = (armLWorld[1] + armRWorld[1]) * 0.5;

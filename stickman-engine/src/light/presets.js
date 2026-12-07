@@ -12,6 +12,7 @@ export const PRESET_NAMES = [
   'street-dusk',
   'street-night',
   'bar-warm',
+  'studio-warm',
 ];
 
 function createGodRayShaderMaterial() {
@@ -467,6 +468,68 @@ export function applyPreset(scene, name, opts = {}) {
     grade.gain = [1.04, 1.0, 0.94];
     grade.saturation = 1.1;
     grade.vignette = vignette;
+  } else if (name === 'studio-warm') {
+    keyDir.set(0.28, 0.82, 0.50).normalize();
+    keyLight = new THREE.DirectionalLight(0xffc878, 2.2);
+    keyLight.position.copy(keyDir).multiplyScalar(12);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -8;
+    keyLight.shadow.camera.right = 8;
+    keyLight.shadow.camera.top = 8;
+    keyLight.shadow.camera.bottom = -8;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 28;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+    added.push(keyLight);
+
+    // Blue rim light behind the stage
+    const rimLight = new THREE.DirectionalLight(0x5b8ef0, 1.35);
+    rimLight.position.set(-4.5, 4.5, -7.0);
+    scene.add(rimLight);
+    added.push(rimLight);
+
+    // Warm overhead stage pool
+    const stageSpot = new THREE.PointLight(0xffd28a, 6.5, 12, 1.5);
+    stageSpot.position.set(0, 3.2, -0.9);
+    scene.add(stageSpot);
+    added.push(stageSpot);
+
+    // Den zone (at x = 80): cool TV glow + warm table lamp
+    const tvGlow = new THREE.PointLight(0x78b4ff, 5.5, 9.5, 1.4);
+    tvGlow.position.set(80, 0.95, -1.7);
+    scene.add(tvGlow);
+    added.push(tvGlow);
+
+    const denLamp = new THREE.PointLight(0xffa648, 6.2, 9.5, 1.5);
+    denLamp.position.set(81.8, 1.35, 1.25);
+    scene.add(denLamp);
+    added.push(denLamp);
+
+    const denFill = new THREE.PointLight(0xffe0b2, 2.6, 11, 1.4);
+    denFill.position.set(78.5, 2.6, 0.8);
+    scene.add(denFill);
+    added.push(denFill);
+
+    hemiLight = new THREE.HemisphereLight(0x8aa8e0, 0x3b2618, 0.75);
+    ambientLight = new THREE.AmbientLight(0x3a2c22, 0.42);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    ambientColor.set(0x8aa8e0);
+    scene.background = new THREE.Color(0x10131c);
+    scene.fog = new THREE.Fog(0x141824, 12, 34);
+
+    bloom = 0.36;
+    vignette = 0.22;
+    // Unlit heads (0xfbfaf5) stay >= 215/255 sRGB (~234 center, >=222 mid)
+    grade.lift = [0.014, 0.008, 0.004];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.03, 1.0, 0.96];
+    grade.saturation = 1.08;
+    grade.vignette = vignette;
   } else if (name === 'street-day') {
     keyDir.set(-0.48, 0.78, 0.40).normalize();
     keyLight = new THREE.DirectionalLight(0xffe4b8, 3.1);
@@ -744,6 +807,68 @@ export function applyPreset(scene, name, opts = {}) {
     grade.gamma = [1.0, 1.0, 1.0];
     grade.gain = [1.04, 1.0, 0.94];
     grade.saturation = 1.1;
+    grade.vignette = vignette;
+  } else if (name === 'studio-warm') {
+    keyDir.set(0.28, 0.82, 0.50).normalize();
+    keyLight = new THREE.DirectionalLight(0xffc878, 2.2);
+    keyLight.position.copy(keyDir).multiplyScalar(12);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.left = -8;
+    keyLight.shadow.camera.right = 8;
+    keyLight.shadow.camera.top = 8;
+    keyLight.shadow.camera.bottom = -8;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 28;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+    added.push(keyLight);
+
+    // Blue rim light behind the stage
+    const rimLight = new THREE.DirectionalLight(0x5b8ef0, 1.35);
+    rimLight.position.set(-4.5, 4.5, -7.0);
+    scene.add(rimLight);
+    added.push(rimLight);
+
+    // Warm overhead stage pool
+    const stageSpot = new THREE.PointLight(0xffd28a, 6.5, 12, 1.5);
+    stageSpot.position.set(0, 3.2, -0.9);
+    scene.add(stageSpot);
+    added.push(stageSpot);
+
+    // Den zone (at x = 80): cool TV glow + warm table lamp
+    const tvGlow = new THREE.PointLight(0x78b4ff, 5.5, 9.5, 1.4);
+    tvGlow.position.set(80, 0.95, -1.7);
+    scene.add(tvGlow);
+    added.push(tvGlow);
+
+    const denLamp = new THREE.PointLight(0xffa648, 6.2, 9.5, 1.5);
+    denLamp.position.set(81.8, 1.35, 1.25);
+    scene.add(denLamp);
+    added.push(denLamp);
+
+    const denFill = new THREE.PointLight(0xffe0b2, 2.6, 11, 1.4);
+    denFill.position.set(78.5, 2.6, 0.8);
+    scene.add(denFill);
+    added.push(denFill);
+
+    hemiLight = new THREE.HemisphereLight(0x8aa8e0, 0x3b2618, 0.75);
+    ambientLight = new THREE.AmbientLight(0x3a2c22, 0.42);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    ambientColor.set(0x8aa8e0);
+    scene.background = new THREE.Color(0x10131c);
+    scene.fog = new THREE.Fog(0x141824, 12, 34);
+
+    bloom = 0.36;
+    vignette = 0.22;
+    // Unlit heads (0xfbfaf5) stay >= 215/255 sRGB (~234 center, >=222 mid)
+    grade.lift = [0.014, 0.008, 0.004];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.03, 1.0, 0.96];
+    grade.saturation = 1.08;
     grade.vignette = vignette;
   }
 

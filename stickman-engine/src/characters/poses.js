@@ -384,6 +384,90 @@ export const BUILDERS = {
       armR: { root: [0.38, shY], ctrl: [0.50 + sx * 0.4, shY - 0.24], end: [0.06 + sx, shY - 0.10 + sy] },
     });
   },
+
+  grab: (shY) => makePose(shY, {
+    bodyOffset: [0.04, -0.02],
+    bodyTilt: -0.14,
+    headTilt: 0.04,
+    armL: { root: [-0.38, shY], ctrl: [-0.58, shY - 0.28], end: [-0.54, shY - 0.56] },
+    armR: { root: [0.38, shY], ctrl: [0.76, shY + 0.06], end: [1.06, shY + 0.12] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.24, -0.46], end: [-0.26, -1.0] },
+    legR: { root: [0.16, 0.02], ctrl: [0.24, -0.46], end: [0.26, -1.0] },
+  }),
+
+  pushcart: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 1.8);
+    const s = Math.sin(p);
+    const bob = Math.abs(Math.cos(p)) * 0.035;
+    const liftL = Math.max(0, s) * 0.16;
+    const liftR = Math.max(0, -s) * 0.16;
+    return makePose(shY, {
+      bodyOffset: [0, bob],
+      bodyTilt: -0.16,
+      headTilt: 0.05,
+      armL: { root: [-0.38, shY], ctrl: [0.10, shY - 0.22], end: [0.58, shY - 0.18] },
+      armR: { root: [0.38, shY], ctrl: [0.14, shY - 0.24], end: [0.64, shY - 0.20] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.16 + s * 0.22, -0.44 + liftL * 0.5], end: [-0.16 + s * 0.38, -1.0 + liftL] },
+      legR: { root: [0.16, 0.02], ctrl: [0.16 - s * 0.22, -0.44 + liftR * 0.5], end: [0.16 - s * 0.38, -1.0 + liftR] },
+    });
+  },
+
+  hug: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 1.2);
+    const s = Math.sin(p);
+    const bob = Math.abs(Math.cos(p)) * 0.025;
+    return makePose(shY, {
+      bodyOffset: [s * 0.02, bob],
+      bodyTilt: s * 0.06,
+      headTilt: -s * 0.05,
+      armL: { root: [-0.38, shY], ctrl: [-0.54, shY - 0.34], end: [-0.14, shY - 0.22] },
+      armR: { root: [0.38, shY], ctrl: [0.54, shY - 0.34], end: [0.14, shY - 0.22] },
+    });
+  },
+
+  apologize: (shY) => makePose(shY, {
+    bodyTilt: -0.06,
+    squash: 0.96,
+    headOffset: [0.02, -0.04],
+    headTilt: -0.16,
+    armL: { root: [-0.38, shY], ctrl: [-0.36, shY - 0.34], end: [-0.04, shY - 0.14] },
+    armR: { root: [0.38, shY], ctrl: [0.36, shY - 0.34], end: [0.04, shY - 0.14] },
+  }),
+
+  laugh: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 2.6);
+    const s = Math.sin(p);
+    const bob = Math.abs(Math.cos(p)) * 0.045;
+    return makePose(shY, {
+      bodyOffset: [0, bob],
+      bodyTilt: 0.12 + s * 0.08,
+      squash: 1.02 + s * 0.03,
+      headTilt: 0.16 + s * 0.10,
+      armL: { root: [-0.38, shY], ctrl: [-0.56, shY - 0.24 + s * 0.08], end: [-0.32, shY - 0.34 + s * 0.08] },
+      armR: { root: [0.38, shY], ctrl: [0.56, shY - 0.24 + s * 0.08], end: [0.32, shY - 0.34 + s * 0.08] },
+    });
+  },
+
+  sofa: (shY) => makePose(shY, {
+    bodyOffset: [0, -0.34],
+    bodyTilt: 0.16,
+    squash: 0.96,
+    headTilt: 0.08,
+    armL: { root: [-0.38, shY], ctrl: [-0.54, shY - 0.28], end: [-0.46, shY - 0.44] },
+    armR: { root: [0.38, shY], ctrl: [0.54, shY - 0.28], end: [0.46, shY - 0.44] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.44, -0.06], end: [-0.46, -0.64] },
+    legR: { root: [0.16, 0.02], ctrl: [0.44, -0.06], end: [0.46, -0.64] },
+  }),
+
+  tagprice: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 2.2);
+    const jab = Math.pow(Math.max(0, Math.sin(p)), 0.7);
+    return makePose(shY, {
+      bodyTilt: -0.04 - jab * 0.06,
+      armL: { root: [-0.38, shY], ctrl: [-0.48, shY - 0.32], end: [-0.38, shY - 0.62] },
+      armR: { root: [0.38, shY], ctrl: [0.52 + jab * 0.24, shY - 0.12], end: [0.56 + jab * 0.48, shY + 0.02 + jab * 0.06] },
+    });
+  },
 };
 
 export const POSE_NAMES = Object.keys(BUILDERS);

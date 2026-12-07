@@ -1,0 +1,193 @@
+{
+  "slug": "tp-c2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {
+    "shopper1": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#f2a362",
+      "hair": "sidepart",
+      "extras": ["coat"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 3.0,
+      "set": "store",
+      "setOpts": {
+        "stock": "full",
+        "limitSign": false,
+        "price": "39¢",
+        "time": "day",
+        "carts": [
+          { "at": "aisle.cart1", "fill": 0.45 },
+          { "at": "aisle.cart2", "fill": 0.85 }
+        ]
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [0.0, 1.55, 6.5], "target": [0.0, 1.20, -1.0] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.0, 1.50, 5.8], "target": [0.0, 1.20, -1.0] },
+        "drift": { "push": 0.06, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "shopper1",
+          "at": "aisle.centre",
+          "offset": [-0.15, 0, -1.0],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.8, "pose": "jawdrop" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 1.5, "eyes": "wide", "brows": "worried", "mouth": "o" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "shelf",
+          "anim": [{ "t": 0.5, "do": "empty", "dur": 2.0 }]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 3.0,
+      "t1": 4.5,
+      "set": "store",
+      "setOpts": {
+        "stock": "last",
+        "limitSign": false,
+        "price": "39¢",
+        "time": "day",
+        "carts": []
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": { "pos": [-0.40, 1.15, 0.35], "target": [-1.32, 1.03, -0.4] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.45, 1.12, 0.25], "target": [-1.32, 1.03, -0.4] },
+        "drift": { "push": 0.04, "rollDeg": 1.0 }
+      },
+      "props": [
+        {
+          "id": "shelf",
+          "anim": [{ "t": 0.8, "do": "take" }]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 4.5,
+      "t1": 6.0,
+      "set": "store",
+      "setOpts": {
+        "stock": "last",
+        "limitSign": true,
+        "price": "39¢",
+        "time": "day",
+        "carts": []
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [0.68, 1.42, 0.25], "target": [-1.16, 1.40, 0.03] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.68, 1.40, 0.03], "target": [-1.16, 1.40, 0.03] },
+        "drift": { "push": 0.03, "rollDeg": 1.0 }
+      },
+      "props": [
+        {
+          "id": "sign",
+          "anim": [{ "t": 0.3, "do": "slap" }]
+        },
+        {
+          "id": "tag",
+          "anim": [{ "t": 0.9, "do": "reprice", "to": "69¢" }]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.0,
+      "t1": 7.0,
+      "set": "store",
+      "setOpts": {
+        "time": "dawn",
+        "crowd": {
+          "count": 40,
+          "area": "front.lot",
+          "target": "front.doors",
+          "radius": 2.6,
+          "behaviour": "charge",
+          "seed": "tp-c2:rush"
+        }
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [80.8, 2.5, 25.5], "target": [80.0, 2.1, 1.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [80.5, 2.3, 24.5], "target": [80.0, 2.1, 1.0] },
+        "drift": { "push": 0.05, "rollDeg": 1.0 }
+      },
+      "props": [
+        {
+          "id": "crowd",
+          "anim": [{ "t": 0.0, "do": "charge", "target": "front.doors" }]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 7.0,
+      "t1": 8.0,
+      "set": "store",
+      "setOpts": {
+        "time": "day"
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-74.5, 2.5, 7.4], "target": [-80.5, 1.6, -1.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-75.0, 2.3, 6.8], "target": [-80.5, 1.6, -1.0] },
+        "drift": { "push": 0.04, "rollDeg": -1.0 }
+      }
+    }
+  ]
+}

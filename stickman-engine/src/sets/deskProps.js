@@ -4,7 +4,7 @@ import { painted } from '../materials/painted.js';
 import { emitter } from '../fx/particles.js';
 import { clamp, ease, lerp, rng } from '../core/time.js';
 
-const VALID_ITEMS = new Set(['newspaper', 'tally', 'letter', 'calendar', 'map', 'clock']);
+const VALID_ITEMS = new Set(['newspaper', 'tally', 'letter', 'calendar', 'map', 'clock', 'release']);
 
 function formatWithCommas(n) {
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -236,7 +236,7 @@ function fitTwoLineHeadline(ctx, text, maxWidth, startPx, minPx) {
   return { px: minPx, lines };
 }
 
-function buildNewspaperTexture(headlineText, paperName, isCustomPaper) {
+function buildNewspaperTexture(headlineText, paperName, isCustomPaper, hasCustomHeadline = false, dateText = null) {
   const width = 1024;
   const height = 1376;
   const canvas = document.createElement('canvas');
@@ -278,15 +278,17 @@ function buildNewspaperTexture(headlineText, paperName, isCustomPaper) {
   ctx.stroke();
 
   ctx.font = '700 30px Georgia, "Times New Roman", serif';
-  ctx.fillText(isCustomPaper ? 'SEPTEMBER 1922' : 'NOVEMBER 1932', width * 0.5, 164);
+  ctx.fillText(dateText ?? (isCustomPaper ? 'SEPTEMBER 1922' : 'NOVEMBER 1932'), width * 0.5, 164);
 
-  // Headline: 2 lines max, sized to fill >= 60% of item width
+  // Headline: 2 lines max, sized to fill >= 60% of item width (8% margin each side for custom headlines)
+  const headlineMaxW = hasCustomHeadline ? Math.round(width * 0.84) : width - 112;
+  const headlineMinPx = hasCustomHeadline ? 28 : 56;
   const { px: headPx, lines: headlineLines } = fitTwoLineHeadline(
     ctx,
     headlineText,
-    width - 112,
+    headlineMaxW,
     118,
-    56
+    headlineMinPx
   );
   ctx.font = `900 ${headPx}px Georgia, "Times New Roman", serif`;
   let hy = headlineLines.length === 1 ? 285 : 254;
@@ -332,6 +334,167 @@ function buildNewspaperTexture(headlineText, paperName, isCustomPaper) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
+}
+
+function buildReleaseAssets() {
+  const width = 1024;
+  const height = 1288;
+  const sheetW = 0.62;
+  const sheetH = 0.78;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const rand = rng('deskProps:release');
+
+  // Cream bond paper with subtle grain
+  ctx.fillStyle = '#f4edd8';
+  ctx.fillRect(0, 0, width, height);
+  for (let i = 0; i < 420; i++) {
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(62, 48, 32, 0.035)' : 'rgba(255, 253, 245, 0.08)';
+    ctx.fillRect(rand() * width, rand() * height, 2 + rand() * 5, 1.5);
+  }
+
+  // Outer letterhead border (inside 8% margin: 48px border, text >= 96px)
+  ctx.strokeStyle = '#2a2018';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(48, 48, width - 96, height - 96);
+
+  // Red letterhead accent bar
+  ctx.fillStyle = '#8c241c';
+  ctx.fillRect(88, 108, width - 176, 10);
+
+  // Title: PRESS RELEASE
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#8c241c';
+  ctx.font = '900 62px Georgia, "Times New Roman", serif';
+  ctx.fillText('PRESS RELEASE', width * 0.5, 185);
+
+  // Line 1: REP. HAROLD V. FROEHLICH
+  const line1 = 'REP. HAROLD V. FROEHLICH';
+  const line1Px = fitTextPx(
+    ctx,
+    line1,
+    width - 192,
+    42,
+    24,
+    (p) => `800 ${p}px Georgia, "Times New Roman", serif`
+  );
+  ctx.fillStyle = '#18120e';
+  ctx.font = `800 ${line1Px}px Georgia, "Times New Roman", serif`;
+  ctx.fillText(line1, width * 0.5, 275);
+
+  // Line 2: DEC 11, 1973
+  ctx.fillStyle = '#4a3b2c';
+  ctx.font = '700 34px Georgia, "Times New Roman", serif';
+  ctx.fillText('DEC 11, 1973', width * 0.5, 338);
+
+  // Divider rule
+  ctx.strokeStyle = '#2a2018';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(88, 390);
+  ctx.lineTo(width - 88, 390);
+  ctx.stroke();
+
+  // Typed body text (all inside 96px margin >= 8% on 1024px)
+  const bodyX = 110;
+  const line1Y = 490;
+  const lineStep = 86;
+  const prefix = 'THE U.S. ';
+  const mayWord = 'MAY';
+  const suffix = ' FACE A';
+
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#18120e';
+  ctx.font = '700 46px "Courier New", Courier, monospace';
+  const prefixW = ctx.measureText(prefix).width;
+  ctx.fillText(prefix, bodyX, line1Y);
+
+  ctx.font = '900 48px "Courier New", Courier, monospace';
+  const mayW = ctx.measureText(mayWord).width;
+  ctx.fillText(mayWord, bodyX + prefixW, line1Y);
+
+  ctx.font = '700 46px "Courier New", Courier, monospace';
+  ctx.fillText(suffix, bodyX + prefixW + mayW, line1Y);
+
+  ctx.fillText('SHORTAGE OF TOILET', bodyX, line1Y + lineStep);
+  ctx.fillText('PAPER WITHIN A FEW', bodyX, line1Y + lineStep * 2);
+  ctx.fillText('MONTHS.', bodyX, line1Y + lineStep * 3);
+
+  // Exact MAY coordinates in canvas & sheet local space
+  const mayCx = bodyX + prefixW + mayW * 0.5;
+  const mayCy = line1Y;
+  const mayLocalX = (mayCx / width - 0.5) * sheetW;
+  const mayLocalZ = (mayCy / height - 0.5) * sheetH;
+
+  const mainTex = new THREE.CanvasTexture(canvas);
+  mainTex.colorSpace = THREE.SRGBColorSpace;
+  mainTex.needsUpdate = true;
+
+  // Patch texture (cropped torn scrap around MAY)
+  const patchCanW = 240;
+  const patchCanH = 140;
+  const patchCanvas = document.createElement('canvas');
+  patchCanvas.width = patchCanW;
+  patchCanvas.height = patchCanH;
+  const pCtx = patchCanvas.getContext('2d');
+  pCtx.drawImage(
+    canvas,
+    mayCx - patchCanW * 0.5,
+    mayCy - patchCanH * 0.5,
+    patchCanW,
+    patchCanH,
+    0,
+    0,
+    patchCanW,
+    patchCanH
+  );
+  const patchTex = new THREE.CanvasTexture(patchCanvas);
+  patchTex.colorSpace = THREE.SRGBColorSpace;
+  patchTex.needsUpdate = true;
+
+  // Red marker circle texture (hand-drawn felt-tip oval around MAY)
+  const circCanvas = document.createElement('canvas');
+  circCanvas.width = 256;
+  circCanvas.height = 160;
+  const cCtx = circCanvas.getContext('2d');
+  cCtx.clearRect(0, 0, 256, 160);
+  cCtx.strokeStyle = '#c82018';
+  cCtx.lineWidth = 11;
+  cCtx.lineCap = 'round';
+  cCtx.beginPath();
+  for (let i = 0; i <= 48; i++) {
+    const a = (i / 48) * Math.PI * 2;
+    const rx = 86 + Math.sin(a * 3) * 3;
+    const ry = 48 + Math.cos(a * 2) * 3;
+    const px = 128 + Math.cos(a) * rx;
+    const py = 80 + Math.sin(a) * ry;
+    if (i === 0) cCtx.moveTo(px, py);
+    else cCtx.lineTo(px, py);
+  }
+  cCtx.stroke();
+  const circleTex = new THREE.CanvasTexture(circCanvas);
+  circleTex.colorSpace = THREE.SRGBColorSpace;
+  circleTex.needsUpdate = true;
+
+  const patchW = (patchCanW / width) * sheetW;
+  const patchH = (patchCanH / height) * sheetH;
+
+  return {
+    mainTex,
+    patchTex,
+    circleTex,
+    sheetW,
+    sheetH,
+    patchW,
+    patchH,
+    mayLocalX,
+    mayLocalZ,
+  };
 }
 
 function buildCalendarPageTexture(text, headerText = '1922') {
@@ -989,10 +1152,11 @@ export function buildDeskProps(opts = {}, ctx = {}) {
   const props = { lamp: lampGroup };
   const updaters = [];
 
+  let extraAnchors = {};
   if (item === 'newspaper') {
     const headline = opts.headline ?? 'THE EMU WAR: ROUND ONE TO THE BIRDS';
     const isCustomPaper = opts.paper !== undefined;
-    const newsTex = trackMat(buildNewspaperTexture(headline, opts.paper, isCustomPaper));
+    const newsTex = trackMat(buildNewspaperTexture(headline, opts.paper, isCustomPaper, opts.headline !== undefined, opts.paperDate));
     const newsGroup = new THREE.Group();
 
     const sheetGeo = trackGeo(new THREE.PlaneGeometry(0.64, 0.86));
@@ -1459,6 +1623,172 @@ export function buildDeskProps(opts = {}, ctx = {}) {
 
     props.clock = clockGroup;
     props.item = clockGroup;
+  } else if (item === 'release') {
+    const rel = buildReleaseAssets();
+    trackMat(rel.mainTex);
+    trackMat(rel.patchTex);
+    trackMat(rel.circleTex);
+
+    const releaseGroup = new THREE.Group();
+    const sheetGeo = trackGeo(new THREE.PlaneGeometry(rel.sheetW, rel.sheetH));
+    sheetGeo.rotateX(-Math.PI / 2);
+    const sheetMat = trackMat(new THREE.MeshStandardMaterial({
+      map: rel.mainTex,
+      roughness: 0.88,
+      metalness: 0.0,
+    }));
+    const sheetMesh = new THREE.Mesh(sheetGeo, sheetMat);
+    sheetMesh.userData.readable = 'release';
+    sheetMesh.receiveShadow = true;
+
+    const backingMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0x9e8e6e,
+      roughness: 0.92,
+    }));
+    const backing = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(rel.sheetW + 0.002, 0.004, rel.sheetH + 0.002)),
+      backingMat
+    );
+    backing.position.y = -0.003;
+    backing.castShadow = true;
+    releaseGroup.add(backing, sheetMesh);
+
+    // Jagged torn-paper shape shared by hole and patch
+    const tearPts = [];
+    const tearSteps = 20;
+    const tearRand = rng('deskProps:releaseTear');
+    for (let i = 0; i < tearSteps; i++) {
+      const a = (i / tearSteps) * Math.PI * 2;
+      const j = 0.88 + tearRand() * 0.22;
+      tearPts.push(new THREE.Vector2(
+        Math.cos(a) * rel.patchW * 0.48 * j,
+        Math.sin(a) * rel.patchH * 0.48 * j
+      ));
+    }
+    const tearShape = new THREE.Shape(tearPts);
+    const holeGeo = trackGeo(new THREE.ShapeGeometry(tearShape, 12));
+    holeGeo.rotateX(-Math.PI / 2);
+    const holeMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0x17442d,
+      roughness: 0.86,
+    }));
+    const holeMesh = new THREE.Mesh(holeGeo, holeMat);
+    holeMesh.position.set(rel.mayLocalX, 0.0015, rel.mayLocalZ);
+    holeMesh.visible = false;
+    releaseGroup.add(holeMesh);
+
+    // Red marker circle shader (sweeps around MAY)
+    const circleW = rel.patchW * 1.05;
+    const circleH = rel.patchH * 1.15;
+    const circleGeo = trackGeo(new THREE.PlaneGeometry(circleW, circleH));
+    circleGeo.rotateX(-Math.PI / 2);
+    const makeCircleMat = () => trackMat(new THREE.ShaderMaterial({
+      uniforms: {
+        uMap: { value: rel.circleTex },
+        uProgress: { value: 0 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        uniform float uProgress;
+        varying vec2 vUv;
+        void main() {
+          vec4 tex = texture2D(uMap, vUv);
+          if (tex.a < 0.05) discard;
+          vec2 d = vUv - vec2(0.5);
+          float ang = atan(d.y, d.x);
+          float normA = mod(ang + 6.2831853, 6.2831853) / 6.2831853;
+          if (normA > uProgress) discard;
+          gl_FragColor = tex;
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+    }));
+
+    const pageCircleMat = makeCircleMat();
+    const pageCircleMesh = new THREE.Mesh(circleGeo, pageCircleMat);
+    pageCircleMesh.position.set(rel.mayLocalX, 0.0025, rel.mayLocalZ);
+    pageCircleMesh.visible = false;
+    releaseGroup.add(pageCircleMesh);
+
+    // Torn MAY patch group (scrap + red circle)
+    const patchGroup = new THREE.Group();
+    const patchGeo = trackGeo(new THREE.PlaneGeometry(rel.patchW, rel.patchH));
+    patchGeo.rotateX(-Math.PI / 2);
+    const patchMat = trackMat(new THREE.MeshStandardMaterial({
+      map: rel.patchTex,
+      roughness: 0.88,
+      side: THREE.DoubleSide,
+    }));
+    const patchMesh = new THREE.Mesh(patchGeo, patchMat);
+    patchMesh.castShadow = true;
+
+    const patchCircleMat = makeCircleMat();
+    const patchCircleMesh = new THREE.Mesh(circleGeo, patchCircleMat);
+    patchCircleMesh.position.y = 0.0015;
+    patchGroup.add(patchMesh, patchCircleMesh);
+    patchGroup.position.set(rel.mayLocalX, 0.003, rel.mayLocalZ);
+    patchGroup.visible = false;
+    releaseGroup.add(patchGroup);
+
+    releaseGroup.position.set(0, 0.022, 0.04);
+    group.add(releaseGroup);
+
+    extraAnchors['desk.may'] = [rel.mayLocalX, 0.024, 0.04 + rel.mayLocalZ];
+
+    releaseGroup.userData.applyAnim = (animList, tRel) => {
+      let circleP = 0;
+      let hasCircle = false;
+      let tearP = 0;
+      let hasTear = false;
+
+      for (const a of animList || []) {
+        if (a.do === 'circle') {
+          hasCircle = true;
+          const dur = Math.max(0.05, a.dur ?? 0.6);
+          circleP = clamp((tRel - (a.t ?? 0)) / dur, 0, 1);
+        } else if (a.do === 'tear') {
+          hasTear = true;
+          const dur = Math.max(0.05, a.dur ?? 0.6);
+          tearP = clamp((tRel - (a.t ?? 0)) / dur, 0, 1);
+        }
+      }
+
+      const showTear = hasTear && tearP > 0;
+      holeMesh.visible = showTear;
+
+      if (showTear) {
+        pageCircleMesh.visible = false;
+        patchGroup.visible = tearP < 1;
+        patchCircleMesh.visible = hasCircle && circleP > 0;
+        patchCircleMat.uniforms.uProgress.value = circleP;
+        const lift = ease.outCubic(tearP);
+        patchGroup.position.set(
+          rel.mayLocalX + ease.inOutSine(tearP) * 0.7,
+          0.003 + lift * 0.12, // stay low: a high lift crosses a close camera as a dark blob
+          rel.mayLocalZ - tearP * 0.22
+        );
+        patchGroup.rotation.set(
+          Math.sin(tearP * Math.PI * 3.5) * 0.55 - tearP * 0.35,
+          tearP * 1.1,
+          Math.cos(tearP * Math.PI * 2.5) * 0.45 + tearP * 0.3
+        );
+      } else {
+        patchGroup.visible = false;
+        pageCircleMesh.visible = hasCircle && circleP > 0;
+        pageCircleMat.uniforms.uProgress.value = circleP;
+      }
+    };
+
+    props.release = releaseGroup;
+    props.item = releaseGroup;
   }
 
   function applyProps(propSpecs, tRel, fps = 30) {
@@ -1481,6 +1811,7 @@ export function buildDeskProps(opts = {}, ctx = {}) {
       'item.centre': [0, 0.03, 0.04],
       'item.top': [0, 0.03, -0.36],
       lamp: [-0.58, 0.45, -0.38],
+      ...extraAnchors,
     },
     props,
     applyProps,
