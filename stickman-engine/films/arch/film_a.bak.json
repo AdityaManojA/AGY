@@ -1,0 +1,1319 @@
+{
+  "slug": "arch",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": {
+    "vo": "films/arch/audio/vo.wav",
+    "mix": "films/arch/audio/mix.wav"
+  },
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 7,
+    "maxWordsPerCard": 2,
+    "shadowPx": 10
+  },
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 12,
+      "maxBlur": 12
+    }
+  },
+  "cards": [
+    {
+      "t0": -0.15,
+      "t1": 1.36,
+      "kind": "counter",
+      "label": "DAYS CARVING",
+      "from": 0,
+      "to": 365,
+      "dur": 1.0,
+      "x": 0.06,
+      "y": 0.1,
+      "w": 0.6
+    },
+    {
+      "t0": 3.7,
+      "t1": 6.3,
+      "kind": "counter",
+      "label": "DAYS BUILDING",
+      "from": 0,
+      "to": 7,
+      "dur": 1.2,
+      "x": 0.06,
+      "y": 0.1,
+      "w": 0.6
+    },
+    {
+      "t0": 10.8,
+      "t1": 12.3,
+      "kind": "panel",
+      "title": "TOLL",
+      "x": 0.06,
+      "y": 0.1,
+      "w": 0.6,
+      "lines": [
+        "flat bridge: 1 coin",
+        "arch bridge: 2 coins"
+      ],
+      "times": [
+        11.0,
+        11.37
+      ]
+    },
+    {
+      "t0": 17.6,
+      "t1": 23.5,
+      "kind": "panel",
+      "title": "THE TEST",
+      "x": 0.06,
+      "y": 0.1,
+      "w": 0.6,
+      "lines": [
+        "marble columns",
+        "heaviest load in Rome",
+        "winner builds every bridge"
+      ],
+      "times": [
+        18.41,
+        19.57,
+        22.31
+      ]
+    },
+    {
+      "t0": 27.78,
+      "t1": 28.52,
+      "kind": "badge",
+      "text": "SQUEEZED",
+      "x": 0.56,
+      "y": 0.12,
+      "accent": "#4a8fe0"
+    },
+    {
+      "t0": 29.28,
+      "t1": 30.02,
+      "kind": "badge",
+      "text": "STRETCHED",
+      "x": 0.56,
+      "y": 0.12,
+      "accent": "#e05a4a"
+    },
+    {
+      "t0": 30.15,
+      "t1": 34.36,
+      "kind": "panel",
+      "title": "STONE",
+      "x": 0.06,
+      "y": 0.1,
+      "w": 0.6,
+      "lines": [
+        "squeezed: holds a mountain",
+        "stretched: snaps"
+      ],
+      "times": [
+        31.0,
+        32.33
+      ]
+    },
+    {
+      "t0": 45.6,
+      "t1": 46.68,
+      "kind": "badge",
+      "text": "STRETCH: 0",
+      "x": 0.5,
+      "y": 0.12,
+      "accent": "#e05a4a"
+    },
+    {
+      "t0": 47.2,
+      "t1": 47.98,
+      "kind": "badge",
+      "text": "SQUEEZE: ALL",
+      "x": 0.5,
+      "y": 0.12,
+      "accent": "#4a8fe0"
+    },
+    {
+      "t0": 50.1,
+      "t1": 52.8,
+      "kind": "panel",
+      "title": "PONT DU GARD",
+      "x": 0.06,
+      "y": 0.1,
+      "w": 0.6,
+      "lines": [
+        "1st century AD",
+        "no mortar"
+      ],
+      "times": [
+        50.22,
+        51.86
+      ]
+    },
+    {
+      "t0": 53.4,
+      "t1": 55.55,
+      "kind": "counter",
+      "label": "YEARS STANDING",
+      "from": 0,
+      "to": 2000,
+      "dur": 1.2,
+      "x": 0.06,
+      "y": 0.1,
+      "w": 0.6
+    }
+  ],
+  "cast": {
+    "marcus": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#8a5a3a",
+      "hair": "tuft",
+      "extras": [
+        "chiton",
+        "belt"
+      ]
+    },
+    "gaius": {
+      "body": "bean",
+      "bodyH": 1.02,
+      "color": "#a32b2b",
+      "hair": "sidepart",
+      "extras": [
+        "toga",
+        "belt"
+      ]
+    },
+    "emperor": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#5a2a7a",
+      "hat": "laurel",
+      "extras": [
+        "toga",
+        "medals"
+      ]
+    },
+    "messenger": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#c9a227",
+      "hair": "tuft",
+      "extras": [
+        "chiton",
+        "belt"
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.38,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "open"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 40,
+        "focus": 4.5,
+        "arrive": {
+          "from": {
+            "pos": [9.0, 2.5, 8.6],
+            "target": [5.8, 1.35, 4.8]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [8.6, 2.35, 8.2],
+          "target": [5.8, 1.35, 4.8]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.5
+        }
+      },
+      "actors": [
+        {
+          "id": "marcus",
+          "at": "yard.carver",
+          "poses": [
+            { "t": 0.0, "pose": "hammer" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "flat", "mouth": "line" },
+            { "t": 0.28, "eyes": "squint", "brows": "flat", "mouth": "grimace" },
+            { "t": 0.56, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.84, "eyes": "squint", "brows": "flat", "mouth": "closed" },
+            { "t": 1.12, "eyes": "squint", "brows": "flat", "mouth": "grimace" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "voussoirs",
+          "anim": [
+            { "t": -6.0, "do": "build", "dur": 12.0 }
+          ]
+        },
+        {
+          "id": "chips",
+          "anim": [
+            { "t": -0.2, "do": "carve", "period": 0.45 }
+          ]
+        },
+        {
+          "id": "slab",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 0.1, "name": "brush" }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.38,
+      "t1": 3.37,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "crane",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [1.5, 0.2, 14.8],
+            "target": [0.9, 1.6, 0.0]
+          },
+          "frames": 18,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [1.2, 1.8, 14.2],
+          "target": [0.9, 1.9, 0.0]
+        },
+        "drift": {
+          "pedestal": 0.22,
+          "push": 0.04,
+          "rollDeg": 1.2
+        }
+      },
+      "actors": [
+        {
+          "id": "marcus",
+          "at": "arch.east",
+          "offset": [-5.3, 0.0, 3.3],
+          "poses": [
+            { "t": 0.0, "pose": "lookup" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "line" },
+            { "t": 1.24, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "voussoirs",
+          "anim": [
+            { "t": -0.58, "do": "build", "dur": 1.9 }
+          ]
+        },
+        {
+          "id": "slab",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 1.24, "name": "thud" }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 3.37,
+      "t1": 6.34,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "wipeForeground",
+        "frames": 6,
+        "dir": "left"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [-0.5, 5.2, -0.4],
+            "target": [-0.5, 1.8, -14.0]
+          },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-0.5, 4.9, -1.0],
+          "target": [-0.5, 1.8, -14.0]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "gaius",
+          "at": "slab.west",
+          "offset": [4.2, 0.0, 2.6],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 1.21, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "slab",
+          "anim": [
+            { "t": 0.71, "do": "lay", "dur": 0.5 }
+          ]
+        },
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 1.21, "name": "thud" }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.34,
+      "t1": 7.13,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "whip",
+        "frames": 6,
+        "dir": "left"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "focus": 4.6,
+        "arrive": {
+          "from": {
+            "pos": [-4.15, 1.38, -6.5],
+            "target": [-4.4, 1.25, -11.4]
+          },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-4.2, 1.35, -6.8],
+          "target": [-4.4, 1.25, -11.4]
+        },
+        "drift": {
+          "push": 0.06,
+          "rollDeg": 1.5
+        }
+      },
+      "actors": [
+        {
+          "id": "gaius",
+          "at": "slab.west",
+          "offset": [4.2, 0.0, 2.6],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" },
+            { "t": 0.06, "pose": "laugh" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 0.06, "eyes": "squint", "brows": "raised", "mouth": "openshout", "extras": ["moustachecurl"] },
+            { "t": 0.36, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] },
+            { "t": 0.6, "eyes": "squint", "brows": "raised", "mouth": "openshout", "extras": ["moustachecurl"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 7.13,
+      "t1": 9.01,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "orbit",
+        "mm": 35,
+        "focus": 4.1,
+        "arrive": {
+          "from": {
+            "pos": [-7.5, 1.28, 7.5],
+            "target": [-2.8, 1.5, 1.8]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-7.3, 1.25, 7.2],
+          "target": [-2.8, 1.5, 1.8]
+        },
+        "drift": {
+          "push": 0.04,
+          "orbitDeg": 3.0,
+          "rollDeg": 1.2
+        }
+      },
+      "actors": [
+        {
+          "id": "gaius",
+          "at": "arch.west",
+          "offset": [4.0, 0.0, 3.6],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" },
+            { "t": 0.35, "pose": "point" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 0.35, "eyes": "smug", "brows": "raised", "mouth": "openshout", "extras": ["moustachecurl"] },
+            { "t": 0.68, "eyes": "squint", "brows": "oneup", "mouth": "grinteeth", "extras": ["moustachecurl"] },
+            { "t": 1.0, "eyes": "smug", "brows": "raised", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 1.32, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] },
+            { "t": 1.62, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] }
+          ]
+        },
+        {
+          "id": "marcus",
+          "at": "arch.deck",
+          "offset": [0.6, 0.0, 0.0],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.15, "pose": "shrug" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.35, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 0.68, "eyes": "dot", "brows": "worried", "mouth": "closed" },
+            { "t": 1.0, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 1.15, "eyes": "dot", "brows": "raised", "mouth": "o" },
+            { "t": 1.5, "eyes": "side", "brows": "worried", "mouth": "closed" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 1.17, "name": "slideWhistle" }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 9.01,
+      "t1": 10.73,
+      "set": "bridges",
+      "setOpts": {
+        "crowd": {
+          "count": 48,
+          "behaviour": "mill",
+          "seed": "arch:s06"
+        }
+      },
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [-2.0, 6.0, 6.0],
+            "target": [-2.0, 1.5, -12.5]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-2.0, 5.7, 5.0],
+          "target": [-2.0, 1.5, -12.5]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "gaius",
+          "at": "toll.slab",
+          "offset": [0.0, 0.0, 0.55],
+          "poses": [
+            { "t": 0.0, "pose": "wave" },
+            { "t": 0.94, "pose": "cheer" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] },
+            { "t": 0.94, "eyes": "happy", "brows": "raised", "mouth": "openshout", "extras": ["moustachecurl"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 0.04, "name": "crowdMurmur" }
+      ]
+    },
+    {
+      "id": "s07",
+      "t0": 10.73,
+      "t1": 12.32,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "truck",
+        "mm": 50,
+        "focus": 4.8,
+        "arrive": {
+          "from": {
+            "pos": [-7.3, 1.9, -6.8],
+            "target": [-8.4, 1.55, -11.63]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-7.6, 1.9, -6.9],
+          "target": [-8.6, 1.55, -11.63]
+        },
+        "drift": {
+          "truck": -0.25,
+          "push": 0.03,
+          "rollDeg": 0.8
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "coins",
+          "anim": [
+            { "t": 0.57, "do": "spill", "on": "slab" }
+          ]
+        },
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 0.57, "name": "coins" }
+      ]
+    },
+    {
+      "id": "s08",
+      "t0": 12.32,
+      "t1": 14.38,
+      "set": "bridges",
+      "setOpts": {
+        "crowd": {
+          "count": 48,
+          "behaviour": "mill",
+          "seed": "arch:s08"
+        }
+      },
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "truck",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [-1.8, 6.8, -1.9],
+            "target": [-0.8, 1.8, -14.0]
+          },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [1.4, 6.6, -1.9],
+          "target": [0.8, 1.8, -14.0]
+        },
+        "drift": {
+          "truck": 0.4,
+          "push": 0.03,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "traffic",
+          "anim": [
+            { "t": -0.32, "do": "flow" }
+          ]
+        },
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "t0": 14.38,
+      "t1": 15.98,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "focus": 4.4,
+        "arrive": {
+          "from": {
+            "pos": [2.2, 4.3, 4.6],
+            "target": [2.2, 4.05, 0.0]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [2.2, 4.25, 4.2],
+          "target": [2.2, 4.05, 0.0]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": -1.2
+        }
+      },
+      "actors": [
+        {
+          "id": "marcus",
+          "at": "arch.deck",
+          "offset": [3.2, 0.0, 0.0],
+          "poses": [
+            { "t": 0.0, "pose": "armscrossed" },
+            { "t": 0.96, "pose": "apologize" }
+          ],
+          "impacts": [0.96],
+          "faces": [
+            { "t": 0.0, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 0.3, "eyes": "dot", "brows": "worried", "mouth": "closed" },
+            { "t": 0.62, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 0.96, "eyes": "squint", "brows": "worried", "mouth": "closed" },
+            { "t": 1.26, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 1.46, "eyes": "dot", "brows": "worried", "mouth": "closed" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "t0": 15.98,
+      "t1": 17.47,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "wipeForeground",
+        "frames": 6,
+        "dir": "right"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 40,
+        "focus": 5.2,
+        "arrive": {
+          "from": {
+            "pos": [86.3, 1.72, 7.4],
+            "target": [86.25, 1.35, 1.8]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [86.3, 1.65, 7.0],
+          "target": [86.25, 1.35, 1.8]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "emperor",
+          "at": "forum.emperor",
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.57, "pose": "sternpoint" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.3, "eyes": "squint", "brows": "angryv", "mouth": "closed" },
+            { "t": 0.57, "eyes": "dot", "brows": "angryv", "mouth": "openshout" },
+            { "t": 0.9, "eyes": "squint", "brows": "angryv", "mouth": "grimace" },
+            { "t": 1.2, "eyes": "dot", "brows": "angryv", "mouth": "line" }
+          ]
+        },
+        {
+          "id": "messenger",
+          "at": "forum.messenger",
+          "poses": [
+            { "t": 0.0, "pose": "readscroll" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.3, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 0.57, "eyes": "wide", "brows": "raised", "mouth": "line" },
+            { "t": 0.9, "eyes": "dot", "brows": "flat", "mouth": "closed" },
+            { "t": 1.2, "eyes": "dot", "brows": "raised", "mouth": "line" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 0.02, "name": "horn" }
+      ]
+    },
+    {
+      "id": "s11",
+      "t0": 17.47,
+      "t1": 20.81,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "crane",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [88.2, 1.8, 12.8],
+            "target": [88.8, 2.2, -3.0]
+          },
+          "frames": 24,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [88.2, 3.4, 11.2],
+          "target": [88.8, 2.6, -3.5]
+        },
+        "drift": {
+          "pedestal": 0.25,
+          "push": 0.03,
+          "rollDeg": 1.2
+        }
+      },
+      "actors": [
+        {
+          "id": "emperor",
+          "at": "forum.emperor",
+          "poses": [
+            { "t": 0.0, "pose": "sternpoint" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "angryv", "mouth": "line" },
+            { "t": 1.4, "eyes": "squint", "brows": "flat", "mouth": "closed" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [
+            { "t": 0.0, "do": "park", "on": "forum", "at": 0.0 }
+          ]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 2.03, "name": "creak" }
+      ]
+    },
+    {
+      "id": "s12",
+      "t0": 20.81,
+      "t1": 23.53,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "focus": 4.3,
+        "arrive": {
+          "from": {
+            "pos": [-6.6, 1.48, 8.4],
+            "target": [-5.6, 1.4, 3.8]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-6.5, 1.45, 8.0],
+          "target": [-5.6, 1.4, 3.8]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "gaius",
+          "at": "arch.west",
+          "offset": [2.8, 0.0, 3.8],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 0.32, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] },
+            { "t": 0.64, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 0.96, "eyes": "squint", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 1.28, "eyes": "smug", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] },
+            { "t": 1.6, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 1.92, "eyes": "happy", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 2.11, "eyes": "side", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 2.42, "eyes": "side", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] }
+          ]
+        },
+        {
+          "id": "marcus",
+          "at": "arch.west",
+          "offset": [3.6, 0.0, 3.8],
+          "poses": [
+            { "t": 0.0, "pose": "armscrossed" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "worried", "mouth": "line" },
+            { "t": 0.32, "eyes": "dot", "brows": "worried", "mouth": "closed" },
+            { "t": 0.64, "eyes": "squint", "brows": "worried", "mouth": "line" },
+            { "t": 0.96, "eyes": "dot", "brows": "worried", "mouth": "closed" },
+            { "t": 1.28, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 1.6, "eyes": "squint", "brows": "worried", "mouth": "closed" },
+            { "t": 1.92, "eyes": "dot", "brows": "worried", "mouth": "line" },
+            { "t": 2.11, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 2.42, "eyes": "side", "brows": "worried", "mouth": "closed" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "t0": 23.53,
+      "t1": 25.04,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "focus": 4.35,
+        "arrive": {
+          "from": {
+            "pos": [-5.9, 1.48, -6.9],
+            "target": [-6.7, 1.35, -12.0]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-6.0, 1.45, -7.2],
+          "target": [-6.7, 1.35, -12.0]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "gaius",
+          "at": "slab.west",
+          "offset": [2.4, 0.0, 2.5],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" },
+            { "t": 0.48, "pose": "wave" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 0.3, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] },
+            { "t": 0.48, "eyes": "happy", "brows": "raised", "mouth": "openshout", "extras": ["moustachecurl"] },
+            { "t": 0.84, "eyes": "smug", "brows": "raised", "mouth": "grinteeth", "extras": ["moustachecurl"] },
+            { "t": 1.18, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [
+            { "t": 0.0, "do": "park", "on": "slab", "at": 0.0 }
+          ]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "t0": 25.04,
+      "t1": 26.76,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [-0.8, 2.25, -2.0],
+            "target": [-0.8, 1.7, -14.0]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-0.3, 2.2, -2.6],
+          "target": [-0.3, 1.7, -14.0]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "cart",
+          "anim": [
+            { "t": 0.06, "do": "roll", "on": "slab", "from": 0.0, "to": 0.5, "dur": 1.5 }
+          ]
+        },
+        {
+          "id": "slab",
+          "anim": [
+            { "t": 0.86, "do": "load", "dur": 0.8, "height": 0.1 }
+          ]
+        },
+        {
+          "id": "forces",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ],
+      "sfx": [
+        { "t": 1.01, "name": "creak" }
+      ]
+    },
+    {
+      "id": "s15",
+      "t0": 26.76,
+      "t1": 28.55,
+      "set": "bridges",
+      "setOpts": {},
+      "light": "outback-noon",
+      "transitionIn": {
+        "type": "continuous"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "focus": 7.2,
+        "arrive": {
+          "from": {
+            "pos": [-0.3, 2.18, -3.056],
+            "target": [-0.3, 1.7, -14.0],
+            "mm": 35,
+            "roll": 1.0
+          },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 2.2, -5.8],
+          "target": [0.0, 2.0, -13.0],
+          "mm": 50,
+          "roll": 0.0
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "slab",
+          "anim": [
+            { "t": -0.86, "do": "load", "dur": 0.1, "height": 0.12 }
+          ]
+        },
+        {
+          "id": "cart",
+          "anim": [
+            { "t": 0.0, "do": "park", "on": "slab", "at": 0.5 }
+          ]
+        },
+        {
+          "id": "forces",
+          "anim": [
+            { "t": 0.96, "do": "squeeze" }
+          ]
+        },
+        {
+          "id": "traffic",
+          "anim": [{ "do": "hidden" }]
+        },
+        {
+          "id": "chips",
+          "anim": [{ "do": "hidden" }]
+        }
+      ]
+    }
+  ]
+}

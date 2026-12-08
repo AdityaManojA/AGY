@@ -511,6 +511,76 @@ export function createHairOrHat(def, H, outlineMat) {
       gLens.position.set(gx, gy, 0.0034);
       hatGroup.add(gOut, gRim, gLens);
     }
+  } else if (hatKey === 'laurel') {
+    // Gold-green laurel wreath ringing the head above the ears, meeting at the forehead, ribbon at back
+    const hasHairCap = hairKey === 'tuft' || hairKey === 'sidepart' || hairKey === 'greysidepart';
+    const laurelLift = hasHairCap ? 0.025 * H : wigLift;
+    const laurelXScale = hasHairCap ? 1.04 : 1.0;
+
+    // Short crimson-gold ribbon tails peeking out at the back behind the ears
+    for (const s of [-1, 1]) {
+      const rx = s * 0.46 * H * laurelXScale;
+      const ry = 0.04 * H + laurelLift;
+      const tailPts = [
+        [rx, ry],
+        [rx + s * 0.07 * H, ry - 0.15 * H],
+        [rx + s * 0.02 * H, ry - 0.17 * H],
+        [rx - s * 0.03 * H, ry - 0.02 * H],
+      ];
+      addOutlinedPart(hatGroup, tailPts, 0xb83232, outlineMat, -0.005, hatOutlineMeshes, hatRimMeshes, contours);
+    }
+
+    const addLaurelLeaf = (cx, cy, angle, len, wid, hexStr, zPos) => {
+      const localPts = [
+        [-len * 0.5, 0],
+        [-len * 0.15, -wid * 0.5],
+        [len * 0.25, -wid * 0.42],
+        [len * 0.55, 0],
+        [len * 0.25, wid * 0.42],
+        [-len * 0.15, wid * 0.5],
+      ];
+      const c = Math.cos(angle);
+      const sn = Math.sin(angle);
+      const pts = localPts.map(([lx, ly]) => [cx + lx * c - ly * sn, cy + lx * sn + ly * c]);
+      const mesh = addOutlinedPart(hatGroup, pts, 0x9cb838, outlineMat, zPos, hatOutlineMeshes, hatRimMeshes, contours);
+      mesh.material.dispose();
+      mesh.material = gloss({ base: hexStr, metal: 0.45, roughness: 0.22, clearcoat: 1 });
+    };
+
+    // Two sprays of 5 overlapping gold-green leaves per side, curving from above ears to forehead
+    const leafSpecs = [
+      [0.49, 0.16, 1.32, 0.16, 0.075, '#8fad32', 0.0024],
+      [0.45, 0.24, 1.12, 0.17, 0.080, '#a8bd38', 0.0028],
+      [0.36, 0.30, 0.85, 0.17, 0.080, '#9cb838', 0.0032],
+      [0.24, 0.34, 0.52, 0.16, 0.075, '#b8be3c', 0.0036],
+      [0.11, 0.35, 0.22, 0.15, 0.070, '#9cb838', 0.0040],
+    ];
+    for (const s of [-1, 1]) {
+      for (const [lx, ly, ang, len, wid, hexStr, zPos] of leafSpecs) {
+        addLaurelLeaf(
+          s * lx * H * laurelXScale,
+          ly * H + laurelLift,
+          s === 1 ? Math.PI - ang : ang,
+          len * H,
+          wid * H,
+          hexStr,
+          zPos
+        );
+      }
+    }
+
+    // Small gold clasp / berry where the two sprays meet at the forehead
+    const claspOut = new THREE.Mesh(
+      new THREE.CircleGeometry(0.036 * H, 12),
+      makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2.2, offsetUnits: -2.2 })
+    );
+    claspOut.position.set(0, 0.35 * H + laurelLift, 0.0044);
+    const claspGold = new THREE.Mesh(
+      new THREE.CircleGeometry(0.025 * H, 12),
+      gloss({ base: '#e8b84a', metal: 1 })
+    );
+    claspGold.position.set(0, 0.35 * H + laurelLift, 0.0047);
+    hatGroup.add(claspOut, claspGold);
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -1255,6 +1325,96 @@ export function createBodyDetails(def, bodyH, H) {
         THREE.MathUtils.lerp(1.0, 0.72, sitK),
         1
       );
+    };
+  }
+
+  if (has('toga')) {
+    // White wool Roman toga over the left shoulder (-X): curved inked silhouette (no flat board edges),
+    // a curved border sash in the actor's color, a hanging fold beside the body and soft swag ridges.
+    const woolMat = makeInkMaterial(0xf6f3ea, { offsetFactor: -1.4, offsetUnits: -1.4 });
+    const foldMat = makeInkMaterial(0xe4dfd2, { offsetFactor: -1.5, offsetUnits: -1.5 });
+    const ridgeMat = makeInkMaterial(0xd2cbbb, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    const borderMat = makeInkMaterial(def.color || '#a32b2b', { offsetFactor: -1.9, offsetUnits: -1.9 });
+    const smooth = (pts, n = 48, closed = true) =>
+      new THREE.SplineCurve(pts.map(([x, y]) => new THREE.Vector2(x, y))).getSpacedPoints(n).map((v) => [v.x, v.y])
+        .slice(0, closed ? -1 : undefined);
+    const fillAndInk = (parent, pts, mat, z, inkW) => {
+      const s = new THREE.Shape();
+      s.moveTo(pts[0][0], pts[0][1]);
+      for (const [x, y] of pts.slice(1)) s.lineTo(x, y);
+      s.closePath();
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(s), mat);
+      m.position.z = z;
+      parent.add(m);
+      const ink = new THREE.Group();
+      ink.position.z = z + 0.0006;
+      parent.add(ink);
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        addInkBar(ink, a[0], a[1], b[0], b[1], inkW, inkMat);
+      }
+    };
+    const curveBar = (parent, pts, w, mat, n = 20) => {
+      const c = smooth(pts, n, false);
+      for (let i = 0; i < c.length - 1; i++) addInkBar(parent, c[i][0], c[i][1], c[i + 1][0], c[i + 1][1], w, mat);
+    };
+
+    // 1. Torso: rounded shoulders, slightly bloused sides
+    const torso = smooth([
+      [-0.41 * H, h * 0.42], [-0.44 * H, h * 0.66], [-0.38 * H, h * 0.88], [-0.22 * H, h * 0.98],
+      [0.0, h * 0.95], [0.22 * H, h * 0.93], [0.36 * H, h * 0.84], [0.42 * H, h * 0.62], [0.41 * H, h * 0.42],
+      [0.0, h * 0.40],
+    ]);
+    fillAndInk(group, torso, woolMat, 0.0012, strokeW * 0.9);
+
+    // 2. Curved border sash: left shoulder over the chest to the right hip
+    const sash = new THREE.Group();
+    sash.position.z = 0.0028;
+    group.add(sash);
+    const sashPath = [[-0.24 * H, h * 0.97], [-0.02 * H, h * 0.74], [0.22 * H, h * 0.56], [0.42 * H, h * 0.46]];
+    curveBar(sash, sashPath, 0.085 * H, borderMat);
+    curveBar(sash, sashPath.map(([x, y]) => [x + 0.03 * H, y + 0.05 * H]), strokeW * 0.6, inkMat);
+    curveBar(sash, sashPath.map(([x, y]) => [x - 0.03 * H, y - 0.05 * H]), strokeW * 0.6, inkMat);
+    // swag ridges below the sash
+    curveBar(sash, [[-0.36 * H, h * 0.80], [-0.12 * H, h * 0.58], [0.16 * H, h * 0.46]], strokeW * 0.5, ridgeMat);
+    curveBar(sash, [[-0.40 * H, h * 0.64], [-0.18 * H, h * 0.48], [0.06 * H, h * 0.43]], strokeW * 0.5, ridgeMat);
+
+    // 3. Hanging fold from the left shoulder down beside the body (the toga's signature tail)
+    const tail = smooth([
+      [-0.30 * H, h * 0.95], [-0.47 * H, h * 0.80], [-0.53 * H, h * 0.45], [-0.55 * H, h * 0.10],
+      [-0.50 * H, -0.30 * H], [-0.40 * H, -0.28 * H], [-0.40 * H, h * 0.20], [-0.36 * H, h * 0.62],
+    ]);
+    fillAndInk(group, tail, foldMat, 0.0034, strokeW * 0.85);
+    const tailRidge = new THREE.Group();
+    tailRidge.position.z = 0.0042;
+    group.add(tailRidge);
+    curveBar(tailRidge, [[-0.40 * H, h * 0.80], [-0.47 * H, h * 0.30], [-0.46 * H, -0.20 * H]], strokeW * 0.45, ridgeMat);
+
+    // 4. Lower wrap pivoted at the waist so sit spreads and shortens it: curved sides, arced hem to the shins
+    const waistY = h * 0.42;
+    const hemRel = -(waistY + 0.62 * H);
+    const skirtGroup = new THREE.Group();
+    skirtGroup.position.set(0, waistY, 0.004);
+    group.add(skirtGroup);
+    const wrap = smooth([
+      [-0.41 * H, 0.0], [-0.47 * H, hemRel * 0.45], [-0.49 * H, hemRel * 0.92], [-0.30 * H, hemRel * 1.02],
+      [0.0, hemRel * 1.05], [0.30 * H, hemRel * 1.02], [0.49 * H, hemRel * 0.92], [0.47 * H, hemRel * 0.45],
+      [0.41 * H, 0.0], [0.0, 0.02 * H],
+    ]);
+    fillAndInk(skirtGroup, wrap, woolMat, 0, strokeW * 0.9);
+    const lowerDecor = new THREE.Group();
+    lowerDecor.position.z = 0.0012;
+    skirtGroup.add(lowerDecor);
+    // border along the hem and two curved swag folds
+    curveBar(lowerDecor, [[-0.46 * H, hemRel * 0.86], [0.0, hemRel * 0.97], [0.46 * H, hemRel * 0.86]], 0.06 * H, borderMat);
+    curveBar(lowerDecor, [[-0.40 * H, -0.04 * H], [0.05 * H, hemRel * 0.40], [0.44 * H, hemRel * 0.62]], strokeW * 0.5, ridgeMat);
+    curveBar(lowerDecor, [[-0.44 * H, hemRel * 0.35], [-0.02 * H, hemRel * 0.66], [0.40 * H, hemRel * 0.80]], strokeW * 0.5, ridgeMat);
+
+    const prevUpdate = group.userData.updateForPose;
+    group.userData.updateForPose = (pose) => {
+      prevUpdate?.(pose);
+      const sitK = THREE.MathUtils.clamp(-(pose?.bodyOffset?.[1] || 0) / 0.34, 0, 1);
+      skirtGroup.scale.set(THREE.MathUtils.lerp(1.0, 1.18, sitK), THREE.MathUtils.lerp(1.0, 0.58, sitK), 1);
     };
   }
 

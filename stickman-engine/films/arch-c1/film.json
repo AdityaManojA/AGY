@@ -1,0 +1,210 @@
+{
+  "slug": "arch-c1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 10
+    }
+  },
+  "cast": {
+    "marcus": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#8a5a3a",
+      "hair": "tuft",
+      "extras": ["chiton", "belt", "apron"]
+    },
+    "gaius": {
+      "body": "bean",
+      "bodyH": 1.02,
+      "color": "#a32b2b",
+      "hair": "sidepart",
+      "extras": ["toga", "belt"]
+    },
+    "emperor": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#5a2a7a",
+      "hat": "laurel",
+      "extras": ["toga", "medals"]
+    },
+    "messenger": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#c9a227",
+      "hair": "tuft",
+      "extras": ["chiton", "belt"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.2], "target": [0, 1.15, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.15, 7.0], "target": [0, 1.15, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "marcus",
+          "at": "center",
+          "offset": [-0.81, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["beard"] }
+          ]
+        },
+        {
+          "id": "gaius",
+          "at": "center",
+          "offset": [-0.27, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.0, "pose": "laugh" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 1.0, "eyes": "squint", "brows": "raised", "mouth": "openshout", "extras": ["moustachecurl"] }
+          ]
+        },
+        {
+          "id": "emperor",
+          "at": "center",
+          "offset": [0.27, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }
+          ]
+        },
+        {
+          "id": "messenger",
+          "at": "center",
+          "offset": [0.81, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 2.0,
+      "t1": 4.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.0], "target": [0, 1.15, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.15, 6.8], "target": [0, 1.15, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "emperor",
+          "at": "center",
+          "offset": [-0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.5, "pose": "sternpoint" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.5, "eyes": "dot", "brows": "angryv", "mouth": "grimace" }
+          ]
+        },
+        {
+          "id": "gaius",
+          "at": "center",
+          "offset": [0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.2, "pose": "jawdrop" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 1.2, "eyes": "wide", "brows": "raised", "mouth": "openshout", "extras": ["moustachecurl"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s03",
+      "t0": 4.0,
+      "t1": 6.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": { "pos": [0, 1.10, 6.4], "target": [0, 1.08, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.08, 6.25], "target": [0, 1.08, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "gaius",
+          "at": "center",
+          "offset": [-0.38, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" },
+            { "t": 0.8, "pose": "cheer" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["moustachecurl"] },
+            { "t": 0.8, "eyes": "happy", "brows": "raised", "mouth": "openshout", "extras": ["moustachecurl"] }
+          ]
+        },
+        {
+          "id": "emperor",
+          "at": "center",
+          "offset": [0.38, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "sit" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": []
+    }
+  ]
+}
