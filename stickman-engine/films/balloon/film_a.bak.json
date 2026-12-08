@@ -1,0 +1,1027 @@
+{
+  "slug": "balloon",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": {
+    "vo": "films/balloon/audio/vo.wav",
+    "mix": "films/balloon/audio/mix.wav"
+  },
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 7,
+    "maxWordsPerCard": 2,
+    "shadowPx": 10
+  },
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 12,
+      "maxBlur": 12
+    }
+  },
+  "cards": [
+    {
+      "t0": 1.55,
+      "t1": 3.45,
+      "kind": "panel",
+      "title": "PASSENGER LIST",
+      "x": 0.06,
+      "y": 0.10,
+      "w": 0.6,
+      "lines": ["sheep", "duck", "rooster"],
+      "times": [1.70, 2.36, 2.82]
+    },
+    {
+      "t0": 3.48,
+      "t1": 5.30,
+      "kind": "badge",
+      "text": "VERSAILLES 1783",
+      "x": 0.48,
+      "y": 0.12
+    },
+    {
+      "t0": 13.70,
+      "t1": 15.82,
+      "kind": "panel",
+      "title": "FUEL",
+      "x": 0.06,
+      "y": 0.10,
+      "w": 0.6,
+      "lines": ["wet straw", "wool", "old shoes"],
+      "times": [14.10, 14.79, 15.05]
+    },
+    {
+      "t0": 18.36,
+      "t1": 18.90,
+      "kind": "badge",
+      "text": "HEAT, NOT SMOKE",
+      "x": 0.48,
+      "y": 0.12
+    },
+    {
+      "t0": 20.70,
+      "t1": 22.36,
+      "kind": "counter",
+      "label": "ALTITUDE",
+      "from": 0,
+      "to": 500,
+      "suffix": " m",
+      "dur": 1.2,
+      "x": 0.06,
+      "y": 0.10,
+      "w": 0.6
+    },
+    {
+      "t0": 22.42,
+      "t1": 24.45,
+      "kind": "counter",
+      "label": "MINUTES ALOFT",
+      "from": 0,
+      "to": 8,
+      "dur": 1.0,
+      "x": 0.06,
+      "y": 0.10,
+      "w": 0.6
+    },
+    {
+      "t0": 23.58,
+      "t1": 24.45,
+      "kind": "badge",
+      "text": "2 MILES",
+      "x": 0.56,
+      "y": 0.22
+    },
+    {
+      "t0": 24.55,
+      "t1": 28.30,
+      "kind": "panel",
+      "title": "INJURY REPORT",
+      "x": 0.06,
+      "y": 0.10,
+      "w": 0.6,
+      "lines": ["duck: fine", "sheep: grazing", "rooster: hurt wing"],
+      "times": [24.92, 25.68, 27.10],
+      "accent": "#e7c35a"
+    },
+    {
+      "t0": 30.84,
+      "t1": 32.05,
+      "kind": "badge",
+      "text": "SUSPECT",
+      "x": 0.56,
+      "y": 0.12,
+      "accent": "#e05a4a"
+    },
+    {
+      "t0": 32.25,
+      "t1": 34.20,
+      "kind": "badge",
+      "text": "NOV 21, 1783",
+      "x": 0.54,
+      "y": 0.12
+    }
+  ],
+  "cast": {
+    "guide": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#2f5d8a",
+      "hat": "aviator",
+      "extras": ["coat", "collar"]
+    },
+    "joseph": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#6b4a2f",
+      "hair": "periwig",
+      "hat": "tricorn",
+      "extras": ["frockcoat", "cravat"]
+    },
+    "etienne": {
+      "body": "bean",
+      "bodyH": 0.98,
+      "color": "#2f6b4a",
+      "hair": "periwig",
+      "hat": "tricorn",
+      "extras": ["frockcoat", "cravat"]
+    },
+    "king": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#1d3f8f",
+      "hair": "periwig",
+      "hat": "crown",
+      "extras": ["frockcoat", "cravat", "medals"]
+    },
+    "queen": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#9fc3e6",
+      "hair": "pouf",
+      "extras": ["gown"]
+    },
+    "pilatre": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#7a2f2f",
+      "hair": "periwig",
+      "hat": "tricorn",
+      "extras": ["frockcoat"]
+    },
+    "arlandes": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#3a3a5a",
+      "hair": "periwig",
+      "hat": "tricorn",
+      "extras": ["frockcoat"]
+    },
+    "prisoner": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#919ba4",
+      "extras": ["stripes"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.66,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "open"
+      },
+      "camera": {
+        "move": "crane",
+        "mm": 40,
+        "focus": 4.6,
+        "arrive": {
+          "from": {
+            "pos": [1.95, 5.95, 4.75],
+            "target": [0.0, 7.20, 0.80]
+          },
+          "frames": 24,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [1.80, 13.05, 4.55],
+          "target": [0.0, 14.30, 0.80]
+        },
+        "drift": {
+          "pedestal": 1.35,
+          "push": 0.03,
+          "rollDeg": 1.5
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": -1.5, "do": "rise", "dur": 3.2, "height": 14 }
+          ]
+        },
+        {
+          "id": "sheep",
+          "anim": [
+            { "t": -1.0, "do": "peek" }
+          ]
+        },
+        {
+          "id": "duck",
+          "anim": [
+            { "t": -1.0, "do": "peek" }
+          ]
+        },
+        {
+          "id": "rooster",
+          "anim": [
+            { "t": -1.0, "do": "peek" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.0, "name": "whoosh" }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.66,
+      "t1": 3.45,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "focus": 4.8,
+        "arrive": {
+          "from": {
+            "pos": [0.18, 1.85, 5.85],
+            "target": [0.0, 1.48, 0.85]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.10, 1.75, 5.45],
+          "target": [0.0, 1.48, 0.85]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 0.8
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        },
+        {
+          "id": "sheep",
+          "anim": [
+            { "t": 0.04, "do": "peek" }
+          ]
+        },
+        {
+          "id": "duck",
+          "anim": [
+            { "t": 0.70, "do": "peek" }
+          ]
+        },
+        {
+          "id": "rooster",
+          "anim": [
+            { "t": 1.16, "do": "peek" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 1.16, "name": "flutter" }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 3.45,
+      "t1": 5.32,
+      "set": "balloon",
+      "setOpts": {
+        "crowd": {
+          "count": 160,
+          "area": "field.crowd",
+          "radius": 6.5,
+          "behaviour": "stare",
+          "target": "balloon.basket",
+          "faceTarget": true,
+          "seed": "balloon:s03"
+        }
+      },
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [-10.8, 1.85, 14.8],
+            "target": [-3.2, 3.8, 0.0]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-10.4, 1.80, 14.2],
+          "target": [-3.2, 3.8, 0.0]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 0.5
+        }
+      },
+      "actors": [
+        {
+          "id": "king",
+          "at": "royal.king",
+          "poses": [
+            { "t": 0.0, "pose": "sitsmug" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.35, "eyes": "smug", "brows": "oneup", "mouth": "grinteeth" },
+            { "t": 0.70, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 1.05, "eyes": "dot", "brows": "raised", "mouth": "smirk" },
+            { "t": 1.40, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        },
+        {
+          "id": "queen",
+          "at": "royal.queen",
+          "poses": [
+            { "t": 0.0, "pose": "sit" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.35, "eyes": "dot", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.70, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 1.05, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 1.40, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.0, "name": "crowdMurmur" }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 5.32,
+      "t1": 7.53,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "crane",
+        "mm": 35,
+        "focus": 4.2,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 0.85, 6.75],
+            "target": [0.0, 1.25, 2.20]
+          },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 1.35, 6.35],
+          "target": [0.0, 1.65, 2.20]
+        },
+        "drift": {
+          "pedestal": 0.15,
+          "push": 0.03,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "joseph",
+          "at": "balloon.basket",
+          "offset": [-0.55, -0.28, 2.20],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 0.30, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 0.60, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 0.90, "eyes": "dot", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 1.25, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 1.55, "eyes": "smug", "brows": "oneup", "mouth": "grinteeth" },
+            { "t": 1.85, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        },
+        {
+          "id": "etienne",
+          "at": "balloon.basket",
+          "offset": [0.55, -0.28, 2.20],
+          "poses": [
+            { "t": 0.0, "pose": "armscrossed" },
+            { "t": 1.30, "pose": "point" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "flat", "mouth": "smirk" },
+            { "t": 0.30, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 0.60, "eyes": "dot", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 0.90, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 1.30, "eyes": "happy", "brows": "raised", "mouth": "openshout" },
+            { "t": 1.60, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 1.90, "eyes": "smug", "brows": "oneup", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 7.53,
+      "t1": 8.66,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "whip",
+        "frames": 6,
+        "dir": "up"
+      },
+      "camera": {
+        "move": "orbit",
+        "mm": 50,
+        "focus": 7.2,
+        "arrive": {
+          "from": {
+            "pos": [-3.2, 4.3, 9.2],
+            "target": [0.0, 5.5, 0.0]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 4.5, 9.65],
+          "target": [0.0, 5.5, 0.0]
+        },
+        "drift": {
+          "orbitDeg": 20,
+          "push": 0.02,
+          "rollDeg": 0.6
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.0, "name": "whoosh" }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 8.66,
+      "t1": 9.77,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "whip",
+        "frames": 6,
+        "dir": "down"
+      },
+      "camera": {
+        "move": "pedestal",
+        "mm": 24,
+        "arrive": {
+          "from": {
+            "pos": [1.85, 0.45, 7.60],
+            "target": [0.30, 4.80, 0.0]
+          },
+          "frames": 24,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [1.80, 0.50, 7.45],
+          "target": [0.20, 6.00, 0.0]
+        },
+        "drift": {
+          "pedestal": 0.05,
+          "push": 0.03,
+          "rollDeg": -1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "guide",
+          "at": "balloon.basket",
+          "offset": [1.35, -0.28, 1.65],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.04, "pose": "lookup" }
+          ],
+          "talk": [
+            { "t0": 0.10, "t1": 0.92 }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 0.30, "eyes": "dot", "brows": "raised", "mouth": "talka" },
+            { "t": 0.60, "eyes": "wide", "brows": "raised", "mouth": "talko" },
+            { "t": 0.90, "eyes": "dot", "brows": "raised", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "t0": 9.77,
+      "t1": 11.45,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "continuous"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "focus": 4.1,
+        "arrive": {
+          "from": {
+            "pos": [1.752, 0.715, 7.2265],
+            "target": [0.2, 6.05, 0.0],
+            "mm": 24,
+            "roll": -1.0
+          },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [1.45, 1.25, 5.75],
+          "target": [1.35, 1.15, 1.65],
+          "mm": 35,
+          "roll": 0.0
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.2
+        }
+      },
+      "actors": [
+        {
+          "id": "guide",
+          "at": "balloon.basket",
+          "offset": [1.35, -0.28, 1.65],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.73, "pose": "shrug" }
+          ],
+          "talk": [
+            { "t0": 0.10, "t1": 1.49 }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 0.30, "eyes": "dot", "brows": "worried", "mouth": "talke" },
+            { "t": 0.60, "eyes": "wide", "brows": "worried", "mouth": "talko" },
+            { "t": 0.90, "eyes": "squint", "brows": "worried", "mouth": "grimace" },
+            { "t": 1.20, "eyes": "side", "brows": "worried", "mouth": "talka" },
+            { "t": 1.45, "eyes": "dot", "brows": "worried", "mouth": "line" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "t0": 11.45,
+      "t1": 12.95,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "wipeForeground",
+        "frames": 6,
+        "dir": "right"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "focus": 4.6,
+        "arrive": {
+          "from": {
+            "pos": [-0.95, 1.40, 6.20],
+            "target": [-0.95, 1.30, 1.15]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-0.95, 1.35, 5.75],
+          "target": [-0.95, 1.30, 1.15]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 0.8
+        }
+      },
+      "actors": [
+        {
+          "id": "joseph",
+          "at": "balloon.basket",
+          "offset": [-2.05, -0.28, 1.35],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 0.30, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.60, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.90, "eyes": "smug", "brows": "oneup", "mouth": "grinteeth" },
+            { "t": 1.20, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        },
+        {
+          "id": "etienne",
+          "at": "balloon.basket",
+          "offset": [-1.40, -0.28, 1.20],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.50, "pose": "point" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.30, "eyes": "side", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.60, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 0.90, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 1.20, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        },
+        {
+          "id": "sheep",
+          "anim": [
+            { "t": 0.55, "do": "peek" }
+          ]
+        },
+        {
+          "id": "duck",
+          "anim": [
+            { "do": "hidden" }
+          ]
+        },
+        {
+          "id": "rooster",
+          "anim": [
+            { "do": "hidden" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "t0": 12.95,
+      "t1": 13.83,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "wipeForeground",
+        "frames": 6,
+        "dir": "left"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "focus": 4.4,
+        "arrive": {
+          "from": {
+            "pos": [-0.70, 1.65, 4.75],
+            "target": [-0.70, 1.45, 0.05]
+          },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-0.70, 1.60, 4.45],
+          "target": [-0.70, 1.45, 0.05]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 0.5
+        }
+      },
+      "actors": [
+        {
+          "id": "guide",
+          "at": "balloon.basket",
+          "offset": [-1.45, -0.28, 0.20],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.30, "pose": "point" }
+          ],
+          "talk": [
+            { "t0": 0.10, "t1": 0.70 }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "talka" },
+            { "t": 0.28, "eyes": "wide", "brows": "oneup", "mouth": "talko" },
+            { "t": 0.56, "eyes": "dot", "brows": "raised", "mouth": "talke" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "t0": 13.83,
+      "t1": 15.85,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "continuous"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "focus": 3.15,
+        "arrive": {
+          "from": {
+            "pos": [-0.70, 1.594, 4.274],
+            "target": [-0.70, 1.45, 0.05],
+            "mm": 35,
+            "roll": 0.5
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.20, 2.18, 2.95],
+          "target": [0.0, 1.82, -0.18],
+          "mm": 50,
+          "roll": 0.0
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 0.5
+        }
+      },
+      "actors": [
+        {
+          "id": "guide",
+          "at": "balloon.basket",
+          "offset": [-1.45, -0.28, 0.20],
+          "poses": [
+            { "t": 0.0, "pose": "point" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "smirk" },
+            { "t": 0.35, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        },
+        {
+          "id": "fuel",
+          "anim": [
+            { "t": 0.27, "do": "feed", "item": "straw" },
+            { "t": 0.96, "do": "feed", "item": "wool" },
+            { "t": 1.22, "do": "feed", "item": "shoes" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.27, "name": "thud" },
+        { "t": 0.96, "name": "thud" },
+        { "t": 1.22, "name": "thud" }
+      ]
+    },
+    {
+      "id": "s11",
+      "t0": 15.85,
+      "t1": 17.36,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pedestal",
+        "mm": 35,
+        "focus": 4.2,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 0.72, 6.25],
+            "target": [0.0, 1.55, 1.40]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 0.78, 5.95],
+          "target": [0.0, 1.65, 1.40]
+        },
+        "drift": {
+          "push": 0.05,
+          "pedestal": 0.08,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "etienne",
+          "at": "balloon.basket",
+          "offset": [-0.88, -0.28, 1.85],
+          "poses": [
+            { "t": 0.0, "pose": "armscrossed" },
+            { "t": 0.40, "pose": "point" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 0.30, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 0.60, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 0.90, "eyes": "smug", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 1.20, "eyes": "happy", "brows": "oneup", "mouth": "smirk" }
+          ]
+        },
+        {
+          "id": "joseph",
+          "at": "balloon.basket",
+          "offset": [0.88, -0.28, 1.85],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 0.30, "eyes": "smug", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 0.60, "eyes": "happy", "brows": "oneup", "mouth": "smirk" },
+            { "t": 0.90, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 1.20, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        },
+        {
+          "id": "smoke",
+          "anim": [
+            { "t": 0.05, "do": "billow", "dur": 1.4 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "t0": 17.36,
+      "t1": 18.92,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 40,
+        "focus": 3.75,
+        "arrive": {
+          "from": {
+            "pos": [-0.70, 1.10, 5.75],
+            "target": [-0.45, 1.25, 1.75]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-0.65, 1.12, 5.45],
+          "target": [-0.45, 1.25, 1.75]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 0.8
+        }
+      },
+      "actors": [
+        {
+          "id": "guide",
+          "at": "balloon.basket",
+          "offset": [-0.55, -0.28, 1.75],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.19, "pose": "sternpoint" }
+          ],
+          "talk": [
+            { "t0": 0.10, "t1": 1.38 }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "line" },
+            { "t": 0.25, "eyes": "dot", "brows": "angryv", "mouth": "talke" },
+            { "t": 0.55, "eyes": "squint", "brows": "angryv", "mouth": "grimace" },
+            { "t": 0.85, "eyes": "wide", "brows": "oneup", "mouth": "talka" },
+            { "t": 1.15, "eyes": "dot", "brows": "angryv", "mouth": "talko" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 1.00, "name": "sting" }
+      ]
+    }
+  ]
+}

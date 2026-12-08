@@ -1,0 +1,801 @@
+[
+  {
+    "id": "s13",
+    "t0": 18.92,
+    "t1": 20.37,
+    "set": "balloon",
+    "setOpts": {},
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "dissolve",
+      "frames": 8
+    },
+    "camera": {
+      "move": "pushIn",
+      "mm": 40,
+      "focus": 4.74,
+      "arrive": {
+        "from": {
+          "pos": [-8.0, 1.85, 11.90],
+          "target": [-8.0, 1.68, 6.85]
+        },
+        "frames": 10,
+        "ease": "outCubic"
+      },
+      "to": {
+        "pos": [-8.0, 1.78, 11.55],
+        "target": [-8.0, 1.68, 6.85]
+      },
+      "drift": {
+        "push": 0.04,
+        "rollDeg": 0.5
+      }
+    },
+    "actors": [
+      {
+        "id": "king",
+        "at": "royal.king",
+        "poses": [
+          { "t": 0.0, "pose": "sitsmug" },
+          { "t": 0.38, "pose": "wave" }
+        ],
+        "faces": [
+          { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+          { "t": 0.30, "eyes": "smug", "brows": "raised", "mouth": "smirk" },
+          { "t": 0.60, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+          { "t": 0.90, "eyes": "happy", "brows": "oneup", "mouth": "smirk" },
+          { "t": 1.20, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+        ]
+      },
+      {
+        "id": "queen",
+        "at": "royal.queen",
+        "poses": [
+          { "t": 0.0, "pose": "sit" }
+        ],
+        "faces": [
+          { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+          { "t": 0.32, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+          { "t": 0.64, "eyes": "smug", "brows": "raised", "mouth": "smirk" },
+          { "t": 0.96, "eyes": "happy", "brows": "oneup", "mouth": "grinteeth" },
+          { "t": 1.28, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+        ]
+      }
+    ],
+    "props": [
+      {
+        "id": "balloon",
+        "anim": [
+          { "t": 0.0, "do": "tethered" }
+        ]
+      }
+    ],
+    "sfx": [
+      { "t": 0.0, "name": "crowdMurmur" }
+    ]
+  },
+  {
+    "id": "s14",
+    "t0": 20.37,
+    "t1": 22.39,
+    "set": "balloon",
+    "setOpts": {
+      "crowd": {
+        "count": 90,
+        "area": [0, 0, -7.5],
+        "radius": 4.5,
+        "behaviour": "cheer",
+        "target": "balloon.basket",
+        "faceTarget": true,
+        "seed": "balloon:s14crowd"
+      }
+    },
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "cut"
+    },
+    "camera": {
+      "move": "pedestal",
+      "mm": 24,
+      "arrive": {
+        "from": {
+          "pos": [0.0, 0.65, 4.20],
+          "target": [0.0, 3.80, 0.0]
+        },
+        "frames": 56,
+        "ease": "inOutCubic"
+      },
+      "to": {
+        "pos": [0.0, 0.80, 4.80],
+        "target": [0.0, 26.50, 0.0]
+      },
+      "drift": {
+        "pedestal": 0.25,
+        "push": -0.02,
+        "rollDeg": 1.0
+      }
+    },
+    "props": [
+      {
+        "id": "balloon",
+        "anim": [
+          { "t": 0.0, "do": "tethered" },
+          { "t": 0.08, "do": "rise", "dur": 1.9, "height": 25 }
+        ]
+      },
+      {
+        "id": "sheep",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      },
+      {
+        "id": "duck",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      },
+      {
+        "id": "rooster",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      }
+    ],
+    "sfx": [
+      { "t": 0.08, "name": "whoosh" }
+    ]
+  },
+  {
+    "id": "s15",
+    "t0": 22.39,
+    "t1": 24.49,
+    "set": "balloon",
+    "setOpts": {
+      "crowd": {
+        "count": 160,
+        "area": "field.crowd",
+        "radius": 6.5,
+        "behaviour": "cheer",
+        "target": "balloon.basket",
+        "faceTarget": true,
+        "seed": "balloon:s15crowd"
+      }
+    },
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "dissolve",
+      "frames": 8
+    },
+    "camera": {
+      "move": "orbit",
+      "mm": 28,
+      "arrive": {
+        "from": {
+          "pos": [5.0, 54.0, 18.0],
+          "target": [0.0, 24.0, -24.0]
+        },
+        "frames": 60,
+        "ease": "inOutSine"
+      },
+      "to": {
+        "pos": [2.0, 56.0, 2.0],
+        "target": [0.0, 30.0, -36.0]
+      },
+      "drift": {
+        "orbitDeg": 3,
+        "push": 0.02,
+        "rollDeg": 0.5
+      }
+    },
+    "props": [
+      {
+        "id": "balloon",
+        "anim": [
+          { "t": -0.1, "do": "rise", "dur": 0.05, "height": 28 },
+          { "t": 0.0, "do": "drift", "dur": 2.1, "to": [0, 26, -32] }
+        ]
+      },
+      {
+        "id": "sheep",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      },
+      {
+        "id": "duck",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      },
+      {
+        "id": "rooster",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      }
+    ],
+    "sfx": [
+      { "t": 0.0, "name": "flutter" }
+    ]
+  },
+  {
+    "id": "s16",
+    "t0": 24.49,
+    "t1": 25.50,
+    "set": "balloon",
+    "setOpts": {},
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "dissolve",
+      "frames": 8
+    },
+    "camera": {
+      "move": "pushIn",
+      "mm": 40,
+      "focus": 2.80,
+      "arrive": {
+        "from": {
+          "pos": [120.20, 0.78, 2.55],
+          "target": [120.0, 0.55, -0.40]
+        },
+        "frames": 8,
+        "ease": "outCubic"
+      },
+      "to": {
+        "pos": [120.10, 0.74, 2.40],
+        "target": [120.0, 0.55, -0.40]
+      },
+      "drift": {
+        "push": 0.04,
+        "orbitDeg": 0,
+        "rollDeg": 0.5,
+        "pedestal": 0,
+        "truck": 0
+      }
+    },
+    "props": [
+      {
+        "id": "gduck",
+        "anim": [
+          { "t": 0.43, "do": "happy" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s17",
+    "t0": 25.50,
+    "t1": 26.82,
+    "set": "balloon",
+    "setOpts": {},
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "continuous"
+    },
+    "camera": {
+      "move": "truck",
+      "mm": 40,
+      "focus": 2.86,
+      "arrive": {
+        "from": {
+          "pos": [120.096, 0.7324, 2.288],
+          "target": [120.0, 0.55, -0.40],
+          "mm": 40,
+          "roll": 0.5
+        },
+        "frames": 14,
+        "ease": "inOutCubic"
+      },
+      "to": {
+        "pos": [119.0, 0.72, 2.35],
+        "target": [119.0, 0.55, -0.50],
+        "roll": 0
+      },
+      "drift": {
+        "truck": -0.15,
+        "push": 0.03,
+        "rollDeg": -0.4
+      }
+    },
+    "props": [
+      {
+        "id": "gduck",
+        "anim": [
+          { "t": -0.58, "do": "happy" }
+        ]
+      },
+      {
+        "id": "gsheep",
+        "anim": [
+          { "t": 0.40, "do": "graze" }
+        ]
+      }
+    ],
+    "sfx": [
+      { "t": 0.45, "name": "rustle" }
+    ]
+  },
+  {
+    "id": "s18",
+    "t0": 26.82,
+    "t1": 28.33,
+    "set": "balloon",
+    "setOpts": {},
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "whip",
+      "frames": 6,
+      "dir": "right"
+    },
+    "camera": {
+      "move": "pushIn",
+      "mm": 50,
+      "focus": 2.40,
+      "arrive": {
+        "from": {
+          "pos": [121.20, 0.80, 2.05],
+          "target": [121.0, 0.62, -0.50]
+        },
+        "frames": 10,
+        "ease": "outCubic"
+      },
+      "to": {
+        "pos": [121.10, 0.76, 1.88],
+        "target": [121.0, 0.62, -0.50]
+      },
+      "drift": {
+        "push": 0.05,
+        "rollDeg": 0.4
+      }
+    },
+    "props": [
+      {
+        "id": "gduck",
+        "anim": [
+          { "t": -1.90, "do": "happy" }
+        ]
+      },
+      {
+        "id": "gsheep",
+        "anim": [
+          { "t": -0.92, "do": "graze" }
+        ]
+      },
+      {
+        "id": "grooster",
+        "anim": [
+          { "t": 0.08, "do": "hurt" }
+        ]
+      }
+    ],
+    "sfx": [
+      { "t": 0.73, "name": "sting" }
+    ]
+  },
+  {
+    "id": "s19",
+    "t0": 28.33,
+    "t1": 29.97,
+    "set": "balloon",
+    "setOpts": {},
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "dissolve",
+      "frames": 8
+    },
+    "camera": {
+      "move": "pushIn",
+      "mm": 35,
+      "focus": 4.00,
+      "arrive": {
+        "from": {
+          "pos": [121.55, 1.08, 3.90],
+          "target": [121.45, 0.90, -0.42]
+        },
+        "frames": 10,
+        "ease": "outCubic"
+      },
+      "to": {
+        "pos": [121.45, 1.02, 3.60],
+        "target": [121.45, 0.90, -0.42]
+      },
+      "drift": {
+        "push": 0.04,
+        "rollDeg": 0.5
+      }
+    },
+    "actors": [
+      {
+        "id": "guide",
+        "at": "meadow.rooster",
+        "offset": [0.85, 0, 0.15],
+        "poses": [
+          { "t": 0.0, "pose": "stand" },
+          { "t": 0.22, "pose": "lookup" },
+          { "t": 1.05, "pose": "sternpoint" }
+        ],
+        "talk": [
+          { "t0": 0.10, "t1": 0.85 },
+          { "t0": 1.14, "t1": 1.46 }
+        ],
+        "faces": [
+          { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+          { "t": 0.22, "eyes": "wide", "brows": "raised", "mouth": "o" },
+          { "t": 0.55, "eyes": "dot", "brows": "raised", "mouth": "talko" },
+          { "t": 0.85, "eyes": "side", "brows": "worried", "mouth": "line" },
+          { "t": 1.05, "eyes": "squint", "brows": "angryv", "mouth": "grimace" },
+          { "t": 1.35, "eyes": "dot", "brows": "angryv", "mouth": "openshout" }
+        ]
+      }
+    ],
+    "props": [
+      {
+        "id": "gduck",
+        "anim": [
+          { "t": -3.41, "do": "happy" }
+        ]
+      },
+      {
+        "id": "gsheep",
+        "anim": [
+          { "t": -2.43, "do": "graze" }
+        ]
+      },
+      {
+        "id": "grooster",
+        "anim": [
+          { "t": -1.43, "do": "hurt" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s20",
+    "t0": 29.97,
+    "t1": 32.10,
+    "set": "balloon",
+    "setOpts": {
+      "crowd": {
+        "count": 2,
+        "area": [0.0, 0.0, 2.60],
+        "radius": 0.55,
+        "behaviour": "stare",
+        "target": "balloon.basket",
+        "faceTarget": true,
+        "seed": "balloon:s20witnesses"
+      }
+    },
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "dissolve",
+      "frames": 8
+    },
+    "camera": {
+      "move": "pushIn",
+      "mm": 40,
+      "focus": 4.40,
+      "arrive": {
+        "from": {
+          "pos": [0.15, 2.25, 5.40],
+          "target": [0.0, 1.25, 0.80]
+        },
+        "frames": 10,
+        "ease": "outCubic"
+      },
+      "to": {
+        "pos": [0.05, 2.18, 5.10],
+        "target": [0.0, 1.25, 0.80]
+      },
+      "drift": {
+        "push": 0.04,
+        "rollDeg": 0.4
+      }
+    },
+    "props": [
+      {
+        "id": "balloon",
+        "anim": [
+          { "t": 0.0, "do": "tethered" }
+        ]
+      },
+      {
+        "id": "sheep",
+        "anim": [
+          { "t": -0.5, "do": "peek" },
+          { "t": 0.89, "do": "kick" }
+        ]
+      },
+      {
+        "id": "duck",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      },
+      {
+        "id": "rooster",
+        "anim": [
+          { "t": -0.5, "do": "peek" },
+          { "t": 0.95, "do": "ouch" }
+        ]
+      }
+    ],
+    "sfx": [
+      { "t": 0.89, "name": "thud" },
+      { "t": 0.95, "name": "flutter" }
+    ]
+  },
+  {
+    "id": "s21",
+    "t0": 32.10,
+    "t1": 34.24,
+    "set": "balloon",
+    "setOpts": {},
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "dissolve",
+      "frames": 8
+    },
+    "camera": {
+      "move": "pedestal",
+      "mm": 40,
+      "focus": 4.67,
+      "arrive": {
+        "from": {
+          "pos": [-0.50, 12.40, 5.20],
+          "target": [0.0, 11.65, 0.62]
+        },
+        "frames": 64,
+        "ease": "inOutCubic"
+      },
+      "to": {
+        "pos": [0.40, 19.65, 5.20],
+        "target": [0.0, 18.85, 0.62]
+      },
+      "drift": {
+        "pedestal": 0.15,
+        "push": 0.02,
+        "rollDeg": 0.8
+      }
+    },
+    "actors": [
+      {
+        "id": "pilatre",
+        "ride": { "prop": "balloon", "seat": "a" },
+        "poses": [
+          { "t": 1.52, "pose": "cheer" }
+        ],
+        "faces": [
+          { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" },
+          { "t": 0.30, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+          { "t": 0.62, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+          { "t": 0.94, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+          { "t": 1.26, "eyes": "wide", "brows": "raised", "mouth": "o" },
+          { "t": 1.52, "eyes": "happy", "brows": "raised", "mouth": "openshout" },
+          { "t": 1.84, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+        ]
+      },
+      {
+        "id": "arlandes",
+        "ride": { "prop": "balloon", "seat": "b" },
+        "poses": [
+          { "t": 1.52, "pose": "cheer" }
+        ],
+        "faces": [
+          { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+          { "t": 0.30, "eyes": "wide", "brows": "raised", "mouth": "o" },
+          { "t": 0.62, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+          { "t": 0.94, "eyes": "smug", "brows": "raised", "mouth": "smirk" },
+          { "t": 1.26, "eyes": "happy", "brows": "oneup", "mouth": "grinteeth" },
+          { "t": 1.52, "eyes": "happy", "brows": "raised", "mouth": "openshout" },
+          { "t": 1.84, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+        ]
+      }
+    ],
+    "props": [
+      {
+        "id": "balloon",
+        "anim": [
+          { "t": -0.1, "do": "rise", "dur": 0.05, "height": 10 },
+          { "t": 0.0, "do": "rise", "dur": 2.14, "height": 7 }
+        ]
+      },
+      {
+        "id": "sheep",
+        "anim": [
+          { "do": "hidden" }
+        ]
+      },
+      {
+        "id": "duck",
+        "anim": [
+          { "do": "hidden" }
+        ]
+      },
+      {
+        "id": "rooster",
+        "anim": [
+          { "do": "hidden" }
+        ]
+      }
+    ],
+    "sfx": [
+      { "t": 0.0, "name": "whoosh" }
+    ]
+  },
+  {
+    "id": "s22",
+    "t0": 34.24,
+    "t1": 35.75,
+    "set": "balloon",
+    "setOpts": {},
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "dissolve",
+      "frames": 8
+    },
+    "camera": {
+      "move": "truck",
+      "mm": 40,
+      "focus": 4.60,
+      "arrive": {
+        "from": {
+          "pos": [-8.62, 1.85, 11.45],
+          "target": [-8.62, 1.65, 6.85]
+        },
+        "frames": 24,
+        "ease": "inOutCubic"
+      },
+      "to": {
+        "pos": [-1.45, 1.28, 6.05],
+        "target": [-1.45, 1.05, 1.45]
+      },
+      "drift": {
+        "push": 0.05,
+        "rollDeg": 0.6
+      }
+    },
+    "actors": [
+      {
+        "id": "king",
+        "at": "royal.king",
+        "poses": [
+          { "t": 0.0, "pose": "sitsmug" },
+          { "t": 0.18, "pose": "sternpoint" }
+        ],
+        "faces": [
+          { "t": 0.0, "eyes": "smug", "brows": "raised", "mouth": "smirk" },
+          { "t": 0.18, "eyes": "squint", "brows": "angryv", "mouth": "grimace" },
+          { "t": 0.45, "eyes": "dot", "brows": "angryv", "mouth": "talka" },
+          { "t": 0.75, "eyes": "squint", "brows": "angryv", "mouth": "grimace" },
+          { "t": 1.05, "eyes": "dot", "brows": "angryv", "mouth": "line" },
+          { "t": 1.35, "eyes": "squint", "brows": "angryv", "mouth": "grimace" }
+        ]
+      },
+      {
+        "id": "queen",
+        "at": "royal.queen",
+        "poses": [
+          { "t": 0.0, "pose": "sit" }
+        ],
+        "faces": [
+          { "t": 0.0, "eyes": "side", "brows": "flat", "mouth": "line" },
+          { "t": 0.30, "eyes": "side", "brows": "oneup", "mouth": "smirk" },
+          { "t": 0.60, "eyes": "dot", "brows": "flat", "mouth": "closed" },
+          { "t": 0.90, "eyes": "side", "brows": "raised", "mouth": "o" },
+          { "t": 1.20, "eyes": "dot", "brows": "flat", "mouth": "line" }
+        ]
+      },
+      {
+        "id": "prisoner",
+        "at": "balloon.basket",
+        "offset": [-1.45, -0.30, 1.45],
+        "poses": [
+          { "t": 0.0, "pose": "stand" },
+          { "t": 0.81, "pose": "jawdrop" }
+        ],
+        "faces": [
+          { "t": 0.0, "eyes": "side", "brows": "worried", "mouth": "line" },
+          { "t": 0.28, "eyes": "dot", "brows": "worried", "mouth": "closed" },
+          { "t": 0.56, "eyes": "wide", "brows": "worried", "mouth": "o" },
+          { "t": 0.81, "eyes": "wide", "brows": "raised", "mouth": "openshout" },
+          { "t": 1.10, "eyes": "wide", "brows": "worried", "mouth": "openshout" },
+          { "t": 1.36, "eyes": "wide", "brows": "raised", "mouth": "o" }
+        ]
+      }
+    ],
+    "props": [
+      {
+        "id": "balloon",
+        "anim": [
+          { "t": 0.0, "do": "tethered" }
+        ]
+      },
+      {
+        "id": "sheep",
+        "anim": [
+          { "do": "hidden" }
+        ]
+      },
+      {
+        "id": "duck",
+        "anim": [
+          { "do": "hidden" }
+        ]
+      },
+      {
+        "id": "rooster",
+        "anim": [
+          { "do": "hidden" }
+        ]
+      }
+    ],
+    "sfx": [
+      { "t": 0.81, "name": "slideWhistle" }
+    ]
+  },
+  {
+    "id": "s23",
+    "t0": 35.75,
+    "t1": 37.60,
+    "set": "balloon",
+    "setOpts": {},
+    "light": "golden-hour",
+    "transitionIn": {
+      "type": "dissolve",
+      "frames": 8
+    },
+    "camera": {
+      "move": "crane",
+      "mm": 40,
+      "arrive": {
+        "from": {
+          "pos": [3.80, 1.90, 8.80],
+          "target": [0.0, 3.80, 0.0],
+          "mm": 28,
+          "roll": 0
+        },
+        "frames": 54,
+        "ease": "inOutCubic"
+      },
+      "to": {
+        "pos": [1.50, 1.50, 4.65],
+        "target": [0.0, 1.85, 0.30],
+        "mm": 40,
+        "roll": 0
+      },
+      "drift": {
+        "push": 0,
+        "pedestal": 0,
+        "rollDeg": 0
+      }
+    },
+    "props": [
+      {
+        "id": "balloon",
+        "anim": [
+          { "t": 0.0, "do": "tethered" },
+          { "t": 1.20, "do": "rise", "dur": 2.2, "height": 4.0 }
+        ]
+      },
+      {
+        "id": "sheep",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      },
+      {
+        "id": "duck",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      },
+      {
+        "id": "rooster",
+        "anim": [
+          { "t": -0.5, "do": "peek" }
+        ]
+      }
+    ]
+  }
+]
