@@ -547,6 +547,11 @@ export function createCharacter(def = {}) {
     updateLimbRibbon(legR, legRRoot, legRCtrl, legREnd, limbLocal);
     footR.position.set(legREnd[0], legREnd[1], 0.0045);
 
+    const hasGown = Boolean(bodyDetails.userData.hasGown);
+    legL.visible = !hasGown;
+    legR.visible = !hasGown;
+    bodyDetails.userData.updateForPose?.(pose);
+
     props.updateForPose(activeName, armLEnd, armREnd, frame);
 
     // 7. Update screen-space outline widths
@@ -605,8 +610,10 @@ export function createCharacter(def = {}) {
     }
     vCount = appendLimbTris(shadowPositions, vCount, armL);
     vCount = appendLimbTris(shadowPositions, vCount, armR);
-    vCount = appendLimbTris(shadowPositions, vCount, legL);
-    vCount = appendLimbTris(shadowPositions, vCount, legR);
+    if (!hasGown) {
+      vCount = appendLimbTris(shadowPositions, vCount, legL);
+      vCount = appendLimbTris(shadowPositions, vCount, legR);
+    }
     vCount = appendShapeTris(shadowPositions, vCount, handGeo, handL.position.x, handL.position.y, 0, 1, 1);
     vCount = appendShapeTris(shadowPositions, vCount, handGeo, handR.position.x, handR.position.y, 0, 1, 1);
     vCount = appendShapeTris(shadowPositions, vCount, footLGeo, footL.position.x, footL.position.y, 0, 1, 1);

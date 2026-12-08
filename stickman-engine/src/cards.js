@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Explainer overlay cards (film.cards), drawn over the frame before the captions.
 // { t0, t1, kind: 'panel'|'counter'|'badge', x, y, w (0..1 of the frame), ... }
-//   panel:   title, lines[] typed in one by one every `gap` s (default 0.45)
+//   panel:   title, lines[] typed in one by one every `gap` s (default 0.45), or at times[] (film seconds)
 //   counter: label, from, to, dur (default 1.2), prefix, suffix
 //   badge:   text
 export const CARD_KINDS = ['panel', 'counter', 'badge'];
@@ -47,11 +47,13 @@ function drawPanel(ctx, c, W, tIn, accent) {
   ctx.fillText(String(c.title || '').toUpperCase(), x + 30, y + 46);
 
   const gap = c.gap ?? 0.45;
+  // line i starts at times[i] (film seconds) when given, else every `gap` s after 0.3 s
+  const start = (i) => (c.times ? c.times[i] - c.t0 : 0.3 + i * gap);
   ctx.font = `600 36px ${MONO}`;
   lines.forEach((line, i) => {
-    const lt = tIn - 0.3 - i * gap;
+    const lt = tIn - start(i);
     if (lt <= 0) {
-      if (i === 0 || tIn - 0.3 - (i - 1) * gap > 0) {
+      if (i === 0 || tIn - start(i - 1) > 0) {
         // placeholder bar until the line types in
         ctx.fillStyle = 'rgba(223, 230, 255, 0.18)';
         roundRect(ctx, x + 30, y + 96 + i * lineH - 8, Math.min(w - 60, 220), 16, 8);

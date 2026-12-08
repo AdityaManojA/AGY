@@ -1,0 +1,206 @@
+{
+  "slug": "bal-c1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 10
+    }
+  },
+  "cast": {
+    "guide": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#2f5d8a",
+      "hat": "aviator",
+      "extras": ["coat", "collar"]
+    },
+    "joseph": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#6b4a2f",
+      "hair": "periwig",
+      "hat": "tricorn",
+      "extras": ["frockcoat", "cravat"]
+    },
+    "king": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#1d3f8f",
+      "hair": "periwig",
+      "hat": "crown",
+      "extras": ["frockcoat", "cravat", "medals"]
+    },
+    "queen": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#9fc3e6",
+      "hair": "pouf",
+      "extras": ["gown"]
+    },
+    "prisoner": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#919ba4",
+      "extras": ["stripes"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.4], "target": [0, 1.15, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.15, 7.0], "target": [0, 1.15, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "joseph",
+          "at": "center",
+          "offset": [-0.70, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk" }
+          ]
+        },
+        {
+          "id": "king",
+          "at": "center",
+          "offset": [0.0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.0, "pose": "sternpoint" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 1.0, "eyes": "dot", "brows": "angryv", "mouth": "grimace" }
+          ]
+        },
+        {
+          "id": "queen",
+          "at": "center",
+          "offset": [0.72, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 2.0,
+      "t1": 4.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.3], "target": [0, 1.15, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.15, 7.0], "target": [0, 1.15, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "guide",
+          "at": "center",
+          "offset": [-0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.5, "pose": "point" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "smirk" },
+            { "t": 0.5, "eyes": "dot", "brows": "raised", "mouth": "talka" }
+          ]
+        },
+        {
+          "id": "prisoner",
+          "at": "center",
+          "offset": [0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.2, "pose": "jawdrop" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 1.2, "eyes": "wide", "brows": "raised", "mouth": "openshout" }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s03",
+      "t0": 4.0,
+      "t1": 6.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.03, 7.3], "target": [0, 1.00, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.00, 7.0], "target": [0, 1.00, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "king",
+          "at": "center",
+          "offset": [-0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "sit" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        },
+        {
+          "id": "queen",
+          "at": "center",
+          "offset": [0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "sit" },
+            { "t": 0.8, "pose": "wave" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

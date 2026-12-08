@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import { gloss } from '../materials/gloss.js';
 import {
   OUTLINE_COLOR,
   makeInkMaterial,
+  buildBodyContour,
   shapeGeometryFromContour,
   createOutlineRibbon,
   createRimRibbon,
@@ -44,6 +46,7 @@ export function createHairOrHat(def, H, outlineMat) {
 
   const hatKey = normKey(def.hat);
   const hairKey = normKey(def.hair);
+  const wigLift = hairKey === 'periwig' ? 0.06 * H : 0;
 
   if (hatKey === 'tophat') {
     // Brim centre at 0.92 of head height (0.92 H) from head bottom (-0.46 H) = +0.3864 H
@@ -377,6 +380,137 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.48 * H, -0.28 * H],
     ];
     addOutlinedPart(hatGroup, helmPts, 0xc48b3b, outlineMat, 0.006, hatOutlineMeshes, hatRimMeshes, contours);
+  } else if (hatKey === 'tricorn') {
+    // Black three-cornered hat with thin gold edge braid, one corner pointing forward
+    const brimCenterY = 0.3864 * H + wigLift;
+    const tricornPts = [
+      [-0.64 * H, brimCenterY + 0.18 * H],
+      [-0.50 * H, brimCenterY + 0.34 * H],
+      [-0.18 * H, brimCenterY + 0.28 * H],
+      [0, brimCenterY + 0.32 * H],
+      [0.18 * H, brimCenterY + 0.28 * H],
+      [0.50 * H, brimCenterY + 0.34 * H],
+      [0.64 * H, brimCenterY + 0.18 * H],
+      [0.44 * H, brimCenterY - 0.02 * H],
+      [0.14 * H, brimCenterY - 0.04 * H],
+      [0, brimCenterY - 0.10 * H],
+      [-0.14 * H, brimCenterY - 0.04 * H],
+      [-0.44 * H, brimCenterY - 0.02 * H],
+    ];
+    addOutlinedPart(hatGroup, tricornPts, 0x1e2026, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Thin glossy gold edge braid along the upturned brim
+    const goldMat = gloss({ base: '#e8b84a', metal: 1 });
+    const braidPts = [
+      [-0.61 * H, brimCenterY + 0.18 * H],
+      [-0.48 * H, brimCenterY + 0.31 * H],
+      [-0.18 * H, brimCenterY + 0.25 * H],
+      [0, brimCenterY + 0.06 * H],
+      [0.18 * H, brimCenterY + 0.25 * H],
+      [0.48 * H, brimCenterY + 0.31 * H],
+      [0.61 * H, brimCenterY + 0.18 * H],
+    ];
+    for (let i = 0; i < braidPts.length - 1; i++) {
+      const [x0, y0] = braidPts[i];
+      const [x1, y1] = braidPts[i + 1];
+      const dx = x1 - x0;
+      const dy = y1 - y0;
+      const len = Math.hypot(dx, dy);
+      if (len > 1e-5) {
+        const bar = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.026 * H), goldMat);
+        bar.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5, 0.003);
+        bar.rotation.z = Math.atan2(dy, dx);
+        hatGroup.add(bar);
+      }
+    }
+  } else if (hatKey === 'crown') {
+    // Small glossy gold crown with fleur-de-lis points and red/blue gems
+    const brimCenterY = 0.3864 * H + wigLift;
+    const crownPts = [
+      [-0.29 * H, brimCenterY - 0.02 * H],
+      [0.29 * H, brimCenterY - 0.02 * H],
+      [0.33 * H, brimCenterY + 0.24 * H],
+      [0.21 * H, brimCenterY + 0.13 * H],
+      [0.15 * H, brimCenterY + 0.28 * H],
+      [0.08 * H, brimCenterY + 0.14 * H],
+      [0, brimCenterY + 0.33 * H],
+      [-0.08 * H, brimCenterY + 0.14 * H],
+      [-0.15 * H, brimCenterY + 0.28 * H],
+      [-0.21 * H, brimCenterY + 0.13 * H],
+      [-0.33 * H, brimCenterY + 0.24 * H],
+    ];
+    const crownMesh = addOutlinedPart(hatGroup, crownPts, 0xe8b84a, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+    crownMesh.material.dispose();
+    crownMesh.material = gloss({ base: '#e8b84a', metal: 1 });
+
+    // Base band + red & blue gems
+    const band = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.56 * H, 0.055 * H),
+      gloss({ base: '#c9972c', metal: 1 })
+    );
+    band.position.set(0, brimCenterY + 0.03 * H, 0.0026);
+    hatGroup.add(band);
+
+    const gemPositions = [
+      [-0.18 * H, 0xc82828],
+      [0, 0x2058c8],
+      [0.18 * H, 0xc82828],
+    ];
+    for (const [gx, gcol] of gemPositions) {
+      const gemOut = new THREE.Mesh(new THREE.CircleGeometry(0.034 * H, 12), makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2.2, offsetUnits: -2.2 }));
+      gemOut.position.set(gx, brimCenterY + 0.035 * H, 0.003);
+      const gem = new THREE.Mesh(new THREE.CircleGeometry(0.024 * H, 12), gloss({ base: `#${gcol.toString(16).padStart(6, '0')}`, roughness: 0.15 }));
+      gem.position.set(gx, brimCenterY + 0.035 * H, 0.0033);
+      hatGroup.add(gemOut, gem);
+    }
+  } else if (hatKey === 'aviator') {
+    // Brown leather flying cap with ear flaps and round brass goggles pushed up on the forehead
+    const capLift = wigLift;
+    const capPts = [
+      [-0.50 * H, -0.28 * H],
+      [-0.53 * H, 0.02 * H],
+      [-0.51 * H, 0.26 * H],
+      [-0.38 * H, 0.44 * H + capLift],
+      [0, 0.52 * H + capLift],
+      [0.38 * H, 0.44 * H + capLift],
+      [0.51 * H, 0.26 * H],
+      [0.53 * H, 0.02 * H],
+      [0.50 * H, -0.28 * H],
+      [0.41 * H, -0.24 * H],
+      [0.44 * H, 0.08 * H],
+      [0.38 * H, 0.24 * H + capLift],
+      [0, 0.27 * H + capLift],
+      [-0.38 * H, 0.24 * H + capLift],
+      [-0.44 * H, 0.08 * H],
+      [-0.41 * H, -0.24 * H],
+    ];
+    addOutlinedPart(hatGroup, capPts, 0x6b4423, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Dark leather goggle strap across forehead
+    const strapMat = makeInkMaterial(0x3a2414, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    const strap = new THREE.Mesh(new THREE.PlaneGeometry(0.86 * H, 0.045 * H), strapMat);
+    strap.position.set(0, 0.34 * H + capLift, 0.0025);
+    hatGroup.add(strap);
+
+    // Round brass goggles pushed up on forehead
+    const brassMat = gloss({ base: '#d4a843', metal: 1 });
+    const glassMat = gloss({ base: '#7ec8e3', roughness: 0.15 });
+    const inkG = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2.2, offsetUnits: -2.2 });
+    const bridge = new THREE.Mesh(new THREE.PlaneGeometry(0.12 * H, 0.036 * H), brassMat);
+    bridge.position.set(0, 0.35 * H + capLift, 0.0032);
+    hatGroup.add(bridge);
+
+    for (const s of [-1, 1]) {
+      const gx = s * 0.165 * H;
+      const gy = 0.35 * H + capLift;
+      const gOut = new THREE.Mesh(new THREE.CircleGeometry(0.115 * H, 20), inkG);
+      gOut.position.set(gx, gy, 0.0028);
+      const gRim = new THREE.Mesh(new THREE.CircleGeometry(0.10 * H, 20), brassMat);
+      gRim.position.set(gx, gy, 0.0031);
+      const gLens = new THREE.Mesh(new THREE.CircleGeometry(0.072 * H, 20), glassMat);
+      gLens.position.set(gx, gy, 0.0034);
+      hatGroup.add(gOut, gRim, gLens);
+    }
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -419,6 +553,116 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.42 * H, 0.16 * H],
     ];
     addOutlinedPart(group, tuftPts, 0x6b4226, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+  } else if (hairKey === 'periwig') {
+    // White powdered 18th-century wig: smooth top, two rolled curls over each ear, ribbon-tied queue at back
+    const wigColor = 0xebe7dc;
+    const wigPts = [
+      [-0.47 * H, -0.10 * H],
+      [-0.56 * H, -0.02 * H],
+      [-0.53 * H, 0.06 * H],
+      [-0.57 * H, 0.15 * H],
+      [-0.50 * H, 0.27 * H],
+      [-0.38 * H, 0.44 * H],
+      [-0.14 * H, 0.52 * H],
+      [0.14 * H, 0.52 * H],
+      [0.38 * H, 0.44 * H],
+      [0.50 * H, 0.27 * H],
+      [0.57 * H, 0.15 * H],
+      [0.53 * H, 0.06 * H],
+      [0.56 * H, -0.02 * H],
+      [0.47 * H, -0.10 * H],
+      [0.42 * H, 0.14 * H],
+      [0.34 * H, 0.28 * H],
+      [0, 0.26 * H],
+      [-0.34 * H, 0.28 * H],
+      [-0.42 * H, 0.14 * H],
+    ];
+    addOutlinedPart(group, wigPts, wigColor, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Rolled curl lines over each ear so it reads as a wig at 60 px
+    const curlMat = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    for (const s of [-1, 1]) {
+      for (const cy of [0.13 * H, -0.02 * H]) {
+        const curl = new THREE.Mesh(new THREE.PlaneGeometry(0.11 * H, 0.022 * H), curlMat);
+        curl.position.set(s * 0.49 * H, cy, 0.0018);
+        curl.rotation.z = s * -0.15;
+        group.add(curl);
+      }
+    }
+
+    // Short ribbon-tied queue at the back/bottom
+    const queuePts = [
+      [-0.11 * H, -0.40 * H],
+      [0.11 * H, -0.40 * H],
+      [0.08 * H, -0.60 * H],
+      [-0.08 * H, -0.60 * H],
+    ];
+    addOutlinedPart(group, queuePts, wigColor, outlineMat, -0.004, outlineMeshes, rimMeshes, contours);
+    const ribbon = new THREE.Mesh(new THREE.PlaneGeometry(0.18 * H, 0.042 * H), curlMat);
+    ribbon.position.set(0, -0.47 * H, -0.0032);
+    group.add(ribbon);
+  } else if (hairKey === 'pouf') {
+    // Marie Antoinette tall powdered pouf (~0.55 m = 1.10 H above head), blue ribbon, pearls, white ostrich feather
+    const wigColor = 0xebe7dc;
+    const poufPts = [
+      [-0.48 * H, -0.04 * H],
+      [-0.55 * H, 0.10 * H],
+      [-0.52 * H, 0.28 * H],
+      [-0.50 * H, 0.62 * H],
+      [-0.42 * H, 1.02 * H],
+      [-0.24 * H, 1.36 * H],
+      [0, 1.48 * H],
+      [0.24 * H, 1.36 * H],
+      [0.42 * H, 1.02 * H],
+      [0.50 * H, 0.62 * H],
+      [0.52 * H, 0.28 * H],
+      [0.55 * H, 0.10 * H],
+      [0.48 * H, -0.04 * H],
+      [0.42 * H, 0.16 * H],
+      [0.32 * H, 0.29 * H],
+      [0, 0.27 * H],
+      [-0.32 * H, 0.29 * H],
+      [-0.42 * H, 0.16 * H],
+    ];
+    addOutlinedPart(group, poufPts, wigColor, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Pale-blue ribbon band & bow
+    const ribbonMat = makeInkMaterial(0x8ec5e8, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(0.94 * H, 0.08 * H), ribbonMat);
+    band.position.set(0, 0.56 * H, 0.0016);
+    group.add(band);
+    const bowPts = [
+      [-0.28 * H, 0.66 * H],
+      [-0.12 * H, 0.58 * H],
+      [-0.28 * H, 0.50 * H],
+    ];
+    addOutlinedPart(group, bowPts, 0x8ec5e8, outlineMat, 0.002, outlineMeshes, rimMeshes, contours);
+
+    // Pearl strings draped across the front of the pouf
+    const pearlInk = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2.1, offsetUnits: -2.1 });
+    const pearlFill = makeInkMaterial(0xf7f5ee, { offsetFactor: -2.2, offsetUnits: -2.2 });
+    for (const rowY of [0.84 * H, 1.06 * H]) {
+      for (let i = -3; i <= 3; i++) {
+        const px = i * 0.095 * H;
+        const sag = (1 - (i * i) / 10) * -0.06 * H;
+        const pOut = new THREE.Mesh(new THREE.CircleGeometry(0.026 * H, 10), pearlInk);
+        pOut.position.set(px, rowY + sag, 0.0018);
+        const pIn = new THREE.Mesh(new THREE.CircleGeometry(0.019 * H, 10), pearlFill);
+        pIn.position.set(px, rowY + sag, 0.002);
+        group.add(pOut, pIn);
+      }
+    }
+
+    // White ostrich feather rising from top-right of the pouf
+    const featherPts = [
+      [0.08 * H, 1.32 * H],
+      [0.18 * H, 1.54 * H],
+      [0.34 * H, 1.72 * H],
+      [0.44 * H, 1.66 * H],
+      [0.32 * H, 1.48 * H],
+      [0.16 * H, 1.28 * H],
+    ];
+    addOutlinedPart(group, featherPts, 0xf5f3ec, outlineMat, 0.0005, outlineMeshes, rimMeshes, contours);
   }
   // 'bald' or none: leaves clean head silhouette
 
@@ -824,6 +1068,194 @@ export function createBodyDetails(def, bodyH, H) {
     addInkBar(group, -0.35 * H, h * 0.95, -0.46 * H, kneeY, strokeW * 0.85, inkMat);
     addInkBar(group, 0.35 * H, h * 0.95, 0.46 * H, kneeY, strokeW * 0.85, inkMat);
     addInkBar(group, -0.46 * H, kneeY, 0.46 * H, kneeY, strokeW * 0.85, inkMat);
+  }
+
+  if (has('frockcoat')) {
+    // 18th-century knee-length coat in actor's color, gold-trimmed edges, wide cuffs, row of gold buttons
+    const coatColor = def.color || '#d9a520';
+    const coatMat = makeInkMaterial(coatColor, { offsetFactor: -1.4, offsetUnits: -1.4 });
+    const goldMat = gloss({ base: '#e8b84a', metal: 1 });
+    const kneeY = -0.38 * H;
+
+    // Cream waistcoat / shirt visible at chest V
+    const vestShape = new THREE.Shape();
+    vestShape.moveTo(-0.15 * H, h * 0.95);
+    vestShape.lineTo(0.15 * H, h * 0.95);
+    vestShape.lineTo(0, h * 0.56);
+    vestShape.closePath();
+    const vestMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(vestShape),
+      makeInkMaterial(0xf4efe2, { offsetFactor: -1.5, offsetUnits: -1.5 })
+    );
+    vestMesh.position.z = -0.0001;
+    group.add(vestMesh);
+
+    // Coat panels (flaring to knee-length skirt)
+    for (const s of [-1, 1]) {
+      const panel = new THREE.Shape();
+      panel.moveTo(s * 0.14 * H, h * 0.95);
+      panel.lineTo(s * 0.38 * H, h * 0.86);
+      panel.lineTo(s * 0.48 * H, kneeY);
+      panel.lineTo(s * 0.03 * H, kneeY);
+      panel.lineTo(0, h * 0.56);
+      panel.closePath();
+      const pMesh = new THREE.Mesh(new THREE.ShapeGeometry(panel), coatMat);
+      pMesh.position.z = 0.0001;
+      group.add(pMesh);
+
+      // Gold trim along front edge, hem, and wide cuff
+      addInkBar(group, s * 0.14 * H, h * 0.95, 0, h * 0.56, strokeW * 0.85, goldMat);
+      addInkBar(group, s * 0.03 * H, kneeY + 0.02 * H, s * 0.48 * H, kneeY + 0.02 * H, strokeW * 0.75, goldMat);
+      addInkBar(group, s * 0.38 * H, h * 0.86, s * 0.48 * H, kneeY, strokeW * 0.85, inkMat);
+      addInkBar(group, s * 0.03 * H, kneeY, s * 0.48 * H, kneeY, strokeW * 0.85, inkMat);
+
+      // Wide flared cuff at lower side
+      const cuff = new THREE.Mesh(new THREE.PlaneGeometry(0.14 * H, 0.11 * H), coatMat);
+      cuff.position.set(s * 0.42 * H, h * 0.46, 0.0004);
+      cuff.rotation.z = s * -0.18;
+      group.add(cuff);
+      addInkBar(group, s * 0.36 * H, h * 0.51, s * 0.48 * H, h * 0.51, strokeW * 0.7, goldMat);
+    }
+
+    // Row of gold buttons down the front
+    const btnGeo = new THREE.CircleGeometry(0.026 * H, 12);
+    for (let i = 0; i < 4; i++) {
+      const btn = new THREE.Mesh(btnGeo, goldMat);
+      btn.position.set(0.02 * H, h * (0.52 - i * 0.13), 0.0005);
+      group.add(btn);
+    }
+  }
+
+  if (has('cravat')) {
+    // White lace neck cloth spilling from the collar
+    const laceMat = makeInkMaterial(0xf5f2e8, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    const cravatShape = new THREE.Shape();
+    cravatShape.moveTo(-0.12 * H, h * 0.96);
+    cravatShape.lineTo(0.12 * H, h * 0.96);
+    cravatShape.lineTo(0.09 * H, h * 0.74);
+    cravatShape.lineTo(0.13 * H, h * 0.64);
+    cravatShape.lineTo(0, h * 0.58);
+    cravatShape.lineTo(-0.13 * H, h * 0.64);
+    cravatShape.lineTo(-0.09 * H, h * 0.74);
+    cravatShape.closePath();
+    const cravatMesh = new THREE.Mesh(new THREE.ShapeGeometry(cravatShape), laceMat);
+    cravatMesh.position.z = 0.0012;
+    group.add(cravatMesh);
+    addInkBar(group, -0.12 * H, h * 0.96, -0.13 * H, h * 0.64, strokeW * 0.65, inkMat);
+    addInkBar(group, 0.12 * H, h * 0.96, 0.13 * H, h * 0.64, strokeW * 0.65, inkMat);
+    addInkBar(group, -0.13 * H, h * 0.64, 0, h * 0.58, strokeW * 0.65, inkMat);
+    addInkBar(group, 0.13 * H, h * 0.64, 0, h * 0.58, strokeW * 0.65, inkMat);
+    addInkBar(group, -0.07 * H, h * 0.78, 0.07 * H, h * 0.78, strokeW * 0.45, inkMat);
+    addInkBar(group, -0.09 * H, h * 0.68, 0.09 * H, h * 0.68, strokeW * 0.45, inkMat);
+  }
+
+  if (has('stripes')) {
+    // Horizontal black & white prison stripes over the torso contour
+    const stripeRows = 128;
+    const stripeData = new Uint8Array(stripeRows * 4);
+    const numBands = 9;
+    for (let y = 0; y < stripeRows; y++) {
+      const band = Math.floor((y / stripeRows) * numBands);
+      const isBlack = band % 2 === 1;
+      const v = isBlack ? 30 : 242;
+      const idx = y * 4;
+      stripeData[idx] = v;
+      stripeData[idx + 1] = isBlack ? 32 : 239;
+      stripeData[idx + 2] = isBlack ? 36 : 230;
+      stripeData[idx + 3] = 255;
+    }
+    const stripeTex = new THREE.DataTexture(stripeData, 1, stripeRows, THREE.RGBAFormat);
+    stripeTex.colorSpace = THREE.SRGBColorSpace;
+    stripeTex.minFilter = THREE.NearestFilter;
+    stripeTex.magFilter = THREE.NearestFilter;
+    stripeTex.needsUpdate = true;
+
+    const torsoContour = buildBodyContour(def.body || 'bean', bodyH, H);
+    const stripeGeo = shapeGeometryFromContour(torsoContour, true);
+    const stripeMat = new THREE.MeshBasicMaterial({
+      map: stripeTex,
+      toneMapped: false,
+      side: THREE.DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: -1.5,
+      polygonOffsetUnits: -1.5,
+    });
+    const stripeMesh = new THREE.Mesh(stripeGeo, stripeMat);
+    stripeMesh.position.z = 0.0005;
+    group.add(stripeMesh);
+  }
+
+  if (has('gown')) {
+    // Wide bell-shaped court gown (pannier hips) in actor's color, gold trim, lace neckline; hides legs
+    const gownColor = def.color || '#9fc3e6';
+    const gownMat = makeInkMaterial(gownColor, { offsetFactor: -1.6, offsetUnits: -1.6 });
+    const goldMat = gloss({ base: '#e8b84a', metal: 1 });
+    const laceMat = makeInkMaterial(0xf5f2e8, { offsetFactor: -1.8, offsetUnits: -1.8 });
+
+    // Lace neckline on bodice
+    const laceShape = new THREE.Shape();
+    laceShape.moveTo(-0.22 * H, h * 0.94);
+    laceShape.lineTo(0.22 * H, h * 0.94);
+    laceShape.lineTo(0.10 * H, h * 0.72);
+    laceShape.lineTo(-0.10 * H, h * 0.72);
+    laceShape.closePath();
+    const laceMesh = new THREE.Mesh(new THREE.ShapeGeometry(laceShape), laceMat);
+    laceMesh.position.z = 0.0004;
+    group.add(laceMesh);
+    addInkBar(group, -0.22 * H, h * 0.94, -0.10 * H, h * 0.72, strokeW * 0.7, inkMat);
+    addInkBar(group, 0.22 * H, h * 0.94, 0.10 * H, h * 0.72, strokeW * 0.7, inkMat);
+    addInkBar(group, -0.10 * H, h * 0.72, 0.10 * H, h * 0.72, strokeW * 0.7, inkMat);
+
+    // Skirt pivoted at waist (y = h * 0.42) so sit spreads & shortens it cleanly above ground
+    const waistY = h * 0.42;
+    const hemRel = -(waistY + 0.90 * H);
+    const skirtGroup = new THREE.Group();
+    skirtGroup.position.set(0, waistY, 0.004);
+    group.add(skirtGroup);
+
+    // bell profile: narrow waist, pannier hips, flared hem with a slight downward arc
+    const halfW = (u) => (0.34 + 0.5 * Math.sin(Math.min(u / 0.35, 1) * Math.PI / 2) + 0.1 * u * u) * H;
+    const N = 14;
+    const right = [];
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      right.push([halfW(u), hemRel * u]);
+    }
+    const hem = [];
+    for (let i = 1; i < 8; i++) {
+      const x = right[N][0] * (1 - (2 * i) / 8);
+      hem.push([x, hemRel - 0.05 * H * Math.sin((Math.PI * i) / 8)]);
+    }
+    const outline = [...right, ...hem, ...right.slice().reverse().map(([x, y]) => [-x, y])];
+    const skirtShape = new THREE.Shape();
+    skirtShape.moveTo(outline[0][0], outline[0][1]);
+    for (const [x, y] of outline.slice(1)) skirtShape.lineTo(x, y);
+    skirtShape.closePath();
+    const skirtMesh = new THREE.Mesh(new THREE.ShapeGeometry(skirtShape), gownMat);
+    skirtGroup.add(skirtMesh);
+
+    // Gold trim at hem & central front panel
+    addInkBar(skirtGroup, -0.88 * H, hemRel + 0.05 * H, 0.88 * H, hemRel + 0.05 * H, strokeW * 0.85, goldMat);
+    addInkBar(skirtGroup, -0.2 * H, 0, -0.3 * H, hemRel, strokeW * 0.65, goldMat);
+    addInkBar(skirtGroup, 0.2 * H, 0, 0.3 * H, hemRel, strokeW * 0.65, goldMat);
+
+    // Skirt outline, in front of the fill (z) so it reads like the body's ink line
+    const outlineGroup = new THREE.Group();
+    outlineGroup.position.z = 0.002;
+    skirtGroup.add(outlineGroup);
+    for (let i = 0; i < outline.length - 1; i++) {
+      addInkBar(outlineGroup, outline[i][0], outline[i][1], outline[i + 1][0], outline[i + 1][1], strokeW * 1.1, inkMat);
+    }
+
+    group.userData.hasGown = true;
+    group.userData.updateForPose = (pose) => {
+      const sitK = THREE.MathUtils.clamp(-(pose?.bodyOffset?.[1] || 0) / 0.34, 0, 1);
+      skirtGroup.scale.set(
+        THREE.MathUtils.lerp(1.0, 1.28, sitK),
+        THREE.MathUtils.lerp(1.0, 0.72, sitK),
+        1
+      );
+    };
   }
 
   return group;
