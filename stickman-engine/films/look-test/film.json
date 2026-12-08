@@ -1,0 +1,494 @@
+{
+ "slug": "look-test",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "captions": {
+  "font": "Poppins-ExtraBold",
+  "lineHeightPx": 82,
+  "centerY": 0.705,
+  "fill": "#FDFCFB",
+  "stroke": "#0a0204",
+  "strokePx": 7,
+  "maxWordsPerCard": 2,
+  "shadowPx": 10
+ },
+ "cast": {
+  "aeschylus": {
+   "body": "bean",
+   "bodyH": 1,
+   "color": "#f4ebd9",
+   "hair": "bald",
+   "extras": [
+    "chiton"
+   ]
+  },
+  "aeschylusscroll": {
+   "body": "bean",
+   "bodyH": 1,
+   "color": "#f4ebd9",
+   "hair": "bald",
+   "extras": [
+    "chiton",
+    "scroll"
+   ]
+  },
+  "seer": {
+   "body": "bean",
+   "bodyH": 0.95,
+   "color": "#1b1c22",
+   "hat": "hood",
+   "extras": [
+    "robe"
+   ]
+  },
+  "hoplite": {
+   "body": "bean",
+   "bodyH": 1,
+   "color": "#bd2f2e",
+   "hat": "hoplite",
+   "extras": [
+    "chiton",
+    "shield"
+   ]
+  }
+ },
+ "look": {
+  "env": 0.6,
+  "dof": {
+   "aperture": 12,
+   "maxBlur": 12
+  }
+ },
+ "cards": [
+  {
+   "t0": 0.2,
+   "t1": 1.9,
+   "kind": "panel",
+   "title": "Why he left Athens",
+   "x": 0.06,
+   "y": 0.12,
+   "w": 0.62,
+   "lines": [
+    "lost a contest",
+    "went to Sicily",
+    "kept writing"
+   ]
+  },
+  {
+   "t0": 2.2,
+   "t1": 3.9,
+   "kind": "counter",
+   "label": "Plays written",
+   "from": 0,
+   "to": 90,
+   "suffix": "+",
+   "x": 0.06,
+   "y": 0.12,
+   "w": 0.5
+  },
+  {
+   "t0": 4.2,
+   "t1": 5.9,
+   "kind": "badge",
+   "text": "456 BC",
+   "x": 0.62,
+   "y": 0.14
+  }
+ ],
+ "shots": [
+  {
+   "id": "s04",
+   "t0": 0,
+   "t1": 2,
+   "set": "greece",
+   "setOpts": {
+    "time": "golden",
+    "clouds": 0.3,
+    "crowd": {
+     "count": 26,
+     "area": [
+      90,
+      0.6,
+      7
+     ],
+     "radius": 2,
+     "behaviour": "stare",
+     "target": "theater.stage",
+     "mix": {
+      "strawhat": 0,
+      "flatcap": 0,
+      "copcap": 0,
+      "bare": 1
+     },
+     "seed": "aeschylus:theater",
+     "faceTarget": true
+    }
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       90.3,
+       4.6,
+       12.2
+      ],
+      "target": [
+       90,
+       1.2,
+       0.6
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      90,
+      4.4,
+      11.6
+     ],
+     "target": [
+      90,
+      1.2,
+      0.6
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "aeschylus",
+     "at": "theater.stage",
+     "offset": [
+      0,
+      0,
+      0.6
+     ],
+     "shiny": true,
+     "poses": [
+      {
+       "t": 0,
+       "pose": "armswide"
+      },
+      {
+       "t": 0.64,
+       "pose": "bow"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.33,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.4,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.8,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "crowd",
+     "anim": [
+      {
+       "t": 0.64,
+       "do": "cheer",
+       "dur": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "t0": 2,
+   "t1": 4,
+   "set": "greece",
+   "setOpts": {
+    "time": "day",
+    "clouds": 0.3
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 40,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.45,
+       1.58,
+       5.3
+      ],
+      "target": [
+       0,
+       0.9,
+       0.15
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.25,
+      1.5,
+      4.85
+     ],
+     "target": [
+      0,
+      0.9,
+      0.15
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "aeschylus",
+     "at": "hill.bed",
+     "shiny": true,
+     "poses": [
+      {
+       "t": 0,
+       "pose": "sitsmug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.2,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "talka",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.55,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.97,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "talke",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.3,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": []
+  },
+  {
+   "id": "s24",
+   "t0": 4,
+   "t1": 6,
+   "set": "greece",
+   "setOpts": {
+    "time": "day",
+    "clouds": 0.35
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.7,
+       1.8,
+       6.7
+      ],
+      "target": [
+       -0.2,
+       1.35,
+       -1.5
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.4,
+      1.75,
+      6.2
+     ],
+     "target": [
+      -0.2,
+      1.35,
+      -1.5
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 1
+    }
+   },
+   "actors": [
+    {
+     "id": "aeschylus",
+     "at": "hill.bed",
+     "shiny": true,
+     "poses": [
+      {
+       "t": 0,
+       "pose": "sitsmug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.35,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.7,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.05,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "eagle",
+     "anim": [
+      {
+       "do": "circle",
+       "centre": "hill.centre",
+       "radius": 5,
+       "height": 11,
+       "period": 6
+      }
+     ]
+    },
+    {
+     "id": "tortoise",
+     "anim": [
+      {
+       "do": "hidden"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

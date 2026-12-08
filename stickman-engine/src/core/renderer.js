@@ -83,7 +83,56 @@ const GradeVignetteGrainShader = {
   `,
 };
 
-function makeTarget() {
+// Depth of field for look.dof films: gathers a golden-angle disk sized by each pixel's circle of confusion.
+const DofShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    tDepth: { value: null },
+    uFocus: { value: 3.0 },
+    uAperture: { value: 14.0 },
+    uMaxBlur: { value: 14.0 },
+    uNear: { value: 0.05 },
+    uFar: { value: 500.0 },
+    uOn: { value: 1.0 },
+    uTexel: { value: new THREE.Vector2(1 / WIDTH, 1 / HEIGHT) },
+  },
+  vertexShader: BlitShader.vertexShader,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform sampler2D tDepth;
+    uniform float uFocus, uAperture, uMaxBlur, uNear, uFar, uOn;
+    uniform vec2 uTexel;
+    varying vec2 vUv;
+    float viewZ(vec2 uv) {
+      float d = texture2D(tDepth, uv).x;
+      return (uNear * uFar) / (uFar - d * (uFar - uNear));
+    }
+    float coc(vec2 uv) {
+      float z = viewZ(uv);
+      return min(uAperture * abs(z - uFocus) / max(z, 0.001), uMaxBlur);
+    }
+    void main() {
+      vec4 base = texture2D(tDiffuse, vUv);
+      float c = coc(vUv) * uOn;
+      if (c < 0.5) { gl_FragColor = base; return; }
+      vec3 acc = base.rgb;
+      float wsum = 1.0;
+      for (int i = 1; i < 32; i++) {
+        float fi = float(i);
+        float r = sqrt(fi / 32.0) * c;
+        float a = fi * 2.39996;
+        vec2 uv = vUv + vec2(cos(a), sin(a)) * r * uTexel;
+        // a sharp sample nearer than its own blur does not spread onto a blurred neighbour
+        float w = clamp(coc(uv) / max(r, 1.0), 0.0, 1.0);
+        acc += texture2D(tDiffuse, uv).rgb * w;
+        wsum += w;
+      }
+      gl_FragColor = vec4(acc / wsum, base.a);
+    }
+  `,
+};
+
+function makeTarget(withDepthTexture = false) {
   return new THREE.WebGLRenderTarget(WIDTH, HEIGHT, {
     minFilter: THREE.LinearFilter,
     magFilter: THREE.LinearFilter,
@@ -91,6 +140,7 @@ function makeTarget() {
     type: THREE.HalfFloatType,
     depthBuffer: true,
     stencilBuffer: false,
+    ...(withDepthTexture ? { depthTexture: new THREE.DepthTexture(WIDTH, HEIGHT) } : {}),
   });
 }
 
@@ -112,7 +162,7 @@ function setVec3(target, val, fallback) {
   target.set(fallback, fallback, fallback);
 }
 
-export function createRenderer(canvas) {
+export function createRenderer(canvas, look = null) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -127,8 +177,10 @@ export function createRenderer(canvas) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-  const targetA = makeTarget();
-  const targetB = makeTarget();
+  const dof = look?.dof ? { aperture: 14, maxBlur: 14, ...look.dof } : null;
+  if (typeof look?.exposure === 'number') renderer.toneMappingExposure = look.exposure;
+  const targetA = makeTarget(Boolean(dof));
+  const targetB = makeTarget(Boolean(dof));
   const subTarget = makeTarget();
   const blendTarget = makeTarget();
   const composerTarget = makeTarget();
@@ -170,6 +222,15 @@ export function createRenderer(canvas) {
   const blitPass = new ShaderPass(BlitShader, 'tUnused');
   blitPass.uniforms.tSource.value = blendTarget.texture;
   composer.addPass(blitPass);
+
+  let dofPass = null;
+  if (dof) {
+    dofPass = new ShaderPass(DofShader);
+    dofPass.uniforms.tDepth.value = targetA.depthTexture;
+    dofPass.uniforms.uAperture.value = dof.aperture;
+    dofPass.uniforms.uMaxBlur.value = dof.maxBlur;
+    composer.addPass(dofPass);
+  }
 
   const bloomPass = new UnrealBloomPass(new THREE.Vector2(WIDTH, HEIGHT), 0.3, 0.5, 0.97);
   composer.addPass(bloomPass);
@@ -229,6 +290,15 @@ export function createRenderer(canvas) {
     gradePass.uniforms.uSaturation.value = typeof grade.saturation === 'number' ? grade.saturation : 1.0;
     gradePass.uniforms.uVignette.value = typeof grade.vignette === 'number' ? grade.vignette : 0.3;
     gradePass.uniforms.uSeed.value = frame;
+    if (dofPass) {
+      const f = postParams.focus;
+      dofPass.uniforms.uOn.value = f && f.valid !== false ? 1 : 0;
+      if (f) {
+        dofPass.uniforms.uFocus.value = f.dist;
+        dofPass.uniforms.uNear.value = f.near;
+        dofPass.uniforms.uFar.value = f.far;
+      }
+    }
 
     composer.render();
     renderer.setRenderTarget(null);

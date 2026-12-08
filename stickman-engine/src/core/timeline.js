@@ -1,7 +1,7 @@
 import { validateContinuous } from '../camera/transitions.js';
 
 export const TOP_KEYS = new Set([
-  'slug', 'fps', 'width', 'height', 'audio', 'captions', 'cast', 'shots',
+  'slug', 'fps', 'width', 'height', 'audio', 'captions', 'cast', 'shots', 'look', 'cards',
 ]);
 
 export const AUDIO_KEYS = new Set(['vo', 'mix']);
@@ -25,7 +25,7 @@ export const TRANSITION_KEYS = new Set(['type', 'frames', 'dir', 'ease', 'opts']
 
 export const CAMERA_KEYS = new Set([
   'move', 'mm', 'arrive', 'to', 'drift',
-  'revealFrom', 'snapAt', 'shake', 'follow', 'targetId',
+  'revealFrom', 'snapAt', 'shake', 'follow', 'targetId', 'focus',
 ]);
 export const ARRIVE_KEYS = new Set(['from', 'frames', 'ease']);
 export const CAM_POSE_KEYS = new Set(['pos', 'target', 'mm', 'roll']);

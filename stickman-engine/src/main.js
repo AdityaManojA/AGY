@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { rng } from './core/time.js';
 import { buildTimeline } from './core/timeline.js';
 import { createRenderer } from './core/renderer.js';
+import { makeSkyEnv } from './light/env.js';
+import { createCards } from './cards.js';
 import { buildSet } from './sets/index.js';
 import { applyPreset } from './light/presets.js';
 import { createCharacter } from './characters/Character.js';
@@ -56,7 +58,9 @@ async function init() {
   ]);
 
   const timeline = buildTimeline(film);
-  const R = createRenderer(canvas);
+  const R = createRenderer(canvas, film.look);
+  const envTex = film.look?.env ? makeSkyEnv(R.renderer) : null;
+  let focusA = null;
   const camera = new THREE.PerspectiveCamera(
     (2 * Math.atan(18 / 35) * 180) / Math.PI,
     film.width / film.height,
@@ -71,6 +75,10 @@ async function init() {
     let entry = setCache.get(key);
     if (!entry) {
       const scene = new THREE.Scene();
+      if (envTex) {
+        scene.environment = envTex;
+        scene.environmentIntensity = film.look.env;
+      }
       const lightPreset = applyPreset(scene, shot.light, {});
       const set = buildSet(shot.set, shot.setOpts || {}, {
         rng: rng(`set:${shot.set}:${optsJson}`),
@@ -131,6 +139,7 @@ async function init() {
     }
   }
 
+  const cards = createCards(film.cards || [], { fps: film.fps, width: film.width, height: film.height });
   const captions = createCaptions(wordsData || { words: [] }, film.captions || {});
 
   const _ridePos = new THREE.Vector3();
@@ -214,6 +223,11 @@ async function init() {
       activeActors.push(char);
     }
 
+    if (target === R.targetA) {
+      const c0 = camStates[0];
+      const d = c0.target ? Math.hypot(c0.target[0] - c0.pos[0], c0.target[1] - c0.pos[1], c0.target[2] - c0.pos[2]) : 3;
+      focusA = { dist: shot.camera?.focus ?? d, near: camera.near, far: camera.far, valid: !isSubframeMove };
+    }
     for (let si = 0; si < camStates.length; si++) {
       applyCamera(camera, camStates[si]);
       for (const char of activeActors) {
@@ -258,7 +272,9 @@ async function init() {
     R.finish(frameIndex, {
       bloom: postLight?.bloom ?? 0.3,
       grade: postLight?.grade,
+      focus: focusA,
     });
+    cards.draw(R.renderer, frameIndex);
     captions.draw(R.renderer, frameIndex);
 
     if (debugMode && debugEl) {
