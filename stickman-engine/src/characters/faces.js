@@ -508,6 +508,81 @@ export function createFaceLayer(H) {
     g.add(makeArcStroke([[eyeX + 0.082 * H, eyeY + 0.01 * H], [0.46 * H, eyeY + 0.01 * H]], strokeW * 0.55, ink, 0.0016));
   });
 
+  reg(extrasMap, 'beard', (g) => {
+    // Full white beard from chin to ears (behind mouth z=0, in front of head)
+    const beardOut = [
+      [-0.47 * H, 0.02 * H],
+      [-0.46 * H, -0.18 * H],
+      [-0.36 * H, -0.38 * H],
+      [-0.18 * H, -0.51 * H],
+      [0, -0.55 * H],
+      [0.18 * H, -0.51 * H],
+      [0.36 * H, -0.38 * H],
+      [0.46 * H, -0.18 * H],
+      [0.47 * H, 0.02 * H],
+      [0.40 * H, 0.01 * H],
+      [0.34 * H, -0.10 * H],
+      [0.18 * H, -0.15 * H],
+      [0, -0.12 * H],
+      [-0.18 * H, -0.15 * H],
+      [-0.34 * H, -0.10 * H],
+      [-0.40 * H, 0.01 * H],
+    ];
+    g.add(makeFilledShape(beardOut.map(([x, y], i) => [x * 1.12, (i >= 10 && i <= 14 ? y - 0.13 * H : y) * 1.08]), ink, 0.0006));
+    const beardIn = [
+      [-0.44 * H, 0.005 * H],
+      [-0.43 * H, -0.17 * H],
+      [-0.33 * H, -0.35 * H],
+      [-0.16 * H, -0.48 * H],
+      [0, -0.52 * H],
+      [0.16 * H, -0.48 * H],
+      [0.33 * H, -0.35 * H],
+      [0.43 * H, -0.17 * H],
+      [0.44 * H, 0.005 * H],
+      [0.39 * H, -0.01 * H],
+      [0.32 * H, -0.12 * H],
+      [0.17 * H, -0.165 * H],
+      [0, -0.135 * H],
+      [-0.17 * H, -0.165 * H],
+      [-0.32 * H, -0.12 * H],
+      [-0.39 * H, -0.01 * H],
+    ];
+    g.add(makeFilledShape(beardIn.map(([x, y], i) => [x * 1.12, (i >= 10 && i <= 14 ? y - 0.13 * H : y) * 1.08]), 0xd6d2c8, 0.0009));
+
+    // White moustache above the mouth
+    const my = mouthY + 0.055 * H;
+    const mustOut = [
+      [-0.24 * H, my - 0.065 * H],
+      [-0.18 * H, my - 0.095 * H],
+      [-0.07 * H, my - 0.055 * H],
+      [0, my - 0.038 * H],
+      [0.07 * H, my - 0.055 * H],
+      [0.18 * H, my - 0.095 * H],
+      [0.24 * H, my - 0.065 * H],
+      [0.20 * H, my + 0.035 * H],
+      [0.08 * H, my + 0.070 * H],
+      [0, my + 0.050 * H],
+      [-0.08 * H, my + 0.070 * H],
+      [-0.20 * H, my + 0.035 * H],
+    ];
+    g.add(makeFilledShape(mustOut, ink, 0.0012));
+    const mustIn = [
+      [-0.21 * H, my - 0.055 * H],
+      [-0.16 * H, my - 0.078 * H],
+      [-0.06 * H, my - 0.042 * H],
+      [0, my - 0.025 * H],
+      [0.06 * H, my - 0.042 * H],
+      [0.16 * H, my - 0.078 * H],
+      [0.21 * H, my - 0.055 * H],
+      [0.17 * H, my + 0.025 * H],
+      [0.07 * H, my + 0.052 * H],
+      [0, my + 0.038 * H],
+      [-0.07 * H, my + 0.052 * H],
+      [-0.17 * H, my + 0.025 * H],
+    ];
+    g.add(makeFilledShape(mustIn, white, 0.0016));
+  });
+
   function setGroup(map, key, fallback) {
     const k = normKey(key);
     const chosen = map[k] ? k : fallback;

@@ -96,6 +96,9 @@ export function createCharacter(def = {}) {
   const bodyH = typeof def.bodyH === 'number' ? def.bodyH : 1.0;
   const bodyType = def.body || 'bean';
   const bodyColor = def.color || '#d9a520';
+  const hairKey = String(def.hair || '').trim().toLowerCase().replace(/[-_\s]+/g, '');
+  const isBald = hairKey === 'bald';
+  let isShiny = Boolean(def.shiny) && isBald;
   const hipBaseY = 1.0 * H;
 
   const group = new THREE.Group();
@@ -161,6 +164,41 @@ export function createCharacter(def = {}) {
   faceLayer.group.position.z = 0.015;
   headGroup.add(faceLayer.group);
 
+  // Optional specular sheen for bald heads (opt-in via shiny: true)
+  const sheenCanvas = document.createElement('canvas');
+  sheenCanvas.width = 128;
+  sheenCanvas.height = 128;
+  const sCtx = sheenCanvas.getContext('2d');
+  const domeGrad = sCtx.createRadialGradient(64, 64, 24, 64, 64, 62);
+  domeGrad.addColorStop(0.0, 'rgba(215, 210, 198, 0.0)');
+  domeGrad.addColorStop(0.65, 'rgba(215, 210, 198, 0.12)');
+  domeGrad.addColorStop(1.0, 'rgba(195, 188, 174, 0.34)');
+  sCtx.fillStyle = domeGrad;
+  sCtx.fillRect(0, 0, 128, 128);
+  const specGrad = sCtx.createRadialGradient(82, 42, 2, 82, 42, 26);
+  specGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.92)');
+  specGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.45)');
+  specGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+  sCtx.fillStyle = specGrad;
+  sCtx.fillRect(0, 0, 128, 128);
+  const sheenTex = new THREE.CanvasTexture(sheenCanvas);
+  sheenTex.colorSpace = THREE.SRGBColorSpace;
+  const sheenMat = new THREE.MeshBasicMaterial({
+    map: sheenTex,
+    transparent: true,
+    toneMapped: false,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -1.5,
+    polygonOffsetUnits: -1.5,
+  });
+  const sheenMesh = new THREE.Mesh(new THREE.CircleGeometry(0.49 * H, 32), sheenMat);
+  sheenMesh.scale.set(1.0, 0.92, 1.0);
+  sheenMesh.position.z = 0.011;
+  sheenMesh.visible = false;
+  headGroup.add(sheenMesh);
+
   // Limbs (draw order: far arm -0.016, far leg -0.012, near leg +0.004, near arm +0.018)
   const armL = createLimbRibbon(limbMat);
   armL.position.z = -0.016;
@@ -222,6 +260,10 @@ export function createCharacter(def = {}) {
   const hatKnocks = [];
   let currentFace = { eyes: 'dot', brows: 'flat', mouth: 'line', extras: [] };
   const sampleIdle = createIdleSampler(id);
+
+  function setShiny(val) {
+    isShiny = Boolean(val) && isBald;
+  }
 
   function setPose(name, opts = {}) {
     const at = typeof opts.at === 'number' ? Math.round(opts.at) : 0;
@@ -429,6 +471,25 @@ export function createCharacter(def = {}) {
     headGroup.rotation.z = pose.bodyTilt * 0.5 + pose.headTilt;
     headGroup.scale.setScalar(leapScale);
 
+    // Top-down bald dome pitch + specular sheen (only when hair === 'bald' and shiny === true)
+    let elev = 0;
+    if (camera) {
+      const dx = camera.position.x - headWorldPos.x;
+      const dy = camera.position.y - headWorldPos.y;
+      const dz = camera.position.z - headWorldPos.z;
+      elev = Math.atan2(dy, Math.hypot(dx, dz));
+    }
+    const isLookup = String(activeName || '').trim().toLowerCase().replace(/[-_\s]+/g, '') === 'lookup';
+    if (isShiny && elev > 0.61) {
+      const pk = clamp((elev - 0.61) / (1.31 - 0.61), 0, 1);
+      const sp = pk * pk * (3 - 2 * pk);
+      headGroup.rotation.x = -elev * sp;
+    } else {
+      headGroup.rotation.x = 0;
+    }
+    sheenMesh.visible = isShiny;
+    faceLayer.group.visible = !(isShiny && elev > 0.96 && !isLookup);
+
     // Hat placement (on head before knock, or world-space ballistic arc after knock)
     let hatKnocked = false;
     if (hairHat.hasHat) {
@@ -557,6 +618,7 @@ export function createCharacter(def = {}) {
 
   function dispose() {
     bodyTex.dispose();
+    sheenTex.dispose();
     contactShadow.userData.texture?.dispose?.();
     faceLayer.dispose();
     group.traverse((obj) => {
@@ -572,6 +634,7 @@ export function createCharacter(def = {}) {
     group,
     setPose,
     setFace,
+    setShiny,
     talk,
     impact,
     leap,

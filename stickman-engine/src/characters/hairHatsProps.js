@@ -294,6 +294,89 @@ export function createHairOrHat(def, H, outlineMat) {
       dot.position.set(dx, dy, 0.0022);
       hatGroup.add(dot);
     }
+  } else if (hatKey === 'hood') {
+    // Deep dark-purple hood shadowing the forehead while leaving eyes/brows readable
+    const hoodPts = [
+      [-0.24 * H, -0.50 * H],
+      [-0.54 * H, -0.22 * H],
+      [-0.56 * H, 0.16 * H],
+      [-0.44 * H, 0.44 * H],
+      [0, 0.58 * H],
+      [0.44 * H, 0.44 * H],
+      [0.56 * H, 0.16 * H],
+      [0.54 * H, -0.22 * H],
+      [0.24 * H, -0.50 * H],
+      [0.36 * H, -0.26 * H],
+      [0.42 * H, 0.08 * H],
+      [0.34 * H, 0.24 * H],
+      [0, 0.26 * H],
+      [-0.34 * H, 0.24 * H],
+      [-0.42 * H, 0.08 * H],
+      [-0.36 * H, -0.26 * H],
+    ];
+    addOutlinedPart(hatGroup, hoodPts, 0x3d2252, outlineMat, 0.006, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Forehead shadow band inside the hood opening (above brows at 0.21..0.34 H)
+    const shadowPts = [
+      [-0.36 * H, 0.21 * H],
+      [-0.24 * H, 0.36 * H],
+      [0, 0.42 * H],
+      [0.24 * H, 0.36 * H],
+      [0.36 * H, 0.21 * H],
+      [0.18 * H, 0.25 * H],
+      [0, 0.26 * H],
+      [-0.18 * H, 0.25 * H],
+    ];
+    const shadowFill = new THREE.Mesh(
+      shapeGeometryFromContour(shadowPts, false),
+      makeInkMaterial(0x231230, { offsetFactor: -2.2, offsetUnits: -2.2 })
+    );
+    shadowFill.position.z = 0.0065;
+    hatGroup.add(shadowFill);
+  } else if (hatKey === 'hoplite') {
+    // Bronze Corinthian helmet with cheek guards and red horsehair crest
+    // 1. Red horsehair crest (behind helmet bowl)
+    const crestPts = [
+      [-0.14 * H, 0.48 * H],
+      [-0.30 * H, 0.72 * H],
+      [-0.08 * H, 0.86 * H],
+      [0.24 * H, 0.82 * H],
+      [0.40 * H, 0.62 * H],
+      [0.24 * H, 0.48 * H],
+    ];
+    addOutlinedPart(hatGroup, crestPts, 0xb82525, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Crest holder ridge
+    const holderPts = [
+      [-0.16 * H, 0.46 * H],
+      [0.20 * H, 0.46 * H],
+      [0.16 * H, 0.56 * H],
+      [-0.14 * H, 0.56 * H],
+    ];
+    addOutlinedPart(hatGroup, holderPts, 0x9e6c28, outlineMat, 0.0025, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // 2. Bronze dome + cheek guards (leaving center -0.25..+0.25 H open for eyes & mouth)
+    const helmPts = [
+      [-0.50 * H, 0.18 * H],
+      [-0.46 * H, 0.38 * H],
+      [-0.28 * H, 0.52 * H],
+      [0, 0.56 * H],
+      [0.28 * H, 0.52 * H],
+      [0.46 * H, 0.38 * H],
+      [0.50 * H, 0.18 * H],
+      [0.48 * H, -0.28 * H],
+      [0.28 * H, -0.36 * H],
+      [0.24 * H, -0.08 * H],
+      [0.30 * H, 0.18 * H],
+      [0.06 * H, 0.21 * H],
+      [0, 0.14 * H],
+      [-0.06 * H, 0.21 * H],
+      [-0.30 * H, 0.18 * H],
+      [-0.24 * H, -0.08 * H],
+      [-0.28 * H, -0.36 * H],
+      [-0.48 * H, -0.28 * H],
+    ];
+    addOutlinedPart(hatGroup, helmPts, 0xc48b3b, outlineMat, 0.006, hatOutlineMeshes, hatRimMeshes, contours);
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -691,6 +774,58 @@ export function createBodyDetails(def, bodyH, H) {
     group.add(knot);
   }
 
+  if (has('chiton')) {
+    // Knee-length cream Greek tunic with thin brown belt and shoulder drape
+    const kneeY = -0.38 * H;
+    const chitonShape = new THREE.Shape();
+    chitonShape.moveTo(-0.35 * H, h * 0.95);
+    chitonShape.lineTo(0.35 * H, h * 0.95);
+    chitonShape.lineTo(0.46 * H, kneeY);
+    chitonShape.lineTo(-0.46 * H, kneeY);
+    chitonShape.closePath();
+    const chitonMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(chitonShape),
+      makeInkMaterial(0xf4ebd9, { offsetFactor: -1.4, offsetUnits: -1.4 })
+    );
+    chitonMesh.position.z = 0.0002;
+    group.add(chitonMesh);
+
+    // Subtle vertical pleat lines
+    const pleatMat = makeInkMaterial(0xd6c7ab, { offsetFactor: -1.6, offsetUnits: -1.6 });
+    for (const px of [-0.20 * H, 0, 0.20 * H]) {
+      addInkBar(group, px * 0.75, h * 0.32, px, kneeY + 0.02 * H, strokeW * 0.45, pleatMat);
+    }
+
+    // Diagonal shoulder drape across chest
+    const drapeShape = new THREE.Shape();
+    drapeShape.moveTo(-0.35 * H, h * 0.95);
+    drapeShape.lineTo(-0.14 * H, h * 0.95);
+    drapeShape.lineTo(0.42 * H, h * 0.38);
+    drapeShape.lineTo(0.40 * H, h * 0.22);
+    drapeShape.closePath();
+    const drapeMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(drapeShape),
+      makeInkMaterial(0xe6d9be, { offsetFactor: -1.7, offsetUnits: -1.7 })
+    );
+    drapeMesh.position.z = 0.0004;
+    group.add(drapeMesh);
+    addInkBar(group, -0.35 * H, h * 0.95, 0.40 * H, h * 0.22, strokeW * 0.65, inkMat);
+    addInkBar(group, -0.14 * H, h * 0.95, 0.42 * H, h * 0.38, strokeW * 0.55, inkMat);
+
+    // Thin brown belt at waist
+    const beltMat = makeInkMaterial(0x6b4423, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    const belt = new THREE.Mesh(new THREE.PlaneGeometry(0.84 * H, 0.048 * H), beltMat);
+    belt.position.set(0, h * 0.34, 0.0007);
+    group.add(belt);
+    addInkBar(group, -0.42 * H, h * 0.364, 0.42 * H, h * 0.364, strokeW * 0.45, inkMat);
+    addInkBar(group, -0.42 * H, h * 0.316, 0.42 * H, h * 0.316, strokeW * 0.45, inkMat);
+
+    // Tunic outline bars
+    addInkBar(group, -0.35 * H, h * 0.95, -0.46 * H, kneeY, strokeW * 0.85, inkMat);
+    addInkBar(group, 0.35 * H, h * 0.95, 0.46 * H, kneeY, strokeW * 0.85, inkMat);
+    addInkBar(group, -0.46 * H, kneeY, 0.46 * H, kneeY, strokeW * 0.85, inkMat);
+  }
+
   return group;
 }
 
@@ -705,6 +840,8 @@ export function createPropsSet(H, outlineMat, def = {}) {
   const hasArmful = extras.includes('armful');
   const hasNewspaper = extras.includes('newspaper');
   const hasPricegun = extras.includes('pricegun');
+  const hasScroll = extras.includes('scroll');
+  const hasShield = extras.includes('shield');
 
   // 1. Coin purse + falling coins
   const purseGroup = new THREE.Group();
@@ -1034,6 +1171,73 @@ export function createPropsSet(H, outlineMat, def = {}) {
   pricegunProp.add(pgRollOut, pgRollIn, pgTag);
   root.add(pricegunProp);
 
+  // 13. Open papyrus scroll (two-handed at chest height, rolled at both ends, faint text lines)
+  const scrollProp = new THREE.Group();
+  const scrollSheetPts = [
+    [-0.20 * H, -0.14 * H],
+    [0.20 * H, -0.14 * H],
+    [0.20 * H, 0.14 * H],
+    [-0.20 * H, 0.14 * H],
+  ];
+  addOutlinedPart(scrollProp, scrollSheetPts, 0xebd9b4, outlineMat, 0, outlineMeshes);
+  for (const sx of [-0.21 * H, 0.21 * H]) {
+    const endPts = [
+      [sx - 0.035 * H, -0.16 * H],
+      [sx + 0.035 * H, -0.16 * H],
+      [sx + 0.035 * H, 0.16 * H],
+      [sx - 0.035 * H, 0.16 * H],
+    ];
+    addOutlinedPart(scrollProp, endPts, 0xd4ba8a, outlineMat, 0.0005, outlineMeshes);
+  }
+  const scrollTextMat = makeInkMaterial(0x6b583e, { offsetFactor: -2.1, offsetUnits: -2.1 });
+  for (let r = 0; r < 4; r++) {
+    const line = new THREE.Mesh(new THREE.PlaneGeometry(0.26 * H, 0.014 * H), scrollTextMat);
+    line.position.set(0, (0.075 - r * 0.05) * H, 0.0008);
+    scrollProp.add(line);
+  }
+  root.add(scrollProp);
+
+  // 14. Hoplite shield (~0.85 m round bronze aspis on left forearm) + spear (right hand)
+  const shieldGroup = new THREE.Group();
+  const shieldDiscPts = [];
+  const shieldR = 0.85 * H;
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 2;
+    shieldDiscPts.push([Math.cos(a) * shieldR, Math.sin(a) * shieldR]);
+  }
+  addOutlinedPart(shieldGroup, shieldDiscPts, 0xd49b3b, outlineMat, 0, outlineMeshes);
+  const shieldInner = new THREE.Mesh(
+    new THREE.CircleGeometry(0.70 * H, 28),
+    makeInkMaterial(0xb87d28, { offsetFactor: -1.8, offsetUnits: -1.8 })
+  );
+  shieldInner.position.z = 0.0004;
+  shieldGroup.add(shieldInner);
+  const shieldBossOut = new THREE.Mesh(new THREE.CircleGeometry(0.18 * H, 18), inkMat);
+  shieldBossOut.position.z = 0.0007;
+  const shieldBoss = new THREE.Mesh(
+    new THREE.CircleGeometry(0.15 * H, 18),
+    makeInkMaterial(0xe3ad4b, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  shieldBoss.position.z = 0.0009;
+  shieldGroup.add(shieldBossOut, shieldBoss);
+  root.add(shieldGroup);
+
+  const spearGroup = new THREE.Group();
+  const spearShaftPts = [
+    [-0.022 * H, -0.75 * H],
+    [0.022 * H, -0.75 * H],
+    [0.020 * H, 1.85 * H],
+    [-0.020 * H, 1.85 * H],
+  ];
+  addOutlinedPart(spearGroup, spearShaftPts, 0x7a4e26, outlineMat, 0, outlineMeshes);
+  const spearTipPts = [
+    [-0.055 * H, 1.82 * H],
+    [0.055 * H, 1.82 * H],
+    [0, 2.18 * H],
+  ];
+  addOutlinedPart(spearGroup, spearTipPts, 0xb8c0c8, outlineMat, 0.0004, outlineMeshes);
+  root.add(spearGroup);
+
   function hideAll() {
     purseGroup.visible = false;
     coinsGroup.visible = false;
@@ -1048,6 +1252,9 @@ export function createPropsSet(H, outlineMat, def = {}) {
     armfulProp.visible = false;
     newspaperProp.visible = false;
     pricegunProp.visible = false;
+    scrollProp.visible = false;
+    shieldGroup.visible = false;
+    spearGroup.visible = false;
   }
 
   function updateForPose(poseName, armLWorld, armRWorld, frame) {
@@ -1096,6 +1303,19 @@ export function createPropsSet(H, outlineMat, def = {}) {
     if (hasPricegun) {
       pricegunProp.visible = true;
       pricegunProp.position.set(armRWorld[0] + 0.03 * H, armRWorld[1] + 0.02 * H, 0.002);
+    }
+    if (hasScroll) {
+      scrollProp.visible = true;
+      const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+      const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+      scrollProp.position.set(mx, my + 0.04 * H, 0.002);
+    }
+    if (hasShield) {
+      shieldGroup.visible = true;
+      shieldGroup.position.set(armLWorld[0] - 0.26 * H, armLWorld[1] - 0.18 * H, 0.003);
+      spearGroup.visible = true;
+      spearGroup.position.set(armRWorld[0], armRWorld[1], 0.001);
+      spearGroup.rotation.z = k === 'charge' ? -1.18 : -0.35;
     }
     if (k === 'holdpurse') {
       purseGroup.visible = true;

@@ -1,0 +1,721 @@
+{
+  "slug": "aeschylus",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": {
+    "vo": "films/aeschylus/audio/vo.wav",
+    "mix": "films/aeschylus/audio/mix.wav"
+  },
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 7,
+    "maxWordsPerCard": 2,
+    "shadowPx": 10
+  },
+  "cast": {
+    "aeschylus": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#f4ebd9",
+      "hair": "bald",
+      "extras": ["chiton"]
+    },
+    "aeschylusscroll": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#f4ebd9",
+      "hair": "bald",
+      "extras": ["chiton", "scroll"]
+    },
+    "seer": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#1b1c22",
+      "hat": "hood",
+      "extras": ["robe"]
+    },
+    "hoplite": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#bd2f2e",
+      "hat": "hoplite",
+      "extras": ["chiton", "shield"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.1,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "open"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 5.6, 0.5],
+            "target": [0.0, 1.15, 0.15]
+          },
+          "frames": 24,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 5.15, 0.465],
+          "target": [0.0, 1.15, 0.15]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.5
+        }
+      },
+      "actors": [
+        {
+          "id": "aeschylusscroll",
+          "at": "hill.bed",
+          "shiny": true,
+          "poses": [
+            { "t": 0.0, "pose": "readscroll" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["beard"] },
+            { "t": 0.35, "eyes": "smug", "brows": "flat", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 0.7, "eyes": "dot", "brows": "raised", "mouth": "line", "extras": ["beard"] },
+            { "t": 1.0, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["beard"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "tortoise",
+          "anim": [
+            {
+              "t": -0.6,
+              "do": "fall",
+              "dur": 1.75,
+              "from": "hill.bed + [0.136, 4.21, -0.17]",
+              "to": "hill.bed + [0, 1.6, 0]",
+              "spin": 1.5
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.25, "name": "whoosh", "gain": 0.75 }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.1,
+      "t1": 2.25,
+      "set": "greece",
+      "setOpts": {
+        "time": "golden",
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": {
+            "pos": [90.5, 3.3, 11.8],
+            "target": [90.8, 1.15, -1.8]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [90.2, 3.1, 11.0],
+          "target": [90.8, 1.15, -1.8]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.5
+        }
+      },
+      "actors": [],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s03",
+      "t0": 2.25,
+      "t1": 4.3,
+      "set": "desk-props",
+      "setOpts": {
+        "item": "map",
+        "mapKind": "greece"
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "wipeForeground",
+        "frames": 6,
+        "dir": "left"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 40,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 1.96, 0.62],
+            "target": [0.0, 0.024, 0.04]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 1.82, 0.56],
+          "target": [0.0, 0.024, 0.04]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "map",
+          "anim": [
+            { "t": 0.66, "do": "pin", "at": "GELA" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.7, "name": "thud", "gain": 0.8 }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 4.3,
+      "t1": 6.47,
+      "set": "greece",
+      "setOpts": {
+        "time": "golden",
+        "clouds": 0.3,
+        "crowd": {
+          "count": 36,
+          "area": [90, 0.82, 7.8],
+          "radius": 1.4,
+          "behaviour": "stare",
+          "target": "theater.stage",
+          "mix": {
+            "strawhat": 0.0,
+            "flatcap": 0.0,
+            "copcap": 0.0,
+            "bare": 1.0
+          },
+          "seed": "aeschylus:theater",
+          "faceTarget": true
+        }
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [90.4, 4.15, 10.1],
+            "target": [90.0, 1.4, 2.8]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [90.0, 4.0, 9.6],
+          "target": [90.0, 1.4, 2.8]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "aeschylus",
+          "at": "theater.stage",
+          "offset": [0.0, 0.0, 2.8],
+          "shiny": true,
+          "poses": [
+            { "t": 0.0, "pose": "armswide" },
+            { "t": 0.64, "pose": "bow" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] },
+            { "t": 0.33, "eyes": "smug", "brows": "raised", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 0.64, "eyes": "happy", "brows": "raised", "mouth": "openshout", "extras": ["beard"] },
+            { "t": 1.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] },
+            { "t": 1.4, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 1.8, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "crowd",
+          "anim": [
+            { "t": 0.64, "do": "cheer", "dur": 1.5 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.6, "name": "crowdMurmur", "gain": 0.75 }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 6.47,
+      "t1": 7.72,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "dust": true,
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "truck",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [-93.8, 1.35, 4.2],
+            "target": [-94.0, 1.05, 0.0]
+          },
+          "frames": 36,
+          "ease": "linear"
+        },
+        "to": {
+          "pos": [-88.3, 1.35, 4.2],
+          "target": [-88.0, 1.05, 0.0]
+        },
+        "drift": {
+          "truck": 0.32,
+          "push": 0.03,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "hoplite",
+          "at": "plain.run0",
+          "travel": [6.0, 0.0, 0.0],
+          "poses": [
+            { "t": 0.0, "pose": "charge" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "openshout" },
+            { "t": 0.33, "eyes": "wide", "brows": "angryv", "mouth": "grinteeth" },
+            { "t": 0.66, "eyes": "squint", "brows": "angryv", "mouth": "openshout" },
+            { "t": 0.99, "eyes": "wide", "brows": "angryv", "mouth": "grimace" }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        { "t": 0.24, "name": "whoosh", "gain": 0.75 }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 7.72,
+      "t1": 9.3,
+      "set": "desk-props",
+      "setOpts": {
+        "item": "scrolls"
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "wipeForeground",
+        "frames": 6,
+        "dir": "right"
+      },
+      "camera": {
+        "move": "pedestal",
+        "mm": 40,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 0.48, 2.05],
+            "target": [0.0, 0.25, 0.04]
+          },
+          "frames": 36,
+          "ease": "inOutSine"
+        },
+        "to": {
+          "pos": [0.0, 1.18, 2.05],
+          "target": [0.0, 0.92, 0.04]
+        },
+        "drift": {
+          "push": 0.03,
+          "pedestal": 0.05,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "scrolls",
+          "anim": [
+            { "t": 0.18, "do": "grow", "dur": 1.0, "count": 90 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.68, "name": "paper", "gain": 0.8 }
+      ]
+    },
+    {
+      "id": "s07",
+      "t0": 9.3,
+      "t1": 10.25,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "smoke": true,
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": {
+            "pos": [0.38, 1.48, 93.8],
+            "target": [0.0, 0.85, 88.9]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.3, 1.45, 93.5],
+          "target": [0.0, 0.85, 88.9]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "seer",
+          "at": "temple.seer",
+          "poses": [
+            { "t": 0.0, "pose": "peer" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "line" },
+            { "t": 0.2, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 0.52, "eyes": "wide", "brows": "worried", "mouth": "openshout" },
+            { "t": 0.8, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s08",
+      "t0": 10.25,
+      "t1": 12.05,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "smoke": true,
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": {
+            "pos": [-0.25, 1.48, 95.48],
+            "target": [0.18, 0.98, 90.7]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [-0.2, 1.45, 95.3],
+          "target": [0.18, 0.98, 90.7]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "aeschylus",
+          "at": "temple.visitor",
+          "offset": [0.25, 0.0, -0.9],
+          "shiny": true,
+          "poses": [
+            { "t": 0.0, "pose": "armscrossed" },
+            { "t": 0.98, "pose": "lookup" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["beard"] },
+            { "t": 0.33, "eyes": "side", "brows": "oneup", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 0.66, "eyes": "dot", "brows": "worried", "mouth": "closed", "extras": ["beard"] },
+            { "t": 0.98, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": ["beard"] },
+            { "t": 1.3, "eyes": "wide", "brows": "raised", "mouth": "grimace", "extras": ["beard"] },
+            { "t": 1.58, "eyes": "wide", "brows": "worried", "mouth": "openshout", "extras": ["beard"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s09",
+      "t0": 12.05,
+      "t1": 14.35,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pullOut",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [-0.2, 2.05, 2.6],
+            "target": [-1.5, 1.15, -3.5]
+          },
+          "frames": 55,
+          "ease": "inOutSine"
+        },
+        "to": {
+          "pos": [0.8, 2.15, 6.0],
+          "target": [-0.2, 1.15, -0.2]
+        },
+        "drift": {
+          "push": -0.04,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "aeschylus",
+          "at": "hill.house",
+          "travel": [2.0, 0.0, 4.65],
+          "shiny": true,
+          "poses": [
+            { "t": 0.0, "pose": "walk" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "raised", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 0.35, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] },
+            { "t": 0.7, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 1.05, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] },
+            { "t": 1.4, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 1.75, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s10",
+      "t0": 14.35,
+      "t1": 15.96,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 40,
+        "arrive": {
+          "from": {
+            "pos": [0.45, 1.58, 5.3],
+            "target": [0.0, 0.9, 0.15]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.25, 1.5, 4.85],
+          "target": [0.0, 0.9, 0.15]
+        },
+        "drift": {
+          "push": 0.05,
+          "rollDeg": 1.5
+        }
+      },
+      "actors": [
+        {
+          "id": "aeschylus",
+          "at": "hill.bed",
+          "shiny": true,
+          "poses": [
+            { "t": 0.0, "pose": "sitsmug" },
+            { "t": 0.2, "pose": "point" },
+            { "t": 0.97, "pose": "wave" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 0.2, "eyes": "happy", "brows": "raised", "mouth": "talka", "extras": ["beard"] },
+            { "t": 0.55, "eyes": "smug", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] },
+            { "t": 0.97, "eyes": "happy", "brows": "raised", "mouth": "talke", "extras": ["beard"] },
+            { "t": 1.3, "eyes": "smug", "brows": "flat", "mouth": "smirk", "extras": ["beard"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s11",
+      "t0": 15.96,
+      "t1": 17.38,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "crane",
+        "mm": 24,
+        "arrive": {
+          "from": {
+            "pos": [0.2, 0.55, 6.85],
+            "target": [0.0, 4.1, 0.15]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 0.55, 6.65],
+          "target": [0.0, 4.35, 0.15]
+        },
+        "drift": {
+          "pedestal": 0.12,
+          "push": 0.02,
+          "rollDeg": 1.0
+        }
+      },
+      "actors": [
+        {
+          "id": "aeschylus",
+          "at": "hill.bed",
+          "shiny": true,
+          "poses": [
+            { "t": 0.0, "pose": "sitsmug" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "raised", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 0.35, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] },
+            { "t": 0.7, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["beard"] },
+            { "t": 1.05, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["beard"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s12",
+      "t0": 17.38,
+      "t1": 18.38,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "clouds": 0.3
+      },
+      "light": "exterior-sunny",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pedestal",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [0.0, 1.4, 8.2],
+            "target": [0.0, 17.0, 0.15]
+          },
+          "frames": 18,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 1.5, 8.0],
+          "target": [0.0, 23.5, 0.15]
+        },
+        "drift": {
+          "pedestal": 0.2,
+          "push": 0.03,
+          "rollDeg": 1.5
+        }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "eagle",
+          "anim": [
+            {
+              "t": -0.7,
+              "do": "circle",
+              "centre": "hill.bed",
+              "radius": 5.0,
+              "height": 24.0,
+              "period": 5.5
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    }
+  ]
+}

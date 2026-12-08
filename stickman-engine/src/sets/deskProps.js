@@ -4,7 +4,9 @@ import { painted } from '../materials/painted.js';
 import { emitter } from '../fx/particles.js';
 import { clamp, ease, lerp, rng } from '../core/time.js';
 
-const VALID_ITEMS = new Set(['newspaper', 'tally', 'letter', 'calendar', 'map', 'clock', 'release']);
+const VALID_ITEMS = new Set([
+  'newspaper', 'tally', 'letter', 'calendar', 'map', 'clock', 'release', 'scrolls', 'epitaph',
+]);
 
 function formatWithCommas(n) {
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -522,7 +524,16 @@ function buildCalendarPageTexture(text, headerText = '1922') {
   ctx.fillStyle = '#8c241c';
   ctx.fillRect(0, 0, width, 130);
   ctx.fillStyle = '#f5ebd2';
-  ctx.font = '800 54px Georgia, "Times New Roman", serif';
+  const maxW = Math.floor(width * 0.84);
+  const headPx = fitTextPx(
+    ctx,
+    bandLabel,
+    maxW,
+    54,
+    24,
+    (p) => `800 ${p}px Georgia, "Times New Roman", serif`
+  );
+  ctx.font = `800 ${headPx}px Georgia, "Times New Roman", serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(bandLabel, width * 0.5, 68);
@@ -533,7 +544,6 @@ function buildCalendarPageTexture(text, headerText = '1922') {
   ctx.strokeRect(18, 18, width - 36, height - 36);
 
   const parts = trimmed.split(/\s+/).filter(Boolean);
-  const maxW = width - 110;
   if (isYearOnly) {
     const yearPx = fitTextPx(
       ctx,
@@ -824,6 +834,251 @@ function buildMapTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
+}
+
+function buildGreeceMapTexture() {
+  const width = 1024;
+  const height = 756;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const rand = rng('deskProps:mapGreece');
+
+  // Warm parchment border & Mediterranean/Aegean sea interior
+  addNewsprintGrain(ctx, width, height, rand);
+  ctx.fillStyle = '#4a7da8';
+  ctx.fillRect(28, 28, width - 56, height - 56);
+
+  // Subtle sea wave strokes
+  ctx.strokeStyle = 'rgba(235, 244, 252, 0.28)';
+  ctx.lineWidth = 2.5;
+  for (let i = 0; i < 42; i++) {
+    const rx = 50 + rand() * (width - 140);
+    const ry = 55 + rand() * (height - 110);
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.quadraticCurveTo(rx + 18, ry - 5, rx + 36, ry);
+    ctx.stroke();
+  }
+
+  function drawLand(pts) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = '#e5d4ab';
+    ctx.fill();
+    ctx.strokeStyle = '#241c15';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  }
+
+  // Italy toe (top-left edge near Sicily)
+  drawLand([
+    [220, 28], [330, 28], [312, 125], [278, 175], [248, 195], [218, 145],
+  ]);
+
+  // Sicily (left landmass)
+  drawLand([
+    [138, 240], [295, 225], [322, 265], [308, 365], [285, 455], [218, 462], [148, 388], [126, 295],
+  ]);
+
+  // Greece mainland + Attica + Peloponnese (right landmass)
+  drawLand([
+    [545, 28], [895, 28], [912, 145], [848, 215], [842, 295], [805, 360], [755, 422],
+    [705, 405], [668, 438], [692, 535], [642, 595], [588, 565], [562, 472], [582, 385],
+    [542, 315], [528, 210],
+  ]);
+
+  // Aegean islands + Crete
+  drawLand([[840, 445], [875, 438], [882, 472], [845, 478]]);
+  drawLand([[765, 495], [798, 488], [806, 520], [770, 525]]);
+  drawLand([[648, 638], [855, 632], [862, 668], [642, 675]]);
+
+  // Compass rose (bottom-left sea)
+  const cx = 148;
+  const cy = 615;
+  ctx.strokeStyle = '#f5ebd2';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 52);
+  ctx.lineTo(cx, cy + 52);
+  ctx.moveTo(cx - 52, cy);
+  ctx.lineTo(cx + 52, cy);
+  ctx.stroke();
+  ctx.fillStyle = '#f5ebd2';
+  ctx.font = '800 22px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('N', cx, cy - 66);
+
+  // Outer double border
+  ctx.strokeStyle = '#2a2018';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(24, 24, width - 48, height - 48);
+  ctx.lineWidth = 3;
+  ctx.strokeRect(36, 36, width - 72, height - 72);
+
+  // City / region markers & labels (all >= 8% margin inside [85, 939])
+  const markers = [
+    { x: 245, y: 418, label: 'GELA', ly: 458, px: 34 },
+    { x: 720, y: 378, label: 'ATHENS', ly: 414, px: 34 },
+    { x: 800, y: 275, label: 'MARATHON', ly: 310, px: 28 },
+  ];
+  for (const m of markers) {
+    ctx.fillStyle = '#8c241c';
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1b1410';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#1b1410';
+    ctx.font = `900 ${m.px}px Georgia, "Times New Roman", serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(m.label, m.x, m.ly);
+  }
+
+  ctx.fillStyle = '#1b1410';
+  ctx.font = '900 38px Georgia, "Times New Roman", serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SICILY', 228, 308);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function buildEpitaphAssets() {
+  const width = 1024;
+  const height = 732;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const rand = rng('deskProps:epitaph');
+
+  // Sun-bleached carved limestone slab
+  ctx.fillStyle = '#ddd2ba';
+  ctx.fillRect(0, 0, width, height);
+  for (let i = 0; i < 600; i++) {
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(92, 82, 64, 0.06)' : 'rgba(255, 252, 244, 0.08)';
+    ctx.fillRect(rand() * width, rand() * height, 2 + rand() * 6, 2 + rand() * 4);
+  }
+
+  // Carved stone border groove
+  ctx.strokeStyle = '#8d816a';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(30, 30, width - 60, height - 60);
+  ctx.strokeStyle = '#5a503e';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(46, 46, width - 92, height - 92);
+
+  const lines = [
+    'AESCHYLUS, SON OF EUPHORION,',
+    'LIES HERE AT GELA.',
+    'THE GROVE OF MARATHON',
+    'CAN TELL OF HIS COURAGE.',
+  ];
+  const maxW = Math.floor(width * 0.81); // > 9% margin each side
+  const fontPx = fitTextPx(
+    ctx,
+    lines[0],
+    maxW,
+    46,
+    24,
+    (p) => `900 ${p}px Georgia, "Times New Roman", serif`
+  );
+  ctx.font = `900 ${fontPx}px Georgia, "Times New Roman", serif`;
+  ctx.textBaseline = 'middle';
+
+  const lineYs = [175, 290, 405, 520];
+  let marathonSpan = { x: width * 0.65, y: lineYs[2], w: 220, h: fontPx * 1.4 };
+
+  for (let i = 0; i < lines.length; i++) {
+    const y = lineYs[i];
+    if (i === 2) {
+      const prefix = 'THE GROVE OF ';
+      const word = 'MARATHON';
+      const totalW = ctx.measureText(lines[i]).width;
+      const prefixW = ctx.measureText(prefix).width;
+      const wordW = ctx.measureText(word).width;
+      const startX = (width - totalW) * 0.5;
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(255, 250, 238, 0.55)';
+      ctx.fillText(prefix, startX - 1.5, y - 1.5);
+      ctx.fillText(word, startX + prefixW - 1.5, y - 1.5);
+
+      ctx.fillStyle = '#221b14';
+      ctx.fillText(prefix, startX, y);
+      ctx.fillText(word, startX + prefixW, y);
+
+      marathonSpan = {
+        x: startX + prefixW + wordW * 0.5,
+        y,
+        w: wordW,
+        h: fontPx,
+      };
+    } else {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255, 250, 238, 0.55)';
+      ctx.fillText(lines[i], width * 0.5 - 1.5, y - 1.5);
+      ctx.fillStyle = '#221b14';
+      ctx.fillText(lines[i], width * 0.5, y);
+    }
+  }
+
+  const steleTex = new THREE.CanvasTexture(canvas);
+  steleTex.colorSpace = THREE.SRGBColorSpace;
+  steleTex.needsUpdate = true;
+
+  // Separate gold-glow texture for the MARATHON span
+  const gPadX = 36;
+  const gPadY = 24;
+  const gCanW = Math.ceil(marathonSpan.w + gPadX * 2);
+  const gCanH = Math.ceil(marathonSpan.h + gPadY * 2);
+  const gCanvas = document.createElement('canvas');
+  gCanvas.width = gCanW;
+  gCanvas.height = gCanH;
+  const gCtx = gCanvas.getContext('2d');
+  gCtx.clearRect(0, 0, gCanW, gCanH);
+  gCtx.font = `900 ${fontPx}px Georgia, "Times New Roman", serif`;
+  gCtx.textAlign = 'center';
+  gCtx.textBaseline = 'middle';
+  // halo first, then dark-gold letters so the word stays legible under bloom
+  gCtx.shadowColor = 'rgba(255, 196, 64, 0.9)';
+  gCtx.shadowBlur = 22;
+  gCtx.strokeStyle = '#ffd25a';
+  gCtx.lineWidth = 6;
+  gCtx.lineJoin = 'round';
+  gCtx.strokeText('MARATHON', gCanW * 0.5, gCanH * 0.5);
+  gCtx.shadowBlur = 0;
+  gCtx.fillStyle = '#8a5a00';
+  gCtx.fillText('MARATHON', gCanW * 0.5, gCanH * 0.5);
+
+  const glowTex = new THREE.CanvasTexture(gCanvas);
+  glowTex.colorSpace = THREE.SRGBColorSpace;
+  glowTex.needsUpdate = true;
+
+  return {
+    steleTex,
+    glowTex,
+    width,
+    height,
+    marathonNormX: marathonSpan.x / width - 0.5,
+    marathonNormZ: marathonSpan.y / height - 0.5,
+    glowPlaneWFrac: gCanW / width,
+    glowPlaneHFrac: gCanH / height,
+  };
 }
 
 function buildMapBadgeTexture(label = '15 MIN') {
@@ -1379,6 +1634,110 @@ export function buildDeskProps(opts = {}, ctx = {}) {
 
     props.calendar = calendarGroup;
     props.item = calendarGroup;
+  } else if (item === 'map' && opts.mapKind === 'greece') {
+    const mapTex = trackMat(buildGreeceMapTexture());
+    const mapGroup = new THREE.Group();
+
+    const sheetW = 0.76;
+    const sheetH = 0.56;
+    const sheetGeo = trackGeo(new THREE.PlaneGeometry(sheetW, sheetH));
+    sheetGeo.rotateX(-Math.PI / 2);
+    const sheetMat = trackMat(new THREE.MeshStandardMaterial({
+      map: mapTex,
+      roughness: 0.88,
+      metalness: 0.0,
+    }));
+    const sheet = new THREE.Mesh(sheetGeo, sheetMat);
+    sheet.userData.readable = 'map';
+    sheet.receiveShadow = true;
+
+    const backingMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0x9e8e6e,
+      roughness: 0.92,
+    }));
+    const backing = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.764, 0.004, 0.564)),
+      backingMat
+    );
+    backing.position.y = -0.003;
+    backing.castShadow = true;
+    mapGroup.add(backing, sheet);
+
+    const greeceCoords = {
+      GELA: [(245 / 1024 - 0.5) * sheetW, (418 / 756 - 0.5) * sheetH],
+      ATHENS: [(720 / 1024 - 0.5) * sheetW, (378 / 756 - 0.5) * sheetH],
+      MARATHON: [(800 / 1024 - 0.5) * sheetW, (275 / 756 - 0.5) * sheetH],
+      SICILY: [(228 / 1024 - 0.5) * sheetW, (308 / 756 - 0.5) * sheetH],
+    };
+
+    const pinGroup = new THREE.Group();
+    const needleMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xd0d4dc, roughness: 0.25, metalness: 0.5 }));
+    const pinRedMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xc82820, roughness: 0.35 }));
+    const needle = new THREE.Mesh(trackGeo(new THREE.CylinderGeometry(0.003, 0.001, 0.055, 8)), needleMat);
+    needle.position.y = 0.027;
+    const pinHead = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.018, 12, 12)), pinRedMat);
+    pinHead.position.y = 0.058;
+    pinHead.castShadow = true;
+    pinGroup.add(needle, pinHead);
+    pinGroup.position.set(greeceCoords.GELA[0], 0.002, greeceCoords.GELA[1]);
+    mapGroup.add(pinGroup);
+
+    mapGroup.position.set(0, 0.024, 0.04);
+    group.add(mapGroup);
+
+    extraAnchors['desk.pin'] = [
+      greeceCoords.GELA[0],
+      0.026,
+      0.04 + greeceCoords.GELA[1],
+    ];
+
+    mapGroup.userData.applyAnim = (animList, tRel) => {
+      let pinAnim = null;
+      for (const a of animList || []) {
+        if (a && a.do === 'pin') {
+          if (!pinAnim || (a.t ?? 0) >= (pinAnim.t ?? 0)) {
+            if ((a.t ?? 0) <= tRel || !pinAnim) pinAnim = a;
+          }
+        }
+      }
+      if (!pinAnim) {
+        pinGroup.visible = true;
+        pinGroup.position.set(greeceCoords.GELA[0], 0.002, greeceCoords.GELA[1]);
+        return;
+      }
+
+      let px = greeceCoords.GELA[0];
+      let pz = greeceCoords.GELA[1];
+      if (typeof pinAnim.at === 'string') {
+        const key = pinAnim.at.trim().toUpperCase();
+        if (greeceCoords[key]) {
+          [px, pz] = greeceCoords[key];
+        }
+      } else if (Array.isArray(pinAnim.at) && pinAnim.at.length >= 3) {
+        px = pinAnim.at[0];
+        pz = pinAnim.at[2] - 0.04;
+      }
+
+      const t0 = pinAnim.t ?? 0;
+      const dt = tRel - t0;
+      if (dt < 0) {
+        pinGroup.visible = false;
+        return;
+      }
+      pinGroup.visible = true;
+      let y = 0.002;
+      if (dt < 0.22) {
+        const p = dt / 0.22;
+        y = lerp(0.28, 0.002, p * p);
+      } else if (dt < 0.38) {
+        const p = (dt - 0.22) / 0.16;
+        y = 0.002 + Math.sin(p * Math.PI) * 0.036;
+      }
+      pinGroup.position.set(px, y, pz);
+    };
+
+    props.map = mapGroup;
+    props.item = mapGroup;
   } else if (item === 'map') {
     const mapTex = trackMat(buildMapTexture());
     const mapGroup = new THREE.Group();
@@ -1799,6 +2158,230 @@ export function buildDeskProps(opts = {}, ctx = {}) {
 
     props.release = releaseGroup;
     props.item = releaseGroup;
+  } else if (item === 'scrolls') {
+    const scrollsGroup = new THREE.Group();
+    const maxScrolls = 120;
+    const perLayer = 3;
+    const layerStep = 0.042;
+    const scrollLen = 0.34;
+    const scrollRad = 0.021;
+
+    const papyrusMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xe8d7af,
+      roughness: 0.88,
+      metalness: 0.0,
+    }));
+    const ribbonMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0x9c2e24,
+      roughness: 0.55,
+      metalness: 0.05,
+    }));
+
+    const bodyGeo = trackGeo(new THREE.CylinderGeometry(scrollRad, scrollRad, scrollLen, 14));
+    bodyGeo.rotateZ(Math.PI / 2); // default along X
+    const ribGeo = trackGeo(new THREE.CylinderGeometry(scrollRad + 0.0018, scrollRad + 0.0018, 0.026, 14));
+    ribGeo.rotateZ(Math.PI / 2);
+
+    const bodyInst = new THREE.InstancedMesh(bodyGeo, papyrusMat, maxScrolls);
+    bodyInst.castShadow = true;
+    bodyInst.receiveShadow = true;
+    bodyInst.frustumCulled = false;
+
+    const ribInst = new THREE.InstancedMesh(ribGeo, ribbonMat, maxScrolls);
+    ribInst.castShadow = true;
+    ribInst.frustumCulled = false;
+
+    scrollsGroup.add(bodyInst, ribInst);
+    scrollsGroup.position.set(0, 0.015, 0.04);
+    group.add(scrollsGroup);
+
+    const sRand = rng('deskProps:scrolls');
+    const scrollSlots = [];
+    for (let i = 0; i < maxScrolls; i++) {
+      const layer = Math.floor(i / perLayer);
+      const slot = i % perLayer;
+      // all scrolls face the camera; odd layers sit in the gaps like stacked logs (crossed layers read as a ladder)
+      const rotated = false;
+      const offset = (slot - 1) * 0.095 + (layer % 2 === 1 ? 0.0475 : 0) + (sRand() - 0.5) * 0.008;
+      scrollSlots.push({
+        x: rotated ? (sRand() - 0.5) * 0.006 : offset,
+        y: scrollRad + layer * layerStep,
+        z: rotated ? offset : (sRand() - 0.5) * 0.006,
+        ry: (rotated ? Math.PI / 2 : 0) + (sRand() - 0.5) * 0.04,
+      });
+    }
+
+    const defaultLayers = Math.ceil(90 / perLayer);
+    extraAnchors['desk.scrolltop'] = [0, 0.015 + defaultLayers * layerStep, 0.04];
+
+    const dummy = new THREE.Object3D();
+    const applyScrollCount = (shownFloat, targetCount) => {
+      for (let i = 0; i < maxScrolls; i++) {
+        if (i >= targetCount || shownFloat <= i) {
+          dummy.position.set(0, -10, 0);
+          dummy.rotation.set(0, 0, 0);
+          dummy.scale.setScalar(0.0001);
+        } else {
+          const sl = scrollSlots[i];
+          const dropP = ease.outCubic(clamp(shownFloat - i, 0, 1));
+          dummy.position.set(sl.x, sl.y + (1 - dropP) * 0.10, sl.z);
+          dummy.rotation.set(0, sl.ry, 0);
+          dummy.scale.setScalar(1);
+        }
+        dummy.updateMatrix();
+        bodyInst.setMatrixAt(i, dummy.matrix);
+        ribInst.setMatrixAt(i, dummy.matrix);
+      }
+      bodyInst.instanceMatrix.needsUpdate = true;
+      ribInst.instanceMatrix.needsUpdate = true;
+    };
+
+    applyScrollCount(90, 90);
+
+    scrollsGroup.userData.applyAnim = (animList, tRel) => {
+      let growAnim = null;
+      for (const a of animList || []) {
+        if (a && a.do === 'grow') growAnim = a;
+      }
+      if (!growAnim) {
+        applyScrollCount(90, 90);
+        return;
+      }
+      const t0 = growAnim.t ?? 0;
+      const dur = Math.max(0.05, growAnim.dur ?? 1.0);
+      const count = clamp(Math.round(growAnim.count ?? growAnim.n ?? 90), 0, maxScrolls);
+      const p = clamp((tRel - t0) / dur, 0, 1);
+      applyScrollCount(p * count, count);
+    };
+
+    props.scrolls = scrollsGroup;
+    props.item = scrollsGroup;
+  } else if (item === 'epitaph') {
+    const ep = buildEpitaphAssets();
+    trackMat(ep.steleTex);
+    trackMat(ep.glowTex);
+
+    const epitaphGroup = new THREE.Group();
+    const slabW = 0.76;
+    const slabH = 0.055;
+    const slabD = 0.54;
+    const stoneMat = painted({
+      base: '#cfc3aa',
+      variation: 0.45,
+      pattern: 'plaster',
+      grime: 0.35,
+      size: 512,
+      seed: 'deskProps:epitaphStone',
+      roughness: 0.88,
+    });
+    const slab = new THREE.Mesh(
+      trackGeo(new RoundedBoxGeometry(slabW, slabH, slabD, 2, 0.012)),
+      stoneMat
+    );
+    slab.castShadow = true;
+    slab.receiveShadow = true;
+    epitaphGroup.add(slab);
+
+    const faceW = 0.72;
+    const faceD = 0.51;
+    const faceGeo = trackGeo(new THREE.PlaneGeometry(faceW, faceD));
+    faceGeo.rotateX(-Math.PI / 2);
+    const faceMat = trackMat(new THREE.MeshStandardMaterial({
+      map: ep.steleTex,
+      roughness: 0.9,
+      metalness: 0.0,
+    }));
+    const faceMesh = new THREE.Mesh(faceGeo, faceMat);
+    faceMesh.userData.readable = 'epitaph';
+    faceMesh.position.y = slabH * 0.5 + 0.001;
+    faceMesh.receiveShadow = true;
+    epitaphGroup.add(faceMesh);
+
+    // MARATHON glow span overlay
+    const glowW = ep.glowPlaneWFrac * faceW;
+    const glowD = ep.glowPlaneHFrac * faceD;
+    const glowGeo = trackGeo(new THREE.PlaneGeometry(glowW, glowD));
+    glowGeo.rotateX(-Math.PI / 2);
+    const glowMat = trackMat(new THREE.MeshBasicMaterial({
+      map: ep.glowTex,
+      transparent: true,
+      opacity: 0,
+      toneMapped: true,
+      depthWrite: false,
+    }));
+    const glowMesh = new THREE.Mesh(glowGeo, glowMat);
+    const mLocalX = ep.marathonNormX * faceW;
+    const mLocalZ = ep.marathonNormZ * faceD;
+    glowMesh.position.set(mLocalX, slabH * 0.5 + 0.003, mLocalZ);
+    glowMesh.visible = false;
+    epitaphGroup.add(glowMesh);
+
+    // Small papyrus scroll lying at the stele's foot
+    const footScrollGroup = new THREE.Group();
+    const scrollBodyMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xe8d7af,
+      roughness: 0.86,
+      transparent: true,
+      opacity: 1,
+    }));
+    const scrollRibMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0x9c2e24,
+      roughness: 0.55,
+      transparent: true,
+      opacity: 1,
+    }));
+    const fScrollGeo = trackGeo(new THREE.CylinderGeometry(0.022, 0.022, 0.24, 14));
+    fScrollGeo.rotateZ(Math.PI / 2);
+    const fScrollMesh = new THREE.Mesh(fScrollGeo, scrollBodyMat);
+    fScrollMesh.castShadow = true;
+    const fRibGeo = trackGeo(new THREE.CylinderGeometry(0.024, 0.024, 0.024, 14));
+    fRibGeo.rotateZ(Math.PI / 2);
+    const fRibMesh = new THREE.Mesh(fRibGeo, scrollRibMat);
+    footScrollGroup.add(fScrollMesh, fRibMesh);
+    footScrollGroup.position.set(0, slabH * 0.5 + 0.022, 0.22);
+    footScrollGroup.rotation.y = 0.08;
+    epitaphGroup.add(footScrollGroup);
+
+    epitaphGroup.position.set(0, 0.044, 0.04);
+    epitaphGroup.rotation.x = 0.08;
+    group.add(epitaphGroup);
+
+    const tiltCos = Math.cos(0.08);
+    const tiltSin = Math.sin(0.08);
+    const mYLocal = slabH * 0.5 + 0.003;
+    extraAnchors['desk.marathon'] = [
+      mLocalX,
+      0.044 + mYLocal * tiltCos - mLocalZ * tiltSin,
+      0.04 + mYLocal * tiltSin + mLocalZ * tiltCos,
+    ];
+
+    epitaphGroup.userData.applyAnim = (animList, tRel) => {
+      let glowP = 0;
+      let fadeP = 0;
+      for (const a of animList || []) {
+        if (!a) continue;
+        if (a.do === 'glow') {
+          const t0 = a.t ?? 0;
+          const dur = Math.max(0.05, a.dur ?? 0.6);
+          glowP = ease.outCubic(clamp((tRel - t0) / dur, 0, 1));
+        } else if (a.do === 'fadescroll') {
+          const t0 = a.t ?? 0;
+          const dur = Math.max(0.05, a.dur ?? 0.5);
+          fadeP = ease.inOutSine(clamp((tRel - t0) / dur, 0, 1));
+        }
+      }
+
+      glowMesh.visible = glowP > 0.01;
+      glowMat.opacity = glowP;
+
+      const sAlpha = 1 - fadeP;
+      footScrollGroup.visible = sAlpha > 0.01;
+      scrollBodyMat.opacity = sAlpha;
+      scrollRibMat.opacity = sAlpha;
+    };
+
+    props.epitaph = epitaphGroup;
+    props.item = epitaphGroup;
   }
 
   function applyProps(propSpecs, tRel, fps = 30) {

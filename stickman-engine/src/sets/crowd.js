@@ -523,7 +523,7 @@ export function createCrowd(opts = {}, context = {}) {
       armRRoll = -0.45;
       y += Math.abs(Math.sin(cyc)) * 0.08;
     } else if (beh === 'cheer') {
-      heading = cameraPos ? Math.atan2(cameraPos[0] - x, cameraPos[2] - z) : 0;
+      heading = opts.faceTarget ? Math.atan2(tgt[0] - x, tgt[2] - z) : cameraPos ? Math.atan2(cameraPos[0] - x, cameraPos[2] - z) : 0;
       const jumpCyc = t * 8.0 * p.speedScale + p.phase;
       y += Math.abs(Math.sin(jumpCyc)) * 0.14;
       armLPitch = -2.65 + Math.sin(jumpCyc * 2) * 0.25;
@@ -531,7 +531,7 @@ export function createCrowd(opts = {}, context = {}) {
       armLRoll = 0.35;
       armRRoll = -0.35;
     } else if (beh === 'stare') {
-      heading = cameraPos ? Math.atan2(cameraPos[0] - x, cameraPos[2] - z) : 0;
+      heading = opts.faceTarget ? Math.atan2(tgt[0] - x, tgt[2] - z) : cameraPos ? Math.atan2(cameraPos[0] - x, cameraPos[2] - z) : 0;
       y += Math.sin(t * 2.0 + p.phase) * 0.01;
     }
 

@@ -10,7 +10,7 @@ export const CAPTION_KEYS = new Set([
   'font', 'lineHeightPx', 'centerY', 'fill', 'stroke', 'strokePx', 'shadowPx', 'maxWordsPerCard',
 ]);
 
-export const CAST_KEYS = new Set(['species', 'body', 'bodyH', 'color', 'hair', 'hat', 'extras']);
+export const CAST_KEYS = new Set(['species', 'body', 'bodyH', 'color', 'hair', 'hat', 'extras', 'shiny']);
 
 export const SHOT_KEYS = new Set([
   'id', 't0', 't1', 'set', 'setOpts', 'light', 'transitionIn',
@@ -32,13 +32,13 @@ export const CAM_POSE_KEYS = new Set(['pos', 'target', 'mm', 'roll']);
 
 export const ACTOR_KEYS = new Set([
   'id', 'at', 'offset', 'scale', 'poses', 'faces',
-  'talk', 'impacts', 'leaps', 'holds', 'hatKnocks', 'travel', 'ride',
+  'talk', 'impacts', 'leaps', 'holds', 'hatKnocks', 'travel', 'ride', 'shiny',
 ]);
 export const RIDE_KEYS = new Set(['prop', 'seat']);
 export const POSE_KEYS = new Set(['t', 'pose']);
 export const FACE_KEYS = new Set(['t', 'eyes', 'brows', 'mouth', 'extras']);
 export const PROP_KEYS = new Set(['id', 'anim']);
-export const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n', 'to', 'at', 'from', 'area', 'radius', 'target', 'path', 'on']);
+export const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n', 'to', 'at', 'from', 'area', 'radius', 'target', 'path', 'on', 'arc', 'centre', 'count', 'height', 'period', 'pos', 'spin']);
 export const SFX_KEYS = new Set(['t', 'name', 'gain']);
 
 export const DEFAULT_TRANSITION_FRAMES = {

@@ -468,15 +468,90 @@ export const BUILDERS = {
       armR: { root: [0.38, shY], ctrl: [0.52 + jab * 0.24, shY - 0.12], end: [0.56 + jab * 0.48, shY + 0.02 + jab * 0.06] },
     });
   },
+
+  bow: (shY, bodyH = 1.0, frame = 0, seed = '', elapsed = 18) => {
+    const k = ease.inOutCubic(clamp(elapsed / 18, 0, 1));
+    return makePose(shY, {
+      bodyOffset: [0.08 * k, -0.08 * k],
+      bodyTilt: -0.45 * k,
+      squash: lerp(1.0, 0.96, k),
+      headOffset: [0.02 * k, -0.02 * k],
+      headTilt: -0.18 * k,
+      armL: { root: [-0.38, shY], ctrl: [-0.66, shY - 0.10 + 0.14 * k], end: [-0.94, shY - 0.24 + 0.44 * k] },
+      armR: { root: [0.38, shY], ctrl: [0.66, shY - 0.18 + 0.08 * k], end: [0.92, shY - 0.24 + 0.16 * k] },
+    });
+  },
+
+  sitsmug: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 0.7);
+    const s = Math.sin(p);
+    return makePose(shY, {
+      bodyOffset: [s * 0.015, -0.34],
+      bodyTilt: 0.06 + s * 0.04,
+      headTilt: 0.10 + s * 0.03,
+      armL: { root: [-0.38, shY], ctrl: [-0.18, shY - 0.36], end: [0.24, shY - 0.26] },
+      armR: { root: [0.38, shY], ctrl: [0.18, shY - 0.40], end: [-0.24, shY - 0.24] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.42, -0.02], end: [-0.38, -0.66] },
+      legR: { root: [0.16, 0.02], ctrl: [0.40, -0.02], end: [0.36, -0.66] },
+    });
+  },
+
+  lookup: (shY) => makePose(shY, {
+    bodyTilt: 0.08,
+    squash: 0.96,
+    headOffset: [-0.03, 0.03],
+    headTilt: 0.34,
+    armL: { root: [-0.38, shY], ctrl: [-0.58, shY - 0.18], end: [-0.52, shY - 0.50] },
+    armR: { root: [0.38, shY], ctrl: [0.58, shY - 0.18], end: [0.52, shY - 0.50] },
+  }),
+
+  charge: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 3.2);
+    const s = Math.sin(p);
+    const bob = Math.abs(Math.cos(p)) * 0.09;
+    const liftL = Math.max(0, s) * 0.34;
+    const liftR = Math.max(0, -s) * 0.34;
+    return makePose(shY, {
+      bodyOffset: [0, bob],
+      bodyTilt: -0.22,
+      headTilt: 0.08,
+      armL: { root: [-0.38, shY], ctrl: [-0.16, shY - 0.14], end: [0.12, shY - 0.04 + Math.abs(s) * 0.05] },
+      armR: { root: [0.38, shY], ctrl: [0.68, shY + 0.12], end: [0.46, shY + 0.36 - s * 0.05] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.14 + s * 0.38, -0.36 + liftL * 0.6], end: [-0.14 + s * 0.58, -1.0 + liftL] },
+      legR: { root: [0.16, 0.02], ctrl: [0.14 - s * 0.38, -0.36 + liftR * 0.6], end: [0.14 - s * 0.58, -1.0 + liftR] },
+    });
+  },
+
+  readscroll: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 0.9);
+    const nod = Math.sin(p) * 0.04;
+    return makePose(shY, {
+      bodyOffset: [0, -0.34],
+      bodyTilt: -0.04,
+      headTilt: -0.14 + nod,
+      armL: { root: [-0.38, shY], ctrl: [-0.46, shY - 0.32], end: [-0.22, shY - 0.18] },
+      armR: { root: [0.38, shY], ctrl: [0.46, shY - 0.32], end: [0.22, shY - 0.18] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.42, -0.02], end: [-0.38, -0.66] },
+      legR: { root: [0.16, 0.02], ctrl: [0.40, -0.02], end: [0.36, -0.66] },
+    });
+  },
+
+  peer: (shY) => makePose(shY, {
+    bodyOffset: [0.06, -0.04],
+    bodyTilt: -0.20,
+    headTilt: -0.10,
+    armL: { root: [-0.38, shY], ctrl: [-0.14, shY - 0.24], end: [0.26, shY - 0.28] },
+    armR: { root: [0.38, shY], ctrl: [0.56, shY - 0.20], end: [0.48, shY - 0.26] },
+  }),
 };
 
 export const POSE_NAMES = Object.keys(BUILDERS);
 
-export function getPose(name, bodyH = 1.0, frame = 0, seed = '') {
+export function getPose(name, bodyH = 1.0, frame = 0, seed = '', elapsed = 18) {
   const shY = bodyH * 0.72;
   const key = normPoseName(name);
   const fn = BUILDERS[key] || BUILDERS.stand;
-  return fn(shY, bodyH, frame, seed);
+  return fn(shY, bodyH, frame, seed, elapsed);
 }
 
 function lerpVec2(a, b, k) {
@@ -517,18 +592,19 @@ export function evaluatePoseSchedule(schedule, frame, bodyH = 1.0, seed = '') {
   }
 
   const curr = schedule[idx];
-  const currPose = getPose(curr.name, bodyH, frame, seed);
+  const elapsed = Math.max(0, frame - curr.at);
+  const currPose = getPose(curr.name, bodyH, frame, seed, elapsed);
   if (idx === 0) {
     return { pose: currPose, activeName: curr.name };
   }
 
-  const elapsed = frame - curr.at;
   if (elapsed >= POSE_TRANSITION_FRAMES) {
     return { pose: currPose, activeName: curr.name };
   }
 
   const prev = schedule[idx - 1];
-  const prevPose = getPose(prev.name, bodyH, frame, seed);
+  const prevElapsed = Math.max(0, frame - prev.at);
+  const prevPose = getPose(prev.name, bodyH, frame, seed, prevElapsed);
   const k = ease.outBack(clamp(elapsed / POSE_TRANSITION_FRAMES, 0, 1));
   return {
     pose: interpolatePose(prevPose, currPose, k),

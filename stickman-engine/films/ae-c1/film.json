@@ -1,0 +1,177 @@
+{
+  "slug": "ae-c1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cast": {
+    "aeschylus": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#f4ebd9",
+      "hair": "bald",
+      "extras": ["chiton"]
+    },
+    "aeschylusscroll": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#f4ebd9",
+      "hair": "bald",
+      "extras": ["chiton", "scroll"]
+    },
+    "seer": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#1b1c22",
+      "hat": "hood",
+      "extras": ["robe"]
+    },
+    "hoplite": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#bd2f2e",
+      "hat": "hoplite",
+      "extras": ["chiton", "shield"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 3.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.4], "target": [0, 1.15, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.15, 7.0], "target": [0, 1.15, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "aeschylus",
+          "at": "center",
+          "offset": [-0.68, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.5, "pose": "bow" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "smirk", "extras": ["beard"] }
+          ]
+        },
+        {
+          "id": "seer",
+          "at": "center",
+          "offset": [0.0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "peer" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }
+          ]
+        },
+        {
+          "id": "hoplite",
+          "at": "center",
+          "offset": [0.68, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "charge" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "angryv", "mouth": "openshout" }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 3.0,
+      "t1": 4.5,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "arrive": {
+          "from": { "pos": [0, 1.02, 7.3], "target": [0, 1.00, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.00, 7.0], "target": [0, 1.00, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "aeschylusscroll",
+          "at": "center",
+          "offset": [-0.42, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "readscroll" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["beard"] }
+          ]
+        },
+        {
+          "id": "aeschylus",
+          "at": "center",
+          "offset": [0.42, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "sitsmug" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["beard"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s03",
+      "t0": 4.5,
+      "t1": 6.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "arrive": {
+          "from": { "pos": [0, 4.95, 1.601], "target": [0, 1.014, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 4.77, 1.601], "target": [0, 1.014, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0 }
+      },
+      "actors": [
+        {
+          "id": "aeschylus",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "shiny": true,
+          "poses": [
+            { "t": 0.0, "pose": "sit" },
+            { "t": 0.7, "pose": "lookup" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["beard"] },
+            { "t": 0.7, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["beard"] }
+          ]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

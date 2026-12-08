@@ -208,6 +208,7 @@ async function init() {
 
       const face = resolvePoseOrFace(actorSpec.faces, tRel);
       char.setFace(face || {});
+      char.setShiny?.(Boolean(actorSpec.shiny ?? film.cast?.[actorSpec.id]?.shiny));
 
       entry.scene.add(char.group);
       activeActors.push(char);
@@ -350,6 +351,7 @@ async function init() {
 
       const face = resolvePoseOrFace(actorSpec.faces, tRel);
       char.setFace(face || {});
+      char.setShiny?.(Boolean(actorSpec.shiny ?? film.cast?.[actorSpec.id]?.shiny));
 
       entry.scene.add(char.group);
       char.update(frameIndex, camera, entry.lightPreset);
