@@ -581,6 +581,44 @@ export function createHairOrHat(def, H, outlineMat) {
     );
     claspGold.position.set(0, 0.35 * H + laurelLift, 0.0047);
     hatGroup.add(claspOut, claspGold);
+  } else if (hatKey === 'bowler') {
+    // Black round-crowned bowler (derby) hat with narrow curled brim and thin band; sits over curly
+    const curlyLift = hairKey === 'curly' ? 0.03 * H : 0;
+    const brimCenterY = 0.3864 * H + wigLift + curlyLift;
+
+    // Round dome crown
+    const crownPts = [];
+    const domeSegs = 14;
+    for (let i = 0; i <= domeSegs; i++) {
+      const a = (i / domeSegs) * Math.PI;
+      crownPts.push([Math.cos(a) * -0.35 * H, brimCenterY + Math.sin(a) * 0.34 * H]);
+    }
+    addOutlinedPart(hatGroup, crownPts, 0x1a1a1f, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Thin dark ribbon band
+    const band = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.68 * H, 0.055 * H),
+      makeInkMaterial(0x34343d, { offsetFactor: -2, offsetUnits: -2 })
+    );
+    band.position.set(0, brimCenterY + 0.042 * H, 0.003);
+    hatGroup.add(band);
+
+    // Narrow curled brim (1.00 H total width, curled upward at tips)
+    const brimPts = [
+      [-0.50 * H, brimCenterY + 0.065 * H],
+      [-0.44 * H, brimCenterY - 0.015 * H],
+      [-0.22 * H, brimCenterY - 0.028 * H],
+      [0.22 * H, brimCenterY - 0.028 * H],
+      [0.44 * H, brimCenterY - 0.015 * H],
+      [0.50 * H, brimCenterY + 0.065 * H],
+      [0.45 * H, brimCenterY + 0.078 * H],
+      [0.39 * H, brimCenterY + 0.022 * H],
+      [0.20 * H, brimCenterY + 0.020 * H],
+      [-0.20 * H, brimCenterY + 0.020 * H],
+      [-0.39 * H, brimCenterY + 0.022 * H],
+      [-0.45 * H, brimCenterY + 0.078 * H],
+    ];
+    addOutlinedPart(hatGroup, brimPts, 0x1a1a1f, outlineMat, 0.004, hatOutlineMeshes, hatRimMeshes, contours);
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -733,6 +771,59 @@ export function createHairOrHat(def, H, outlineMat) {
       [0.16 * H, 1.28 * H],
     ];
     addOutlinedPart(group, featherPts, 0xf5f3ec, outlineMat, 0.0005, outlineMeshes, rimMeshes, contours);
+  } else if (hairKey === 'hitlerhair') {
+    // Flat, glossy black hair parted on the left (-X), combed across, with one lock falling over the right forehead (+X)
+    const hairPts = [
+      [-0.48 * H, 0.14 * H],
+      [-0.49 * H, 0.27 * H],
+      [-0.39 * H, 0.42 * H],
+      [-0.26 * H, 0.46 * H],
+      [-0.22 * H, 0.41 * H],
+      [-0.14 * H, 0.49 * H],
+      [0.16 * H, 0.50 * H],
+      [0.42 * H, 0.41 * H],
+      [0.50 * H, 0.24 * H],
+      [0.46 * H, 0.14 * H],
+      [0.38 * H, 0.27 * H],
+      [0.28 * H, 0.32 * H],
+      [0.22 * H, 0.21 * H],
+      [0.13 * H, 0.33 * H],
+      [-0.16 * H, 0.35 * H],
+      [-0.26 * H, 0.32 * H],
+      [-0.38 * H, 0.26 * H],
+      [-0.44 * H, 0.14 * H],
+    ];
+    // flat ink black: a glossy coat reflects the warm env map and reads brown
+    addOutlinedPart(group, hairPts, 0x141418, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+  } else if (hairKey === 'curly') {
+    // Short black curly hair (small curls): shows under bowler hat on the sides and across crown on a bare head
+    const curlPts = [
+      [-0.50 * H, 0.05 * H],
+      [-0.55 * H, 0.13 * H],
+      [-0.51 * H, 0.21 * H],
+      [-0.54 * H, 0.29 * H],
+      [-0.45 * H, 0.36 * H],
+      [-0.38 * H, 0.46 * H],
+      [-0.26 * H, 0.48 * H],
+      [-0.14 * H, 0.52 * H],
+      [0.0, 0.50 * H],
+      [0.14 * H, 0.52 * H],
+      [0.26 * H, 0.48 * H],
+      [0.38 * H, 0.46 * H],
+      [0.45 * H, 0.36 * H],
+      [0.54 * H, 0.29 * H],
+      [0.51 * H, 0.21 * H],
+      [0.55 * H, 0.13 * H],
+      [0.50 * H, 0.05 * H],
+      [0.44 * H, 0.13 * H],
+      [0.40 * H, 0.26 * H],
+      [0.26 * H, 0.32 * H],
+      [0.0, 0.33 * H],
+      [-0.26 * H, 0.32 * H],
+      [-0.40 * H, 0.26 * H],
+      [-0.44 * H, 0.13 * H],
+    ];
+    addOutlinedPart(group, curlPts, 0x1c1c20, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
   }
   // 'bald' or none: leaves clean head silhouette
 
@@ -1434,6 +1525,7 @@ export function createPropsSet(H, outlineMat, def = {}) {
   const hasPricegun = extras.includes('pricegun');
   const hasScroll = extras.includes('scroll');
   const hasShield = extras.includes('shield');
+  const hasCane = extras.includes('cane');
 
   // 1. Coin purse + falling coins
   const purseGroup = new THREE.Group();
@@ -1830,6 +1922,32 @@ export function createPropsSet(H, outlineMat, def = {}) {
   addOutlinedPart(spearGroup, spearTipPts, 0xb8c0c8, outlineMat, 0.0004, outlineMeshes);
   root.add(spearGroup);
 
+  // 15. Tramp walking cane (thin black shaft + curved crook, held in right hand)
+  const caneGroup = new THREE.Group();
+  const caneShaftPts = [
+    [-0.015 * H, -1.00 * H],
+    [0.015 * H, -1.00 * H],
+    [0.015 * H, 0.04 * H],
+    [-0.015 * H, 0.04 * H],
+  ];
+  addOutlinedPart(caneGroup, caneShaftPts, 0x18181c, outlineMat, 0, outlineMeshes);
+  const crookPts = [];
+  const crookSegs = 10;
+  const crookCx = 0.075 * H;
+  const crookCy = 0.04 * H;
+  const crookR = 0.075 * H;
+  const crookThick = 0.015 * H;
+  for (let i = 0; i <= crookSegs; i++) {
+    const a = Math.PI - (i / crookSegs) * (Math.PI * 1.15);
+    crookPts.push([crookCx + Math.cos(a) * (crookR + crookThick), crookCy + Math.sin(a) * (crookR + crookThick)]);
+  }
+  for (let i = crookSegs; i >= 0; i--) {
+    const a = Math.PI - (i / crookSegs) * (Math.PI * 1.15);
+    crookPts.push([crookCx + Math.cos(a) * Math.max(0.01 * H, crookR - crookThick), crookCy + Math.sin(a) * Math.max(0.01 * H, crookR - crookThick)]);
+  }
+  addOutlinedPart(caneGroup, crookPts, 0x18181c, outlineMat, 0.0002, outlineMeshes);
+  root.add(caneGroup);
+
   function hideAll() {
     purseGroup.visible = false;
     coinsGroup.visible = false;
@@ -1847,6 +1965,7 @@ export function createPropsSet(H, outlineMat, def = {}) {
     scrollProp.visible = false;
     shieldGroup.visible = false;
     spearGroup.visible = false;
+    caneGroup.visible = false;
   }
 
   function updateForPose(poseName, armLWorld, armRWorld, frame) {
@@ -1908,6 +2027,24 @@ export function createPropsSet(H, outlineMat, def = {}) {
       spearGroup.visible = true;
       spearGroup.position.set(armRWorld[0], armRWorld[1], 0.001);
       spearGroup.rotation.z = k === 'charge' ? -1.18 : -0.35;
+    }
+    if (hasCane) {
+      caneGroup.visible = true;
+      caneGroup.position.set(armRWorld[0], armRWorld[1], 0.002);
+      if (k === 'walk') {
+        const phase = (frame / 30) * 1.8 * Math.PI * 2;
+        caneGroup.rotation.z = -0.22 + Math.sin(phase) * 0.32;
+      } else if (k === 'tiphat') {
+        caneGroup.rotation.z = -0.75;
+      } else if (k === 'cheer') {
+        caneGroup.rotation.z = -0.40;
+      } else if (k === 'armswide') {
+        caneGroup.rotation.z = -0.50;
+      } else if (k === 'shout') {
+        caneGroup.rotation.z = -0.35;
+      } else {
+        caneGroup.rotation.z = -0.18;
+      }
     }
     if (k === 'holdpurse') {
       purseGroup.visible = true;

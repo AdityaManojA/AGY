@@ -1,0 +1,481 @@
+{
+ "slug": "chap-c2",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "look": {
+  "env": 0.8,
+  "dof": {
+   "aperture": 12,
+   "maxBlur": 12
+  }
+ },
+ "cast": {
+  "c1": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#7a5a32",
+   "hair": "sidepart",
+   "extras": [
+    "suit",
+    "tie",
+    "collar"
+   ]
+  },
+  "c2": {
+   "body": "bean",
+   "bodyH": 0.98,
+   "color": "#26262b",
+   "hair": "bald",
+   "hat": "fedora",
+   "extras": [
+    "suit",
+    "tie",
+    "collar"
+   ]
+  },
+  "judge": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#6a2f3a",
+   "hair": "greysidepart",
+   "extras": [
+    "suit",
+    "tie",
+    "collar"
+   ]
+  },
+  "baby1": {
+   "body": "bean",
+   "bodyH": 0.55,
+   "color": "#d8e6f4",
+   "hair": "tuft",
+   "extras": []
+  },
+  "baby2": {
+   "body": "bean",
+   "bodyH": 0.55,
+   "color": "#f1e6d2",
+   "hair": "sidepart",
+   "extras": []
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0.0,
+   "t1": 2.0,
+   "set": "gameshow",
+   "setOpts": {
+    "audience": {
+     "count": 36,
+     "behaviour": "stare",
+     "seed": "chap-c2:aud"
+    }
+   },
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 13.0,
+    "arrive": {
+     "from": {
+      "pos": [0.0, 3.2, 12.0],
+      "target": [0.0, 1.5, -0.5]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [0.0, 3.05, 11.4],
+     "target": [0.0, 1.5, -0.5]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.3
+    }
+   },
+   "actors": [
+    {
+     "id": "c1",
+     "at": "stage.left",
+     "poses": [{ "t": 0.0, "pose": "armscrossed" }],
+     "faces": [{ "t": 0.0, "eyes": "dot", "brows": "angryv", "mouth": "line" }]
+    },
+    {
+     "id": "c2",
+     "at": "stage.right",
+     "poses": [
+      { "t": 0.0, "pose": "stand" },
+      { "t": 0.9, "pose": "tiphat" }
+     ],
+     "faces": [{ "t": 0.0, "eyes": "smug", "brows": "raised", "mouth": "smirk" }]
+    },
+    {
+     "id": "judge",
+     "at": "judge.seat",
+     "poses": [{ "t": 0.0, "pose": "sit" }],
+     "faces": [{ "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "smile", "extras": ["roundglasses"] }]
+    }
+   ],
+   "props": [
+    {
+     "id": "spot",
+     "anim": [{ "t": 0.5, "do": "on", "at": [0.0, 0.0, 1.2] }]
+    },
+    {
+     "id": "globe",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "globe2",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "confetti",
+     "anim": [{ "do": "hidden" }]
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "t0": 2.0,
+   "t1": 4.0,
+   "set": "gameshow",
+   "setOpts": {
+    "audience": {
+     "count": 36,
+     "behaviour": "stare",
+     "seed": "chap-c2:aud"
+    }
+   },
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 18,
+    "focus": 5.5,
+    "arrive": {
+     "from": {
+      "pos": [0.0, 1.5, 5.0],
+      "target": [0.45, 1.35, 0.0]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [0.15, 1.5, 5.3],
+     "target": [0.45, 1.35, 0.0]
+    },
+    "drift": {
+     "push": 0.02,
+     "rollDeg": 0.25
+    }
+   },
+   "actors": [
+    {
+     "id": "c1",
+     "at": "stage.left",
+     "poses": [{ "t": 0.0, "pose": "shout" }],
+     "faces": [{ "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "line" }]
+    },
+    {
+     "id": "c2",
+     "at": "stage.right",
+     "poses": [
+      { "t": 0.0, "pose": "stand" },
+      { "t": 1.0, "pose": "armswide" }
+     ],
+     "faces": [{ "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grin" }]
+    }
+   ],
+   "props": [
+    {
+     "id": "spot",
+     "anim": [{ "t": 0.0, "do": "on", "at": [0.0, 0.0, 1.2] }]
+    },
+    {
+     "id": "mic",
+     "anim": [
+      { "t": 0.2, "do": "wobble", "dur": 1.2 },
+      { "t": 0.6, "do": "feedback" }
+     ]
+    },
+    {
+     "id": "globe",
+     "anim": [
+      { "t": 0.0, "do": "float", "at": [1.85, 1.15, 0.4] },
+      { "t": 1.0, "do": "dance", "dur": 1.0, "centre": [2.2, 1.2, 0.2] }
+     ]
+    },
+    {
+     "id": "globe2",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "confetti",
+     "anim": [{ "do": "hidden" }]
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "t0": 4.0,
+   "t1": 5.5,
+   "set": "gameshow",
+   "setOpts": {
+    "audience": {
+     "count": 36,
+     "behaviour": "cheer",
+     "seed": "chap-c2:aud"
+    }
+   },
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "focus": 4.6,
+    "arrive": {
+     "from": {
+      "pos": [-2.0, 1.45, 4.6],
+      "target": [-2.1, 1.25, 0.0]
+     },
+     "frames": 8,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [-2.0, 1.45, 4.3],
+     "target": [-2.1, 1.25, 0.0]
+    },
+    "drift": {
+     "push": 0.02,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [
+    {
+     "id": "c1",
+     "at": "stage.left",
+     "poses": [
+      { "t": 0.0, "pose": "stand" },
+      { "t": 1.0, "pose": "grabhead" }
+     ],
+     "faces": [
+      { "t": 0.0, "eyes": "dot", "brows": "angryv", "mouth": "line" },
+      { "t": 1.0, "eyes": "wide", "brows": "raised", "mouth": "smirk" }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "spot",
+     "anim": [{ "t": 0.0, "do": "on", "at": [-2.6, 0.0, -0.58] }]
+    },
+    {
+     "id": "globe",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "globe2",
+     "anim": [
+      { "t": 0.0, "do": "float", "at": [-1.85, 1.25, 0.3] },
+      { "t": 1.0, "do": "pop" }
+     ]
+    },
+    {
+     "id": "confetti",
+     "anim": [{ "t": 0.4, "do": "burst" }]
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "t0": 5.5,
+   "t1": 7.0,
+   "set": "gameshow",
+   "setOpts": {},
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 26,
+    "focus": 3.8,
+    "arrive": {
+     "from": {
+      "pos": [80.0, 1.35, 3.9],
+      "target": [80.0, 0.95, 0.0]
+     },
+     "frames": 8,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [80.2, 1.35, 3.7],
+     "target": [80.0, 0.95, 0.0]
+    },
+    "drift": {
+     "truck": 0.15,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [
+    {
+     "id": "baby1",
+     "at": "nursery.left",
+     "scale": 0.72,
+     "poses": [{ "t": 0.0, "pose": "sit" }],
+     "faces": [{ "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grin" }]
+    },
+    {
+     "id": "baby2",
+     "at": "nursery.right",
+     "scale": 0.72,
+     "poses": [{ "t": 0.0, "pose": "sit" }],
+     "faces": [{ "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "line" }]
+    }
+   ],
+   "props": [
+    {
+     "id": "babies",
+     "anim": [{ "t": 0.5, "do": "rock", "target": "left" }]
+    },
+    {
+     "id": "globe",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "globe2",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "confetti",
+     "anim": [{ "do": "hidden" }]
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "t0": 7.0,
+   "t1": 8.5,
+   "set": "gameshow",
+   "setOpts": {},
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 26,
+    "focus": 4.9,
+    "arrive": {
+     "from": {
+      "pos": [160.5, 1.35, 4.9],
+      "target": [160.75, 1.0, 0.2]
+     },
+     "frames": 8,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [160.4, 1.35, 4.6],
+     "target": [160.75, 1.0, 0.2]
+    },
+    "drift": {
+     "push": 0.02,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [
+    {
+     "id": "c2",
+     "at": "silent.tramp",
+     "poses": [{ "t": 0.0, "pose": "tiphat" }],
+     "faces": [{ "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "smile" }]
+    }
+   ],
+   "props": [
+    {
+     "id": "filmcam",
+     "anim": [{ "t": 0.0, "do": "crank" }]
+    },
+    {
+     "id": "globe",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "globe2",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "confetti",
+     "anim": [{ "do": "hidden" }]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "t0": 8.5,
+   "t1": 10.0,
+   "set": "gameshow",
+   "setOpts": {
+    "queue": {
+     "count": 22,
+     "behaviour": "stare",
+     "seed": "chap-c2:queue"
+    }
+   },
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 26,
+    "focus": 12.0,
+    "arrive": {
+     "from": {
+      "pos": [240.0, 2.1, 11.8],
+      "target": [240.0, 2.2, -0.5]
+     },
+     "frames": 8,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [240.0, 2.4, 11.2],
+     "target": [240.0, 2.3, -0.5]
+    },
+    "drift": {
+     "pedestal": 0.15,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "marquee",
+     "anim": [{ "t": 0.5, "do": "light" }]
+    },
+    {
+     "id": "globe",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "globe2",
+     "anim": [{ "do": "hidden" }]
+    },
+    {
+     "id": "confetti",
+     "anim": [{ "do": "hidden" }]
+    }
+   ]
+  }
+ ]
+}

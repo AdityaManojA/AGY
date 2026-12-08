@@ -583,6 +583,36 @@ export function createFaceLayer(H) {
     g.add(makeFilledShape(mustIn, white, 0.0016));
   });
 
+  reg(extrasMap, 'toothbrush', (g) => {
+    const my = mouthY + 0.058 * H;
+    const pts = [
+      [-0.056 * H, my],
+      [0.056 * H, my],
+      [0.050 * H, my + 0.060 * H],
+      [-0.050 * H, my + 0.060 * H],
+    ];
+    g.add(makeFilledShape(pts, ink, 0.0014));
+  });
+
+  // Timed rage in film.json: include "rage" in an actor's face key extras array (off by default when omitted):
+  //   "faces": [
+  //     { "t": 0.0, "eyes": "wide", "brows": "angryv", "mouth": "openshout", "extras": ["toothbrush"] },
+  //     { "t": 1.0, "eyes": "wide", "brows": "angryv", "mouth": "openshout", "extras": ["toothbrush", "rage"] }
+  //   ]
+  // When active, Character.js sets the whole head fill to #7a3fb0 and faces.js shows two red anger veins at the upper temples.
+  reg(extrasMap, 'rage', (g) => {
+    const veinColor = 0xe03030;
+    const veinW = strokeW * 0.72;
+    for (const s of [-1, 1]) {
+      const cx = s * 0.31 * H;
+      const cy = 0.19 * H;
+      g.add(makeArcStroke([[cx - 0.038 * H, cy + 0.012 * H], [cx - 0.014 * H, cy + 0.014 * H], [cx - 0.012 * H, cy + 0.038 * H]], veinW, veinColor, 0.0016));
+      g.add(makeArcStroke([[cx + 0.012 * H, cy + 0.038 * H], [cx + 0.014 * H, cy + 0.014 * H], [cx + 0.038 * H, cy + 0.012 * H]], veinW, veinColor, 0.0016));
+      g.add(makeArcStroke([[cx + 0.038 * H, cy - 0.012 * H], [cx + 0.014 * H, cy - 0.014 * H], [cx + 0.012 * H, cy - 0.038 * H]], veinW, veinColor, 0.0016));
+      g.add(makeArcStroke([[cx - 0.012 * H, cy - 0.038 * H], [cx - 0.014 * H, cy - 0.014 * H], [cx - 0.038 * H, cy - 0.012 * H]], veinW, veinColor, 0.0016));
+    }
+  });
+
   function setGroup(map, key, fallback) {
     const k = normKey(key);
     const chosen = map[k] ? k : fallback;

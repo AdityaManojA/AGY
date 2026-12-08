@@ -10,6 +10,7 @@ import { buildStore } from './store.js';
 import { buildGreece } from './greece.js';
 import { buildBalloon } from './balloon.js';
 import { buildBridges } from './bridges.js';
+import { buildGameshow } from './gameshow.js';
 
 export const BUILDERS = {
   harbour: buildHarbour,
@@ -25,6 +26,7 @@ export const BUILDERS = {
   greece: buildGreece,
   balloon: buildBalloon,
   bridges: buildBridges,
+  gameshow: buildGameshow,
 };
 
 const setCache = new Map();

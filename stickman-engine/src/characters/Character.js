@@ -359,7 +359,18 @@ export function createCharacter(def = {}) {
     return { wx, wy, wz, spinZ, scaleX, scaleY };
   }
 
+  function hasRageExtra() {
+    const norm = (s) => String(s || '').trim().toLowerCase().replace(/[-_\s]+/g, '');
+    if (Array.isArray(currentFace.extras) && currentFace.extras.some((e) => norm(e) === 'rage')) return true;
+    if (Array.isArray(def.extras) && def.extras.some((e) => norm(e) === 'rage')) return true;
+    return false;
+  }
+
   function applyHeadTint(light) {
+    if (hasRageExtra()) {
+      headMat.color.setHex(0x7a3fb0);
+      return;
+    }
     const col = new THREE.Color(HEAD_BASE_COLOR);
     if (light?.ambient) {
       const amb = light.ambient.isColor ? light.ambient : new THREE.Color(light.ambient);
