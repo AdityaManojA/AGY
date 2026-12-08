@@ -14,6 +14,7 @@ export const PRESET_NAMES = [
   'bar-warm',
   'studio-warm',
   'greek-dusk',
+  'golden-hour',
 ];
 
 function createGodRayShaderMaterial() {
@@ -943,6 +944,75 @@ export function applyPreset(scene, name, opts = {}) {
     grade.gamma = [1.0, 1.0, 1.0];
     grade.gain = [1.06, 0.99, 0.98];
     grade.saturation = 1.06;
+    grade.vignette = vignette;
+  } else if (name === 'golden-hour') {
+    keyDir.set(-0.5, 0.35, 0.45).normalize();
+    keyLight = new THREE.DirectionalLight(0xffcb82, 3.0);
+    keyLight.position.copy(keyDir).multiplyScalar(55);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -28;
+    keyLight.shadow.camera.right = 28;
+    keyLight.shadow.camera.top = 28;
+    keyLight.shadow.camera.bottom = -28;
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 140;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.025;
+    keyLight.shadow.radius = 3.0;
+    scene.add(keyLight);
+    added.push(keyLight);
+
+    // Cool sky hemisphere fill + warm rim from behind
+    hemiLight = new THREE.HemisphereLight(0x7fa6e8, 0xc88a54, 0.85);
+    const rimLight = new THREE.DirectionalLight(0xffad58, 1.85);
+    rimLight.position.set(24, 18, -32);
+    scene.add(hemiLight, rimLight);
+    added.push(hemiLight, rimLight);
+
+    const skyGeo = new THREE.SphereGeometry(360, 24, 16);
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTop: { value: new THREE.Color(0x4d7ad9) },
+        uHorizon: { value: new THREE.Color(0xf7c58c) },
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uTop;
+        uniform vec3 uHorizon;
+        varying vec3 vWorldPos;
+        void main() {
+          float h = clamp(normalize(vWorldPos).y, 0.0, 1.0);
+          vec3 col = mix(uHorizon, uTop, smoothstep(0.0, 0.55, h));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+    });
+    const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+    scene.add(skyMesh);
+    added.push(skyMesh);
+    disposables.push(skyGeo, skyMat);
+
+    ambientColor.set(0x7fa6e8);
+    scene.background = new THREE.Color(0xf0c99e);
+    scene.fog = new THREE.Fog(0xf0c99e, 30, 145);
+
+    bloom = 0.45;
+    vignette = 0.22;
+    grade.lift = [0.022, 0.014, 0.008];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.07, 1.01, 0.92];
+    grade.saturation = 1.08;
     grade.vignette = vignette;
   }
 

@@ -1,0 +1,240 @@
+{
+  "slug": "balloon-test",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 12,
+      "maxBlur": 12
+    }
+  },
+  "cards": [
+    {
+      "t0": 0.3,
+      "t1": 2.3,
+      "kind": "panel",
+      "title": "Sept 19, 1783",
+      "x": 0.08,
+      "y": 0.06,
+      "w": 0.56,
+      "lines": [
+        "first passengers",
+        "a sheep",
+        "a duck",
+        "a rooster"
+      ]
+    },
+    {
+      "t0": 4.6,
+      "t1": 6.4,
+      "kind": "counter",
+      "label": "Minutes aloft",
+      "from": 0,
+      "to": 8,
+      "x": 0.08,
+      "y": 0.06,
+      "w": 0.44
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.5,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "open"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [0, 1.6, 16.0],
+            "target": [0, 6.6, 0]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0, 1.65, 15.2],
+          "target": [0, 6.4, 0]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 0.5
+        }
+      },
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 2.5,
+      "t1": 4.5,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "orbit",
+        "mm": 50,
+        "focus": 7.1,
+        "arrive": {
+          "from": {
+            "pos": [-2.8, 4.1, 9.3],
+            "target": [0, 5.1, 0]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.0, 4.2, 9.75],
+          "target": [0, 5.1, 0]
+        },
+        "drift": {
+          "orbitDeg": 18,
+          "push": 0.02,
+          "rollDeg": 0.5
+        }
+      },
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 4.5,
+      "t1": 6.5,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 40,
+        "arrive": {
+          "from": {
+            "pos": [0.55, 1.72, 6.55],
+            "target": [0, 1.15, 0.75]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [0.25, 1.62, 6.10],
+          "target": [0, 1.15, 0.75]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 0.4
+        }
+      },
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" }
+          ]
+        },
+        {
+          "id": "sheep",
+          "anim": [
+            { "t": 0.3, "do": "peek" }
+          ]
+        },
+        {
+          "id": "duck",
+          "anim": [
+            { "t": 0.7, "do": "peek" }
+          ]
+        },
+        {
+          "id": "rooster",
+          "anim": [
+            { "t": 1.1, "do": "peek" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.5,
+      "t1": 8.0,
+      "set": "balloon",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "camera": {
+        "move": "pedestal",
+        "mm": 24,
+        "arrive": {
+          "from": {
+            "pos": [0, 0.6, 4.2],
+            "target": [0, 3.4, 0]
+          },
+          "frames": 36,
+          "ease": "inOutSine"
+        },
+        "to": {
+          "pos": [0, 0.65, 4.4],
+          "target": [0, 5.2, 0]
+        },
+        "drift": {
+          "pedestal": 0.35,
+          "rollDeg": -0.6
+        }
+      },
+      "props": [
+        {
+          "id": "balloon",
+          "anim": [
+            { "t": 0.0, "do": "tethered" },
+            { "t": 0.1, "do": "rise", "dur": 1.4, "height": 3 }
+          ]
+        },
+        {
+          "id": "sheep",
+          "anim": [
+            { "t": 0.0, "do": "peek", "dur": 0.05 }
+          ]
+        },
+        {
+          "id": "duck",
+          "anim": [
+            { "t": 0.0, "do": "peek", "dur": 0.05 }
+          ]
+        },
+        {
+          "id": "rooster",
+          "anim": [
+            { "t": 0.0, "do": "peek", "dur": 0.05 }
+          ]
+        }
+      ]
+    }
+  ]
+}
