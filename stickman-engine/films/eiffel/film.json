@@ -1,0 +1,3185 @@
+{
+ "slug": "eiffel",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "audio": {
+  "vo": "films/eiffel/audio/vo.wav",
+  "mix": "films/eiffel/audio/mix.wav"
+ },
+ "captions": {
+  "font": "Poppins-ExtraBold",
+  "lineHeightPx": 82,
+  "centerY": 0.705,
+  "fill": "#FDFCFB",
+  "stroke": "#0a0204",
+  "strokePx": 7,
+  "maxWordsPerCard": 2,
+  "shadowPx": 10
+ },
+ "look": {
+  "env": 0.8,
+  "dof": {
+   "aperture": 12,
+   "maxBlur": 12
+  }
+ },
+ "cards": [
+  {
+   "t0": 0.3,
+   "t1": 4.3,
+   "kind": "panel",
+   "title": "PARIS, 1887",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.6,
+   "lines": [
+    "a new tower goes up"
+   ],
+   "times": [
+    1.6
+   ]
+  },
+  {
+   "t0": 8.12,
+   "t1": 8.75,
+   "kind": "badge",
+   "text": "USELESS",
+   "x": 0.56,
+   "y": 0.12,
+   "accent": "#e0483a"
+  },
+  {
+   "t0": 8.78,
+   "t1": 9.8,
+   "kind": "badge",
+   "text": "MONSTROUS",
+   "x": 0.56,
+   "y": 0.12,
+   "accent": "#e0483a"
+  },
+  {
+   "t0": 14.8,
+   "t1": 16.5,
+   "kind": "panel",
+   "title": "GUSTAVE EIFFEL",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.6,
+   "lines": [
+    "engineer"
+   ],
+   "times": [
+    15.3
+   ]
+  },
+  {
+   "t0": 17.49,
+   "t1": 18.35,
+   "kind": "badge",
+   "text": "20 YEARS",
+   "x": 0.56,
+   "y": 0.12,
+   "accent": "#f2c230"
+  },
+  {
+   "t0": 18.8,
+   "t1": 21.95,
+   "kind": "badge",
+   "text": "1909: TEAR DOWN",
+   "x": 0.4,
+   "y": 0.12,
+   "accent": "#e0483a"
+  },
+  {
+   "t0": 23.8,
+   "t1": 25.05,
+   "kind": "badge",
+   "text": "WEATHER",
+   "x": 0.56,
+   "y": 0.12,
+   "accent": "#3d8ee0"
+  },
+  {
+   "t0": 25.6,
+   "t1": 27.2,
+   "kind": "badge",
+   "text": "AIR RESISTANCE",
+   "x": 0.42,
+   "y": 0.12,
+   "accent": "#3d8ee0"
+  },
+  {
+   "t0": 29.64,
+   "t1": 30.7,
+   "kind": "badge",
+   "text": "RADIO",
+   "x": 0.56,
+   "y": 0.12,
+   "accent": "#f08a24"
+  },
+  {
+   "t0": 32.1,
+   "t1": 35.25,
+   "kind": "counter",
+   "label": "METRES UP",
+   "from": 0,
+   "to": 300,
+   "dur": 1.4,
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.6
+  },
+  {
+   "t0": 37.0,
+   "t1": 37.65,
+   "kind": "badge",
+   "text": "ARMY'S EARS",
+   "x": 0.46,
+   "y": 0.12,
+   "accent": "#5a9a3c"
+  },
+  {
+   "t0": 38.0,
+   "t1": 40.75,
+   "kind": "counter",
+   "label": "YEARS ALLOWED",
+   "from": 20,
+   "to": 70,
+   "dur": 1.6,
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.6
+  },
+  {
+   "t0": 41.0,
+   "t1": 44.65,
+   "kind": "panel",
+   "title": "1914",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.6,
+   "lines": [
+    "war"
+   ],
+   "times": [
+    41.9
+   ]
+  },
+  {
+   "t0": 46.3,
+   "t1": 47.5,
+   "kind": "panel",
+   "title": "MATA HARI",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.6,
+   "lines": [
+    "spy, arrested 1917"
+   ],
+   "times": [
+    46.6
+   ]
+  },
+  {
+   "t0": 50.3,
+   "t1": 52.2,
+   "kind": "panel",
+   "title": "EIFFEL TOWER",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.6,
+   "lines": [
+    "Paris, today"
+   ],
+   "times": [
+    50.8
+   ]
+  }
+ ],
+ "cast": {
+  "gus": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#3a3f55",
+   "hair": "greysidepart",
+   "hat": "tophat",
+   "extras": [
+    "frockcoat",
+    "cravat"
+   ]
+  },
+  "writ": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#6a3d7a",
+   "hair": "sidepart",
+   "hat": "bowler",
+   "extras": [
+    "frockcoat",
+    "cravat"
+   ]
+  },
+  "art": {
+   "body": "bean",
+   "bodyH": 1.02,
+   "color": "#a32b2b",
+   "hair": "curly",
+   "hat": "fedora",
+   "extras": [
+    "frockcoat",
+    "cravat"
+   ]
+  },
+  "art2": {
+   "body": "bean",
+   "bodyH": 0.97,
+   "color": "#2f7a62",
+   "hair": "pouf",
+   "extras": [
+    "cravat"
+   ]
+  },
+  "sol": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#2f4f8f",
+   "hair": "sidepart",
+   "hat": "copcap",
+   "extras": [
+    "buttons"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0.0,
+   "t1": 1.53,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       1.868,
+       -30.991
+      ],
+      "target": [
+       0,
+       6,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      2.0,
+      -30
+     ],
+     "target": [
+      0,
+      6,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 30.265
+   },
+   "actors": [
+    {
+     "id": "gus",
+     "at": "lawn",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "dur": 1.5,
+       "from": 0.05,
+       "to": 0.3
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "thud"
+    },
+    {
+     "t": 0.9,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "t0": 1.53,
+   "t1": 4.4,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       6,
+       2,
+       -16
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ]
+     },
+     "frames": 70,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      6,
+      20,
+      -16
+     ],
+     "target": [
+      0,
+      16,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 17.55
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "dur": 2.6,
+       "from": 0.3,
+       "to": 0.8
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.17,
+     "name": "thud"
+    },
+    {
+     "t": 0.87,
+     "name": "thud"
+    },
+    {
+     "t": 1.57,
+     "name": "thud"
+    },
+    {
+     "t": 2.27,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "t0": 4.4,
+   "t1": 6.3,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -7.356,
+       1.511,
+       -18.873
+      ],
+      "target": [
+       -10,
+       1.3,
+       -12
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -7.5,
+      1.5,
+      -18.5
+     ],
+     "target": [
+      -10,
+      1.3,
+      -12
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 6.967
+   },
+   "actors": [
+    {
+     "id": "art",
+     "at": "kiosk",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "sternpoint"
+      },
+      {
+       "t": 1.0,
+       "pose": "shout"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      }
+     ],
+     "offset": [
+      -0.6,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "art2",
+     "at": "kiosk",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "armscrossed"
+      },
+      {
+       "t": 0.6,
+       "pose": "shout"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.32,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.96,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.28,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      }
+     ],
+     "offset": [
+      0.6,
+      0,
+      0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 0.85,
+       "to": 0.85
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.0,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "t0": 6.3,
+   "t1": 9.85,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.768,
+       1.989,
+       -24.037
+      ],
+      "target": [
+       -3.5,
+       2.2,
+       -13.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.5,
+      2.0,
+      -23.5
+     ],
+     "target": [
+      -3.5,
+      2.2,
+      -13.5
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 11.182
+   },
+   "actors": [
+    {
+     "id": "art",
+     "at": "lawn",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "holdpaper"
+      },
+      {
+       "t": 1.8,
+       "pose": "shout"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.8,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 2.12,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 2.44,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 2.76,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 3.08,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 3.4,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      }
+     ],
+     "offset": [
+      -2.2,
+      0,
+      -1.5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 0.9,
+       "to": 0.9
+      }
+     ]
+    },
+    {
+     "id": "letter",
+     "anim": [
+      {
+       "t": 0.4,
+       "do": "show"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "whoosh"
+    },
+    {
+     "t": 1.85,
+     "name": "thud"
+    },
+    {
+     "t": 2.5,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "t0": 9.85,
+   "t1": 12.0,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       3.377,
+       8.453,
+       -6.855
+      ],
+      "target": [
+       1.2,
+       7.8,
+       -2.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3.2,
+      8.4,
+      -6.5
+     ],
+     "target": [
+      1.2,
+      7.8,
+      -2.5
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 4.512
+   },
+   "actors": [
+    {
+     "id": "writ",
+     "at": "tower.first",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "drink"
+      },
+      {
+       "t": 1.15,
+       "pose": "sitsmug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "grinteeth",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 1.15,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 1.47,
+       "eyes": "squint",
+       "brows": "oneup",
+       "mouth": "grinteeth",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 1.79,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.05,
+     "name": "chalk"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "t0": 12.0,
+   "t1": 14.7,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.127,
+       8.33,
+       -1.501
+      ],
+      "target": [
+       -0.6,
+       6.4,
+       -40
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.1,
+      8.3,
+      -2.1
+     ],
+     "target": [
+      -0.6,
+      6.4,
+      -40
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 37.986
+   },
+   "actors": [
+    {
+     "id": "writ",
+     "at": "tower.first",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "sitsmug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 1.92,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 2.24,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "walrusmoustache"
+       ]
+      },
+      {
+       "t": 2.56,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "walrusmoustache"
+       ]
+      }
+     ],
+     "offset": [
+      -0.6,
+      0,
+      -0.6
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.8,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "t0": 14.7,
+   "t1": 16.55,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.712,
+       1.714,
+       -23.884
+      ],
+      "target": [
+       0,
+       1.5,
+       -18
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.6,
+      1.7,
+      -23.5
+     ],
+     "target": [
+      0,
+      1.5,
+      -18
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 5.731
+   },
+   "actors": [
+    {
+     "id": "gus",
+     "at": "lawn",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "tiphat"
+      },
+      {
+       "t": 1.2,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "side",
+       "brows": "raised",
+       "mouth": "line",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "grimace",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "side",
+       "brows": "raised",
+       "mouth": "line",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.2,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.52,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "beard"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.28,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "t0": 16.55,
+   "t1": 18.4,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -3.092,
+       2.412,
+       -26.491
+      ],
+      "target": [
+       -1.5,
+       2.2,
+       -18
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -3,
+      2.4,
+      -26
+     ],
+     "target": [
+      -1.5,
+      2.2,
+      -18
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 8.142
+   },
+   "actors": [
+    {
+     "id": "gus",
+     "at": "lawn",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "readscroll"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "line",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "line",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "line",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "line",
+       "extras": [
+        "beard"
+       ]
+      }
+     ],
+     "offset": [
+      1.6,
+      0,
+      0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "permit",
+     "anim": [
+      {
+       "t": 0.1,
+       "do": "show"
+      },
+      {
+       "t": 0.94,
+       "do": "stamp"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.95,
+     "name": "slam"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "t0": 18.4,
+   "t1": 22.0,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       -10.211,
+       3.873,
+       -36.761
+      ],
+      "target": [
+       0,
+       10,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -10,
+      4,
+      -36
+     ],
+     "target": [
+      0,
+      10,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 37.842
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "scrap",
+     "anim": [
+      {
+       "t": 1.2,
+       "do": "show"
+      }
+     ]
+    },
+    {
+     "id": "crane",
+     "anim": [
+      {
+       "t": 1.8,
+       "do": "on"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.2,
+     "name": "whoosh"
+    },
+    {
+     "t": 1.9,
+     "name": "creak"
+    },
+    {
+     "t": 3.0,
+     "name": "slam"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "t0": 22.0,
+   "t1": 23.4,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       2.161,
+       1.552,
+       -22.863
+      ],
+      "target": [
+       0,
+       2.2,
+       -18
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      2.0,
+      1.6,
+      -22.5
+     ],
+     "target": [
+      0,
+      2.2,
+      -18
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 4.961
+   },
+   "actors": [
+    {
+     "id": "gus",
+     "at": "lawn",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "point"
+      },
+      {
+       "t": 0.8,
+       "pose": "cheer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.8,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.12,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "t0": 23.4,
+   "t1": 25.1,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       4.244,
+       31.091,
+       -7.427
+      ],
+      "target": [
+       0,
+       29.5,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      4,
+      31,
+      -7
+     ],
+     "target": [
+      0,
+      29.5,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 8.201
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "weather",
+     "anim": [
+      {
+       "t": 0.4,
+       "do": "show"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "chalk"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "t0": 25.1,
+   "t1": 27.25,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       9.216,
+       9.0,
+       -14.336
+      ],
+      "target": [
+       0,
+       9,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      9,
+      9,
+      -14
+     ],
+     "target": [
+      0,
+      9,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 16.643
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "drop",
+     "anim": [
+      {
+       "t": 0.25,
+       "do": "fall",
+       "dur": 1.3
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.25,
+     "name": "whoosh"
+    },
+    {
+     "t": 1.55,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "t0": 27.25,
+   "t1": 28.3,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       10.405,
+       1.525,
+       -14.784
+      ],
+      "target": [
+       12,
+       1.1,
+       -10
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      10.5,
+      1.5,
+      -14.5
+     ],
+     "target": [
+      12,
+      1.1,
+      -10
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 4.76
+   },
+   "actors": [
+    {
+     "id": "art",
+     "at": "cafe",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "sitsmug"
+      },
+      {
+       "t": 0.35,
+       "pose": "shrug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "sleep",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "sleep",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s14",
+   "t0": 28.3,
+   "t1": 30.75,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -5.201,
+       25.96,
+       -14.564
+      ],
+      "target": [
+       0,
+       27,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -5,
+      26,
+      -14
+     ],
+     "target": [
+      0,
+      27,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 14.9
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": 1.34,
+       "do": "show"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.34,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "t0": 30.75,
+   "t1": 32.05,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2.036,
+       1.829,
+       -12.164
+      ],
+      "target": [
+       -4.5,
+       1.4,
+       -6.7
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -2.2,
+      1.8,
+      -11.8
+     ],
+     "target": [
+      -4.5,
+      1.4,
+      -6.7
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 5.609
+   },
+   "actors": [
+    {
+     "id": "sol",
+     "at": "office",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.65,
+       "pose": "salute"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.65,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.97,
+       "eyes": "side",
+       "brows": "raised",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.72,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "t0": 32.05,
+   "t1": 35.3,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       4.408,
+       -34.871
+      ],
+      "target": [
+       0,
+       17,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      4,
+      -36
+     ],
+     "target": [
+      0,
+      17,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 38.275
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      },
+      {
+       "t": 1.55,
+       "do": "pulse"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.65,
+     "name": "whoosh"
+    },
+    {
+     "t": 2.55,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "t0": 35.3,
+   "t1": 37.7,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 40,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2.857,
+       1.614,
+       -10.973
+      ],
+      "target": [
+       -4.5,
+       1.45,
+       -6.7
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -3.0,
+      1.6,
+      -10.6
+     ],
+     "target": [
+      -4.5,
+      1.45,
+      -6.7
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 4.181
+   },
+   "actors": [
+    {
+     "id": "sol",
+     "at": "office",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "armscrossed"
+      },
+      {
+       "t": 1.0,
+       "pose": "sternpoint"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.92,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 2.24,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "mustache"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.5,
+     "name": "slam"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "t0": 37.7,
+   "t1": 40.8,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -3.092,
+       2.412,
+       -26.491
+      ],
+      "target": [
+       -1.5,
+       2.2,
+       -18
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -3,
+      2.4,
+      -26
+     ],
+     "target": [
+      -1.5,
+      2.2,
+      -18
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 8.142
+   },
+   "actors": [
+    {
+     "id": "gus",
+     "at": "lawn",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "stand"
+      },
+      {
+       "t": 1.7,
+       "pose": "cheer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "line",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "happy",
+       "brows": "worried",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "smug",
+       "brows": "worried",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "happy",
+       "brows": "worried",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 1.7,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 2.02,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 2.34,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 2.66,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      },
+      {
+       "t": 2.98,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "beard"
+       ]
+      }
+     ],
+     "offset": [
+      1.6,
+      0,
+      0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      }
+     ]
+    },
+    {
+     "id": "permit",
+     "anim": [
+      {
+       "t": 0,
+       "do": "show"
+      },
+      {
+       "t": 1.61,
+       "do": "stamp"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.62,
+     "name": "slam"
+    },
+    {
+     "t": 1.9,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "t0": 40.8,
+   "t1": 44.7,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "greek-dusk",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       8.151,
+       2.792,
+       -40.757
+      ],
+      "target": [
+       0,
+       14,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      8,
+      3,
+      -40
+     ],
+     "target": [
+      0,
+      14,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 42.249
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "war",
+     "anim": [
+      {
+       "t": 0.2,
+       "do": "on"
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      },
+      {
+       "t": 2.5,
+       "do": "pulse"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.1,
+     "name": "thunder"
+    },
+    {
+     "t": 2.6,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "t0": 44.7,
+   "t1": 47.55,
+   "set": "paris",
+   "setOpts": {
+    "era": "1889"
+   },
+   "light": "greek-dusk",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       3.667,
+       2.818,
+       -22.547
+      ],
+      "target": [
+       -2.0,
+       9.0,
+       -4.0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3.5,
+      3.0,
+      -22
+     ],
+     "target": [
+      -2.0,
+      9.0,
+      -4.0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 19.755
+   },
+   "actors": [
+    {
+     "id": "sol",
+     "at": "office",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "binocularsup"
+      },
+      {
+       "t": 1.6,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 1.92,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 2.24,
+       "eyes": "side",
+       "brows": "raised",
+       "mouth": "line",
+       "extras": [
+        "mustache"
+       ]
+      },
+      {
+       "t": 2.56,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smirk",
+       "extras": [
+        "mustache"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      }
+     ]
+    },
+    {
+     "id": "war",
+     "anim": [
+      {
+       "t": -5,
+       "do": "on"
+      }
+     ]
+    },
+    {
+     "id": "message",
+     "anim": [
+      {
+       "t": 0.3,
+       "do": "send",
+       "from": "tower.top",
+       "to": "office"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "whoosh"
+    },
+    {
+     "t": 1.7,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "t0": 47.55,
+   "t1": 50.25,
+   "set": "paris",
+   "setOpts": {
+    "era": "today"
+   },
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.0,
+       1.612,
+       -34.778
+      ],
+      "target": [
+       0,
+       10,
+       0
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      1.8,
+      -34
+     ],
+     "target": [
+      0,
+      10,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 34.975
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.95,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "t0": 50.25,
+   "t1": 52.2,
+   "set": "paris",
+   "setOpts": {
+    "era": "today"
+   },
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       3,
+       12,
+       -12
+      ],
+      "target": [
+       0,
+       14,
+       0
+      ]
+     },
+     "frames": 40,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      3,
+      29,
+      -12
+     ],
+     "target": [
+      0,
+      28,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 12.41
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 1,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "anim": [
+      {
+       "t": -5,
+       "do": "show"
+      },
+      {
+       "t": 0.2,
+       "do": "pulse"
+      }
+     ]
+    },
+    {
+     "id": "fireworks",
+     "anim": [
+      {
+       "t": 0.6,
+       "do": "on"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.15,
+     "name": "whoosh"
+    }
+   ]
+  }
+ ]
+}

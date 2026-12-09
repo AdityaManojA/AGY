@@ -1,0 +1,3541 @@
+{
+ "slug": "stink",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "audio": {
+  "vo": "films/stink/audio/vo.wav",
+  "mix": "films/stink/audio/mix.wav"
+ },
+ "captions": {
+  "font": "Poppins-ExtraBold",
+  "lineHeightPx": 82,
+  "centerY": 0.705,
+  "fill": "#FDFCFB",
+  "stroke": "#0a0204",
+  "strokePx": 7,
+  "maxWordsPerCard": 2,
+  "shadowPx": 10
+ },
+ "look": {
+  "env": 0.8,
+  "dof": {
+   "aperture": 12,
+   "maxBlur": 12
+  }
+ },
+ "cards": [
+  {
+   "t0": 0.3,
+   "t1": 2.05,
+   "kind": "panel",
+   "title": "LONDON, 1858",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.62,
+   "lines": [
+    "the Great Stink"
+   ],
+   "times": [
+    0.92
+   ]
+  },
+  {
+   "t0": 8.15,
+   "t1": 10.45,
+   "kind": "counter",
+   "label": "LONDON POPULATION",
+   "from": 0,
+   "to": 2500000,
+   "dur": 1.5,
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.64
+  },
+  {
+   "t0": 12.9,
+   "t1": 15.8,
+   "kind": "badge",
+   "text": "CHOLERA",
+   "x": 0.56,
+   "y": 0.12,
+   "accent": "#e0483a"
+  },
+  {
+   "t0": 16.25,
+   "t1": 17.45,
+   "kind": "badge",
+   "text": "NOT THE SMELL",
+   "x": 0.44,
+   "y": 0.12,
+   "accent": "#e0483a"
+  },
+  {
+   "t0": 17.55,
+   "t1": 18.65,
+   "kind": "badge",
+   "text": "THE WATER",
+   "x": 0.54,
+   "y": 0.12,
+   "accent": "#3d8ee0"
+  },
+  {
+   "t0": 19.35,
+   "t1": 20.7,
+   "kind": "panel",
+   "title": "JOSEPH BAZALGETTE",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.66,
+   "lines": [
+    "chief engineer"
+   ],
+   "times": [
+    19.7
+   ]
+  },
+  {
+   "t0": 22.85,
+   "t1": 24.8,
+   "kind": "counter",
+   "label": "MILES OF SEWERS",
+   "from": 0,
+   "to": 1100,
+   "dur": 1.5,
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.64
+  },
+  {
+   "t0": 24.95,
+   "t1": 27.25,
+   "kind": "counter",
+   "label": "GIANT BRICK TUNNELS",
+   "from": 0,
+   "to": 82,
+   "suffix": " MILES",
+   "dur": 1.5,
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.72
+  },
+  {
+   "t0": 31.85,
+   "t1": 32.7,
+   "kind": "badge",
+   "text": "REJECTED",
+   "x": 0.56,
+   "y": 0.12,
+   "accent": "#e0483a"
+  },
+  {
+   "t0": 36.15,
+   "t1": 37.7,
+   "kind": "panel",
+   "title": "15 JULY 1858",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.64,
+   "lines": [
+    "bill introduced"
+   ],
+   "times": [
+    36.6
+   ]
+  },
+  {
+   "t0": 37.8,
+   "t1": 39.75,
+   "kind": "counter",
+   "label": "DAYS",
+   "from": 0,
+   "to": 18,
+   "dur": 1.2,
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.45
+  },
+  {
+   "t0": 39.1,
+   "t1": 39.75,
+   "kind": "badge",
+   "text": "LAW",
+   "x": 0.58,
+   "y": 0.12,
+   "accent": "#5a9a3c"
+  },
+  {
+   "t0": 41.7,
+   "t1": 44.7,
+   "kind": "panel",
+   "title": "VICTORIA EMBANKMENT",
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.68,
+   "lines": [
+    "London, today"
+   ],
+   "times": [
+    42.25
+   ]
+  },
+  {
+   "t0": 45.15,
+   "t1": 47,
+   "kind": "badge",
+   "text": "CLEAN WATER",
+   "x": 0.46,
+   "y": 0.12,
+   "accent": "#3d8ee0"
+  },
+  {
+   "t0": 47.2,
+   "t1": 49.65,
+   "kind": "counter",
+   "label": "LONDON POPULATION",
+   "from": 2500000,
+   "to": 9000000,
+   "dur": 1.5,
+   "x": 0.06,
+   "y": 0.1,
+   "w": 0.7
+  },
+  {
+   "t0": 48.55,
+   "t1": 49.65,
+   "kind": "badge",
+   "text": "3X+",
+   "x": 0.56,
+   "y": 0.22,
+   "accent": "#f2c230"
+  }
+ ],
+ "cast": {
+  "baz": {
+   "body": "bean",
+   "bodyH": 1.05,
+   "color": "#232a3b",
+   "hair": "sidepart",
+   "hat": "top-hat",
+   "extras": [
+    "frockcoat",
+    "cravat",
+    "walrusmoustache"
+   ]
+  },
+  "mp1": {
+   "body": "bean",
+   "bodyH": 1.02,
+   "color": "#6e2c3a",
+   "hair": "greysidepart",
+   "hat": "top-hat",
+   "extras": [
+    "frockcoat",
+    "cravat",
+    "buttons",
+    "moustachecurl"
+   ]
+  },
+  "mp2": {
+   "body": "bean",
+   "bodyH": 0.98,
+   "color": "#324a5f",
+   "hair": "sidepart",
+   "extras": [
+    "frockcoat",
+    "cravat",
+    "buttons"
+   ]
+  },
+  "doc": {
+   "body": "bean",
+   "bodyH": 1,
+   "color": "#1e2026",
+   "hair": "greysidepart",
+   "extras": [
+    "coat",
+    "tie",
+    "buttons",
+    "roundglasses"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 2.1,
+   "set": "thames",
+   "setOpts": {},
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       -12,
+       6.2,
+       16
+      ],
+      "target": [
+       0,
+       1.8,
+       -4
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -10,
+      5.4,
+      14.5
+     ],
+     "target": [
+      0,
+      1.8,
+      -4
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 0.5
+    },
+    "focus": 21.335
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "sun",
+     "anim": [
+      {
+       "t": 0,
+       "do": "on"
+      }
+     ]
+    },
+    {
+     "id": "outfalls",
+     "anim": [
+      {
+       "t": 0,
+       "do": "pour",
+       "height": 1.15
+      }
+     ]
+    },
+    {
+     "id": "boat",
+     "anim": [
+      {
+       "t": 0,
+       "do": "sail",
+       "dur": 2.1,
+       "from": [
+        -4,
+        0,
+        0.5
+       ],
+       "to": [
+        0.5,
+        0,
+        0.3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": 0,
+       "do": "on",
+       "dur": 0.35,
+       "pos": [
+        -1,
+        -0.4,
+        -1
+       ],
+       "area": [
+        22,
+        4.2,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "id": "flies",
+     "anim": [
+      {
+       "t": 0,
+       "do": "on",
+       "dur": 0.25,
+       "pos": [
+        -1.5,
+        0.4,
+        1.5
+       ],
+       "radius": 4.5,
+       "count": 48
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "bubbles"
+    },
+    {
+     "t": 1.2,
+     "name": "gull"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "t0": 2.1,
+   "t1": 3.967,
+   "set": "thames",
+   "setOpts": {},
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       5.5,
+       2.2,
+       4.5
+      ],
+      "target": [
+       2,
+       3,
+       -11.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      5,
+      2.1,
+      2.5
+     ],
+     "target": [
+      2,
+      3.1,
+      -11.5
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 0.4
+    },
+    "focus": 14.353
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "sun",
+     "anim": [
+      {
+       "t": 0,
+       "do": "on"
+      }
+     ]
+    },
+    {
+     "id": "outfalls",
+     "anim": [
+      {
+       "t": 0,
+       "do": "pour",
+       "height": 1.15
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.2,
+       "pos": [
+        2,
+        0.2,
+        -7.5
+       ],
+       "area": [
+        18,
+        5,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "flies",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.2,
+       "pos": [
+        2,
+        1.5,
+        -6
+       ],
+       "radius": 4.2,
+       "count": 56
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s03",
+   "t0": 3.967,
+   "t1": 6.25,
+   "set": "thames",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "dir": "left"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 32,
+    "arrive": {
+     "from": {
+      "pos": [
+       0.3,
+       1.55,
+       -62.2
+      ],
+      "target": [
+       0,
+       1.25,
+       -69.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0.2,
+      1.5,
+      -63
+     ],
+     "target": [
+      0,
+      1.25,
+      -69.5
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 6.508
+   },
+   "actors": [
+    {
+     "id": "mp1",
+     "at": "chamber.mp1",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "grabhead"
+      },
+      {
+       "t": 1.1,
+       "pose": "hiccup"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "openshout",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.92,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mp2",
+     "at": "chamber.mp2",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "jawdrop"
+      },
+      {
+       "t": 0.9,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.92,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "blinds",
+     "anim": [
+      {
+       "t": 0.15,
+       "do": "soak",
+       "dur": 0.75
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.3,
+       "to": 0.45,
+       "pos": [
+        0,
+        0.8,
+        -69.5
+       ],
+       "area": [
+        9,
+        3.5,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "drip"
+    },
+    {
+     "t": 1.1,
+     "name": "groan"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "t0": 6.25,
+   "t1": 8.05,
+   "set": "thames",
+   "setOpts": {},
+   "light": "outback-dusk",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       -4.2,
+       0.9,
+       1.8
+      ],
+      "target": [
+       -1.5,
+       -0.2,
+       -6.2
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -2.2,
+      0.85,
+      1.8
+     ],
+     "target": [
+      0.5,
+      -0.2,
+      -6.2
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "truck": 0.35,
+     "rollDeg": 0.4
+    },
+    "focus": 8.51
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "outfalls",
+     "anim": [
+      {
+       "t": 0,
+       "do": "pour",
+       "height": 1.4
+      }
+     ]
+    },
+    {
+     "id": "boat",
+     "anim": [
+      {
+       "t": 0,
+       "do": "sail",
+       "dur": 1.8,
+       "from": [
+        2.5,
+        0,
+        -1.8
+       ],
+       "to": [
+        4.2,
+        0,
+        -1.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": 0,
+       "do": "on",
+       "dur": 0.25,
+       "pos": [
+        -0.5,
+        -0.5,
+        -4.5
+       ],
+       "area": [
+        14,
+        3.5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "id": "flies",
+     "anim": [
+      {
+       "t": 0,
+       "do": "on",
+       "dur": 0.2,
+       "pos": [
+        -0.6,
+        -0.1,
+        -5
+       ],
+       "radius": 3.5,
+       "count": 56
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "splash"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "t0": 8.05,
+   "t1": 11.4,
+   "set": "thames",
+   "setOpts": {},
+   "light": "outback-noon",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       -14,
+       2.2,
+       5.5
+      ],
+      "target": [
+       -16,
+       2.4,
+       -12
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -11.5,
+      6.2,
+      5.5
+     ],
+     "target": [
+      -14,
+      4.8,
+      -12
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "pedestal": 0.25,
+     "rollDeg": 0.4
+    },
+    "focus": 17.733
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "sun",
+     "anim": [
+      {
+       "t": 0,
+       "do": "on"
+      }
+     ]
+    },
+    {
+     "id": "outfalls",
+     "anim": [
+      {
+       "t": 0,
+       "do": "pour",
+       "height": 1.3
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.3,
+       "to": 0.45,
+       "pos": [
+        -12,
+        0,
+        -4.5
+       ],
+       "area": [
+        18,
+        6,
+        8
+       ]
+      },
+      {
+       "t": 2.35,
+       "do": "fade",
+       "dur": 0.65,
+       "to": 1
+      }
+     ]
+    },
+    {
+     "id": "flies",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.25,
+       "pos": [
+        -12,
+        1.5,
+        -6
+       ],
+       "radius": 5,
+       "count": 44
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "coins"
+    },
+    {
+     "t": 2.4,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "t0": 11.4,
+   "t1": 13.75,
+   "set": "thames",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "arrive": {
+     "from": {
+      "pos": [
+       67.2,
+       1.35,
+       7.2
+      ],
+      "target": [
+       67.5,
+       1.15,
+       2.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      67.3,
+      1.32,
+      6.4
+     ],
+     "target": [
+      67.5,
+      1.15,
+      2.5
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 3.909
+   },
+   "actors": [
+    {
+     "id": "doc",
+     "at": "street.doc",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "peer"
+      },
+      {
+       "t": 1.2,
+       "pose": "point"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "line"
+      },
+      {
+       "t": 0.32,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.64,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 0.96,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.28,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.92,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.3,
+       "to": 0.65,
+       "pos": [
+        68,
+        0.6,
+        -0.5
+       ],
+       "area": [
+        10,
+        3.2,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "flies",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.25,
+       "pos": [
+        68,
+        1.1,
+        0.8
+       ],
+       "radius": 2.5,
+       "count": 40
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "groan"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "t0": 13.75,
+   "t1": 15.9,
+   "set": "thames",
+   "setOpts": {},
+   "light": "outback-dusk",
+   "transitionIn": {
+    "type": "whip",
+    "dir": "right"
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       63,
+       1.8,
+       7.6
+      ],
+      "target": [
+       68,
+       1.3,
+       1
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      64,
+      1.75,
+      7.2
+     ],
+     "target": [
+      68,
+      1.3,
+      1
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "orbitDeg": 5,
+     "rollDeg": 0.4
+    },
+    "focus": 7.389
+   },
+   "actors": [
+    {
+     "id": "doc",
+     "at": "street.doc",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "grabhead"
+      },
+      {
+       "t": 1,
+       "pose": "shrug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.35,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.7,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.05,
+       "eyes": "sleep",
+       "brows": "worried",
+       "mouth": "line"
+      },
+      {
+       "t": 1.4,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.75,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "closed"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.2,
+       "to": 0.85,
+       "pos": [
+        68,
+        0.7,
+        -1.2
+       ],
+       "area": [
+        14,
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "id": "flies",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.2,
+       "pos": [
+        68,
+        1.2,
+        0.5
+       ],
+       "radius": 3.5,
+       "count": 56
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s08",
+   "t0": 15.9,
+   "t1": 18.65,
+   "set": "thames",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 32,
+    "arrive": {
+     "from": {
+      "pos": [
+       -5.5,
+       1.4,
+       12.6
+      ],
+      "target": [
+       -4,
+       0.9,
+       6
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -3.2,
+      1.15,
+      12.2
+     ],
+     "target": [
+      -2.8,
+      0.3,
+      3
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 9.248
+   },
+   "actors": [
+    {
+     "id": "doc",
+     "at": "river.quay",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "shrug"
+      },
+      {
+       "t": 1.35,
+       "pose": "sternpoint"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.32,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "line"
+      },
+      {
+       "t": 0.64,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.96,
+       "eyes": "side",
+       "brows": "raised",
+       "mouth": "line"
+      },
+      {
+       "t": 1.35,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.67,
+       "eyes": "dot",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 1.99,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 2.31,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "outfalls",
+     "anim": [
+      {
+       "t": 0,
+       "do": "pour",
+       "height": 1.25
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.2,
+       "to": 0.55,
+       "pos": [
+        -3.5,
+        0.5,
+        5.5
+       ],
+       "area": [
+        8,
+        2.5,
+        4
+       ]
+      },
+      {
+       "t": 1.3,
+       "do": "off",
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "id": "flies",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.2,
+       "pos": [
+        -3,
+        0.2,
+        2
+       ],
+       "radius": 3,
+       "count": 36
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "paper"
+    },
+    {
+     "t": 1.5,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "t0": 18.65,
+   "t1": 20.7,
+   "set": "thames",
+   "setOpts": {},
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "dir": "left"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 38,
+    "arrive": {
+     "from": {
+      "pos": [
+       5.2,
+       1.45,
+       11.4
+      ],
+      "target": [
+       4,
+       1.2,
+       7.4
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      5,
+      1.42,
+      10.6
+     ],
+     "target": [
+      4,
+      1.2,
+      7.4
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 3.36
+   },
+   "actors": [
+    {
+     "id": "baz",
+     "at": "river.baz",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "holdpaper"
+      },
+      {
+       "t": 1,
+       "pose": "handonhip"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.32,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.64,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.96,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.28,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.6,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "outfalls",
+     "anim": [
+      {
+       "t": 0,
+       "do": "pour",
+       "height": 1
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": -0.35,
+       "do": "on",
+       "dur": 0.2,
+       "to": 0.45,
+       "pos": [
+        2,
+        0.1,
+        -2.5
+       ],
+       "area": [
+        16,
+        3.5,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "paper"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "t0": 20.7,
+   "t1": 22.75,
+   "set": "thames",
+   "setOpts": {},
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       -1.2,
+       1.65,
+       -61.6
+      ],
+      "target": [
+       0,
+       1.15,
+       -67.2
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1,
+      1.6,
+      -61.8
+     ],
+     "target": [
+      0,
+      1.15,
+      -67.2
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "orbitDeg": 5,
+     "rollDeg": 0.4
+    },
+    "focus": 5.51
+   },
+   "actors": [
+    {
+     "id": "baz",
+     "at": "chamber.baz",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "holdpaper"
+      },
+      {
+       "t": 0.85,
+       "pose": "armswide"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "talko"
+      },
+      {
+       "t": 0.32,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "talka"
+      },
+      {
+       "t": 0.64,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "talke"
+      },
+      {
+       "t": 0.96,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.28,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "line"
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      }
+     ]
+    },
+    {
+     "id": "mp1",
+     "at": "chamber.mp1",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "armscrossed"
+      },
+      {
+       "t": 0.75,
+       "pose": "sternpoint"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.4,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.8,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.2,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 1.6,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "mp2",
+     "at": "chamber.mp2",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "shrug"
+      },
+      {
+       "t": 1,
+       "pose": "laugh"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.45,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.9,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.35,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "crowdMurmur"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "t0": 22.75,
+   "t1": 24.8,
+   "set": "thames",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 26,
+    "arrive": {
+     "from": {
+      "pos": [
+       -41,
+       14.5,
+       -94
+      ],
+      "target": [
+       -41,
+       0.5,
+       -113.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -41,
+      12,
+      -96.5
+     ],
+     "target": [
+      -41,
+      0.5,
+      -113.5
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.3
+    },
+    "focus": 20.524
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "map",
+     "anim": [
+      {
+       "t": 0.05,
+       "do": "draw",
+       "dur": 1.9,
+       "from": 0,
+       "to": 0.45
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "chalk"
+    },
+    {
+     "t": 1,
+     "name": "chalk"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "t0": 24.8,
+   "t1": 27.25,
+   "set": "thames",
+   "setOpts": {},
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "whip",
+    "dir": "down"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       2,
+       82
+      ],
+      "target": [
+       0,
+       1.9,
+       66
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      2,
+      79.2
+     ],
+     "target": [
+      0,
+      1.9,
+      66
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 0.5
+    },
+    "focus": 13.2
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "tunnel",
+     "anim": [
+      {
+       "t": 0.05,
+       "do": "build",
+       "dur": 1.9,
+       "from": 0.15,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "thud"
+    },
+    {
+     "t": 1.1,
+     "name": "thud"
+    },
+    {
+     "t": 1.8,
+     "name": "drip"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "t0": 27.25,
+   "t1": 30.7,
+   "set": "thames",
+   "setOpts": {},
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 26,
+    "arrive": {
+     "from": {
+      "pos": [
+       -42,
+       12.5,
+       -96
+      ],
+      "target": [
+       -41,
+       0.5,
+       -113
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -34,
+      12,
+      -96.5
+     ],
+     "target": [
+      -33,
+      0.5,
+      -113
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "truck": 0.5,
+     "rollDeg": 0.3
+    },
+    "focus": 20.137
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "map",
+     "anim": [
+      {
+       "t": 0,
+       "do": "draw",
+       "dur": 2.8,
+       "from": 0.45,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "bubbles"
+    },
+    {
+     "t": 1.8,
+     "name": "gull"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "t0": 30.7,
+   "t1": 32.7,
+   "set": "thames",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 32,
+    "arrive": {
+     "from": {
+      "pos": [
+       1.8,
+       1.45,
+       -62.2
+      ],
+      "target": [
+       -0.4,
+       1.15,
+       -67.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.4,
+      1.4,
+      -63
+     ],
+     "target": [
+      -0.4,
+      1.15,
+      -67.5
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 4.853
+   },
+   "actors": [
+    {
+     "id": "mp1",
+     "at": "chamber.lectern",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "gavel"
+      },
+      {
+       "t": 1.15,
+       "pose": "slamlectern"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "line"
+      },
+      {
+       "t": 0.4,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.8,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.2,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.6,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "baz",
+     "at": "chamber.baz",
+     "offset": [
+      0.5,
+      0,
+      -0.2
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "pose": "holdpaper"
+      },
+      {
+       "t": 1.35,
+       "pose": "shrug"
+      }
+     ],
+     "impacts": [
+      1.38
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "worried",
+       "mouth": "line"
+      },
+      {
+       "t": 0.45,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "closed"
+      },
+      {
+       "t": 0.9,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.35,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 1.7,
+       "eyes": "sleep",
+       "brows": "worried",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "plan",
+     "anim": [
+      {
+       "t": 1.15,
+       "do": "bounce",
+       "dur": 0.65
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.2,
+     "name": "stampSlam"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "t0": 32.7,
+   "t1": 35.1,
+   "set": "thames",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 36,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       1.5,
+       -63.2
+      ],
+      "target": [
+       0,
+       1.25,
+       -67.6
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      1.42,
+      -64.1
+     ],
+     "target": [
+      0,
+      1.25,
+      -67.6
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 0.5
+    },
+    "focus": 3.504
+   },
+   "actors": [
+    {
+     "id": "mp1",
+     "at": "chamber.mp1",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "jawdrop"
+      },
+      {
+       "t": 0.85,
+       "pose": "hiccup"
+      },
+      {
+       "t": 1.5,
+       "pose": "grabhead"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "openshout",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.92,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mp2",
+     "at": "chamber.mp2",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "grabhead"
+      },
+      {
+       "t": 1.1,
+       "pose": "hiccup"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "openshout",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.92,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "blinds",
+     "anim": [
+      {
+       "t": -2,
+       "do": "soak",
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": 0.05,
+       "do": "on",
+       "dur": 0.75,
+       "to": 0.95,
+       "pos": [
+        0,
+        0.6,
+        -68
+       ],
+       "area": [
+        9,
+        3.6,
+        6.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "flies",
+     "anim": [
+      {
+       "t": 0.15,
+       "do": "on",
+       "dur": 0.3,
+       "pos": [
+        0,
+        1.4,
+        -67.5
+       ],
+       "radius": 2.6,
+       "count": 48
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "groan"
+    },
+    {
+     "t": 1.2,
+     "name": "crowdMurmur"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "t0": 35.1,
+   "t1": 37.7,
+   "set": "thames",
+   "setOpts": {},
+   "light": "studio-warm",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "orbit",
+    "mm": 32,
+    "arrive": {
+     "from": {
+      "pos": [
+       2.5,
+       1.6,
+       -63.5
+      ],
+      "target": [
+       -0.2,
+       1.2,
+       -68.3
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      1.5,
+      1.55,
+      -63.3
+     ],
+     "target": [
+      -0.2,
+      1.2,
+      -68.3
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "orbitDeg": -5,
+     "rollDeg": 0.4
+    },
+    "focus": 5.293
+   },
+   "actors": [
+    {
+     "id": "mp1",
+     "at": "chamber.lectern",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "readpaper"
+      },
+      {
+       "t": 1.35,
+       "pose": "slamlectern"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "talka",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.35,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "talko",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.7,
+       "eyes": "wide",
+       "brows": "angryv",
+       "mouth": "talke",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.05,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.4,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.8,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    },
+    {
+     "id": "mp2",
+     "at": "chamber.mp2",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "point"
+      },
+      {
+       "t": 1.2,
+       "pose": "cheer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 0.5,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "talka"
+      },
+      {
+       "t": 1,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.5,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "blinds",
+     "anim": [
+      {
+       "t": -3,
+       "do": "soak",
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "id": "haze",
+     "anim": [
+      {
+       "t": -1,
+       "do": "on",
+       "dur": 0.2,
+       "to": 0.45,
+       "pos": [
+        0,
+        0.8,
+        -68
+       ],
+       "area": [
+        8.5,
+        3.2,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "paper"
+    },
+    {
+     "t": 1.4,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "t0": 37.7,
+   "t1": 39.75,
+   "set": "thames",
+   "setOpts": {},
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "dir": "right"
+   },
+   "camera": {
+    "move": "pedestal",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       10.5,
+       1.25,
+       12.2
+      ],
+      "target": [
+       9.6,
+       2.6,
+       -11.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      10.5,
+      1.35,
+      11.8
+     ],
+     "target": [
+      9.6,
+      2.8,
+      -11.5
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "pedestal": 0.2,
+     "rollDeg": 0.4
+    },
+    "focus": 23.362
+   },
+   "actors": [
+    {
+     "id": "baz",
+     "at": "parliament.ext",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "handonhip"
+      },
+      {
+       "t": 1.15,
+       "pose": "cheer"
+      }
+     ],
+     "leaps": [
+      1.35
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.35,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 0.7,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.15,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.5,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "clock",
+     "anim": [
+      {
+       "t": 0.1,
+       "do": "spin",
+       "dur": 1.25,
+       "count": 18
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "chalk"
+    },
+    {
+     "t": 1.4,
+     "name": "levelUp"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "t0": 39.75,
+   "t1": 41.5,
+   "set": "thames",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       73.5,
+       2.2,
+       7.5
+      ],
+      "target": [
+       68,
+       -0.8,
+       0.2
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      73,
+      2,
+      6.8
+     ],
+     "target": [
+      68,
+      -0.8,
+      0.2
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.3
+    }
+   },
+   "actors": [
+    {
+     "id": "baz",
+     "at": "street.edge",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "point"
+      },
+      {
+       "t": 0.9,
+       "pose": "armswide"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.45,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.9,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.35,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "streetcut",
+     "anim": [
+      {
+       "t": 0.1,
+       "do": "cutaway",
+       "dur": 1.1,
+       "from": 0,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "creak"
+    },
+    {
+     "t": 0.9,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "t0": 41.5,
+   "t1": 44.75,
+   "set": "thames",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 26,
+    "arrive": {
+     "from": {
+      "pos": [
+       67,
+       1.65,
+       -63.8
+      ],
+      "target": [
+       68,
+       1.35,
+       -71
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      66.5,
+      1.75,
+      -62.4
+     ],
+     "target": [
+      68,
+      1.35,
+      -71
+     ]
+    },
+    "drift": {
+     "push": -0.05,
+     "rollDeg": 0.4
+    },
+    "focus": 8.739
+   },
+   "actors": [
+    {
+     "id": "baz",
+     "at": "embankment.baz",
+     "offset": [
+      -0.5,
+      0,
+      0.8
+     ],
+     "travel": [
+      1.4,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.8,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.6,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.4,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "mp1",
+     "at": "embankment.walk1",
+     "travel": [
+      1.8,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.2,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "line"
+      },
+      {
+       "t": 2.2,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "mp2",
+     "at": "embankment.walk2",
+     "travel": [
+      -1.8,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.5,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "gull"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "t0": 44.75,
+   "t1": 47,
+   "set": "thames",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "arrive": {
+     "from": {
+      "pos": [
+       72.2,
+       1.65,
+       -65.8
+      ],
+      "target": [
+       67,
+       1,
+       -72.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      71.2,
+      1.55,
+      -66.8
+     ],
+     "target": [
+      67,
+      1,
+      -72.5
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.4
+    },
+    "focus": 7.101
+   },
+   "actors": [
+    {
+     "id": "doc",
+     "at": "embankment.walk3",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.9,
+       "pose": "cheer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.45,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.9,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 1.35,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.8,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.4,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "t0": 47,
+   "t1": 49.65,
+   "set": "thames",
+   "setOpts": {},
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "crane",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       59.5,
+       2.8,
+       -60.5
+      ],
+      "target": [
+       70,
+       1.4,
+       -74
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      62,
+      5.2,
+      -59
+     ],
+     "target": [
+      70,
+      1.6,
+      -74
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "pedestal": 0.2,
+     "rollDeg": 0.4
+    },
+    "focus": 17.377
+   },
+   "actors": [
+    {
+     "id": "mp1",
+     "at": "embankment.walk1",
+     "travel": [
+      2.2,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "mp2",
+     "at": "embankment.walk2",
+     "travel": [
+      -2,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "coins"
+    },
+    {
+     "t": 1.6,
+     "name": "levelUp"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "t0": 49.65,
+   "t1": 51.85,
+   "set": "thames",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       73,
+       4.2,
+       -50.5
+      ],
+      "target": [
+       68,
+       -0.8,
+       -66.8
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      72.6,
+      3.8,
+      -52
+     ],
+     "target": [
+      68,
+      -0.8,
+      -66.8
+     ]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.3
+    }
+   },
+   "actors": [
+    {
+     "id": "mp1",
+     "at": "embankment.walk1",
+     "travel": [
+      1.6,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "happy",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "mp2",
+     "at": "embankment.walk2",
+     "travel": [
+      -1.4,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "smirk"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "cutaway",
+     "anim": [
+      {
+       "t": 0.05,
+       "do": "show",
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "creak"
+    },
+    {
+     "t": 0.9,
+     "name": "bubbles"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "t0": 51.85,
+   "t1": 54.8,
+   "set": "thames",
+   "setOpts": {},
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "dissolve"
+   },
+   "camera": {
+    "move": "pullOut",
+    "mm": 32,
+    "arrive": {
+     "from": {
+      "pos": [
+       68.5,
+       1.35,
+       -67.2
+      ],
+      "target": [
+       68.5,
+       1.15,
+       -70.8
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      69.3,
+      1.48,
+      -65.8
+     ],
+     "target": [
+      68.5,
+      1.15,
+      -70.8
+     ]
+    },
+    "drift": {
+     "push": -0.05,
+     "rollDeg": 0.4
+    },
+    "focus": 5.074
+   },
+   "actors": [
+    {
+     "id": "baz",
+     "at": "embankment.baz",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "handonhip"
+      },
+      {
+       "t": 0.85,
+       "pose": "tiphat"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 0.35,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.85,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.25,
+       "eyes": "smug",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 1.65,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.05,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk"
+      },
+      {
+       "t": 2.45,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.9,
+     "name": "sting"
+    }
+   ]
+  }
+ ]
+}
