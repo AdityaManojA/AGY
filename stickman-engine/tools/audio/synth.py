@@ -543,6 +543,27 @@ def sfx_newspaper_spin(sr: int, rng: np.random.Generator) -> np.ndarray:
     return 0.65 * whoosh + 0.9 * slap
 
 
+def sfx_thunder(sr: int, rng: np.random.Generator) -> np.ndarray:
+    # Close lightning: a bright crack, then a low rolling rumble.
+    n = int(2.2 * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+    crack = bp_noise(n, 1800.0, 9000.0, rng) * np.exp(-t * 38.0)
+    roll = 0.75 + 0.25 * np.sin(2.0 * np.pi * 3.1 * t) * np.sin(2.0 * np.pi * 0.9 * t)
+    rumble = bp_noise(n, 35.0, 260.0, rng) * np.minimum(1.0, t / 0.05) * np.exp(-t * 1.6) * roll
+    return 0.8 * crack + 1.6 * rumble
+
+
+def sfx_level_up(sr: int, rng: np.random.Generator) -> np.ndarray:
+    # Game level-up: a quick rising major arpeggio with a bright tail.
+    n = int(0.9 * sr)
+    t = np.arange(n, dtype=np.float64) / sr
+    out = np.zeros(n)
+    for i, f in enumerate((523.25, 659.25, 783.99, 1046.5)):
+        d = np.maximum(0.0, t - 0.07 * i)
+        out += (d > 0) * np.sin(2.0 * np.pi * f * d) * np.exp(-d * 5.0) * (0.5 + 0.5 * np.sin(2.0 * np.pi * 2 * f * d))
+    return 0.35 * out
+
+
 SOUNDS = {
     "coins": sfx_coins,
     "groan": sfx_groan,
@@ -572,6 +593,8 @@ SOUNDS = {
     "wrench": sfx_wrench,
     "crowdMurmur": sfx_crowd_murmur,
     "newspaperSpin": sfx_newspaper_spin,
+    "thunder": sfx_thunder,
+    "levelUp": sfx_level_up,
 }
 
 

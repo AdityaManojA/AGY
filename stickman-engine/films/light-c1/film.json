@@ -1,0 +1,233 @@
+{
+  "slug": "light-c1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 10
+    }
+  },
+  "cards": [
+    {
+      "t0": 0.0,
+      "t1": 6.0,
+      "kind": "hpbar",
+      "x": 0.05,
+      "y": 0.04,
+      "w": 0.62,
+      "label": "LV 7  ROY SULLIVAN",
+      "max": 100,
+      "keys": [
+        { "t": 0.0, "v": 100 },
+        { "t": 1.0, "v": 40 },
+        { "t": 3.0, "v": 4 },
+        { "t": 5.0, "v": 100 }
+      ]
+    },
+    {
+      "t0": 1.0,
+      "t1": 2.0,
+      "kind": "float",
+      "text": "-15 HP",
+      "color": "#ff5a4a",
+      "x": 0.34,
+      "y": 0.38,
+      "size": 84
+    },
+    {
+      "t0": 2.2,
+      "t1": 4.0,
+      "kind": "stat",
+      "header": "CLASS UNLOCKED",
+      "title": "HUMAN LIGHTNING ROD",
+      "tier": "cursed",
+      "x": 0.06,
+      "y": 0.13,
+      "w": 0.88,
+      "lines": ["Passive: lightning finds you"],
+      "times": [3.0]
+    },
+    {
+      "t0": 4.0,
+      "t1": 6.0,
+      "kind": "badge",
+      "text": "STRIKE 7/7",
+      "x": 0.56,
+      "y": 0.12,
+      "accent": "#e05a4a"
+    },
+    {
+      "t0": 4.2,
+      "t1": 6.0,
+      "kind": "stat",
+      "header": "ACHIEVEMENT UNLOCKED",
+      "title": "GUINNESS WORLD RECORD",
+      "tier": "legendary",
+      "x": 0.06,
+      "y": 0.18,
+      "w": 0.88,
+      "lines": ["Most lightning strikes survived: 7"],
+      "times": [4.8]
+    }
+  ],
+  "cast": {
+    "roy": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#6f7a4a",
+      "hair": "sidepart",
+      "hat": "rangerhat",
+      "extras": ["collar", "pocket", "badge", "belt"]
+    },
+    "boss": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#5b6640",
+      "hair": "greysidepart",
+      "hat": "rangerhat",
+      "extras": ["collar", "badge", "tie", "walrusmoustache"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.15, 7.15], "target": [0, 1.05, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.13, 6.95], "target": [0, 1.05, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "roy",
+          "at": "center",
+          "offset": [-0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.0, "pose": "shrug" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["watercan"] },
+            { "t": 0.35, "eyes": "side", "brows": "flat", "mouth": "smirk", "extras": ["watercan"] },
+            { "t": 0.7, "eyes": "dot", "brows": "raised", "mouth": "line", "extras": ["watercan"] },
+            { "t": 1.0, "eyes": "wide", "brows": "worried", "mouth": "openshout", "extras": ["watercan", "onfire"] },
+            { "t": 1.35, "eyes": "squint", "brows": "worried", "mouth": "o", "extras": ["watercan", "onfire"] },
+            { "t": 1.7, "eyes": "wide", "brows": "worried", "mouth": "openshout", "extras": ["watercan", "onfire"] }
+          ]
+        },
+        {
+          "id": "boss",
+          "at": "center",
+          "offset": [0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "handonhip" },
+            { "t": 1.05, "pose": "shrug" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "line" },
+            { "t": 0.4, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 1.05, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 1.45, "eyes": "side", "brows": "worried", "mouth": "grimace" }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 2.0,
+      "t1": 4.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 50,
+        "focus": 3.76,
+        "arrive": {
+          "from": { "pos": [0, 1.23, 5.55], "target": [0, 1.21, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.22, 5.36], "target": [0, 1.21, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "roy",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "grabhead" },
+            { "t": 0.8, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "none", "mouth": "openshout", "extras": ["singed", "smoke"] },
+            { "t": 0.4, "eyes": "squint", "brows": "none", "mouth": "grimace", "extras": ["singed", "smoke"] },
+            { "t": 0.8, "eyes": "wide", "brows": "none", "mouth": "o", "extras": ["singed", "smoke"] },
+            { "t": 1.2, "eyes": "dot", "brows": "none", "mouth": "line", "extras": ["singed", "smoke"] },
+            { "t": 1.6, "eyes": "squint", "brows": "none", "mouth": "line", "extras": ["singed", "smoke"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s03",
+      "t0": 4.0,
+      "t1": 6.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.15, 7.15], "target": [0, 1.05, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.13, 6.95], "target": [0, 1.05, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "roy",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.0, "pose": "swingstick" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["fishingrod"] },
+            { "t": 0.35, "eyes": "smug", "brows": "raised", "mouth": "smirk", "extras": ["fishingrod"] },
+            { "t": 0.7, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["fishingrod"] },
+            { "t": 1.0, "eyes": "wide", "brows": "angryv", "mouth": "openshout", "extras": ["stick"] },
+            { "t": 1.35, "eyes": "squint", "brows": "angryv", "mouth": "grinteeth", "extras": ["stick"] },
+            { "t": 1.7, "eyes": "wide", "brows": "angryv", "mouth": "openshout", "extras": ["stick"] }
+          ]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

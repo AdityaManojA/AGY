@@ -359,15 +359,15 @@ export function createCharacter(def = {}) {
     return { wx, wy, wz, spinZ, scaleX, scaleY };
   }
 
-  function hasRageExtra() {
+  function hasExtra(targetNorm) {
     const norm = (s) => String(s || '').trim().toLowerCase().replace(/[-_\s]+/g, '');
-    if (Array.isArray(currentFace.extras) && currentFace.extras.some((e) => norm(e) === 'rage')) return true;
-    if (Array.isArray(def.extras) && def.extras.some((e) => norm(e) === 'rage')) return true;
+    if (Array.isArray(currentFace.extras) && currentFace.extras.some((e) => norm(e) === targetNorm)) return true;
+    if (Array.isArray(def.extras) && def.extras.some((e) => norm(e) === targetNorm)) return true;
     return false;
   }
 
   function applyHeadTint(light) {
-    if (hasRageExtra()) {
+    if (hasExtra('rage')) {
       headMat.color.setHex(0x7a3fb0);
       return;
     }
@@ -529,7 +529,7 @@ export function createCharacter(def = {}) {
         break;
       }
     }
-    faceLayer.apply(faceToShow, def.extras, faceFrame);
+    faceLayer.apply(faceToShow, def.extras, faceFrame, { hasHat: hairHat.hasHat && !hatKnocked });
 
     // 6. Limbs, hands, feet, props
     const isBinoc = String(activeName || '').trim().toLowerCase().replace(/[-_\s]+/g, '') === 'binocularsup';
@@ -562,8 +562,9 @@ export function createCharacter(def = {}) {
     legL.visible = !hasGown;
     legR.visible = !hasGown;
     bodyDetails.userData.updateForPose?.(pose);
+    bodyDetails.userData.updateSmoke?.(hasExtra('smoke'), faceFrame);
 
-    props.updateForPose(activeName, armLEnd, armREnd, frame);
+    props.updateForPose(activeName, armLEnd, armREnd, frame, currentFace.extras);
 
     // 7. Update screen-space outline widths
     updateOutlineRibbon(bodyOutline, outlineLocal);

@@ -1,0 +1,364 @@
+{
+ "slug": "light-c2",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "look": {
+  "env": 0.8,
+  "dof": {
+   "aperture": 12,
+   "maxBlur": 12
+  }
+ },
+ "cast": {
+  "ranger": {
+   "body": "bean",
+   "bodyH": 1.05,
+   "color": "#6f7a4a",
+   "hair": "sidepart",
+   "hat": "slouchhat",
+   "extras": [
+    "collar",
+    "pocket",
+    "badge",
+    "belt"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0.0,
+   "t1": 2.0,
+   "set": "shenandoah",
+   "setOpts": {},
+   "light": "storm",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 10.0,
+    "arrive": {
+     "from": {
+      "pos": [0.0, 2.35, 14.2],
+      "target": [0.0, 2.6, -0.5]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [0.0, 2.2, 13.5],
+     "target": [0.0, 2.6, -0.5]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.25
+    }
+   },
+   "actors": [
+    {
+     "id": "ranger",
+     "at": "tower.base",
+     "travel": [0.0, 0.0, 4.0],
+     "poses": [
+      { "t": 0.0, "pose": "run" },
+      { "t": 1.33, "pose": "jawdrop" }
+     ],
+     "faces": [
+      { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "openshout" },
+      { "t": 1.33, "eyes": "wide", "brows": "raised", "mouth": "o" }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "towerfire",
+     "anim": [{ "t": 0.0, "do": "burn" }]
+    },
+    {
+     "id": "bolt",
+     "anim": [{ "t": 1.3, "do": "strike", "at": [0.0, 0.0, 4.1] }]
+    },
+    {
+     "id": "flash",
+     "anim": [{ "t": 1.3, "do": "on", "dur": 0.2 }]
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "t0": 2.0,
+   "t1": 4.0,
+   "set": "shenandoah",
+   "setOpts": {},
+   "light": "storm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "truck",
+    "mm": 28,
+    "focus": 13.8,
+    "arrive": {
+     "from": {
+      "pos": [80.8, 2.15, 13.4],
+      "target": [80.2, 1.5, -1.0]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [79.4, 2.05, 12.8],
+     "target": [79.4, 1.5, -1.0]
+    },
+    "drift": {
+     "truck": -0.35,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [
+    {
+     "id": "ranger",
+     "ride": {
+      "prop": "truck",
+      "seat": "pilot"
+     },
+     "faces": [
+      { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+      { "t": 1.23, "eyes": "wide", "brows": "raised", "mouth": "o" }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "truck",
+     "anim": [
+      { "t": 0.0, "do": "drive", "dur": 2.0, "from": [84.0, 0.0, -1.0], "to": [75.0, 0.0, -1.0] }
+     ]
+    },
+    {
+     "id": "bolt",
+     "anim": [{ "t": 1.2, "do": "strike", "at": [78.6, 1.9, -1.0] }]
+    },
+    {
+     "id": "flash",
+     "anim": [{ "t": 1.2, "do": "on", "dur": 0.2 }]
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "t0": 4.0,
+   "t1": 6.0,
+   "set": "shenandoah",
+   "setOpts": {},
+   "light": "storm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 11.0,
+    "arrive": {
+     "from": {
+      "pos": [160.0, 2.25, 12.4],
+      "target": [160.4, 2.2, -1.0]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [160.0, 2.15, 11.8],
+     "target": [160.4, 2.2, -1.0]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [
+    {
+     "id": "ranger",
+     "at": "yard.lawn",
+     "poses": [
+      { "t": 0.0, "pose": "stand" },
+      { "t": 1.03, "pose": "grabhead" }
+     ],
+     "faces": [
+      { "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "line" },
+      { "t": 1.03, "eyes": "squint", "brows": "worried", "mouth": "openshout" }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "transformer",
+     "anim": [{ "t": 0.8, "do": "spark" }]
+    },
+    {
+     "id": "bolt",
+     "anim": [{ "t": 1.0, "do": "strike", "at": [162.94, 4.9, -1.08] }]
+    },
+    {
+     "id": "flash",
+     "anim": [{ "t": 1.0, "do": "on", "dur": 0.2 }]
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "t0": 6.0,
+   "t1": 8.0,
+   "set": "shenandoah",
+   "setOpts": {},
+   "light": "storm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 5.5,
+    "arrive": {
+     "from": {
+      "pos": [240.0, 1.5, 4.25],
+      "target": [240.0, 1.4, -1.5]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [240.0, 1.45, 3.95],
+     "target": [240.0, 1.4, -1.5]
+    },
+    "drift": {
+     "push": 0.02,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [
+    {
+     "id": "ranger",
+     "at": "station.desk",
+     "poses": [
+      { "t": 0.0, "pose": "stand" },
+      { "t": 1.03, "pose": "jawdrop" }
+     ],
+     "faces": [
+      { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+      { "t": 1.03, "eyes": "wide", "brows": "raised", "mouth": "o" }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "bolt",
+     "anim": [{ "t": 1.0, "do": "strike", "at": [240.5, 0.5, -8.5] }]
+    },
+    {
+     "id": "flash",
+     "anim": [{ "t": 1.0, "do": "on", "dur": 0.2 }]
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "t0": 8.0,
+   "t1": 10.0,
+   "set": "shenandoah",
+   "setOpts": {},
+   "light": "storm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 32,
+    "focus": 5.9,
+    "arrive": {
+     "from": {
+      "pos": [320.6, 1.7, 5.5],
+      "target": [320.6, 1.05, -0.6]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [320.6, 1.65, 5.1],
+     "target": [320.6, 1.05, -0.6]
+    },
+    "drift": {
+     "push": 0.03,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [
+    {
+     "id": "ranger",
+     "at": "pool.bank",
+     "poses": [
+      { "t": 0.0, "pose": "stand" },
+      { "t": 1.45, "pose": "swingstick" }
+     ],
+     "faces": [
+      { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+      { "t": 1.0, "eyes": "wide", "brows": "angryv", "mouth": "openshout" },
+      { "t": 1.5, "eyes": "squint", "brows": "angryv", "mouth": "grimace" }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "bear",
+     "anim": [
+      { "t": 0.0, "do": "walk", "dur": 0.9, "from": [322.6, 0.16, -0.5], "to": [321.15, 0.16, -0.5] },
+      { "t": 1.0, "do": "steal" },
+      { "t": 1.5, "do": "bonk" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "t0": 10.0,
+   "t1": 12.0,
+   "set": "shenandoah",
+   "setOpts": {},
+   "light": "storm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "focus": 4.4,
+    "arrive": {
+     "from": {
+      "pos": [400.0, 1.75, 4.5],
+      "target": [400.0, 1.45, -0.4]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [400.0, 1.72, 4.0],
+     "target": [400.0, 1.45, -0.4]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 0.2
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "rain",
+     "anim": [{ "do": "hidden" }]
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { rng } from '../core/time.js';
+import { gloss } from '../materials/gloss.js';
 import { OUTLINE_COLOR, HEAD_BASE_COLOR, makeInkMaterial } from './shapes.js';
 
 const TALK_SHAPES = ['talkA', 'talkE', 'talkO', 'closed'];
@@ -242,6 +243,10 @@ export function createFaceLayer(H) {
       [eyeX + 0.065 * H, browY + 0.035 * H],
     ], strokeW * 1.1, ink));
   });
+
+  // Brows "none" in film.json (eyebrows, gone):
+  //   "faces": [{ "t": 0.0, "eyes": "squint", "brows": "none", "mouth": "line" }]
+  reg(browsMap, 'none', () => {});
 
   // --- MOUTHS ---
   reg(mouthsMap, 'line', (g) => {
@@ -613,6 +618,148 @@ export function createFaceLayer(H) {
     }
   });
 
+  // Timed singed in film.json: include "singed" in an actor's face key extras array (off by default when omitted):
+  //   "faces": [
+  //     { "t": 0.0, "eyes": "wide", "brows": "none", "mouth": "openshout", "extras": ["singed"] }
+  //   ]
+  reg(extrasMap, 'singed', (g) => {
+    const sootMat = makeInkMaterial(0x2b2523, {
+      transparent: true,
+      opacity: 0.76,
+      depthWrite: false,
+      offsetFactor: -1.6,
+      offsetUnits: -1.6,
+    });
+    const sootPts = [
+      // Left cheek smudge
+      [[-0.33 * H, -0.09 * H], [-0.24 * H, -0.12 * H], [-0.18 * H, -0.07 * H], [-0.22 * H, -0.02 * H], [-0.31 * H, -0.04 * H]],
+      // Right cheek smudge
+      [[0.19 * H, -0.07 * H], [0.27 * H, -0.12 * H], [0.35 * H, -0.08 * H], [0.32 * H, -0.02 * H], [0.22 * H, -0.03 * H]],
+      // Forehead smudges (above brows, below hat brim)
+      [[-0.18 * H, 0.20 * H], [-0.05 * H, 0.18 * H], [-0.03 * H, 0.26 * H], [-0.15 * H, 0.28 * H]],
+      [[0.06 * H, 0.22 * H], [0.21 * H, 0.20 * H], [0.23 * H, 0.27 * H], [0.09 * H, 0.29 * H]],
+    ];
+    for (const pts of sootPts) {
+      const shape = new THREE.Shape();
+      shape.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) shape.lineTo(pts[i][0], pts[i][1]);
+      shape.closePath();
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), sootMat);
+      m.position.z = -0.0004;
+      g.add(m);
+    }
+    const speckCoords = [
+      [-0.30 * H, -0.14 * H, 0.015 * H],
+      [0.29 * H, -0.14 * H, 0.014 * H],
+      [-0.08 * H, 0.29 * H, 0.016 * H],
+      [0.14 * H, 0.30 * H, 0.013 * H],
+    ];
+    for (const [sx, sy, sr] of speckCoords) {
+      const sp = new THREE.Mesh(new THREE.CircleGeometry(sr, 10), sootMat);
+      sp.position.set(sx, sy, -0.0003);
+      g.add(sp);
+    }
+    // Frazzled hair spikes around temples & upper sides (visible with or without rangerhat)
+    const spikeColor = 0x1e1815;
+    const spikes = [
+      [[-0.46 * H, 0.14 * H], [-0.59 * H, 0.19 * H], [-0.47 * H, 0.21 * H]],
+      [[-0.44 * H, 0.24 * H], [-0.58 * H, 0.32 * H], [-0.42 * H, 0.31 * H]],
+      [[-0.36 * H, 0.35 * H], [-0.46 * H, 0.48 * H], [-0.30 * H, 0.40 * H]],
+      [[0.46 * H, 0.14 * H], [0.59 * H, 0.19 * H], [0.47 * H, 0.21 * H]],
+      [[0.44 * H, 0.24 * H], [0.58 * H, 0.32 * H], [0.42 * H, 0.31 * H]],
+      [[0.36 * H, 0.35 * H], [0.46 * H, 0.48 * H], [0.30 * H, 0.40 * H]],
+    ];
+    for (const pts of spikes) {
+      g.add(makeFilledShape(pts, spikeColor, 0.0005));
+    }
+  });
+
+  // Timed onfire in film.json: include "onfire" in an actor's face key extras array (off by default when omitted):
+  //   "faces": [
+  //     { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+  //     { "t": 1.0, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": ["onfire"] }
+  //   ]
+  // Without a hat, 5 flickering flames sit on top of the head (~1/3 head height, readable at WS).
+  // With a hat (e.g. rangerhat), flames rise around the crown and from under the brim, keeping eyes clear at CU.
+  const onfireGroup = new THREE.Group();
+  onfireGroup.visible = false;
+  const bareFlamesGroup = new THREE.Group();
+  const hatFlamesGroup = new THREE.Group();
+  const onfireSmokeGroup = new THREE.Group();
+  onfireGroup.add(bareFlamesGroup, hatFlamesGroup, onfireSmokeGroup);
+  root.add(onfireGroup);
+  extrasMap.onfire = onfireGroup;
+
+  // flat unlit fills: lit gloss on these flat shapes rendered dark brown
+  const flameOuterMat = makeInkMaterial(0xff6a1a, { offsetFactor: -2.1, offsetUnits: -2.1 });
+  const flameInnerMat = makeInkMaterial(0xffe14a, { offsetFactor: -2.3, offsetUnits: -2.3 });
+  const flameInkMat = makeInkMaterial(ink, { offsetFactor: -2, offsetUnits: -2 });
+
+  function buildFlameTongue(w, h) {
+    const fg = new THREE.Group();
+    const makeTeardrop = (sw, sh) => {
+      const s = new THREE.Shape();
+      s.moveTo(0, 0);
+      s.bezierCurveTo(-sw * 0.65, sh * 0.06, -sw * 0.55, sh * 0.52, 0, sh);
+      s.bezierCurveTo(sw * 0.55, sh * 0.52, sw * 0.65, sh * 0.06, 0, 0);
+      return new THREE.ShapeGeometry(s, 10);
+    };
+    const outMesh = new THREE.Mesh(makeTeardrop(w * 1.24, h * 1.08), flameInkMat);
+    outMesh.position.set(0, -h * 0.03, -0.0002);
+    const outerMesh = new THREE.Mesh(makeTeardrop(w, h), flameOuterMat);
+    outerMesh.position.z = 0;
+    const innerMesh = new THREE.Mesh(makeTeardrop(w * 0.54, h * 0.62), flameInnerMat);
+    innerMesh.position.set(0, h * 0.06, 0.0003);
+    fg.add(outMesh, outerMesh, innerMesh);
+    return fg;
+  }
+
+  const bareFlameSpecs = [
+    [-0.25, 0.37, 0.16, 0.31, 0.28],
+    [-0.12, 0.41, 0.18, 0.37, 0.12],
+    [0.00, 0.42, 0.21, 0.42, 0.00],
+    [0.12, 0.41, 0.18, 0.36, -0.12],
+    [0.25, 0.37, 0.16, 0.30, -0.28],
+  ];
+  const bareFlames = bareFlameSpecs.map(([fx, fy, fw, fh, tilt]) => {
+    const mesh = buildFlameTongue(fw * 1.3 * H, fh * 1.3 * H);
+    mesh.position.set(fx * H, fy * H, 0.001);
+    mesh.rotation.z = tilt;
+    bareFlamesGroup.add(mesh);
+    return { mesh, baseTilt: tilt };
+  });
+
+  // Hat layout: 2 tongues curling out from under the brim edges (>= 0.31 H, well clear of eyes/brows)
+  // plus 3 tongues rising around/above the Montana-peak crown
+  const hatFlameSpecs = [
+    [-0.52, 0.30, 0.24, 0.46, 0.55],
+    [0.52, 0.30, 0.24, 0.46, -0.55],
+    [-0.30, 0.86, 0.28, 0.58, 0.32],
+    [0.00, 0.96, 0.32, 0.66, 0.00],
+    [0.30, 0.86, 0.28, 0.58, -0.32],
+  ];
+  const hatFlames = hatFlameSpecs.map(([fx, fy, fw, fh, tilt]) => {
+    const mesh = buildFlameTongue(fw * H, fh * H);
+    mesh.position.set(fx * H, fy * H, 0.0012);
+    mesh.rotation.z = tilt;
+    hatFlamesGroup.add(mesh);
+    return { mesh, baseTilt: tilt };
+  });
+
+  const onfireSmoke = [];
+  for (let i = 0; i < 4; i++) {
+    const puffMat = makeInkMaterial(0xa4abb3, {
+      transparent: true,
+      opacity: 0.45,
+      depthWrite: false,
+      offsetFactor: -1.5,
+      offsetUnits: -1.5,
+    });
+    const puff = new THREE.Mesh(new THREE.CircleGeometry(0.068 * H, 12), puffMat);
+    onfireSmokeGroup.add(puff);
+    onfireSmoke.push({ mesh: puff, baseX: (i % 2 === 0 ? -0.06 : 0.06) * H });
+  }
+
   function setGroup(map, key, fallback) {
     const k = normKey(key);
     const chosen = map[k] ? k : fallback;
@@ -621,7 +768,7 @@ export function createFaceLayer(H) {
     }
   }
 
-  function apply(faceSpec = {}, persistentExtras = [], frame = 0) {
+  function apply(faceSpec = {}, persistentExtras = [], frame = 0, ctx = {}) {
     setGroup(eyesMap, faceSpec.eyes, 'dot');
     setGroup(browsMap, faceSpec.brows, 'flat');
     setGroup(mouthsMap, faceSpec.mouth, 'line');
@@ -638,6 +785,34 @@ export function createFaceLayer(H) {
     if (extrasMap.sweatdrop.visible) {
       const slide = (frame % 15) * 0.006 * H;
       extrasMap.sweatdrop.position.set(0.35 * H, 0.22 * H - slide, 0);
+    }
+    if (extrasMap.onfire.visible) {
+      const hasHat = Boolean(ctx.hasHat);
+      bareFlamesGroup.visible = !hasHat;
+      hatFlamesGroup.visible = hasHat;
+      const t = frame / 30;
+      const activeFlames = hasHat ? hatFlames : bareFlames;
+      for (let i = 0; i < activeFlames.length; i++) {
+        const f = activeFlames[i];
+        const p = t * 14.0 + i * 1.73;
+        const sx = 0.90 + 0.14 * Math.cos(p * 1.27);
+        const sy = 0.84 + 0.24 * Math.sin(p) + 0.10 * Math.cos(p * 1.81);
+        f.mesh.scale.set(sx, sy, 1);
+        f.mesh.rotation.z = f.baseTilt + 0.11 * Math.sin(p * 0.93 + i);
+      }
+      const smokeBaseY = hasHat ? 1.05 * H : 0.72 * H;
+      for (let i = 0; i < onfireSmoke.length; i++) {
+        const sp = onfireSmoke[i];
+        const u = ((t * 0.9 + i * 0.25) % 1 + 1) % 1;
+        sp.mesh.position.set(
+          sp.baseX + Math.sin(u * Math.PI * 2 + t * 2.4 + i * 1.3) * 0.07 * H,
+          smokeBaseY + u * 0.48 * H,
+          0.0005
+        );
+        const sc = 0.55 + u * 0.75;
+        sp.mesh.scale.set(sc, sc * 1.15, 1);
+        sp.mesh.material.opacity = Math.sin(u * Math.PI) * 0.52;
+      }
     }
   }
 

@@ -1,11 +1,22 @@
 import * as THREE from 'three';
+import { clamp, lerp, ease } from './core/time.js';
 
 // Explainer overlay cards (film.cards), drawn over the frame before the captions.
-// { t0, t1, kind: 'panel'|'counter'|'badge', x, y, w (0..1 of the frame), ... }
+// { t0, t1, kind: 'panel'|'counter'|'badge'|'hpbar'|'stat'|'float', x, y, w (0..1 of the frame), ... }
 //   panel:   title, lines[] typed in one by one every `gap` s (default 0.45), or at times[] (film seconds)
 //   counter: label, from, to, dur (default 1.2), prefix, suffix
 //   badge:   text
-export const CARD_KINDS = ['panel', 'counter', 'badge'];
+//   hpbar:   label, max (100), keys[{ t, v, label? }] in film seconds
+//   stat:    header, title, tier ('common'|'cursed'|'legendary'|'debuff'), lines[], times[]?
+//   float:   text, color, x, y, size (default 84)
+export const CARD_KINDS = ['panel', 'counter', 'badge', 'hpbar', 'stat', 'float'];
+
+const TIER_COLORS = {
+  common: '#5ad16a',
+  cursed: '#a36bff',
+  legendary: '#e7c35a',
+  debuff: '#e05a4a',
+};
 
 const MONO = `'Consolas', 'Courier New', monospace`;
 const BOLD = `'Poppins-ExtraBold', 'Poppins', 'Arial Black', sans-serif`;
@@ -124,6 +135,222 @@ function drawBadge(ctx, c, W, accent) {
   ctx.fillText(text, x + 32, y + h / 2 + 2);
 }
 
+function fitFontText(ctx, text, fontWeight, startSize, fontFamily, maxW) {
+  let size = startSize;
+  ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+  const m = ctx.measureText(text).width;
+  if (m > maxW && m > 0) {
+    size = Math.max(14, Math.floor(size * (maxW / m)));
+    ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+  }
+  return size;
+}
+
+function drawHpBar(ctx, c, W, H, t) {
+  const x = (c.x ?? 0.05) * W;
+  const y = clamp((c.y ?? 0.04) * H, 0.03 * H, 0.54 * H);
+  const w = (c.w ?? 0.62) * W;
+  const h = 112;
+  const max = typeof c.max === 'number' && c.max > 0 ? c.max : 100;
+  const keys = Array.isArray(c.keys) ? [...c.keys].sort((a, b) => a.t - b.t) : [];
+
+  function evalHpAt(time) {
+    if (!keys.length) return max;
+    if (time < keys[0].t) return keys[0].v;
+    let v = keys[0].v;
+    for (let i = 1; i < keys.length; i++) {
+      const k = keys[i];
+      if (time < k.t) break;
+      const u = clamp((time - k.t) / 0.35, 0, 1);
+      v = lerp(v, k.v, ease.outCubic(u));
+    }
+    return v;
+  }
+
+  let label = String(c.label || '');
+  for (let i = 0; i < keys.length; i++) {
+    if (t >= keys[i].t && keys[i].label !== undefined) {
+      label = String(keys[i].label);
+    }
+  }
+
+  const val = clamp(evalHpAt(t), 0, max);
+  const ghostVal = clamp(evalHpAt(t - 0.3), 0, max);
+  const pct = val / max;
+  const ghostPct = ghostVal / max;
+
+  const barColor = pct > 0.5 ? '#5ad16a' : pct >= 0.2 ? '#e7a83a' : '#e05a4a';
+  const isLow = pct < 0.05;
+  const blinkAlpha = isLow ? (Math.sin(t * Math.PI * 6) >= 0 ? 1.0 : 0.28) : 1.0;
+
+  ctx.fillStyle = 'rgba(12, 22, 52, 0.92)';
+  roundRect(ctx, x, y, w, h, 18);
+  ctx.fill();
+  ctx.save();
+  ctx.globalAlpha *= blinkAlpha;
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = barColor;
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.textBaseline = 'middle';
+  const hpText = `HP ${Math.round(val)}/${max}`;
+  ctx.font = `700 24px ${MONO}`;
+  const hpW = ctx.measureText(hpText).width;
+  const labelMaxW = Math.max(80, w - 56 - hpW);
+  fitFontText(ctx, label.toUpperCase(), 700, 24, MONO, labelMaxW);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#dfe6ff';
+  ctx.fillText(label.toUpperCase(), x + 22, y + 32);
+
+  ctx.font = `700 24px ${MONO}`;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = isLow && blinkAlpha > 0.5 ? '#ff9d8e' : '#ffffff';
+  ctx.fillText(hpText, x + w - 22, y + 32);
+  ctx.textAlign = 'left';
+
+  const trackX = x + 22;
+  const trackY = y + 54;
+  const trackW = w - 44;
+  const trackH = 36;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+  roundRect(ctx, trackX, trackY, trackW, trackH, 10);
+  ctx.fill();
+
+  ctx.save();
+  roundRect(ctx, trackX, trackY, trackW, trackH, 10);
+  ctx.clip();
+  if (ghostPct > pct) {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.fillRect(trackX, trackY, trackW * ghostPct, trackH);
+  }
+  if (pct > 0) {
+    ctx.globalAlpha *= blinkAlpha;
+    ctx.fillStyle = barColor;
+    ctx.fillRect(trackX, trackY, trackW * pct, trackH);
+  }
+  ctx.restore();
+
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#0a0204';
+  roundRect(ctx, trackX, trackY, trackW, trackH, 10);
+  ctx.stroke();
+}
+
+function drawStat(ctx, c, W, H, tIn) {
+  const tier = String(c.tier || 'common').toLowerCase();
+  const accent = c.accent || TIER_COLORS[tier] || '#e7c35a';
+  const x = (c.x ?? 0.06) * W;
+  const y = (c.y ?? 0.13) * H;
+  const w = (c.w ?? 0.88) * W;
+  const lines = c.lines || [];
+  const lineH = 48;
+  const h = 152 + Math.max(1, lines.length) * lineH;
+
+  ctx.fillStyle = 'rgba(12, 22, 52, 0.92)';
+  roundRect(ctx, x, y, w, h, 20);
+  ctx.fill();
+
+  ctx.save();
+  roundRect(ctx, x, y, w, h, 20);
+  ctx.clip();
+  ctx.fillStyle = accent;
+  ctx.fillRect(x, y, 12, h);
+  ctx.restore();
+
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = accent;
+  roundRect(ctx, x, y, w, h, 20);
+  ctx.stroke();
+
+  ctx.textBaseline = 'middle';
+
+  const chipText = tier.toUpperCase();
+  ctx.font = `700 22px ${MONO}`;
+  const chipW = ctx.measureText(chipText).width + 28;
+  const chipH = 36;
+  const chipX = x + w - 24 - chipW;
+  const chipY = y + 20;
+  ctx.fillStyle = accent;
+  roundRect(ctx, chipX, chipY, chipW, chipH, chipH / 2);
+  ctx.fill();
+  ctx.fillStyle = '#0a0204';
+  ctx.textAlign = 'center';
+  ctx.fillText(chipText, chipX + chipW / 2, chipY + chipH / 2 + 1);
+  ctx.textAlign = 'left';
+
+  const headerText = String(c.header || '').toUpperCase();
+  fitFontText(ctx, headerText, 700, 24, MONO, Math.max(100, chipX - (x + 34) - 16));
+  ctx.fillStyle = '#b8c6ef';
+  ctx.fillText(headerText, x + 34, y + 38);
+
+  const titleText = String(c.title || '');
+  fitFontText(ctx, titleText, 800, 46, BOLD, w - 64);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(titleText, x + 34, y + 92);
+
+  const gap = c.gap ?? 0.45;
+  const start = (i) => (c.times ? c.times[i] - c.t0 : 0.3 + i * gap);
+  lines.forEach((line, i) => {
+    const lt = tIn - start(i);
+    const ly = y + 150 + i * lineH;
+    if (lt <= 0) {
+      if (i === 0 || tIn - start(i - 1) > 0) {
+        ctx.fillStyle = 'rgba(223, 230, 255, 0.18)';
+        roundRect(ctx, x + 34, ly - 8, Math.min(w - 68, 220), 16, 8);
+        ctx.fill();
+      }
+      return;
+    }
+    const text = String(line);
+    fitFontText(ctx, text, 600, 32, MONO, w - 104);
+    const shown = text.slice(0, Math.ceil(text.length * Math.min(1, lt / 0.35)));
+    ctx.fillStyle = accent;
+    ctx.fillText('>', x + 34, ly);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(shown, x + 68, ly);
+  });
+}
+
+function drawFloat(ctx, c, W, H, tIn, tOut) {
+  const dur = Math.max(0.05, c.t1 - c.t0);
+  const riseU = clamp(tIn / dur, 0, 1);
+  const py = (c.y ?? 0.42) * H - riseU * 0.07 * H;
+
+  let s = 1;
+  if (tIn < 0.25) {
+    const p = clamp(tIn / 0.25, 0, 1);
+    if (p < 0.55) {
+      s = lerp(0.6, 1.15, ease.outCubic(p / 0.55));
+    } else {
+      s = lerp(1.15, 1.0, ease.inOutSine((p - 0.55) / 0.45));
+    }
+  }
+
+  const text = String(c.text || '');
+  const size = fitFontText(ctx, text, 800, c.size ?? 84, BOLD, (W * 0.84 - 36) / 1.15);
+  const strokeW = Math.max(10, Math.round(size * 0.18));
+  const halfW = ctx.measureText(text).width * 0.5 + strokeW;
+  const minX = Math.min(W * 0.5, W * 0.08 + halfW);
+  const maxX = Math.max(W * 0.5, W * 0.92 - halfW);
+  const px = clamp((c.x ?? 0.5) * W, minX, maxX);
+
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, tIn / 0.08, tOut / 0.35);
+  ctx.translate(px, py);
+  ctx.scale(s, s);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.lineWidth = strokeW;
+  ctx.strokeStyle = '#0a0204';
+  ctx.strokeText(text, 0, 0);
+  ctx.fillStyle = c.color || '#ffe14a';
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
 export function createCards(cards = [], { fps = 30, width = 1080, height = 1920 } = {}) {
   if (!cards.length) return { draw() {} };
   const canvas = document.createElement('canvas');
@@ -150,16 +377,31 @@ export function createCards(cards = [], { fps = 30, width = 1080, height = 1920 
       const tIn = t - c.t0;
       const tOut = c.t1 - t;
       const accent = c.accent || '#e7c35a';
+      if (c.kind === 'float') {
+        drawFloat(ctx, c, width, height, tIn, tOut);
+        continue;
+      }
+      if (c.kind === 'hpbar') {
+        ctx.save();
+        ctx.globalAlpha = c.t0 <= 0 && tIn < 0.15 ? 1 : Math.min(1, tIn / 0.15, tOut / 0.17);
+        drawHpBar(ctx, c, width, height, t);
+        ctx.restore();
+        continue;
+      }
+      const cx = c.x ?? 0.06;
+      const cy = c.y ?? 0.13;
+      const cw = c.w ?? (c.kind === 'stat' ? 0.88 : 0.3);
       const s = 0.85 + 0.15 * outBack(tIn / 0.22);
       ctx.save();
       ctx.globalAlpha = Math.min(1, tIn / 0.15, tOut / 0.17);
-      const ox = (c.x + (c.w || 0.3) / 2) * width;
-      const oy = c.y * height;
+      const ox = (cx + cw / 2) * width;
+      const oy = cy * height;
       ctx.translate(ox, oy);
       ctx.scale(s, s);
       ctx.translate(-ox, -oy);
       if (c.kind === 'counter') drawCounter(ctx, c, width, tIn, accent);
       else if (c.kind === 'badge') drawBadge(ctx, c, width, accent);
+      else if (c.kind === 'stat') drawStat(ctx, c, width, height, tIn);
       else drawPanel(ctx, c, width, tIn, accent);
       ctx.restore();
     }

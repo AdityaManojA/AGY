@@ -619,6 +619,53 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.45 * H, brimCenterY + 0.078 * H],
     ];
     addOutlinedPart(hatGroup, brimPts, 0x1a1a1f, outlineMat, 0.004, hatOutlineMeshes, hatRimMeshes, contours);
+  } else if (hatKey === 'rangerhat') {
+    // Classic US park-ranger campaign hat ("Montana peak"): wide flat stiff brim, 4-dent pinched crown, tan felt #b08a52, dark band
+    const brimCenterY = 0.3864 * H + wigLift;
+    const feltColor = 0xb08a52;
+    const crownPts = [
+      [-0.32 * H, brimCenterY],
+      [0.32 * H, brimCenterY],
+      [0.24 * H, brimCenterY + 0.34 * H],
+      [0.16 * H, brimCenterY + 0.40 * H],
+      [0.07 * H, brimCenterY + 0.33 * H],
+      [0.00 * H, brimCenterY + 0.45 * H],
+      [-0.07 * H, brimCenterY + 0.33 * H],
+      [-0.16 * H, brimCenterY + 0.40 * H],
+      [-0.24 * H, brimCenterY + 0.34 * H],
+    ];
+    addOutlinedPart(hatGroup, crownPts, feltColor, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Subtle dent crease shading on the front face so the 4-dent Montana peak reads at WS
+    const creaseMat = makeInkMaterial(0x8a6738, { offsetFactor: -1.6, offsetUnits: -1.6 });
+    for (const sx of [-1, 1]) {
+      const dentShape = new THREE.Shape();
+      dentShape.moveTo(sx * 0.03 * H, brimCenterY + 0.14 * H);
+      dentShape.lineTo(sx * 0.14 * H, brimCenterY + 0.13 * H);
+      dentShape.lineTo(sx * 0.15 * H, brimCenterY + 0.37 * H);
+      dentShape.lineTo(sx * 0.07 * H, brimCenterY + 0.32 * H);
+      dentShape.closePath();
+      const dentMesh = new THREE.Mesh(new THREE.ShapeGeometry(dentShape), creaseMat);
+      dentMesh.position.z = 0.0014;
+      hatGroup.add(dentMesh);
+    }
+
+    // Dark ribbon band
+    const band = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.62 * H, 0.068 * H),
+      makeInkMaterial(0x2b2118, { offsetFactor: -2, offsetUnits: -2 })
+    );
+    band.position.set(0, brimCenterY + 0.055 * H, 0.002);
+    hatGroup.add(band);
+
+    // Wide flat stiff brim (1.36 H total width)
+    const brimPts = [
+      [-0.68 * H, brimCenterY - 0.028 * H],
+      [0.68 * H, brimCenterY - 0.028 * H],
+      [0.66 * H, brimCenterY + 0.028 * H],
+      [-0.66 * H, brimCenterY + 0.028 * H],
+    ];
+    addOutlinedPart(hatGroup, brimPts, feltColor, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -1509,6 +1556,49 @@ export function createBodyDetails(def, bodyH, H) {
     };
   }
 
+  // Body extra "smoke" (grey wisps rising from chest/shoulder as a pure function of frame):
+  // Timed in film.json via face key extras (like rage):
+  //   "faces": [{ "t": 0.0, "eyes": "squint", "brows": "none", "mouth": "line", "extras": ["singed", "smoke"] }]
+  // Or persistent in cast[id].extras:
+  //   "extras": ["collar", "smoke"]
+  const smokeGroup = new THREE.Group();
+  smokeGroup.position.z = 0.004;
+  smokeGroup.visible = false;
+  group.add(smokeGroup);
+  const smokeStreams = [
+    { originX: -0.26 * H, originY: h * 0.88, speed: 0.72, amp: 0.07 * H },
+    { originX: 0.06 * H, originY: h * 0.72, speed: 0.84, amp: 0.06 * H },
+  ];
+  const smokePuffs = [];
+  for (let si = 0; si < smokeStreams.length; si++) {
+    for (let pi = 0; pi < 4; pi++) {
+      const pMat = makeInkMaterial(pi % 2 === 0 ? 0x9da4ad : 0xb8bec6, {
+        transparent: true,
+        opacity: 0.55,
+        depthWrite: false,
+        offsetFactor: -1.5,
+        offsetUnits: -1.5,
+      });
+      const pMesh = new THREE.Mesh(new THREE.CircleGeometry(0.068 * H, 12), pMat);
+      smokeGroup.add(pMesh);
+      smokePuffs.push({ mesh: pMesh, streamIdx: si, puffIdx: pi, stream: smokeStreams[si] });
+    }
+  }
+  group.userData.updateSmoke = (active, frame = 0) => {
+    smokeGroup.visible = Boolean(active);
+    if (!active) return;
+    const t = frame / 30;
+    for (let i = 0; i < smokePuffs.length; i++) {
+      const p = smokePuffs[i];
+      const u = ((t * p.stream.speed + p.puffIdx * 0.25) % 1 + 1) % 1;
+      const sway = Math.sin(u * Math.PI * 2 + t * 2.2 + p.streamIdx * 1.7) * p.stream.amp;
+      p.mesh.position.set(p.stream.originX + sway, p.stream.originY + u * 0.52 * H, p.streamIdx * 0.0002);
+      const sc = 0.52 + u * 0.88;
+      p.mesh.scale.set(sc, sc * 1.12, 1);
+      p.mesh.material.opacity = Math.sin(u * Math.PI) * 0.58;
+    }
+  };
+
   return group;
 }
 
@@ -1948,6 +2038,145 @@ export function createPropsSet(H, outlineMat, def = {}) {
   addOutlinedPart(caneGroup, crookPts, 0x18181c, outlineMat, 0.0002, outlineMeshes);
   root.add(caneGroup);
 
+  // Held props watercan, fishingrod, stick in film.json:
+  // Persistent in cast[id].extras: "extras": ["collar", "watercan"]
+  // Or timed in actor.faces[].extras: "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["fishingrod"] }]
+  // 16. Dented tin watercan with bail handle and tilt splash
+  const watercanGroup = new THREE.Group();
+  const canPts = [
+    [-0.12 * H, -0.28 * H],
+    [0.12 * H, -0.28 * H],
+    [0.12 * H, 0.04 * H],
+    [-0.12 * H, 0.04 * H],
+  ];
+  addOutlinedPart(watercanGroup, canPts, 0xc3ccd6, outlineMat, 0, outlineMeshes);
+  // blue label band so it reads as a tin of water, not paper
+  const canLabel = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.235 * H, 0.12 * H),
+    makeInkMaterial(0x2f7fd0, { offsetFactor: -2.1, offsetUnits: -2.1 })
+  );
+  canLabel.position.set(0, -0.13 * H, 0.0005);
+  watercanGroup.add(canLabel);
+  const canRim = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.24 * H, 0.036 * H),
+    makeInkMaterial(0x78828d, { offsetFactor: -2.1, offsetUnits: -2.1 })
+  );
+  canRim.position.set(0, 0.035 * H, 0.0005);
+  watercanGroup.add(canRim);
+  // Wire bail handle arch at top
+  const bailPts = [];
+  for (let i = 0; i <= 8; i++) {
+    const a = (i / 8) * Math.PI;
+    bailPts.push([Math.cos(a) * 0.10 * H, 0.04 * H + Math.sin(a) * 0.09 * H]);
+  }
+  for (let i = 0; i < bailPts.length - 1; i++) {
+    addInkBar(watercanGroup, bailPts[i][0], bailPts[i][1], bailPts[i + 1][0], bailPts[i + 1][1], 0.016 * H, inkMat);
+  }
+  // Small water splash when tilted (e.g. drink pose)
+  const splashGroup = new THREE.Group();
+  splashGroup.position.set(-0.08 * H, 0.06 * H, 0.001);
+  splashGroup.visible = false;
+  const waterMat = makeInkMaterial(0x64c8f5, { offsetFactor: -2.2, offsetUnits: -2.2 });
+  const waterHiMat = makeInkMaterial(0xb8ecff, { offsetFactor: -2.4, offsetUnits: -2.4 });
+  const splashDrops = [];
+  for (let i = 0; i < 4; i++) {
+    const dg = new THREE.Group();
+    const dOut = new THREE.Mesh(new THREE.CircleGeometry(0.036 * H, 10), inkMat);
+    const dIn = new THREE.Mesh(new THREE.CircleGeometry(0.025 * H, 10), i % 2 === 0 ? waterMat : waterHiMat);
+    dIn.position.z = 0.0002;
+    dg.add(dOut, dIn);
+    splashGroup.add(dg);
+    splashDrops.push(dg);
+  }
+  watercanGroup.add(splashGroup);
+  root.add(watercanGroup);
+
+  // 17. Fishing rod (cork grip, rod, line, small trout on the hook)
+  const fishingrodGroup = new THREE.Group();
+  const rodGripPts = [
+    [-0.022 * H, -0.22 * H],
+    [0.022 * H, -0.22 * H],
+    [0.024 * H, 0.14 * H],
+    [-0.024 * H, 0.14 * H],
+  ];
+  addOutlinedPart(fishingrodGroup, rodGripPts, 0x8c5a2b, outlineMat, 0, outlineMeshes);
+  const rodShaftPts = [
+    [-0.018 * H, 0.14 * H],
+    [0.018 * H, 0.14 * H],
+    [0.009 * H, 1.85 * H],
+    [-0.009 * H, 1.85 * H],
+  ];
+  addOutlinedPart(fishingrodGroup, rodShaftPts, 0x424c57, outlineMat, 0.0002, outlineMeshes);
+  const reelOut = new THREE.Mesh(new THREE.CircleGeometry(0.052 * H, 12), inkMat);
+  reelOut.position.set(0.042 * H, 0.08 * H, 0.0004);
+  const reelIn = new THREE.Mesh(
+    new THREE.CircleGeometry(0.036 * H, 12),
+    makeInkMaterial(0x89949e, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  reelIn.position.set(0.042 * H, 0.08 * H, 0.0006);
+  fishingrodGroup.add(reelOut, reelIn);
+
+  const lineGroup = new THREE.Group();
+  lineGroup.position.set(0, 1.84 * H, 0.0008);
+  const lineDrop = 0.92 * H;
+  addInkBar(lineGroup, 0, 0, 0, -lineDrop, 0.010 * H, makeInkMaterial(0xd8e4ec, { offsetFactor: -2.1, offsetUnits: -2.1 }));
+  // Hook + small trout dangling at the end of the line
+  const troutGroup = new THREE.Group();
+  troutGroup.position.set(0, -lineDrop - 0.12 * H, 0.0004);
+  const troutBodyPts = [
+    [0, 0.14 * H],
+    [0.065 * H, 0.05 * H],
+    [0.055 * H, -0.07 * H],
+    [0.02 * H, -0.14 * H],
+    [0.07 * H, -0.22 * H],
+    [0, -0.18 * H],
+    [-0.07 * H, -0.22 * H],
+    [-0.02 * H, -0.14 * H],
+    [-0.055 * H, -0.07 * H],
+    [-0.065 * H, 0.05 * H],
+  ];
+  addOutlinedPart(troutGroup, troutBodyPts, 0x6e9676, outlineMat, 0, outlineMeshes);
+  const bellyPts = [
+    [0.005 * H, 0.10 * H],
+    [0.048 * H, 0.04 * H],
+    [0.042 * H, -0.06 * H],
+    [0.01 * H, -0.12 * H],
+    [0, -0.04 * H],
+  ];
+  const bellyMesh = new THREE.Mesh(
+    shapeGeometryFromContour(bellyPts, false),
+    makeInkMaterial(0xdde4d3, { offsetFactor: -1.8, offsetUnits: -1.8 })
+  );
+  bellyMesh.position.z = 0.0003;
+  const troutEye = new THREE.Mesh(new THREE.CircleGeometry(0.013 * H, 8), inkMat);
+  troutEye.position.set(-0.022 * H, 0.07 * H, 0.0005);
+  troutGroup.add(bellyMesh, troutEye);
+  lineGroup.add(troutGroup);
+  fishingrodGroup.add(lineGroup);
+  root.add(fishingrodGroup);
+
+  // 18. Crooked tree branch ("stick")
+  const stickGroup = new THREE.Group();
+  const branchPts = [
+    [-0.028 * H, -0.22 * H],
+    [0.028 * H, -0.22 * H],
+    [0.045 * H, 0.48 * H],
+    [-0.015 * H, 1.05 * H],
+    [0.052 * H, 1.68 * H],
+    [0.008 * H, 1.72 * H],
+    [-0.062 * H, 1.06 * H],
+    [-0.002 * H, 0.48 * H],
+  ];
+  addOutlinedPart(stickGroup, branchPts, 0x6e4726, outlineMat, 0, outlineMeshes);
+  const twigPts = [
+    [-0.015 * H, 1.02 * H],
+    [0.02 * H, 0.98 * H],
+    [0.18 * H, 1.24 * H],
+    [0.14 * H, 1.27 * H],
+  ];
+  addOutlinedPart(stickGroup, twigPts, 0x6e4726, outlineMat, 0.0002, outlineMeshes);
+  root.add(stickGroup);
+
   function hideAll() {
     purseGroup.visible = false;
     coinsGroup.visible = false;
@@ -1966,11 +2195,21 @@ export function createPropsSet(H, outlineMat, def = {}) {
     shieldGroup.visible = false;
     spearGroup.visible = false;
     caneGroup.visible = false;
+    watercanGroup.visible = false;
+    fishingrodGroup.visible = false;
+    stickGroup.visible = false;
   }
 
-  function updateForPose(poseName, armLWorld, armRWorld, frame) {
+  function updateForPose(poseName, armLWorld, armRWorld, frame, faceExtras = []) {
     hideAll();
     const k = normKey(poseName);
+    const activeExtras = new Set([
+      ...extras,
+      ...(Array.isArray(faceExtras) ? faceExtras.map(normKey) : []),
+    ]);
+    const hasWatercan = activeExtras.has('watercan');
+    const hasFishingrod = activeExtras.has('fishingrod');
+    const hasStick = activeExtras.has('stick');
     if (hasHookstick) {
       hookstick.visible = true;
       hookstick.position.set(armRWorld[0], armRWorld[1], 0.001);
@@ -1981,7 +2220,7 @@ export function createPropsSet(H, outlineMat, def = {}) {
         hookstick.rotation.z = -0.45;
       }
     }
-    if (k === 'drink' || (hasMug && k !== 'pilot')) {
+    if ((k === 'drink' && !hasWatercan) || (hasMug && k !== 'pilot')) {
       mug.visible = true;
       if (k === 'drink') {
         mug.position.set(armRWorld[0] - 0.02 * H, armRWorld[1] + 0.02 * H, 0.002);
@@ -1989,6 +2228,71 @@ export function createPropsSet(H, outlineMat, def = {}) {
       } else {
         mug.position.set(armRWorld[0], armRWorld[1], 0.002);
         mug.rotation.z = 0;
+      }
+    }
+    if (hasWatercan) {
+      watercanGroup.visible = true;
+      watercanGroup.position.set(armRWorld[0], armRWorld[1] - 0.05 * H, 0.002);
+      if (k === 'drink') {
+        watercanGroup.position.set(armRWorld[0] - 0.02 * H, armRWorld[1] + 0.02 * H, 0.002);
+        watercanGroup.rotation.z = 1.05;
+        splashGroup.visible = true;
+        const t = frame / 30;
+        for (let i = 0; i < splashDrops.length; i++) {
+          const u = ((t * 1.8 + i * 0.25) % 1 + 1) % 1;
+          splashDrops[i].position.set(-0.04 * H - u * 0.14 * H, 0.06 * H + (1 - u) * 0.05 * H - u * u * 0.22 * H, 0);
+          splashDrops[i].scale.setScalar(0.65 + (1 - u) * 0.45);
+        }
+      } else {
+        splashGroup.visible = false;
+        if (k === 'walk') {
+          watercanGroup.rotation.z = Math.sin((frame / 30) * 1.8 * Math.PI * 2) * 0.18;
+        } else if (k === 'run') {
+          watercanGroup.rotation.z = Math.sin((frame / 30) * 3.1 * Math.PI * 2) * 0.28;
+        } else if (k === 'swingstick') {
+          watercanGroup.rotation.z = -0.35 + Math.sin((frame / 30) * 2.2 * Math.PI * 2) * 0.55;
+        } else if (k === 'point') {
+          watercanGroup.rotation.z = -0.45;
+        } else {
+          watercanGroup.rotation.z = 0.04;
+        }
+      }
+    }
+    if (hasFishingrod) {
+      fishingrodGroup.visible = true;
+      fishingrodGroup.position.set(armRWorld[0], armRWorld[1], 0.002);
+      let rodRot = -0.52;
+      if (k === 'walk') {
+        rodRot = -0.52 + Math.sin((frame / 30) * 1.8 * Math.PI * 2) * 0.14;
+      } else if (k === 'run') {
+        rodRot = -0.62 + Math.sin((frame / 30) * 3.1 * Math.PI * 2) * 0.22;
+      } else if (k === 'swingstick') {
+        rodRot = -0.45 + Math.sin((frame / 30) * 2.2 * Math.PI * 2) * 0.72;
+      } else if (k === 'point') {
+        rodRot = -0.95;
+      } else if (k === 'drink') {
+        rodRot = -0.22;
+      }
+      fishingrodGroup.rotation.z = rodRot;
+      const sway = Math.sin((frame / 30) * 3.2) * 0.10;
+      lineGroup.rotation.z = -rodRot + sway;
+    }
+    if (hasStick) {
+      stickGroup.visible = true;
+      stickGroup.position.set(armRWorld[0], armRWorld[1], 0.002);
+      if (k === 'swingstick') {
+        const phase = (frame / 30) * 2.2 * Math.PI * 2;
+        stickGroup.rotation.z = -0.35 + Math.sin(phase) * 0.95;
+      } else if (k === 'walk') {
+        stickGroup.rotation.z = -0.32 + Math.sin((frame / 30) * 1.8 * Math.PI * 2) * 0.24;
+      } else if (k === 'run') {
+        stickGroup.rotation.z = -0.45 + Math.sin((frame / 30) * 3.1 * Math.PI * 2) * 0.34;
+      } else if (k === 'point') {
+        stickGroup.rotation.z = -1.05;
+      } else if (k === 'drink') {
+        stickGroup.rotation.z = -0.20;
+      } else {
+        stickGroup.rotation.z = -0.38;
       }
     }
     if (hasRoll) {

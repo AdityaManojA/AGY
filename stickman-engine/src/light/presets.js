@@ -15,6 +15,7 @@ export const PRESET_NAMES = [
   'studio-warm',
   'greek-dusk',
   'golden-hour',
+  'storm',
 ];
 
 function createGodRayShaderMaterial() {
@@ -82,6 +83,7 @@ export function applyPreset(scene, name, opts = {}) {
   let keyLight = null;
   let hemiLight = null;
   let ambientLight = null;
+  let rim = null;
   const keyDir = new THREE.Vector3();
   const ambientColor = new THREE.Color();
   let bloom = 0.35;
@@ -1014,6 +1016,95 @@ export function applyPreset(scene, name, opts = {}) {
     grade.gain = [1.07, 1.01, 0.92];
     grade.saturation = 1.08;
     grade.vignette = vignette;
+  } else if (name === 'storm') {
+    keyDir.set(-0.35, 0.85, 0.40).normalize();
+    keyLight = new THREE.DirectionalLight(0xc8e4ff, 2.35);
+    keyLight.target.position.set(200, 0, 0);
+    keyLight.position.copy(keyDir).multiplyScalar(120).add(keyLight.target.position);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -230;
+    keyLight.shadow.camera.right = 230;
+    keyLight.shadow.camera.top = 75;
+    keyLight.shadow.camera.bottom = -75;
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 360;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.03;
+    scene.add(keyLight, keyLight.target);
+    added.push(keyLight, keyLight.target);
+
+    // Warm rim from behind-right to separate silhouettes & warm edge highlights
+    const rimLight = new THREE.DirectionalLight(0xffbe72, 1.2);
+    rimLight.position.set(240, 28, -55);
+    rimLight.target.position.set(200, 0, 0);
+    scene.add(rimLight, rimLight.target);
+    added.push(rimLight, rimLight.target);
+
+    hemiLight = new THREE.HemisphereLight(0x62b2d8, 0x2f5452, 1.45);
+    ambientLight = new THREE.AmbientLight(0x3e7492, 0.78);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    rim = {
+      dir: new THREE.Vector3(0.42, 0.48, -0.77).normalize(),
+      color: 0xffc67d,
+      strength: 0.95,
+    };
+
+    const skyGeo = new THREE.SphereGeometry(480, 24, 16);
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTop: { value: new THREE.Color(0x14426b) },
+        uHorizon: { value: new THREE.Color(0x4c90b2) },
+        uFrame: { value: 0 },
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uTop;
+        uniform vec3 uHorizon;
+        uniform float uFrame;
+        varying vec3 vWorldPos;
+        void main() {
+          vec3 d = normalize(vWorldPos - vec3(200.0, 0.0, 0.0));
+          float h = clamp(d.y, 0.0, 1.0);
+          float band = sin(d.x * 9.0 + uFrame * 0.015) * cos(d.z * 7.0 - uFrame * 0.01) * 0.08;
+          vec3 col = mix(uHorizon, uTop, smoothstep(0.0, 0.48, clamp(h + band, 0.0, 1.0)));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+    });
+    const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+    skyMesh.position.set(200, 0, 0);
+    scene.add(skyMesh);
+    added.push(skyMesh);
+    disposables.push(skyGeo, skyMat);
+
+    updaters.push((frame) => {
+      skyMat.uniforms.uFrame.value = frame;
+    });
+
+    ambientColor.set(0x62b2d8);
+    scene.background = new THREE.Color(0x3e7d9c);
+    scene.fog = new THREE.Fog(0x3e7d9c, 26, 92);
+
+    bloom = 0.38;
+    vignette = 0.22;
+    grade.lift = [0.018, 0.028, 0.038];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.03, 1.06, 1.08];
+    grade.saturation = 1.16;
+    grade.vignette = vignette;
   }
 
   const baseState = {
@@ -1032,6 +1123,7 @@ export function applyPreset(scene, name, opts = {}) {
     bloom,
     vignette,
     grade,
+    ...(rim ? { rim } : {}),
     update(frame, tRel = 0) {
       for (const fn of updaters) fn(frame, tRel);
 
