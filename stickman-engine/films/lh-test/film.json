@@ -1,0 +1,749 @@
+{
+ "slug": "lh-test",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "look": {
+  "env": 0.8,
+  "dof": {
+   "aperture": 12,
+   "maxBlur": 12
+  }
+ },
+ "cast": {
+  "tom": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#3f5f86",
+   "hair": "tuft",
+   "hat": "tricorn",
+   "extras": [
+    "frockcoat",
+    "cravat"
+   ]
+  },
+  "rex": {
+   "body": "bean",
+   "bodyH": 1.03,
+   "color": "#a32b2b",
+   "hair": "periwig",
+   "hat": "tricorn",
+   "extras": [
+    "frockcoat",
+    "cravat",
+    "buttons"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0,
+   "t1": 1,
+   "set": "eddystone",
+   "setOpts": {
+    "mode": "day"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "focus": 26,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       4.5,
+       26
+      ],
+      "target": [
+       0,
+       3.2,
+       0
+      ]
+     },
+     "frames": 1,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      4.5,
+      26
+     ],
+     "target": [
+      0,
+      3.2,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.0001,
+     "rollDeg": 0
+    }
+   },
+   "actors": [
+    {
+     "id": "rex",
+     "at": "wood.deck",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "laugh"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "moustachecurl"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tom",
+     "at": "stone.deck",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "hammer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": []
+  },
+  {
+   "id": "s02",
+   "t0": 1,
+   "t1": 2,
+   "set": "eddystone",
+   "setOpts": {
+    "mode": "day"
+   },
+   "light": "greek-dusk",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "focus": 24,
+    "arrive": {
+     "from": {
+      "pos": [
+       0,
+       3.5,
+       24
+      ],
+      "target": [
+       0,
+       3.6,
+       0
+      ]
+     },
+     "frames": 1,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      0,
+      3.5,
+      24
+     ],
+     "target": [
+      0,
+      3.6,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.0001,
+     "rollDeg": 0
+    }
+   },
+   "actors": [
+    {
+     "id": "rex",
+     "at": "wood.deck",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "laugh"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "moustachecurl"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tom",
+     "at": "stone.deck",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "hammer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "woodtower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "lit"
+      }
+     ]
+    },
+    {
+     "id": "ship",
+     "anim": [
+      {
+       "t": 0,
+       "do": "sail",
+       "dur": 5,
+       "from": [
+        -14,
+        0,
+        7
+       ],
+       "to": [
+        14,
+        0,
+        7
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "t0": 2,
+   "t1": 3,
+   "set": "eddystone",
+   "setOpts": {
+    "mode": "storm"
+   },
+   "light": "storm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 15,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2,
+       3.5,
+       15
+      ],
+      "target": [
+       -7,
+       4.5,
+       0
+      ]
+     },
+     "frames": 1,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -2,
+      3.5,
+      15
+     ],
+     "target": [
+      -7,
+      4.5,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.0001,
+     "rollDeg": 0
+    }
+   },
+   "actors": [
+    {
+     "id": "rex",
+     "at": "wood.deck",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "laugh"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "moustachecurl"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tom",
+     "at": "stone.deck",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "hammer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "wave",
+     "anim": [
+      {
+       "t": 0.6,
+       "do": "hit",
+       "at": "wood",
+       "dur": 1.2
+      }
+     ]
+    },
+    {
+     "id": "woodtower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "lit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "t0": 3,
+   "t1": 4,
+   "set": "eddystone",
+   "setOpts": {
+    "mode": "storm"
+   },
+   "light": "storm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "focus": 17,
+    "arrive": {
+     "from": {
+      "pos": [
+       -2,
+       3.5,
+       17
+      ],
+      "target": [
+       -4,
+       3,
+       0
+      ]
+     },
+     "frames": 1,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      -2,
+      3.5,
+      17
+     ],
+     "target": [
+      -4,
+      3,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.0001,
+     "rollDeg": 0
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "woodtower",
+     "anim": [
+      {
+       "t": -0.6,
+       "do": "snap"
+      }
+     ]
+    },
+    {
+     "id": "lever",
+     "anim": [
+      {
+       "t": 0,
+       "do": "show"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "t0": 4,
+   "t1": 5,
+   "set": "eddystone",
+   "setOpts": {
+    "mode": "storm"
+   },
+   "light": "storm",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 17,
+    "arrive": {
+     "from": {
+      "pos": [
+       2,
+       4,
+       17
+      ],
+      "target": [
+       8,
+       3.6,
+       0
+      ]
+     },
+     "frames": 1,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      2,
+      4,
+      17
+     ],
+     "target": [
+      8,
+      3.6,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.0001,
+     "rollDeg": 0
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "stonetower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "lit"
+      },
+      {
+       "t": 0,
+       "do": "xray"
+      },
+      {
+       "t": 0.2,
+       "do": "spray"
+      }
+     ]
+    },
+    {
+     "id": "cog",
+     "anim": [
+      {
+       "t": 0,
+       "do": "show"
+      }
+     ]
+    },
+    {
+     "id": "flow",
+     "anim": [
+      {
+       "t": 0,
+       "do": "show"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "t0": 5,
+   "t1": 6,
+   "set": "eddystone",
+   "setOpts": {
+    "mode": "day"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "focus": 8,
+    "arrive": {
+     "from": {
+      "pos": [
+       8,
+       13.5,
+       6.5
+      ],
+      "target": [
+       8,
+       9.8,
+       0
+      ]
+     },
+     "frames": 1,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      8,
+      13.5,
+      6.5
+     ],
+     "target": [
+      8,
+      9.8,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.0001,
+     "rollDeg": 0
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "course",
+     "anim": [
+      {
+       "t": -2,
+       "do": "assemble",
+       "dur": 1
+      },
+      {
+       "t": 0.1,
+       "do": "push"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "t0": 6,
+   "t1": 7,
+   "set": "eddystone",
+   "setOpts": {
+    "mode": "day"
+   },
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "focus": 8,
+    "arrive": {
+     "from": {
+      "pos": [
+       8,
+       1.8,
+       10
+      ],
+      "target": [
+       8,
+       1.6,
+       2
+      ]
+     },
+     "frames": 1,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      8,
+      1.8,
+      10
+     ],
+     "target": [
+      8,
+      1.6,
+      2
+     ]
+    },
+    "drift": {
+     "push": 0.0001,
+     "rollDeg": 0
+    }
+   },
+   "actors": [
+    {
+     "id": "rex",
+     "at": "wood.deck",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "laugh"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "squint",
+       "brows": "raised",
+       "mouth": "grinteeth",
+       "extras": [
+        "moustachecurl"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tom",
+     "at": "stone.deck",
+     "poses": [
+      {
+       "t": 0,
+       "pose": "hammer"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "stonetower",
+     "anim": [
+      {
+       "t": 0,
+       "do": "build",
+       "from": 0.4,
+       "to": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "t0": 7,
+   "t1": 8,
+   "set": "eddystone",
+   "setOpts": {
+    "mode": "day"
+   },
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 24,
+    "focus": 22,
+    "arrive": {
+     "from": {
+      "pos": [
+       200,
+       3,
+       22
+      ],
+      "target": [
+       200,
+       4.2,
+       0
+      ]
+     },
+     "frames": 1,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      200,
+      3,
+      22
+     ],
+     "target": [
+      200,
+      4.2,
+      0
+     ]
+    },
+    "drift": {
+     "push": 0.0001,
+     "rollDeg": 0
+    }
+   },
+   "actors": [],
+   "props": []
+  }
+ ]
+}
