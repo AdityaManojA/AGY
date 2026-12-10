@@ -760,6 +760,101 @@ export function createFaceLayer(H) {
     onfireSmoke.push({ mesh: puff, baseX: (i % 2 === 0 ? -0.06 : 0.06) * H });
   }
 
+  // Timed sick in film.json: include "sick" in an actor's face key extras array (off by default when omitted):
+  //   "faces": [{ "t": 0.0, "eyes": "dot", "brows": "worried", "mouth": "line", "extras": ["sick"] }]
+  const sickGroup = new THREE.Group();
+  sickGroup.visible = false;
+  for (const s of [-1, 1]) {
+    const cheek = makeCircleMesh(0.060 * H, 0x9cd482, -0.0005);
+    cheek.position.set(s * 0.27 * H, -0.055 * H, -0.0005);
+    cheek.scale.set(1.35, 0.76, 1);
+    sickGroup.add(cheek);
+
+    const cx = s * eyeX;
+    const innerX = cx - s * 0.072 * H;
+    const outerX = cx + s * 0.072 * H;
+    const lidMask = makeFilledShape([
+      [innerX, eyeY + 0.022 * H],
+      [outerX, eyeY - 0.004 * H],
+      [outerX, eyeY + 0.095 * H],
+      [innerX, eyeY + 0.095 * H],
+    ], white, 0.0009);
+    sickGroup.add(lidMask);
+    sickGroup.add(makeArcStroke([
+      [innerX, eyeY + 0.022 * H],
+      [outerX, eyeY - 0.004 * H],
+    ], strokeW * 0.95, ink, 0.0012));
+  }
+  const sickSweat = new THREE.Group();
+  const sickDropOut = makeFilledShape([
+    [0, 0.068 * H],
+    [0.040 * H, 0],
+    [0.028 * H, -0.044 * H],
+    [0, -0.055 * H],
+    [-0.028 * H, -0.044 * H],
+    [-0.040 * H, 0],
+  ], ink, 0.0012);
+  const sickDropFill = makeFilledShape([
+    [0, 0.050 * H],
+    [0.027 * H, 0],
+    [0.018 * H, -0.030 * H],
+    [0, -0.039 * H],
+    [-0.018 * H, -0.030 * H],
+    [-0.027 * H, 0],
+  ], 0x7ec8f2, 0.0016);
+  sickSweat.add(sickDropOut, sickDropFill);
+  sickGroup.add(sickSweat);
+  root.add(sickGroup);
+  extrasMap.sick = sickGroup;
+
+  // Timed wet in film.json: include "wet" in an actor's face key extras array (off by default when omitted):
+  //   "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": ["wet"] }]
+  const wetGroup = new THREE.Group();
+  wetGroup.visible = false;
+  const shineColor = 0xe6f4ff;
+  wetGroup.add(makeArcStroke([
+    [-0.36 * H, 0.30 * H],
+    [-0.24 * H, 0.38 * H],
+    [-0.10 * H, 0.41 * H],
+  ], strokeW * 1.15, shineColor, 0.0012));
+  wetGroup.add(makeArcStroke([
+    [0.14 * H, 0.40 * H],
+    [0.27 * H, 0.36 * H],
+    [0.37 * H, 0.28 * H],
+  ], strokeW * 0.95, shineColor, 0.0012));
+  const wetStreams = [
+    { x: -0.49 * H, y0: 0.12 * H, dist: 0.56 * H, speed: 1.05, phase: 0.0 },
+    { x: 0.49 * H, y0: 0.08 * H, dist: 0.56 * H, speed: 1.15, phase: 0.35 },
+    { x: -0.26 * H, y0: -0.40 * H, dist: 0.46 * H, speed: 0.95, phase: 0.62 },
+    { x: 0.24 * H, y0: -0.42 * H, dist: 0.46 * H, speed: 1.10, phase: 0.18 },
+    { x: 0.00 * H, y0: -0.45 * H, dist: 0.44 * H, speed: 1.25, phase: 0.78 },
+  ];
+  const wetDrops = [];
+  for (let i = 0; i < wetStreams.length; i++) {
+    const dg = new THREE.Group();
+    const dOut = makeFilledShape([
+      [0, 0.056 * H],
+      [0.032 * H, 0],
+      [0.022 * H, -0.036 * H],
+      [0, -0.045 * H],
+      [-0.022 * H, -0.036 * H],
+      [-0.032 * H, 0],
+    ], ink, 0.0012);
+    const dFill = makeFilledShape([
+      [0, 0.040 * H],
+      [0.020 * H, 0],
+      [0.014 * H, -0.024 * H],
+      [0, -0.031 * H],
+      [-0.014 * H, -0.024 * H],
+      [-0.020 * H, 0],
+    ], i % 2 === 0 ? 0x64c8f5 : 0x9ce2ff, 0.0016);
+    dg.add(dOut, dFill);
+    wetGroup.add(dg);
+    wetDrops.push({ group: dg, stream: wetStreams[i] });
+  }
+  root.add(wetGroup);
+  extrasMap.wet = wetGroup;
+
   function setGroup(map, key, fallback) {
     const k = normKey(key);
     const chosen = map[k] ? k : fallback;
@@ -785,6 +880,20 @@ export function createFaceLayer(H) {
     if (extrasMap.sweatdrop.visible) {
       const slide = (frame % 15) * 0.006 * H;
       extrasMap.sweatdrop.position.set(0.35 * H, 0.22 * H - slide, 0);
+    }
+    if (extrasMap.sick.visible) {
+      const slide = (frame % 18) * 0.0045 * H;
+      sickSweat.position.set(0.35 * H, 0.21 * H - slide, 0);
+    }
+    if (extrasMap.wet.visible) {
+      const t = frame / 30;
+      for (let i = 0; i < wetDrops.length; i++) {
+        const { group: dg, stream } = wetDrops[i];
+        const u = ((t * stream.speed + stream.phase) % 1 + 1) % 1;
+        dg.position.set(stream.x, stream.y0 - (u * u * 0.65 + u * 0.35) * stream.dist, 0);
+        const sc = 0.55 + Math.sin(u * Math.PI) * 0.55;
+        dg.scale.set(sc, sc * (1.0 + u * 0.25), 1);
+      }
     }
     if (extrasMap.onfire.visible) {
       const hasHat = Boolean(ctx.hasHat);

@@ -666,6 +666,103 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.66 * H, brimCenterY + 0.028 * H],
     ];
     addOutlinedPart(hatGroup, brimPts, feltColor, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
+  } else if (hatKey === 'stewcap') {
+    // Small off-white (#f4f1ea) frilled stewardess cap sitting on top of the head
+    const yBase = 0.405 * H + wigLift;
+    const capWhite = 0xf4f1ea;
+    const pleatMat = makeInkMaterial(0xd8d2c4, { offsetFactor: -1.8, offsetUnits: -1.8 });
+
+    // Scalloped frill behind the front band
+    const frillPts = [
+      [-0.33 * H, yBase + 0.03 * H],
+      [-0.36 * H, yBase + 0.11 * H],
+      [-0.28 * H, yBase + 0.18 * H],
+      [-0.21 * H, yBase + 0.145 * H],
+      [-0.14 * H, yBase + 0.215 * H],
+      [-0.07 * H, yBase + 0.175 * H],
+      [0.00 * H, yBase + 0.235 * H],
+      [0.07 * H, yBase + 0.175 * H],
+      [0.14 * H, yBase + 0.215 * H],
+      [0.21 * H, yBase + 0.145 * H],
+      [0.28 * H, yBase + 0.18 * H],
+      [0.36 * H, yBase + 0.11 * H],
+      [0.33 * H, yBase + 0.03 * H],
+    ];
+    addOutlinedPart(hatGroup, frillPts, capWhite, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Subtle pleat lines between scallops
+    for (const [px0, py0, px1, py1] of [
+      [-0.19 * H, yBase + 0.08 * H, -0.21 * H, yBase + 0.145 * H],
+      [-0.065 * H, yBase + 0.095 * H, -0.07 * H, yBase + 0.175 * H],
+      [0.065 * H, yBase + 0.095 * H, 0.07 * H, yBase + 0.175 * H],
+      [0.19 * H, yBase + 0.08 * H, 0.21 * H, yBase + 0.145 * H],
+    ]) {
+      addInkBar(hatGroup, px0, py0, px1, py1, 0.012 * H, pleatMat);
+      hatGroup.children[hatGroup.children.length - 1].position.z = 0.0025;
+    }
+
+    // Crisp front band hugging the crown
+    const bandPts = [
+      [-0.31 * H, yBase - 0.01 * H],
+      [0.00 * H, yBase + 0.008 * H],
+      [0.31 * H, yBase - 0.01 * H],
+      [0.29 * H, yBase + 0.088 * H],
+      [0.00 * H, yBase + 0.106 * H],
+      [-0.29 * H, yBase + 0.088 * H],
+    ];
+    addOutlinedPart(hatGroup, bandPts, capWhite, outlineMat, 0.0032, hatOutlineMeshes, hatRimMeshes, contours);
+  } else if (hatKey === 'officercap') {
+    // Peaked ship officer's cap: off-white top (#f4f1ea), black band, black glossy visor, small gold badge
+    const brimCenterY = 0.3864 * H + wigLift;
+    const crownPts = [
+      [-0.43 * H, brimCenterY],
+      [0.43 * H, brimCenterY],
+      [0.50 * H, brimCenterY + 0.25 * H],
+      [0.22 * H, brimCenterY + 0.33 * H],
+      [-0.22 * H, brimCenterY + 0.33 * H],
+      [-0.50 * H, brimCenterY + 0.25 * H],
+    ];
+    addOutlinedPart(hatGroup, crownPts, 0xf4f1ea, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
+
+    const band = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.85 * H, 0.075 * H),
+      makeInkMaterial(0x16181e, { offsetFactor: -2, offsetUnits: -2 })
+    );
+    band.position.set(0, brimCenterY + 0.052 * H, 0.002);
+    hatGroup.add(band);
+
+    const visorPts = [
+      [-0.46 * H, brimCenterY - 0.018 * H],
+      [0.00 * H, brimCenterY - 0.064 * H],
+      [0.46 * H, brimCenterY - 0.018 * H],
+      [0.42 * H, brimCenterY + 0.024 * H],
+      [-0.42 * H, brimCenterY + 0.024 * H],
+    ];
+    const visorMesh = addOutlinedPart(hatGroup, visorPts, 0x111217, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
+    visorMesh.material.dispose();
+    visorMesh.material = gloss({ base: '#111217', roughness: 0.12, clearcoat: 1 });
+
+    // Subtle specular sheen bar on the patent-leather visor
+    const glint = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.32 * H, 0.014 * H),
+      makeInkMaterial(0x5c687a, { offsetFactor: -2.4, offsetUnits: -2.4 })
+    );
+    glint.position.set(-0.08 * H, brimCenterY - 0.016 * H, 0.0035);
+    glint.rotation.z = -0.05;
+    hatGroup.add(glint);
+
+    // Small gold officer badge
+    const badgeOut = new THREE.Mesh(
+      new THREE.CircleGeometry(0.058 * H, 14),
+      makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -2.3, offsetUnits: -2.3 })
+    );
+    badgeOut.position.set(0, brimCenterY + 0.175 * H, 0.0022);
+    const badgeGold = new THREE.Mesh(
+      new THREE.CircleGeometry(0.044 * H, 14),
+      gloss({ base: '#e8b84a', metal: 1 })
+    );
+    badgeGold.position.set(0, brimCenterY + 0.175 * H, 0.0025);
+    hatGroup.add(badgeOut, badgeGold);
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -871,6 +968,55 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.44 * H, 0.13 * H],
     ];
     addOutlinedPart(group, curlPts, 0x1c1c20, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+  } else if (hairKey === 'stewbun') {
+    // Dark brown (#3b2a20) hair parted in the middle with a low bun peeking at the back/nape
+    const hairColor = 0x3b2a20;
+    const bunPts = [];
+    const bunCx = -0.44 * H;
+    const bunCy = -0.24 * H;
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2;
+      bunPts.push([bunCx + Math.cos(a) * 0.165 * H, bunCy + Math.sin(a) * 0.15 * H]);
+    }
+    addOutlinedPart(group, bunPts, hairColor, outlineMat, -0.005, outlineMeshes, rimMeshes, contours);
+
+    // Inner coil ring inside the bun so it reads as coiled hair
+    const coilMat = makeInkMaterial(0x221711, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    addInkBar(group, bunCx - 0.07 * H, bunCy + 0.04 * H, bunCx - 0.02 * H, bunCy - 0.05 * H, 0.016 * H, coilMat);
+    group.children[group.children.length - 1].position.z = -0.0044;
+
+    const stewHairPts = [
+      [-0.47 * H, -0.18 * H],
+      [-0.53 * H, 0.02 * H],
+      [-0.52 * H, 0.24 * H],
+      [-0.42 * H, 0.42 * H],
+      [-0.20 * H, 0.515 * H],
+      [0.00 * H, 0.485 * H],
+      [0.20 * H, 0.515 * H],
+      [0.42 * H, 0.42 * H],
+      [0.52 * H, 0.24 * H],
+      [0.53 * H, 0.02 * H],
+      [0.47 * H, -0.18 * H],
+      [0.42 * H, -0.14 * H],
+      [0.43 * H, 0.08 * H],
+      [0.36 * H, 0.25 * H],
+      [0.18 * H, 0.33 * H],
+      [0.00 * H, 0.285 * H],
+      [-0.18 * H, 0.33 * H],
+      [-0.36 * H, 0.25 * H],
+      [-0.43 * H, 0.08 * H],
+      [-0.42 * H, -0.14 * H],
+    ];
+    addOutlinedPart(group, stewHairPts, hairColor, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Center part line and soft side-sweep wave marks
+    const partMat = makeInkMaterial(0x20150f, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    addInkBar(group, 0, 0.29 * H, 0, 0.485 * H, 0.018 * H, partMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
+    addInkBar(group, -0.03 * H, 0.39 * H, -0.28 * H, 0.36 * H, 0.014 * H, partMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
+    addInkBar(group, 0.03 * H, 0.39 * H, 0.28 * H, 0.36 * H, 0.014 * H, partMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
   }
   // 'bald' or none: leaves clean head silhouette
 
@@ -2177,6 +2323,132 @@ export function createPropsSet(H, outlineMat, def = {}) {
   addOutlinedPart(stickGroup, twigPts, 0x6e4726, outlineMat, 0.0002, outlineMeshes);
   root.add(stickGroup);
 
+  // 19. Toothbrush (bone white handle, row of bristles, ~0.6 H long)
+  const toothbrushGroup = new THREE.Group();
+  const tbHandlePts = [
+    [-0.022 * H, -0.14 * H],
+    [0.022 * H, -0.14 * H],
+    [0.018 * H, 0.28 * H],
+    [0.024 * H, 0.46 * H],
+    [-0.024 * H, 0.46 * H],
+    [-0.018 * H, 0.28 * H],
+  ];
+  addOutlinedPart(toothbrushGroup, tbHandlePts, 0xf2ede0, outlineMat, 0, outlineMeshes);
+  const tbBristlePts = [
+    [-0.088 * H, 0.31 * H],
+    [-0.020 * H, 0.31 * H],
+    [-0.020 * H, 0.45 * H],
+    [-0.088 * H, 0.45 * H],
+  ];
+  addOutlinedPart(toothbrushGroup, tbBristlePts, 0xfaf8f2, outlineMat, 0.0004, outlineMeshes);
+  for (let i = 0; i < 4; i++) {
+    const by = (0.338 + i * 0.032) * H;
+    addInkBar(toothbrushGroup, -0.022 * H, by, -0.085 * H, by, 0.010 * H, inkMat);
+    toothbrushGroup.children[toothbrushGroup.children.length - 1].position.z = 0.0008;
+  }
+  root.add(toothbrushGroup);
+
+  // 20. Swaddled baby in cream blanket with small round pink face and closed eyes
+  const babyGroup = new THREE.Group();
+  const swaddlePts = [
+    [-0.38 * H, -0.06 * H],
+    [-0.36 * H, 0.12 * H],
+    [-0.18 * H, 0.21 * H],
+    [0.16 * H, 0.19 * H],
+    [0.38 * H, 0.08 * H],
+    [0.39 * H, -0.08 * H],
+    [0.22 * H, -0.20 * H],
+    [-0.18 * H, -0.21 * H],
+  ];
+  addOutlinedPart(babyGroup, swaddlePts, 0xf4ebd6, outlineMat, 0, outlineMeshes);
+  const foldMat = makeInkMaterial(0xd8ccb4, { offsetFactor: -1.8, offsetUnits: -1.8 });
+  addInkBar(babyGroup, -0.04 * H, 0.17 * H, 0.14 * H, -0.17 * H, 0.018 * H, foldMat);
+  babyGroup.children[babyGroup.children.length - 1].position.z = 0.0004;
+  addInkBar(babyGroup, 0.12 * H, 0.16 * H, 0.28 * H, -0.12 * H, 0.016 * H, foldMat);
+  babyGroup.children[babyGroup.children.length - 1].position.z = 0.0004;
+  const babyHeadOut = new THREE.Mesh(new THREE.CircleGeometry(0.155 * H, 18), inkMat);
+  babyHeadOut.position.set(-0.20 * H, 0.02 * H, 0.0006);
+  const babyHeadFill = new THREE.Mesh(
+    new THREE.CircleGeometry(0.138 * H, 18),
+    makeInkMaterial(0xf7c5be, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  babyHeadFill.position.set(-0.20 * H, 0.02 * H, 0.0008);
+  babyGroup.add(babyHeadOut, babyHeadFill);
+  for (const s of [-1, 1]) {
+    const ex = -0.20 * H + s * 0.052 * H;
+    const ey = 0.032 * H;
+    addInkBar(babyGroup, ex - 0.028 * H, ey, ex, ey - 0.012 * H, 0.012 * H, inkMat);
+    babyGroup.children[babyGroup.children.length - 1].position.z = 0.0011;
+    addInkBar(babyGroup, ex, ey - 0.012 * H, ex + 0.028 * H, ey, 0.012 * H, inkMat);
+    babyGroup.children[babyGroup.children.length - 1].position.z = 0.0011;
+  }
+  const babyMouth = new THREE.Mesh(new THREE.CircleGeometry(0.014 * H, 10), inkMat);
+  babyMouth.position.set(-0.20 * H, -0.032 * H, 0.0011);
+  babyGroup.add(babyMouth);
+  babyGroup.rotation.z = 0.22;
+  root.add(babyGroup);
+
+  // 21. Lifebelt (white ring with four red bands worn around the torso at chest height)
+  const lifebeltGroup = new THREE.Group();
+  const lbOuterRx = 0.54 * H;
+  const lbOuterRy = 0.31 * H;
+  const lbInnerRx = 0.31 * H;
+  const lbInnerRy = 0.14 * H;
+  const lbSegs = 32;
+  const lbOuterPts = [];
+  const lbInnerPts = [];
+  for (let i = 0; i < lbSegs; i++) {
+    const a = (i / lbSegs) * Math.PI * 2;
+    lbOuterPts.push([Math.cos(a) * lbOuterRx, Math.sin(a) * lbOuterRy]);
+    lbInnerPts.push([Math.cos(a) * lbInnerRx, Math.sin(a) * lbInnerRy]);
+  }
+  const lbShape = new THREE.Shape();
+  lbShape.moveTo(lbOuterPts[0][0], lbOuterPts[0][1]);
+  for (let i = 1; i < lbSegs; i++) lbShape.lineTo(lbOuterPts[i][0], lbOuterPts[i][1]);
+  lbShape.closePath();
+  const lbHole = new THREE.Path();
+  lbHole.moveTo(lbInnerPts[0][0], lbInnerPts[0][1]);
+  for (let i = lbSegs - 1; i >= 1; i--) lbHole.lineTo(lbInnerPts[i][0], lbInnerPts[i][1]);
+  lbHole.closePath();
+  lbShape.holes.push(lbHole);
+  const lbFill = new THREE.Mesh(
+    new THREE.ShapeGeometry(lbShape),
+    makeInkMaterial(0xf4f1ea, { offsetFactor: -1.6, offsetUnits: -1.6 })
+  );
+  lbFill.position.z = 0;
+  lifebeltGroup.add(lbFill);
+  const lbOuterOutline = createOutlineRibbon(lbOuterPts, outlineMat, 0.0008);
+  lifebeltGroup.add(lbOuterOutline);
+  outlineMeshes.push(lbOuterOutline);
+  for (let i = 0; i < lbSegs; i++) {
+    const p0 = lbInnerPts[i];
+    const p1 = lbInnerPts[(i + 1) % lbSegs];
+    addInkBar(lifebeltGroup, p0[0], p0[1], p1[0], p1[1], 0.022 * H, inkMat);
+    lifebeltGroup.children[lifebeltGroup.children.length - 1].position.z = 0.0008;
+  }
+  const bandRedMat = makeInkMaterial(0xc9322c, { offsetFactor: -2.0, offsetUnits: -2.0 });
+  for (const ang of [Math.PI * 0.25, Math.PI * 0.75, Math.PI * 1.25, Math.PI * 1.75]) {
+    const da = 0.18;
+    const a0 = ang - da;
+    const a1 = ang + da;
+    const bShape = new THREE.Shape();
+    bShape.moveTo(Math.cos(a0) * lbInnerRx, Math.sin(a0) * lbInnerRy);
+    bShape.lineTo(Math.cos(a0) * lbOuterRx, Math.sin(a0) * lbOuterRy);
+    bShape.lineTo(Math.cos(ang) * lbOuterRx, Math.sin(ang) * lbOuterRy);
+    bShape.lineTo(Math.cos(a1) * lbOuterRx, Math.sin(a1) * lbOuterRy);
+    bShape.lineTo(Math.cos(a1) * lbInnerRx, Math.sin(a1) * lbInnerRy);
+    bShape.lineTo(Math.cos(ang) * lbInnerRx, Math.sin(ang) * lbInnerRy);
+    bShape.closePath();
+    const bMesh = new THREE.Mesh(new THREE.ShapeGeometry(bShape), bandRedMat);
+    bMesh.position.z = 0.0005;
+    lifebeltGroup.add(bMesh);
+    addInkBar(lifebeltGroup, Math.cos(a0) * lbInnerRx, Math.sin(a0) * lbInnerRy, Math.cos(a0) * lbOuterRx, Math.sin(a0) * lbOuterRy, 0.016 * H, inkMat);
+    lifebeltGroup.children[lifebeltGroup.children.length - 1].position.z = 0.0007;
+    addInkBar(lifebeltGroup, Math.cos(a1) * lbInnerRx, Math.sin(a1) * lbInnerRy, Math.cos(a1) * lbOuterRx, Math.sin(a1) * lbOuterRy, 0.016 * H, inkMat);
+    lifebeltGroup.children[lifebeltGroup.children.length - 1].position.z = 0.0007;
+  }
+  root.add(lifebeltGroup);
+
   function hideAll() {
     purseGroup.visible = false;
     coinsGroup.visible = false;
@@ -2198,7 +2470,14 @@ export function createPropsSet(H, outlineMat, def = {}) {
     watercanGroup.visible = false;
     fishingrodGroup.visible = false;
     stickGroup.visible = false;
+    toothbrushGroup.visible = false;
+    babyGroup.visible = false;
+    lifebeltGroup.visible = false;
   }
+
+  const bodyH = typeof def.bodyH === 'number' ? def.bodyH : 1.0;
+  const shY = bodyH * 0.72;
+  const isHitlerHair = normKey(def.hair) === 'hitlerhair';
 
   function updateForPose(poseName, armLWorld, armRWorld, frame, faceExtras = []) {
     hideAll();
@@ -2210,6 +2489,9 @@ export function createPropsSet(H, outlineMat, def = {}) {
     const hasWatercan = activeExtras.has('watercan');
     const hasFishingrod = activeExtras.has('fishingrod');
     const hasStick = activeExtras.has('stick');
+    const hasToothbrush = activeExtras.has('brush') && !isHitlerHair;
+    const hasBaby = activeExtras.has('baby');
+    const hasLifebelt = activeExtras.has('lifebelt');
     if (hasHookstick) {
       hookstick.visible = true;
       hookstick.position.set(armRWorld[0], armRWorld[1], 0.001);
@@ -2294,6 +2576,46 @@ export function createPropsSet(H, outlineMat, def = {}) {
       } else {
         stickGroup.rotation.z = -0.38;
       }
+    }
+    if (hasToothbrush) {
+      toothbrushGroup.visible = true;
+      if (k === 'brushteeth') {
+        toothbrushGroup.position.set(armRWorld[0] + 0.01 * H, armRWorld[1] + 0.01 * H, 0.002);
+        toothbrushGroup.rotation.z = 0.72;
+      } else if (k === 'walk') {
+        toothbrushGroup.position.set(armRWorld[0], armRWorld[1] + 0.14 * H, 0.002);
+        toothbrushGroup.rotation.z = -0.06 + Math.sin((frame / 30) * 1.8 * Math.PI * 2) * 0.15;
+      } else {
+        toothbrushGroup.position.set(armRWorld[0], armRWorld[1] + 0.14 * H, 0.002);
+        toothbrushGroup.rotation.z = -0.06;
+      }
+    }
+    if (hasBaby) {
+      babyGroup.visible = true;
+      const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+      const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+      babyGroup.position.set(mx, k === 'cradle' ? my + 0.06 * H : my + 0.36 * H, 0.0025);
+    }
+    if (hasLifebelt) {
+      lifebeltGroup.visible = true;
+      const cx = (armLWorld[0] + armRWorld[0]) * 0.5;
+      const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+      let hipY = armLWorld[1] - (shY - 0.72) * H;
+      if (k === 'swim') hipY = my - (shY - 0.12) * H;
+      else if (k === 'jump') hipY = my - (shY + 0.68) * H;
+      else if (k === 'cradle') hipY = my - (shY - 0.32) * H;
+      else if (k === 'walk') hipY = my - (shY - 0.60) * H;
+      else if (k === 'run') hipY = my - (shY - 0.12) * H;
+      else if (k === 'sit' || k === 'sofa' || k === 'sitsmug' || k === 'readscroll') hipY = my - (shY - 0.44) * H;
+      else if (k === 'pilot') hipY = my - (shY - 0.04) * H;
+      else if (k === 'cheer') hipY = my - (shY + 0.72) * H;
+      else if (k === 'armswide') hipY = my - (shY + 0.44) * H;
+      else if (k === 'shrug') hipY = my - (shY + 0.12) * H;
+      else if (k === 'armscrossed') hipY = my - (shY - 0.25) * H;
+      else if (k === 'grabhead') hipY = my - (bodyH + 0.72) * H;
+      const chestY = hipY + bodyH * 0.54 * H;
+      lifebeltGroup.position.set(cx, chestY, 0.0028);
+      lifebeltGroup.scale.set(1, Math.min(1, bodyH / 0.85), 1);
     }
     if (hasRoll) {
       rollProp.visible = true;

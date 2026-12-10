@@ -1,0 +1,215 @@
+{
+  "slug": "uns-c1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 10
+    }
+  },
+  "cast": {
+    "violet": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#2b2f3a",
+      "hair": "stewbun",
+      "hat": "stewcap",
+      "extras": ["apron", "collar"]
+    },
+    "officer": {
+      "body": "bean",
+      "bodyH": 1.04,
+      "color": "#1d2333",
+      "hat": "officercap",
+      "extras": ["buttons", "collar"]
+    },
+    "littlev": {
+      "body": "bean",
+      "bodyH": 0.62,
+      "color": "#e9e2d0",
+      "hair": "stewbun"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.5,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.12, 7.15], "target": [0, 1.00, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.10, 6.95], "target": [0, 1.00, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "violet",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["brush"] },
+            { "t": 0.6, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["brush"] },
+            { "t": 1.2, "eyes": "smug", "brows": "raised", "mouth": "smirk", "extras": ["brush"] },
+            { "t": 1.9, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["brush"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 2.5,
+      "t1": 5.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.12, 7.15], "target": [0, 1.00, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.10, 6.95], "target": [0, 1.00, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "violet",
+          "at": "center",
+          "offset": [-0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "cradle" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["baby"] },
+            { "t": 0.8, "eyes": "dot", "brows": "flat", "mouth": "smirk", "extras": ["baby"] },
+            { "t": 1.6, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["baby"] }
+          ]
+        },
+        {
+          "id": "officer",
+          "at": "center",
+          "offset": [0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.0, "pose": "salute" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 1.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 1.8, "eyes": "dot", "brows": "raised", "mouth": "line" }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s03",
+      "t0": 5.0,
+      "t1": 7.5,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.12, 7.15], "target": [0, 1.00, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.10, 6.95], "target": [0, 1.00, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "violet",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "swim" },
+            { "t": 2.0, "pose": "jump" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": ["lifebelt", "wet"] },
+            { "t": 0.8, "eyes": "squint", "brows": "worried", "mouth": "grimace", "extras": ["lifebelt", "wet"] },
+            { "t": 1.6, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["lifebelt", "wet"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s04",
+      "t0": 7.5,
+      "t1": 10.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.04, 7.15], "target": [0, 0.95, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.02, 6.95], "target": [0, 0.95, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "littlev",
+          "at": "center",
+          "offset": [-0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "worried", "mouth": "line", "extras": ["sick"] },
+            { "t": 0.9, "eyes": "side", "brows": "worried", "mouth": "grimace", "extras": ["sick"] },
+            { "t": 1.8, "eyes": "dot", "brows": "worried", "mouth": "o", "extras": ["sick"] }
+          ]
+        },
+        {
+          "id": "violet",
+          "at": "center",
+          "offset": [0.45, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "brushteeth" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["brush"] },
+            { "t": 0.8, "eyes": "dot", "brows": "flat", "mouth": "closed", "extras": ["brush"] },
+            { "t": 1.6, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["brush"] }
+          ]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

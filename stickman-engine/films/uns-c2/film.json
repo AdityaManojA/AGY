@@ -1,0 +1,357 @@
+{
+  "slug": "uns-c2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 12,
+      "maxBlur": 12
+    }
+  },
+  "cast": {
+    "violet": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#2b2f3a",
+      "hair": "sidepart",
+      "extras": ["collar"]
+    },
+    "doctor": {
+      "body": "bean",
+      "bodyH": 1.02,
+      "color": "#3a3a3a",
+      "hat": "tophat",
+      "extras": ["collar"]
+    },
+    "sailor": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#2a3550",
+      "hat": "flatcap",
+      "extras": ["collar"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.0,
+      "set": "liner",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 4.8,
+        "arrive": {
+          "from": { "pos": [0.3, 1.62, 4.1], "target": [0.3, 1.15, -1.2] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.3, 1.55, 3.8], "target": [0.3, 1.15, -1.2] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "violet",
+          "at": "bedroom.bed",
+          "poses": [{ "t": 0.0, "pose": "sit" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "line" }]
+        },
+        {
+          "id": "doctor",
+          "at": "bedroom.side",
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [{ "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "o" }]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 2.0,
+      "t1": 4.0,
+      "set": "liner",
+      "setOpts": { "variant": "olympic" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 31.8,
+        "arrive": {
+          "from": { "pos": [164.0, 5.8, 29.0], "target": [161.0, 2.2, -3.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [164.0, 5.5, 28.0], "target": [161.0, 2.2, -3.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "liner",
+          "anim": [
+            { "t": 0.0, "do": "sail", "dur": 2.0, "from": [150.0, 0.0, -5.0], "to": [158.0, 0.0, -5.0] }
+          ]
+        },
+        {
+          "id": "warship",
+          "anim": [
+            { "t": 0.0, "do": "sail", "dur": 1.6, "from": [180.0, 0.0, -2.5], "to": [171.0, 0.0, -2.5] }
+          ]
+        },
+        {
+          "id": "bump",
+          "anim": [
+            { "t": 0.7, "do": "bump", "at": [164.0, 0.8, -2.8] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 4.0,
+      "t1": 6.0,
+      "set": "liner",
+      "setOpts": { "variant": "britannic" },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 28.8,
+        "arrive": {
+          "from": { "pos": [164.0, 5.1, 26.0], "target": [161.0, 2.0, -3.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [164.0, 4.8, 25.0], "target": [161.0, 2.0, -3.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "liner",
+          "anim": [
+            { "t": 0.0, "do": "sail", "dur": 2.0, "from": [156.0, 0.0, -4.0], "to": [162.0, 0.0, -4.0] },
+            { "t": 0.8, "do": "list", "dur": 1.2 }
+          ]
+        },
+        {
+          "id": "mine",
+          "anim": [
+            { "t": 0.8, "do": "blast", "at": [168.0, 0.2, -0.5] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.0,
+      "t1": 8.0,
+      "set": "liner",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 7.0,
+        "arrive": {
+          "from": { "pos": [240.8, 2.0, 6.6], "target": [241.0, 1.0, -1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [240.8, 1.9, 6.2], "target": [241.0, 1.0, -1.6] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "violet",
+          "at": "boatdeck.boat",
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "boat16",
+          "anim": [
+            { "t": 0.3, "do": "lower", "dur": 1.5 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 8.0,
+      "t1": 10.0,
+      "set": "liner",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 7.5,
+        "arrive": {
+          "from": { "pos": [320.2, 2.1, 7.9], "target": [320.0, 1.1, -1.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [320.2, 2.0, 7.5], "target": [320.0, 1.1, -1.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "violet",
+          "ride": { "prop": "lifeboat", "seat": "2" },
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "line" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "lifeboat",
+          "anim": [
+            { "t": 0.0, "do": "bob" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 10.0,
+      "t1": 12.0,
+      "set": "liner",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 3.2,
+        "arrive": {
+          "from": { "pos": [480.0, 1.5, 2.6], "target": [480.1, 1.15, -1.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [480.0, 1.45, 2.4], "target": [480.1, 1.15, -1.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "violet",
+          "at": "cabin.wash",
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.85, "pose": "grab" }
+          ],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "cabin",
+          "anim": [
+            { "t": 0.2, "do": "tilt", "dur": 1.4 }
+          ]
+        },
+        {
+          "id": "cup",
+          "anim": [
+            { "t": 0.9, "do": "grab" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "t0": 12.0,
+      "t1": 14.0,
+      "set": "liner",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 12.0,
+        "arrive": {
+          "from": { "pos": [562.0, 3.35, 14.0], "target": [560.5, 1.2, -2.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [562.0, 3.2, 13.5], "target": [560.5, 1.2, -2.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "sailor",
+          "ride": { "prop": "driftboat", "seat": "2" },
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "openshout" }]
+        },
+        {
+          "id": "violet",
+          "at": "stern.water",
+          "poses": [{ "t": 0.0, "pose": "wave" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "props",
+          "anim": [
+            { "t": 0.0, "do": "spin" }
+          ]
+        },
+        {
+          "id": "driftboat",
+          "anim": [
+            { "t": 0.0, "do": "drift", "dur": 2.0, "from": [565.5, 0.0, 2.8], "to": [560.5, 0.0, -0.5] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "t0": 14.0,
+      "t1": 16.0,
+      "set": "liner",
+      "setOpts": {},
+      "light": "storm",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 7.2,
+        "arrive": {
+          "from": { "pos": [640.0, 0.8, 7.6], "target": [640.0, 1.2, -1.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [640.0, 0.7, 7.2], "target": [640.0, 1.2, -1.0] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "violet",
+          "at": "under.float",
+          "poses": [{ "t": 0.0, "pose": "grabhead" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "o" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "keel",
+          "anim": [
+            { "t": 0.0, "do": "pass", "dur": 2.0 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -155,7 +155,7 @@ async function init() {
       if (!propObj || !seatObj) {
         throw new Error(`src/main.js: shot "${shot.id}" actor "${actorSpec.id}" ride target "${actorSpec.ride.prop}.${seatKey}" not found`);
       }
-      propObj.updateMatrixWorld(true);
+      propObj.updateWorldMatrix(true, true); // parents too: on a shot's first frame the zone group matrix is stale
       seatObj.matrixWorld.decompose(_ridePos, _rideQuat, _rideScale);
       char.group.position.copy(_ridePos);
       char.group.quaternion.copy(_rideQuat);

@@ -543,6 +543,52 @@ export const BUILDERS = {
     armL: { root: [-0.38, shY], ctrl: [-0.14, shY - 0.24], end: [0.26, shY - 0.28] },
     armR: { root: [0.38, shY], ctrl: [0.56, shY - 0.20], end: [0.48, shY - 0.26] },
   }),
+
+  brushteeth: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 3.6);
+    const scrub = Math.sin(p) * 0.055;
+    return makePose(shY, {
+      bodyTilt: 0.03,
+      headTilt: 0.04 + Math.sin(p) * 0.02,
+      armL: { root: [-0.38, shY], ctrl: [-0.50, shY - 0.34], end: [-0.46, shY - 0.72] },
+      armR: { root: [0.38, shY], ctrl: [0.64 + scrub * 0.3, shY - 0.02], end: [0.24 + scrub, bodyH - 0.04] },
+    });
+  },
+
+  cradle: (shY) => makePose(shY, {
+    bodyTilt: 0.03,
+    headTilt: -0.08,
+    armL: { root: [-0.38, shY], ctrl: [-0.64, shY - 0.30], end: [-0.20, shY - 0.32] },
+    armR: { root: [0.38, shY], ctrl: [0.64, shY - 0.30], end: [0.20, shY - 0.32] },
+  }),
+
+  swim: (shY, bodyH = 1.0, frame = 0, seed = '') => {
+    const p = cyclePhase(frame, seed, 1.8);
+    const sL = Math.sin(p);
+    const cL = Math.cos(p);
+    const sR = -sL;
+    const cR = -cL;
+    return makePose(shY, {
+      bodyOffset: [0, Math.sin(p * 2) * 0.03],
+      bodyTilt: 0,
+      headTilt: Math.sin(p) * 0.04,
+      armL: { root: [-0.38, shY], ctrl: [-0.68, shY - 0.08 + cL * 0.14], end: [-0.52 + sL * 0.14, shY - 0.12 + cL * 0.24] },
+      armR: { root: [0.38, shY], ctrl: [0.68, shY - 0.08 + cR * 0.14], end: [0.52 + sR * 0.14, shY - 0.12 + cR * 0.24] },
+      legL: { root: [-0.16, 0.02], ctrl: [-0.26, -0.36 + sL * 0.12], end: [-0.22, -0.82 + sL * 0.22] },
+      legR: { root: [0.16, 0.02], ctrl: [0.26, -0.36 + sR * 0.12], end: [0.22, -0.82 + sR * 0.22] },
+    });
+  },
+
+  jump: (shY) => makePose(shY, {
+    bodyOffset: [0, 0.14],
+    bodyTilt: -0.04,
+    squash: 1.05,
+    headTilt: 0.06,
+    armL: { root: [-0.38, shY], ctrl: [-0.72, shY + 0.24], end: [-0.68, shY + 0.68] },
+    armR: { root: [0.38, shY], ctrl: [0.72, shY + 0.24], end: [0.68, shY + 0.68] },
+    legL: { root: [-0.16, 0.02], ctrl: [-0.46, -0.10], end: [-0.24, -0.58] },
+    legR: { root: [0.16, 0.02], ctrl: [0.46, -0.10], end: [0.24, -0.58] },
+  }),
 };
 
 export const POSE_NAMES = Object.keys(BUILDERS);
