@@ -72,6 +72,75 @@ function jitterGeo(geo, seedStr, amp, scaleY = 1, flatBottom = false) {
 
 function makeGroundDisc(cx, cz, radius, y, kind, seed, trackGeo, disposables) {
   const rand = rng(`dress:disc:${seed}`);
+  if (kind === 'mud') {
+    const segs = 80;
+    const rings = [0.52, 0.74, 0.84, 0.92, 1.0];
+    const vertCount = 1 + rings.length * segs;
+    const positions = new Float32Array(vertCount * 3);
+    const normals = new Float32Array(vertCount * 3);
+    const uvs = new Float32Array(vertCount * 2);
+    const mudLocal = new Float32Array(vertCount * 2);
+    const tileM = 5.5;
+
+    normals[1] = 1;
+    uvs[0] = cx / tileM;
+    uvs[1] = cz / tileM;
+
+    let vi = 1;
+    for (let rIdx = 0; rIdx < rings.length; rIdx++) {
+      const frac = rings[rIdx];
+      const rr = radius * frac;
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const ca = Math.cos(a);
+        const sa = Math.sin(a);
+        const vx = ca * rr;
+        const vz = sa * rr;
+        positions[vi * 3] = vx;
+        positions[vi * 3 + 2] = vz;
+        normals[vi * 3 + 1] = 1;
+        uvs[vi * 2] = (vx + cx) / tileM;
+        uvs[vi * 2 + 1] = (vz + cz) / tileM;
+        mudLocal[vi * 2] = ca * frac;
+        mudLocal[vi * 2 + 1] = sa * frac;
+        vi++;
+      }
+    }
+
+    const indices = [];
+    for (let i = 0; i < segs; i++) {
+      const next = (i + 1) % segs;
+      indices.push(0, 1 + next, 1 + i);
+    }
+    for (let rIdx = 0; rIdx < rings.length - 1; rIdx++) {
+      const r0 = 1 + rIdx * segs;
+      const r1 = 1 + (rIdx + 1) * segs;
+      for (let i = 0; i < segs; i++) {
+        const next = (i + 1) % segs;
+        indices.push(r0 + i, r1 + next, r1 + i);
+        indices.push(r0 + i, r0 + next, r1 + next);
+      }
+    }
+
+    const geo = trackGeo(new THREE.BufferGeometry());
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    geo.setAttribute('mudLocal', new THREE.BufferAttribute(mudLocal, 2));
+    geo.setIndex(indices);
+
+    const mat = createGroundMaterial(kind, seed, disposables);
+    if (mat.userData?.mudUniforms?.uMudFeatherFrac) {
+      mat.userData.mudUniforms.uMudFeatherFrac.value = clamp(0.85 / radius, 0.06, 0.42);
+    }
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(cx, y, cz);
+    mesh.receiveShadow = true;
+    mesh.castShadow = false;
+    mesh.renderOrder = 1;
+    return mesh;
+  }
+
   const segs = 56;
   const p1 = rand() * Math.PI * 2;
   const p2 = rand() * Math.PI * 2;
@@ -746,6 +815,690 @@ function scatterProps(group, propSpecs, surfaceY, defaultArea, isClear, rand, tr
   }
 }
 
+function smoothstep(edge0, edge1, x) {
+  if (edge0 === edge1) return x < edge0 ? 0 : 1;
+  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+function minCircleClearance(circles, x, z, extra = 0) {
+  let minDist = Infinity;
+  for (let i = 0; i < circles.length; i++) {
+    const k = circles[i];
+    const d = Math.hypot(x - k.x, z - k.z) - (k.r + extra);
+    if (d < minDist) minDist = d;
+  }
+  return minDist;
+}
+
+function pushRgbaTri(
+  positions,
+  normals,
+  colors,
+  ax, ay, az,
+  bx, by, bz,
+  cx, cy, cz,
+  ca, aa,
+  cb, ab,
+  cc, ac,
+  uvs = null,
+  ua = null,
+  ub = null,
+  uc = null
+) {
+  let rx = bx, ry = by, rz = bz, rCol = cb, rA = ab, rUv = ub;
+  let sx = cx, sy = cy, sz = cz, sCol = cc, sA = ac, sUv = uc;
+
+  const abx = rx - ax, aby = ry - ay, abz = rz - az;
+  const acx = sx - ax, acy = sy - ay, acz = sz - az;
+  let cpx = aby * acz - abz * acy;
+  let cpy = abz * acx - abx * acz;
+  let cpz = abx * acy - aby * acx;
+  if (cpy < 0) {
+    rx = cx; ry = cy; rz = cz; rCol = cc; rA = ac; rUv = uc;
+    sx = bx; sy = by; sz = bz; sCol = cb; sA = ab; sUv = ub;
+    cpx = -cpx; cpy = -cpy; cpz = -cpz;
+  }
+  const len = Math.hypot(cpx, cpy, cpz) || 1;
+  const nx = cpx / len;
+  const ny = cpy / len;
+  const nz = cpz / len;
+
+  positions.push(ax, ay, az, rx, ry, rz, sx, sy, sz);
+  normals.push(nx, ny, nz, nx, ny, nz, nx, ny, nz);
+  colors.push(
+    ca.r, ca.g, ca.b, aa,
+    rCol.r, rCol.g, rCol.b, rA,
+    sCol.r, sCol.g, sCol.b, sA
+  );
+  if (uvs && ua && rUv && sUv) {
+    uvs.push(ua[0], ua[1], rUv[0], rUv[1], sUv[0], sUv[1]);
+  }
+}
+
+function emitStripSegment(positions, normals, colors, rowA, rowB, yA, yB, uvs = null) {
+  for (let k = 0; k < rowA.length - 1; k++) {
+    const a0 = rowA[k];
+    const a1 = rowA[k + 1];
+    const b0 = rowB[k];
+    const b1 = rowB[k + 1];
+    if (a0.a <= 0.001 && a1.a <= 0.001 && b0.a <= 0.001 && b1.a <= 0.001) continue;
+    const ya0 = yA[k] ?? yA[0];
+    const ya1 = yA[k + 1] ?? yA[0];
+    const yb0 = yB[k] ?? yB[0];
+    const yb1 = yB[k + 1] ?? yB[0];
+    pushRgbaTri(
+      positions, normals, colors,
+      a0.x, ya0, a0.z,
+      a1.x, ya1, a1.z,
+      b0.x, yb0, b0.z,
+      a0.col, a0.a, a1.col, a1.a, b0.col, b0.a,
+      uvs, a0.uv, a1.uv, b0.uv
+    );
+    pushRgbaTri(
+      positions, normals, colors,
+      a1.x, ya1, a1.z,
+      b1.x, yb1, b1.z,
+      b0.x, yb0, b0.z,
+      a1.col, a1.a, b1.col, b1.a, b0.col, b0.a,
+      uvs, a1.uv, b1.uv, b0.uv
+    );
+  }
+}
+
+function buildRgbaGeo(positions, normals, colors, trackGeo, extraUv = null, extraUvName = 'puddleUv') {
+  if (positions.length === 0) return null;
+  const geo = trackGeo(new THREE.BufferGeometry());
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
+  if (extraUv && extraUv.length > 0) {
+    geo.setAttribute(extraUvName, new THREE.Float32BufferAttribute(extraUv, 2));
+  }
+  return geo;
+}
+
+function applyMudGrazingClamp(mat, key, indMult, dirMult, specTint = null) {
+  mat.customProgramCacheKey = () => key;
+  mat.onBeforeCompile = (shader) => {
+    const tintLine = specTint
+      ? `reflectedLight.indirectSpecular *= vec3(${specTint[0]}, ${specTint[1]}, ${specTint[2]});`
+      : '';
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <lights_fragment_end>',
+      `
+      #include <lights_fragment_end>
+      {
+        vec3 decalDiff = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+        float decalLuma = max(dot(decalDiff, vec3(0.2126, 0.7152, 0.0722)), 0.0004);
+        float indSpecLuma = dot(reflectedLight.indirectSpecular, vec3(0.2126, 0.7152, 0.0722));
+        float maxIndSpec = decalLuma * ${indMult.toFixed(3)};
+        if (indSpecLuma > maxIndSpec && indSpecLuma > 1e-6) {
+          reflectedLight.indirectSpecular *= maxIndSpec / indSpecLuma;
+        }
+        ${tintLine}
+        float dirSpecLuma = dot(reflectedLight.directSpecular, vec3(0.2126, 0.7152, 0.0722));
+        float maxDirSpec = decalLuma * ${dirMult.toFixed(3)};
+        if (dirSpecLuma > maxDirSpec && dirSpecLuma > 1e-6) {
+          reflectedLight.directSpecular *= maxDirSpec / dirSpecLuma;
+        }
+      }
+      `
+    );
+  };
+}
+
+function sampleTrackCenterline(cx, cz, maxR, mudRand) {
+  const ang = mudRand() * Math.PI * 2;
+  const lat = (mudRand() - 0.5) * maxR * 0.85;
+  const dirX = Math.cos(ang);
+  const dirZ = Math.sin(ang);
+  const perpX = -dirZ;
+  const perpZ = dirX;
+  const halfChord = Math.sqrt(Math.max(0.25, maxR * maxR - lat * lat));
+
+  const bowSign = mudRand() < 0.5 ? -1 : 1;
+  const bowAmp = (0.35 + mudRand() * 0.65) * Math.min(1.8, maxR * 0.22) * bowSign;
+  const sAmp = (mudRand() - 0.5) * Math.min(1.1, maxR * 0.14);
+
+  const ctrlPts = [];
+  for (let i = 0; i < 5; i++) {
+    const t = i / 4;
+    const s = (t * 2 - 1) * halfChord;
+    const bend = bowAmp * Math.sin(t * Math.PI)
+      + sAmp * Math.sin(t * Math.PI * 2)
+      + (i > 0 && i < 4 ? (mudRand() - 0.5) * 0.18 : 0);
+    let px = dirX * s + perpX * (lat + bend);
+    let pz = dirZ * s + perpZ * (lat + bend);
+    const d = Math.hypot(px, pz);
+    if (d > maxR) {
+      const k = maxR / d;
+      px *= k;
+      pz *= k;
+    }
+    ctrlPts.push(new THREE.Vector3(cx + px, 0, cz + pz));
+  }
+
+  const curve = new THREE.CatmullRomCurve3(ctrlPts, false, 'centripetal', 0.5);
+  const segs = 48;
+  const pts = [];
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    const p = curve.getPoint(t);
+    const tan = curve.getTangent(t);
+    const tLen = Math.hypot(tan.x, tan.z) || 1;
+    pts.push({
+      x: p.x,
+      z: p.z,
+      tx: tan.x / tLen,
+      tz: tan.z / tLen,
+      t,
+    });
+  }
+  return pts;
+}
+
+function addMudRuts(group, cx, cz, radius, surfaceY, hitsCircles, keepClear, cameraClear, mudRand, trackGeo, trackMat) {
+  const trackCount = mudRand() < 0.45 ? 1 : 2;
+  const mudCoreLimit = Math.max(0.4, radius - Math.min(1.15, radius * 0.26));
+  const maxR = Math.max(0.5, Math.min(radius * 0.78, mudCoreLimit - 0.15));
+  const rutPositions = [];
+  const rutNormals = [];
+  const rutColors = [];
+  const ridgePositions = [];
+  const ridgeNormals = [];
+  const ridgeColors = [];
+  const rutSamples = [];
+  const chosenTracks = [];
+
+  for (let ti = 0; ti < trackCount; ti++) {
+    const halfGauge = (1.36 + mudRand() * 0.10) * 0.5;
+    let bestPts = null;
+    let bestScore = Infinity;
+
+    for (let att = 0; att < 28; att++) {
+      const pts = sampleTrackCenterline(cx, cz, maxR, mudRand);
+      let hits = 0;
+      let overlap = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const nx = -p.tz;
+        const nz = p.tx;
+        for (const side of [-1, 1]) {
+          const wx = p.x + nx * halfGauge * side;
+          const wz = p.z + nz * halfGauge * side;
+          if (hitsCircles(keepClear, wx, wz, 0.28) || hitsCircles(cameraClear, wx, wz, 0.28)) {
+            hits++;
+          }
+        }
+        for (const prev of chosenTracks) {
+          for (let j = 0; j < prev.length; j += 4) {
+            if (Math.hypot(p.x - prev[j].x, p.z - prev[j].z) < 0.75) overlap++;
+          }
+        }
+      }
+      const score = hits * 100 + overlap;
+      if (score < bestScore) {
+        bestScore = score;
+        bestPts = pts;
+        if (hits === 0 && overlap === 0) break;
+      }
+    }
+
+    if (!bestPts) continue;
+    chosenTracks.push(bestPts);
+
+    const rutY = surfaceY + 0.0034;
+    const ridgeY = surfaceY + 0.0022;
+    const cRutCenterA = new THREE.Color(0x332113);
+    const cRutCenterB = new THREE.Color(0x3c2717);
+    const cRutSideA = new THREE.Color(0x3d2818);
+    const cRutSideB = new THREE.Color(0x462f1e);
+    const cRutEdge = new THREE.Color(0x4b3423);
+    const cRidgeA = new THREE.Color(0x694d36);
+    const cRidgeB = new THREE.Color(0x76583e);
+
+    const rutYs = [rutY, rutY, rutY, rutY, rutY];
+    const ridgeYs = [ridgeY, surfaceY + 0.0030, ridgeY];
+
+    for (const side of [-1, 1]) {
+      const baseHalfW = 0.120 + mudRand() * 0.022;
+      const baseOuterRidgeW = 0.088 + mudRand() * 0.026;
+      const ph1 = mudRand() * Math.PI * 2;
+      const ph2 = mudRand() * Math.PI * 2;
+      const ph3 = mudRand() * Math.PI * 2;
+
+      const rutRows = [];
+      const ridgeRows = [];
+      const fades = [];
+      for (let i = 0; i < bestPts.length; i++) {
+        const p = bestPts[i];
+        const nx = -p.tz;
+        const nz = p.tx;
+        const ox = nx * side;
+        const oz = nz * side;
+        const wobble = 0.014 * Math.sin(p.t * 11.7 + ph3);
+        const cxW = p.x + ox * halfGauge + nx * wobble;
+        const czW = p.z + oz * halfGauge + nz * wobble;
+
+        const wMod = 1 + 0.10 * Math.sin(p.t * 17.3 + ph1) + 0.05 * Math.sin(p.t * 29.1 + ph2);
+        const hwBase = baseHalfW * wMod;
+        const roWBase = baseOuterRidgeW * (1 + 0.16 * Math.sin(p.t * 21.3 + ph1));
+
+        const outerCheckX = cxW + ox * (hwBase * 1.12 + roWBase);
+        const outerCheckZ = czW + oz * (hwBase * 1.12 + roWBase);
+        const edgeDist = Math.max(
+          Math.hypot(cxW - cx, czW - cz),
+          Math.hypot(outerCheckX - cx, outerCheckZ - cz)
+        );
+        const fadeLen = Math.min(0.5, mudCoreLimit * 0.45);
+        const edgeFade = smoothstep(mudCoreLimit, mudCoreLimit - fadeLen, edgeDist);
+
+        const endT = Math.min(0.18, 0.5 / Math.max(0.5, maxR * 1.6));
+        const endFade = smoothstep(0, endT, Math.min(p.t, 1 - p.t));
+
+        const clearMargin = hwBase + roWBase + 0.04;
+        const clearDist = Math.min(
+          minCircleClearance(keepClear, cxW, czW, clearMargin),
+          minCircleClearance(cameraClear, cxW, czW, clearMargin)
+        );
+        const clearFade = clearDist === Infinity ? 1.0 : smoothstep(0, 0.35, clearDist);
+
+        const fade = edgeFade * endFade * clearFade;
+        const hw = Math.max(0.01, hwBase * (0.72 + 0.28 * fade));
+        const roW = Math.max(0.01, roWBase * (0.60 + 0.40 * fade));
+
+        const mix = 0.5 + 0.5 * Math.sin(p.t * 13.5 + ph1);
+        const rCenterCol = cRutCenterA.clone().lerp(cRutCenterB, mix);
+        const rSideCol = cRutSideA.clone().lerp(cRutSideB, mix);
+        const gCol = cRidgeA.clone().lerp(cRidgeB, mix);
+
+        rutRows.push([
+          { x: cxW - nx * hw * 1.12, z: czW - nz * hw * 1.12, col: cRutEdge, a: 0 },
+          { x: cxW - nx * hw * 0.68, z: czW - nz * hw * 0.68, col: rSideCol, a: 0.88 * fade },
+          { x: cxW, z: czW, col: rCenterCol, a: 0.94 * fade },
+          { x: cxW + nx * hw * 0.68, z: czW + nz * hw * 0.68, col: rSideCol, a: 0.88 * fade },
+          { x: cxW + nx * hw * 1.12, z: czW + nz * hw * 1.12, col: cRutEdge, a: 0 },
+        ]);
+
+        const ridgePeakA = (0.28 + 0.10 * Math.sin(p.t * 19.1 + ph2)) * fade;
+        const d0 = hw * 0.88;
+        const d1 = hw * 1.12 + roW * 0.36;
+        const d2 = hw * 1.12 + roW;
+        ridgeRows.push([
+          { x: cxW + ox * d0, z: czW + oz * d0, col: gCol, a: 0 },
+          { x: cxW + ox * d1, z: czW + oz * d1, col: gCol, a: ridgePeakA },
+          { x: cxW + ox * d2, z: czW + oz * d2, col: gCol, a: 0 },
+        ]);
+
+        fades.push(fade);
+        if (fade > 0.35 && i % 2 === 0) {
+          rutSamples.push({ x: cxW, z: czW });
+        }
+      }
+
+      for (let i = 0; i < rutRows.length - 1; i++) {
+        if (fades[i] <= 0.002 && fades[i + 1] <= 0.002) continue;
+        emitStripSegment(rutPositions, rutNormals, rutColors, rutRows[i], rutRows[i + 1], rutYs, rutYs);
+        emitStripSegment(ridgePositions, ridgeNormals, ridgeColors, ridgeRows[i], ridgeRows[i + 1], ridgeYs, ridgeYs);
+      }
+    }
+  }
+
+  const ridgeGeo = buildRgbaGeo(ridgePositions, ridgeNormals, ridgeColors, trackGeo);
+  if (ridgeGeo) {
+    const ridgeMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      roughness: 0.90,
+      metalness: 0.0,
+      envMapIntensity: 0.30,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    }));
+    const ridgeMesh = new THREE.Mesh(ridgeGeo, ridgeMat);
+    ridgeMesh.castShadow = false;
+    ridgeMesh.receiveShadow = true;
+    ridgeMesh.renderOrder = 2;
+    group.add(ridgeMesh);
+  }
+
+  const rutGeo = buildRgbaGeo(rutPositions, rutNormals, rutColors, trackGeo);
+  if (rutGeo) {
+    const rutMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      roughness: 0.34,
+      metalness: 0.0,
+      envMapIntensity: 0.28,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
+    }));
+    applyMudGrazingClamp(rutMat, 'dress-mud-rut-v2', 1.10, 1.45, [0.88, 0.72, 0.60]);
+    const rutMesh = new THREE.Mesh(rutGeo, rutMat);
+    rutMesh.castShadow = false;
+    rutMesh.receiveShadow = true;
+    rutMesh.renderOrder = 3;
+    group.add(rutMesh);
+  }
+
+  return rutSamples;
+}
+
+function addMudPuddles(group, cx, cz, radius, surfaceY, hitsCircles, keepClear, cameraClear, rutSamples, mudRand, trackGeo, trackMat) {
+  const puddleCount = 3 + Math.floor(mudRand() * 4);
+  const puddlePositions = [];
+  const puddleNormals = [];
+  const puddleColors = [];
+  const puddleUvs = [];
+  const rimPositions = [];
+  const rimNormals = [];
+  const rimColors = [];
+  const placed = [];
+
+  const puddleTints = [0xf0e4ea, 0xf4e6e0, 0xe8deee, 0xeee2dc];
+  const rimPalette = [0x3c2b1e, 0x433022, 0x38281c, 0x473324];
+  const mudCoreLimit = Math.max(0.4, radius - Math.min(1.15, radius * 0.26));
+
+  for (let pi = 0; pi < puddleCount; pi++) {
+    const diam = 0.40 + mudRand() * 1.10;
+    const baseR = diam * 0.5;
+    const aspect = 0.62 + mudRand() * 0.56;
+    const rot = mudRand() * Math.PI * 2;
+    const cosR = Math.cos(rot);
+    const sinR = Math.sin(rot);
+    const nPts = 10 + Math.floor(mudRand() * 7);
+    const ph1 = mudRand() * Math.PI * 2;
+    const ph2 = mudRand() * Math.PI * 2;
+
+    const ctrlPts = [];
+    let maxR = 0;
+    for (let i = 0; i < nPts; i++) {
+      const a = (i / nPts) * Math.PI * 2 + (mudRand() - 0.5) * (Math.PI * 0.85 / nPts);
+      const lobe = 1 + 0.16 * Math.sin(2 * a + ph1) + 0.10 * Math.cos(3 * a + ph2);
+      const r = baseR * lobe * (0.76 + mudRand() * 0.42);
+      const lx = Math.cos(a) * r;
+      const lz = Math.sin(a) * r * aspect;
+      const rx = lx * cosR - lz * sinR;
+      const rz = lx * sinR + lz * cosR;
+      maxR = Math.max(maxR, Math.hypot(rx, rz));
+      ctrlPts.push(new THREE.Vector3(rx, 0, rz));
+    }
+
+    const rimW = 0.055 + mudRand() * 0.025;
+    const maxSafeDist = mudCoreLimit - maxR - rimW;
+    if (maxSafeDist <= 0.1) continue;
+
+    let px = 0;
+    let pz = 0;
+    let found = false;
+    for (let att = 0; att < 48; att++) {
+      const ang = mudRand() * Math.PI * 2;
+      const radialBias = pi < 2 && att < 24 ? 0.58 : 0.94;
+      const dist = Math.sqrt(mudRand()) * maxSafeDist * radialBias;
+      const cxCand = cx + Math.cos(ang) * dist;
+      const czCand = cz + Math.sin(ang) * dist;
+      const clearR = maxR + rimW + 0.08;
+      if (hitsCircles(keepClear, cxCand, czCand, clearR)) continue;
+      if (hitsCircles(cameraClear, cxCand, czCand, clearR)) continue;
+      if (placed.some((o) => Math.hypot(cxCand - o.x, czCand - o.z) < maxR + o.maxR + 0.25)) continue;
+      if (att < 32 && rutSamples.some((r) => Math.hypot(cxCand - r.x, czCand - r.z) < maxR + 0.22)) continue;
+      px = cxCand;
+      pz = czCand;
+      found = true;
+      break;
+    }
+    if (!found) continue;
+    placed.push({ x: px, z: pz, maxR });
+
+    const curve = new THREE.CatmullRomCurve3(ctrlPts, true, 'centripetal', 0.5);
+    const segs = 32;
+    const ring = [];
+    for (let i = 0; i < segs; i++) {
+      const pt = curve.getPoint(i / segs);
+      ring.push({ x: pt.x, z: pt.z });
+    }
+
+    const puddleY = surfaceY + 0.0044;
+    const rimY = surfaceY + 0.0028;
+    const pCol = new THREE.Color(puddleTints[pi % puddleTints.length]);
+    const rCol = new THREE.Color(rimPalette[pi % rimPalette.length]);
+
+    const streakAngle = 0.38 + (mudRand() - 0.5) * 0.75;
+    const cosS = Math.cos(streakAngle);
+    const sinS = Math.sin(streakAngle);
+    const invMaxR = 1 / Math.max(0.1, maxR);
+    const toPuddleUv = (lx, lz) => {
+      const nx = lx * invMaxR;
+      const nz = lz * invMaxR;
+      return [nx * cosS - nz * sinS, nx * sinS + nz * cosS];
+    };
+
+    const ringFracs = [0.55, 0.82, 1.0];
+    const ringAlphas = [0.88, 0.60, 0.0];
+    const rings = ringFracs.map((f, rIdx) => ring.map((pt) => ({
+      x: px + pt.x * f,
+      z: pz + pt.z * f,
+      col: pCol,
+      a: ringAlphas[rIdx],
+      uv: toPuddleUv(pt.x * f, pt.z * f),
+    })));
+    const centerUv = [0, 0];
+
+    for (let i = 0; i < segs; i++) {
+      const j = (i + 1) % segs;
+      const a = rings[0][i];
+      const b = rings[0][j];
+      pushRgbaTri(
+        puddlePositions, puddleNormals, puddleColors,
+        px, puddleY, pz,
+        b.x, puddleY, b.z,
+        a.x, puddleY, a.z,
+        pCol, 0.90, b.col, b.a, a.col, a.a,
+        puddleUvs, centerUv, b.uv, a.uv
+      );
+    }
+
+    const pYs = [puddleY, puddleY];
+    for (let rIdx = 0; rIdx < rings.length - 1; rIdx++) {
+      const rIn = rings[rIdx];
+      const rOut = rings[rIdx + 1];
+      for (let i = 0; i < segs; i++) {
+        const j = (i + 1) % segs;
+        emitStripSegment(
+          puddlePositions, puddleNormals, puddleColors,
+          [rIn[i], rIn[j]],
+          [rOut[i], rOut[j]],
+          pYs, pYs,
+          puddleUvs
+        );
+      }
+    }
+
+    const outerRing = [];
+    for (let i = 0; i < segs; i++) {
+      const prev = ring[(i + segs - 1) % segs];
+      const curr = ring[i];
+      const next = ring[(i + 1) % segs];
+      const tx = next.x - prev.x;
+      const tz = next.z - prev.z;
+      let ex = -tz;
+      let ez = tx;
+      const eLen = Math.hypot(ex, ez) || 1;
+      ex /= eLen;
+      ez /= eLen;
+      const rLen = Math.hypot(curr.x, curr.z) || 1;
+      const rx = curr.x / rLen;
+      const rz = curr.z / rLen;
+      if (ex * rx + ez * rz < 0) {
+        ex = -ex;
+        ez = -ez;
+      }
+      let ox = ex * 0.65 + rx * 0.35;
+      let oz = ez * 0.65 + rz * 0.35;
+      const oLen = Math.hypot(ox, oz) || 1;
+      ox /= oLen;
+      oz /= oLen;
+      outerRing.push({ x: curr.x + ox * rimW, z: curr.z + oz * rimW });
+    }
+
+    const rYs = [rimY, rimY];
+    for (let i = 0; i < segs; i++) {
+      const j = (i + 1) % segs;
+      const inA = ring[i];
+      const inB = ring[j];
+      const outA = outerRing[i];
+      const outB = outerRing[j];
+      emitStripSegment(
+        rimPositions, rimNormals, rimColors,
+        [{ x: px + inA.x * 0.84, z: pz + inA.z * 0.84, col: rCol, a: 0 }, { x: px + inB.x * 0.84, z: pz + inB.z * 0.84, col: rCol, a: 0 }],
+        [{ x: px + inA.x, z: pz + inA.z, col: rCol, a: 0.38 }, { x: px + inB.x, z: pz + inB.z, col: rCol, a: 0.38 }],
+        rYs, rYs
+      );
+      emitStripSegment(
+        rimPositions, rimNormals, rimColors,
+        [{ x: px + inA.x, z: pz + inA.z, col: rCol, a: 0.38 }, { x: px + inB.x, z: pz + inB.z, col: rCol, a: 0.38 }],
+        [{ x: px + outA.x, z: pz + outA.z, col: rCol, a: 0 }, { x: px + outB.x, z: pz + outB.z, col: rCol, a: 0 }],
+        rYs, rYs
+      );
+    }
+  }
+
+  const rimGeo = buildRgbaGeo(rimPositions, rimNormals, rimColors, trackGeo);
+  if (rimGeo) {
+    const rimMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      roughness: 0.86,
+      metalness: 0.0,
+      envMapIntensity: 0.30,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    }));
+    const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+    rimMesh.castShadow = false;
+    rimMesh.receiveShadow = true;
+    rimMesh.renderOrder = 2;
+    group.add(rimMesh);
+  }
+
+  const puddleGeo = buildRgbaGeo(puddlePositions, puddleNormals, puddleColors, trackGeo, puddleUvs, 'puddleUv');
+  if (puddleGeo) {
+    const puddleMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      roughness: 0.10,
+      metalness: 0.0,
+      envMapIntensity: 0.80,
+      polygonOffset: true,
+      polygonOffsetFactor: -4,
+      polygonOffsetUnits: -4,
+    }));
+    puddleMat.customProgramCacheKey = () => 'dress-mud-puddle-v2';
+    puddleMat.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          '#include <common>',
+          `
+          #include <common>
+          attribute vec2 puddleUv;
+          varying vec2 vPuddleUv;
+          `
+        )
+        .replace(
+          '#include <begin_vertex>',
+          `
+          #include <begin_vertex>
+          vPuddleUv = puddleUv;
+          `
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `
+          #include <common>
+          varying vec2 vPuddleUv;
+          `
+        )
+        .replace(
+          '#include <color_fragment>',
+          `
+          #include <color_fragment>
+          {
+            vec3 baseCol = vec3(0.025, 0.015, 0.023);
+            vec3 skyColA = vec3(0.052, 0.029, 0.042);
+            vec3 skyColB = vec3(0.078, 0.041, 0.033);
+            float skyGrad = clamp(0.5 + 0.5 * (vPuddleUv.y * 0.8 + vPuddleUv.x * 0.3), 0.0, 1.0);
+            vec3 skyTint = mix(skyColA, skyColB, skyGrad);
+            vec3 waterCol = mix(baseCol, skyTint, 0.42 + 0.28 * skyGrad);
+            float ux = vPuddleUv.x * 1.15;
+            float vy = (vPuddleUv.y - 0.22) * 3.0;
+            float along = exp(-(ux * ux));
+            float across = exp(-(vy * vy));
+            float streak = along * across * smoothstep(0.15, 0.72, diffuseColor.a);
+            vec3 streakCol = vec3(0.140, 0.074, 0.058);
+            waterCol = mix(waterCol, streakCol, streak * 0.52);
+            diffuseColor.rgb *= waterCol;
+          }
+          `
+        )
+        .replace(
+          '#include <lights_fragment_end>',
+          `
+          #include <lights_fragment_end>
+          {
+            vec3 decalDiff = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+            float decalLuma = max(dot(decalDiff, vec3(0.2126, 0.7152, 0.0722)), 0.002);
+            vec3 viewN = normalize(normal);
+            vec3 viewV = normalize(vViewPosition);
+            float om = 1.0 - clamp(dot(viewN, viewV), 0.0, 1.0);
+            float fresnel = om * om * om;
+            float skyPick = 0.08 + 0.55 * fresnel;
+            reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, reflectedLight.indirectSpecular * vec3(1.08, 0.86, 0.92), 0.5);
+            float indSpecLuma = dot(reflectedLight.indirectSpecular, vec3(0.2126, 0.7152, 0.0722));
+            float maxIndSpec = decalLuma * 3.400;
+            if (indSpecLuma > maxIndSpec && indSpecLuma > 1e-6) {
+              reflectedLight.indirectSpecular *= maxIndSpec / indSpecLuma;
+            }
+            reflectedLight.indirectSpecular += decalLuma * skyPick * vec3(0.55, 0.34, 0.36);
+            float dirSpecLuma = dot(reflectedLight.directSpecular, vec3(0.2126, 0.7152, 0.0722));
+            float maxDirSpec = decalLuma * 2.000;
+            if (dirSpecLuma > maxDirSpec && dirSpecLuma > 1e-6) {
+              reflectedLight.directSpecular *= maxDirSpec / dirSpecLuma;
+            }
+          }
+          `
+        );
+    };
+    const puddleMesh = new THREE.Mesh(puddleGeo, puddleMat);
+    puddleMesh.castShadow = false;
+    puddleMesh.receiveShadow = true;
+    puddleMesh.renderOrder = 4;
+    group.add(puddleMesh);
+  }
+}
+
+function addMudDecals(group, cx, cz, radius, surfaceY, hitsCircles, keepClear, cameraClear, seed, trackGeo, trackMat) {
+  const mudRand = rng(`dress:mud:${seed}`);
+  const rutSamples = addMudRuts(
+    group, cx, cz, radius, surfaceY, hitsCircles, keepClear, cameraClear, mudRand, trackGeo, trackMat
+  );
+  addMudPuddles(
+    group, cx, cz, radius, surfaceY, hitsCircles, keepClear, cameraClear, rutSamples, mudRand, trackGeo, trackMat
+  );
+}
+
 export function dressSet(root, spec, seed = 'dress') {
   if (!root || typeof root.add !== 'function') {
     throw new Error('src/sets/dress.js: root must be a THREE.Object3D');
@@ -796,6 +1549,9 @@ export function dressSet(root, spec, seed = 'dress') {
 
   if (spec.ground) {
     group.add(makeGroundDisc(cx, cz, radius, surfaceY, spec.ground, String(seed), trackGeo, disposables));
+  }
+  if (spec.ground === 'mud') {
+    addMudDecals(group, cx, cz, radius, surfaceY, hitsCircles, keepClear, cameraClear, String(seed), trackGeo, trackMat);
   }
 
   const rawClutter = Array.isArray(spec.clutter) ? spec.clutter : [];

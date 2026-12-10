@@ -450,6 +450,7 @@ export function createGroundMaterial(kind, seed = 'ground', disposables = null) 
   if (spec.ripples) drawSandRipples(ctx, size, rand);
   if (kind === 'cobble') drawCobbles(ctx, size, spec, rand);
   let roughTex = null;
+  let edgeNoiseTex = null;
   if (kind === 'mud') {
     const rSize = size;
     const rCanvas = document.createElement('canvas');
@@ -464,6 +465,51 @@ export function createGroundMaterial(kind, seed = 'ground', disposables = null) 
     roughTex.wrapT = THREE.RepeatWrapping;
     roughTex.anisotropy = 4;
     roughTex.needsUpdate = true;
+
+    const eSize = 256;
+    const eCanvas = document.createElement('canvas');
+    eCanvas.width = eSize;
+    eCanvas.height = eSize;
+    const eCtx = eCanvas.getContext('2d');
+    const edgeRand = rng(`ground:mud:edge:${seed}`);
+    eCtx.fillStyle = '#808080';
+    eCtx.fillRect(0, 0, eSize, eSize);
+    for (let i = 0; i < 90; i++) {
+      const x = edgeRand() * eSize;
+      const y = edgeRand() * eSize;
+      const r = 14 + edgeRand() * 24;
+      const v = edgeRand() > 0.5 ? 255 : 0;
+      const a = 0.22 + edgeRand() * 0.20;
+      forWrapped(x, y, r + 2, eSize, (wx, wy) => {
+        const g = eCtx.createRadialGradient(wx, wy, 0, wx, wy, r);
+        g.addColorStop(0, `rgba(${v},${v},${v},${a.toFixed(3)})`);
+        g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+        eCtx.fillStyle = g;
+        eCtx.beginPath();
+        eCtx.arc(wx, wy, r, 0, Math.PI * 2);
+        eCtx.fill();
+      });
+    }
+    for (let i = 0; i < 240; i++) {
+      const x = edgeRand() * eSize;
+      const y = edgeRand() * eSize;
+      const rx = 3 + edgeRand() * 8;
+      const ry = rx * (0.45 + edgeRand() * 0.5);
+      const ang = edgeRand() * Math.PI;
+      const v = edgeRand() > 0.48 ? 245 : 10;
+      eCtx.globalAlpha = 0.22 + edgeRand() * 0.22;
+      eCtx.fillStyle = `rgb(${v},${v},${v})`;
+      forWrapped(x, y, rx + 2, eSize, (wx, wy) => {
+        eCtx.beginPath();
+        eCtx.ellipse(wx, wy, rx, ry, ang, 0, Math.PI * 2);
+        eCtx.fill();
+      });
+    }
+    eCtx.globalAlpha = 1.0;
+    edgeNoiseTex = new THREE.CanvasTexture(eCanvas);
+    edgeNoiseTex.wrapS = THREE.RepeatWrapping;
+    edgeNoiseTex.wrapT = THREE.RepeatWrapping;
+    edgeNoiseTex.needsUpdate = true;
   }
 
   drawFineStrokes(ctx, size, spec, rand);
@@ -488,38 +534,98 @@ export function createGroundMaterial(kind, seed = 'ground', disposables = null) 
     matOpts.roughnessMap = roughTex;
     matOpts.envMapIntensity = 0.42;
   }
+  if (kind === 'mud') {
+    matOpts.transparent = true;
+    matOpts.depthWrite = false;
+  }
 
   const mat = new THREE.MeshStandardMaterial(matOpts);
   if (kind === 'mud') {
-    mat.customProgramCacheKey = () => 'ground-mud-v2';
+    const mudUniforms = {
+      uMudEdgeMap: { value: edgeNoiseTex },
+      uMudFeatherFrac: { value: 0.11 },
+    };
+    mat.userData.mudUniforms = mudUniforms;
+    mat.customProgramCacheKey = () => 'ground-mud-v3';
     mat.onBeforeCompile = (shader) => {
-      shader.fragmentShader = shader.fragmentShader.replace(
-        '#include <lights_fragment_end>',
-        `
-        #include <lights_fragment_end>
-        {
-          vec3 mudDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
-          float mudLuma = max(dot(mudDiffuse, vec3(0.2126, 0.7152, 0.0722)), 0.002);
-          float indSpecLuma = dot(reflectedLight.indirectSpecular, vec3(0.2126, 0.7152, 0.0722));
-          float maxIndSpec = mudLuma * 0.24;
-          if (indSpecLuma > maxIndSpec && indSpecLuma > 1e-6) {
-            reflectedLight.indirectSpecular *= maxIndSpec / indSpecLuma;
+      shader.uniforms.uMudEdgeMap = mudUniforms.uMudEdgeMap;
+      shader.uniforms.uMudFeatherFrac = mudUniforms.uMudFeatherFrac;
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          '#include <common>',
+          `
+          #include <common>
+          attribute vec2 mudLocal;
+          varying vec2 vMudLocal;
+          `
+        )
+        .replace(
+          '#include <begin_vertex>',
+          `
+          #include <begin_vertex>
+          vMudLocal = mudLocal;
+          `
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `
+          #include <common>
+          uniform sampler2D uMudEdgeMap;
+          uniform float uMudFeatherFrac;
+          varying vec2 vMudLocal;
+          `
+        )
+        .replace(
+          '#include <color_fragment>',
+          `
+          #include <color_fragment>
+          {
+            float rNorm = length(vMudLocal);
+            if (rNorm > 0.001) {
+              vec2 edgeUv = vMudLocal * 0.5 + 0.5;
+              float n1 = texture2D(uMudEdgeMap, edgeUv).r;
+              float n2 = texture2D(uMudEdgeMap, edgeUv * 2.7 + vec2(0.17, 0.31)).r;
+              float edgeNoise = (n1 - 0.5) * 0.72 + (n2 - 0.5) * 0.38;
+              float outerLimit = clamp(0.95 + edgeNoise * uMudFeatherFrac * 1.15, 0.65, 0.995);
+              float featherW = uMudFeatherFrac * (0.78 + 0.45 * n2);
+              float innerLimit = max(0.0, outerLimit - featherW);
+              float edgeAlpha = 1.0 - smoothstep(innerLimit, outerLimit, rNorm);
+              float breakup = smoothstep(0.28, 0.72, n2);
+              edgeAlpha *= mix(1.0, 0.55 + 0.45 * breakup, smoothstep(innerLimit, outerLimit, rNorm));
+              diffuseColor.a *= edgeAlpha;
+            }
           }
-          reflectedLight.indirectSpecular *= vec3(0.86, 0.72, 0.62);
-          float dirSpecLuma = dot(reflectedLight.directSpecular, vec3(0.2126, 0.7152, 0.0722));
-          float maxDirSpec = mudLuma * 0.45;
-          if (dirSpecLuma > maxDirSpec && dirSpecLuma > 1e-6) {
-            reflectedLight.directSpecular *= maxDirSpec / dirSpecLuma;
+          `
+        )
+        .replace(
+          '#include <lights_fragment_end>',
+          `
+          #include <lights_fragment_end>
+          {
+            vec3 mudDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+            float mudLuma = max(dot(mudDiffuse, vec3(0.2126, 0.7152, 0.0722)), 0.002);
+            float indSpecLuma = dot(reflectedLight.indirectSpecular, vec3(0.2126, 0.7152, 0.0722));
+            float maxIndSpec = mudLuma * 0.24;
+            if (indSpecLuma > maxIndSpec && indSpecLuma > 1e-6) {
+              reflectedLight.indirectSpecular *= maxIndSpec / indSpecLuma;
+            }
+            reflectedLight.indirectSpecular *= vec3(0.86, 0.72, 0.62);
+            float dirSpecLuma = dot(reflectedLight.directSpecular, vec3(0.2126, 0.7152, 0.0722));
+            float maxDirSpec = mudLuma * 0.45;
+            if (dirSpecLuma > maxDirSpec && dirSpecLuma > 1e-6) {
+              reflectedLight.directSpecular *= maxDirSpec / dirSpecLuma;
+            }
           }
-        }
-        `
-      );
+          `
+        );
     };
   }
 
   if (Array.isArray(disposables)) {
     disposables.push(tex, mat);
     if (roughTex) disposables.push(roughTex);
+    if (edgeNoiseTex) disposables.push(edgeNoiseTex);
   }
 
   return mat;
