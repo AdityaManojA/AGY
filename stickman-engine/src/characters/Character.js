@@ -19,7 +19,7 @@ import {
   createContactShadowMesh,
 } from './shapes.js';
 import { createHairOrHat, createBodyDetails, createPropsSet } from './hairHatsProps.js';
-import { createFaceLayer, talkMouthAt } from './faces.js';
+import { createFaceLayer, resolveFaceSpec, talkMouthAt } from './faces.js';
 import {
   evaluatePoseSchedule,
   createIdleSampler,
@@ -97,8 +97,9 @@ export function createCharacter(def = {}) {
   const bodyType = def.body || 'bean';
   const bodyColor = def.color || '#d9a520';
   const hairKey = String(def.hair || '').trim().toLowerCase().replace(/[-_\s]+/g, '');
-  const isBald = hairKey === 'bald';
-  let isShiny = Boolean(def.shiny) && isBald;
+  const isBald = hairKey === 'bald' || hairKey === 'baldshine';
+  const isAlwaysShiny = hairKey === 'baldshine';
+  let isShiny = (isAlwaysShiny || Boolean(def.shiny)) && isBald;
   const hipBaseY = 1.0 * H;
 
   const group = new THREE.Group();
@@ -115,7 +116,7 @@ export function createCharacter(def = {}) {
   // Body assembly
   const bodyGroup = new THREE.Group();
   rigGroup.add(bodyGroup);
-  const bodyContour = buildBodyContour(bodyType, bodyH, H);
+  const bodyContour = buildBodyContour(bodyType, bodyH, H, 72);
   const bodyGeo = shapeGeometryFromContour(bodyContour, true);
   const bodyTex = createVerticalGradientTexture(bodyColor);
   const bodyMat = new THREE.MeshBasicMaterial({
@@ -141,7 +142,7 @@ export function createCharacter(def = {}) {
   // Head assembly
   const headGroup = new THREE.Group();
   rigGroup.add(headGroup);
-  const headContour = buildHeadContour(H);
+  const headContour = buildHeadContour(H, 96);
   const headGeo = shapeGeometryFromContour(headContour, false);
   const headMat = makeInkMaterial(HEAD_BASE_COLOR, { offsetFactor: -1.2, offsetUnits: -1.2 });
   const headFill = new THREE.Mesh(headGeo, headMat);
@@ -193,11 +194,81 @@ export function createCharacter(def = {}) {
     polygonOffsetFactor: -1.5,
     polygonOffsetUnits: -1.5,
   });
-  const sheenMesh = new THREE.Mesh(new THREE.CircleGeometry(0.49 * H, 32), sheenMat);
+  const sheenMesh = new THREE.Mesh(new THREE.CircleGeometry(0.49 * H, 48), sheenMat);
   sheenMesh.scale.set(1.0, 0.92, 1.0);
   sheenMesh.position.z = 0.011;
   sheenMesh.visible = false;
   headGroup.add(sheenMesh);
+
+  // Crisp cartoon painted gleam for hair: "baldshine" (flat unlit, shows under every light preset)
+  const baldGleamGroup = new THREE.Group();
+  baldGleamGroup.position.z = 0.0114;
+  baldGleamGroup.visible = isAlwaysShiny;
+
+  function buildCrescentShape(rx, ry, a0, a1, maxHalfW, segs = 28) {
+    const left = [];
+    const right = [];
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const a = lerp(a0, a1, u);
+      const cx = Math.cos(a) * rx;
+      const cy = Math.sin(a) * ry;
+      let tx = -rx * Math.sin(a);
+      let ty = ry * Math.cos(a);
+      const tLen = Math.hypot(tx, ty) || 1;
+      tx /= tLen;
+      ty /= tLen;
+      const nx = ty;
+      const ny = -tx;
+      const hw = maxHalfW * Math.pow(Math.sin(u * Math.PI), 0.65);
+      left.push([cx + nx * hw, cy + ny * hw]);
+      right.push([cx - nx * hw, cy - ny * hw]);
+    }
+    const shape = new THREE.Shape();
+    shape.moveTo(left[0][0], left[0][1]);
+    for (let i = 1; i < left.length; i++) shape.lineTo(left[i][0], left[i][1]);
+    for (let i = right.length - 1; i >= 1; i--) shape.lineTo(right[i][0], right[i][1]);
+    shape.closePath();
+    return shape;
+  }
+
+  const gleamRx = 0.40 * H;
+  const gleamRy = 0.368 * H;
+  const gleamA0 = 1.99;
+  const gleamA1 = 2.58;
+  const dotAngle = 2.74;
+  const dotX = Math.cos(dotAngle) * gleamRx;
+  const dotY = Math.sin(dotAngle) * gleamRy;
+
+  const gleamHaloMat = makeInkMaterial(0x9e978a, {
+    transparent: true,
+    opacity: 0.72,
+    depthWrite: false,
+    offsetFactor: -1.5,
+    offsetUnits: -1.5,
+  });
+  const gleamWhiteMat = makeInkMaterial(0xffffff, {
+    offsetFactor: -1.8,
+    offsetUnits: -1.8,
+  });
+
+  const gleamCrescentHalo = new THREE.Mesh(
+    new THREE.ShapeGeometry(buildCrescentShape(gleamRx, gleamRy, gleamA0 - 0.03, gleamA1 + 0.03, 0.029 * H)),
+    gleamHaloMat
+  );
+  const gleamCrescent = new THREE.Mesh(
+    new THREE.ShapeGeometry(buildCrescentShape(gleamRx, gleamRy, gleamA0, gleamA1, 0.021 * H)),
+    gleamWhiteMat
+  );
+  gleamCrescent.position.z = 0.0004;
+
+  const gleamDotHalo = new THREE.Mesh(new THREE.CircleGeometry(0.028 * H, 18), gleamHaloMat);
+  gleamDotHalo.position.set(dotX, dotY, 0);
+  const gleamDot = new THREE.Mesh(new THREE.CircleGeometry(0.020 * H, 18), gleamWhiteMat);
+  gleamDot.position.set(dotX, dotY, 0.0004);
+
+  baldGleamGroup.add(gleamCrescentHalo, gleamCrescent, gleamDotHalo, gleamDot);
+  headGroup.add(baldGleamGroup);
 
   // Limbs (draw order: far arm -0.016, far leg -0.012, near leg +0.004, near arm +0.018)
   const armL = createLimbRibbon(limbMat);
@@ -262,7 +333,7 @@ export function createCharacter(def = {}) {
   const sampleIdle = createIdleSampler(id);
 
   function setShiny(val) {
-    isShiny = Boolean(val) && isBald;
+    isShiny = (isAlwaysShiny || Boolean(val)) && isBald;
   }
 
   function setPose(name, opts = {}) {
@@ -278,12 +349,7 @@ export function createCharacter(def = {}) {
   }
 
   function setFace(faceSpec = {}) {
-    currentFace = {
-      eyes: faceSpec.eyes || 'dot',
-      brows: faceSpec.brows || 'flat',
-      mouth: faceSpec.mouth || 'line',
-      extras: Array.isArray(faceSpec.extras) ? [...faceSpec.extras] : [],
-    };
+    currentFace = resolveFaceSpec(faceSpec);
   }
 
   function talk(startFrame, endFrame) {
@@ -369,6 +435,10 @@ export function createCharacter(def = {}) {
   function applyHeadTint(light) {
     if (hasExtra('rage')) {
       headMat.color.setHex(0x7a3fb0);
+      return;
+    }
+    if (hasExtra('pale')) {
+      headMat.color.setHex(0xbfd8e6);
       return;
     }
     const col = new THREE.Color(HEAD_BASE_COLOR);
@@ -498,7 +568,8 @@ export function createCharacter(def = {}) {
     } else {
       headGroup.rotation.x = 0;
     }
-    sheenMesh.visible = isShiny;
+    sheenMesh.visible = isShiny && !isAlwaysShiny;
+    baldGleamGroup.visible = isAlwaysShiny && !hasExtra('rage');
     faceLayer.group.visible = !(isShiny && elev > 0.96 && !isLookup);
 
     // Hat placement (on head before knock, or world-space ballistic arc after knock)
@@ -532,17 +603,29 @@ export function createCharacter(def = {}) {
     faceLayer.apply(faceToShow, def.extras, faceFrame, { hasHat: hairHat.hasHat && !hatKnocked });
 
     // 6. Limbs, hands, feet, props
-    const isBinoc = String(activeName || '').trim().toLowerCase().replace(/[-_\s]+/g, '') === 'binocularsup';
-    armL.position.z = isBinoc ? 0.018 : -0.016;
-    const armLRoot = bodyPtToChar(pose.armL.root, true);
-    const armLCtrl = bodyPtToChar(pose.armL.ctrl, true);
-    const armLEnd = bodyPtToChar(pose.armL.end, true);
-    updateLimbRibbon(armL, armLRoot, armLCtrl, armLEnd, limbLocal);
-    handL.position.set(armLEnd[0], armLEnd[1], isBinoc ? 0.0185 : -0.0155);
+    const normActive = String(activeName || '').trim().toLowerCase().replace(/[-_\s]+/g, '');
+    const isBinoc = normActive === 'binocularsup';
+    const isGrabHead = normActive === 'grabhead';
+    const shY = bodyH * 0.72;
+    const headCenterY = bodyH + 0.368 + pose.headOffset[1];
+    const armLPose = isGrabHead
+      ? { root: [-0.38, shY], ctrl: [-0.84, shY + 0.18], end: [-0.50, headCenterY] }
+      : pose.armL;
+    const armRPose = isGrabHead
+      ? { root: [0.38, shY], ctrl: [0.84, shY + 0.18], end: [0.50, headCenterY] }
+      : pose.armR;
 
-    const armRRoot = bodyPtToChar(pose.armR.root, true);
-    const armRCtrl = bodyPtToChar(pose.armR.ctrl, true);
-    const armREnd = bodyPtToChar(pose.armR.end, true);
+    const frontArmL = isBinoc || isGrabHead;
+    armL.position.z = frontArmL ? 0.018 : -0.016;
+    const armLRoot = bodyPtToChar(armLPose.root, true);
+    const armLCtrl = bodyPtToChar(armLPose.ctrl, true);
+    const armLEnd = bodyPtToChar(armLPose.end, true);
+    updateLimbRibbon(armL, armLRoot, armLCtrl, armLEnd, limbLocal);
+    handL.position.set(armLEnd[0], armLEnd[1], frontArmL ? 0.0185 : -0.0155);
+
+    const armRRoot = bodyPtToChar(armRPose.root, true);
+    const armRCtrl = bodyPtToChar(armRPose.ctrl, true);
+    const armREnd = bodyPtToChar(armRPose.end, true);
     updateLimbRibbon(armR, armRRoot, armRCtrl, armREnd, limbLocal);
     handR.position.set(armREnd[0], armREnd[1], 0.0185);
 

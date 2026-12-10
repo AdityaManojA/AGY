@@ -289,32 +289,40 @@ function createEyesGeometry() {
 function createOutlineMaterial() {
   // Inverted hull: 3 to 6 px by distance, #0a0204, toneMapped: false
   return new THREE.ShaderMaterial({
-    uniforms: {
-      uResolution: { value: new THREE.Vector2(1080, 1920) },
-    },
+    uniforms: THREE.UniformsUtils.merge([
+      THREE.UniformsLib.fog,
+      {
+        uResolution: { value: new THREE.Vector2(1080, 1920) },
+      },
+    ]),
     vertexShader: `
       uniform vec2 uResolution;
+      #include <fog_pars_vertex>
       void main() {
         mat4 mv = modelViewMatrix * instanceMatrix;
-        vec4 mvPos = mv * vec4(position, 1.0);
-        vec4 clipPos = projectionMatrix * mvPos;
+        vec4 mvPosition = mv * vec4(position, 1.0);
+        vec4 clipPos = projectionMatrix * mvPosition;
         vec3 instN = mat3(instanceMatrix[0].xyz, instanceMatrix[1].xyz, instanceMatrix[2].xyz) * normal;
         vec3 vNorm = normalize(normalMatrix * instN);
         vec3 clipNorm = mat3(projectionMatrix) * vNorm;
         vec2 offsetDir = normalize(clipNorm.xy + vec2(1e-5));
-        float dist = max(1.0, -mvPos.z);
+        float dist = max(1.0, -mvPosition.z);
         float px = clamp(6.0 - 3.0 * smoothstep(5.0, 38.0, dist), 3.0, 6.0);
         clipPos.xy += offsetDir * (px * 2.0 / uResolution) * clipPos.w;
         gl_Position = clipPos;
+        #include <fog_vertex>
       }
     `,
     fragmentShader: `
+      #include <fog_pars_fragment>
       void main() {
         gl_FragColor = vec4(0.0392, 0.0078, 0.0157, 1.0);
+        #include <fog_fragment>
       }
     `,
     side: THREE.BackSide,
     toneMapped: false,
+    fog: true,
   });
 }
 

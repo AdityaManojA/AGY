@@ -36,7 +36,7 @@ export const ACTOR_KEYS = new Set([
 ]);
 export const RIDE_KEYS = new Set(['prop', 'seat']);
 export const POSE_KEYS = new Set(['t', 'pose']);
-export const FACE_KEYS = new Set(['t', 'eyes', 'brows', 'mouth', 'extras']);
+export const FACE_KEYS = new Set(['t', 'expr', 'eyes', 'brows', 'mouth', 'extras']);
 export const PROP_KEYS = new Set(['id', 'anim']);
 export const PROP_ANIM_KEYS = new Set(['t', 'do', 'dur', 'n', 'to', 'at', 'from', 'area', 'radius', 'target', 'path', 'on', 'arc', 'centre', 'count', 'height', 'period', 'pos', 'spin', 'item']);
 export const SFX_KEYS = new Set(['t', 'name', 'gain']);

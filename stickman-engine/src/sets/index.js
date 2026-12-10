@@ -18,6 +18,7 @@ import { buildParis } from './paris.js';
 import { buildPisa } from './pisa.js';
 import { buildManhattan } from './manhattan.js';
 import { buildLiner } from './liner.js';
+import { dressSet } from './dress.js';
 
 export const BUILDERS = {
   harbour: buildHarbour,
@@ -59,6 +60,15 @@ export function buildSet(name, opts = {}, ctx = {}) {
   }
 
   const built = builder(opts, ctx);
+  if (opts?.dress) {
+    const dressSeed = opts.dress.seed ?? `dress:${name}:${JSON.stringify(opts.dress)}`;
+    const dressed = dressSet(built.group, opts.dress, dressSeed);
+    const origDispose = built.dispose;
+    built.dispose = () => {
+      dressed?.dispose?.();
+      origDispose?.();
+    };
+  }
   setCache.set(key, built);
   return built;
 }

@@ -16,7 +16,285 @@ export const PRESET_NAMES = [
   'greek-dusk',
   'golden-hour',
   'storm',
+  'warm-day',
+  'night-lanterns',
+  'night-meadow',
+  'fog-night',
+  'fog-day',
+  'dawn',
 ];
+
+function createMoodSkyDome({ radius = 320, top, mid = null, horizon, sunDir = null, sunColor = null, stars = false }) {
+  const skyGeo = new THREE.SphereGeometry(radius, 24, 16);
+  const skyMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTop: { value: new THREE.Color(top) },
+      uMid: { value: new THREE.Color(mid ?? horizon) },
+      uHasMid: { value: mid !== null ? 1.0 : 0.0 },
+      uHorizon: { value: new THREE.Color(horizon) },
+      uSunDir: { value: (sunDir ? sunDir.clone().normalize() : new THREE.Vector3(0, 1, 0)) },
+      uSunColor: { value: new THREE.Color(sunColor ?? 0x000000) },
+      uHasSun: { value: sunDir && sunColor ? 1.0 : 0.0 },
+      uStars: { value: stars ? 1.0 : 0.0 },
+    },
+    vertexShader: `
+      varying vec3 vLocalPos;
+      void main() {
+        vLocalPos = position;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uTop;
+      uniform vec3 uMid;
+      uniform float uHasMid;
+      uniform vec3 uHorizon;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform float uHasSun;
+      uniform float uStars;
+      varying vec3 vLocalPos;
+
+      float starHash(vec3 p) {
+        p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+        p *= 17.0;
+        return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+      }
+
+      void main() {
+        vec3 d = normalize(vLocalPos);
+        float h = clamp(d.y, 0.0, 1.0);
+        vec3 col = mix(uHorizon, uTop, smoothstep(0.0, 0.52, h));
+        if (uHasMid > 0.5) {
+          vec3 low = mix(uHorizon, uMid, smoothstep(0.0, 0.20, h));
+          col = mix(low, uTop, smoothstep(0.16, 0.58, h));
+        }
+        if (uHasSun > 0.5) {
+          float sd = max(dot(d, uSunDir), 0.0);
+          col += uSunColor * (pow(sd, 10.0) * 0.45 + pow(sd, 96.0) * 0.65);
+        }
+        if (uStars > 0.5 && h > 0.12) {
+          float gridScale = 200.0;
+          vec3 scaled = d * gridScale;
+          vec3 cell = floor(scaled);
+          float r = starHash(cell);
+          float horizonFade = smoothstep(0.12, 0.50, h);
+          float threshold = mix(0.9985, 0.9945, horizonFade);
+          if (r > threshold) {
+            vec3 p = fract(scaled);
+            vec3 jitter = vec3(
+              starHash(cell + vec3(1.3, 0.0, 0.0)),
+              starHash(cell + vec3(0.0, 7.1, 0.0)),
+              starHash(cell + vec3(0.0, 0.0, 13.7))
+            ) * 0.54 + 0.23;
+            float dist = length(p - jitter);
+            float bRand = starHash(cell + vec3(3.1, 5.7, 9.2));
+            float rStar = mix(0.11, 0.22, pow(bRand, 1.5));
+            if (dist < rStar) {
+              float core = pow(clamp(1.0 - dist / rStar, 0.0, 1.0), 1.4);
+              float bright = 0.22 + 0.85 * pow(bRand, 2.2);
+              vec3 starTint = mix(vec3(0.72, 0.84, 1.0), vec3(1.0, 0.95, 0.84), starHash(cell + vec3(11.3, 2.9, 6.1)));
+              col += starTint * core * bright * horizonFade;
+            }
+          }
+        }
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+  });
+  const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+  // Render after set opaque geometry (incl. any set skyDome with depthWrite:false) so mood sky replaces day domes.
+  skyMesh.renderOrder = 1;
+  skyMesh.frustumCulled = false;
+  return { skyMesh, skyGeo, skyMat };
+}
+
+function createDriftingFogSheets(colorHex, baseOpacity) {
+  const distances = [5.2, 7.0, 9.2, 11.2];
+  const geo = new THREE.PlaneGeometry(26, 30);
+  const sheets = [];
+  const mats = [];
+
+  for (let i = 0; i < distances.length; i++) {
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Color(colorHex) },
+        uOpacity: { value: baseOpacity * (0.85 + i * 0.1) },
+        uSpeed: { value: (i % 2 === 0 ? 1 : -1) * (0.018 + i * 0.004) },
+        uPhase: { value: i * 1.73 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        uniform float uSpeed;
+        uniform float uPhase;
+        varying vec2 vUv;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+
+        void main() {
+          vec2 p = vec2(vUv.x * 3.4 + uTime * uSpeed + uPhase, vUv.y * 2.2 + sin(uTime * 0.25 + uPhase) * 0.04);
+          float n1 = noise(p);
+          float n2 = noise(p * 2.1 - vec2(uTime * uSpeed * 0.6, 0.0));
+          float wisp = 0.55 + 0.45 * (0.65 * n1 + 0.35 * n2);
+          float heightFade = smoothstep(0.96, 0.30, vUv.y);
+          float alpha = uOpacity * wisp * heightFade;
+          gl_FragColor = vec4(uColor, alpha);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 2;
+    sheets.push({ mesh, dist: distances[i] });
+    mats.push(mat);
+  }
+  return { sheets, geo, mats };
+}
+
+function isLanternObject(obj) {
+  if (!obj) return false;
+  if (obj.userData && obj.userData._isPresetLanternLight) return false;
+  if (obj.userData && obj.userData.lantern === true) return true;
+  return typeof obj.name === 'string' && /^lantern/i.test(obj.name);
+}
+
+const _lanternBox = new THREE.Box3();
+const _lanternPos = new THREE.Vector3();
+const _lanternOrigin = new THREE.Vector3(0, 0, 0);
+
+function collectLanternPositions(root, out) {
+  if (!root || !root.visible) return;
+  if (isLanternObject(root)) {
+    if (root.isMesh && root.geometry?.attributes?.position) {
+      if (!root.geometry.boundingBox) root.geometry.computeBoundingBox();
+      _lanternBox.copy(root.geometry.boundingBox).applyMatrix4(root.matrixWorld);
+      if (!_lanternBox.isEmpty()) _lanternBox.getCenter(_lanternPos);
+      else root.getWorldPosition(_lanternPos);
+    } else {
+      root.getWorldPosition(_lanternPos);
+    }
+    out.push({
+      pos: _lanternPos.clone(),
+      color: root.userData?.lanternColor ?? 0xffa84c,
+      intensity: typeof root.userData?.lanternIntensity === 'number' ? root.userData.lanternIntensity : 6.5,
+      distance: typeof root.userData?.lanternDistance === 'number' ? root.userData.lanternDistance : 9.5,
+    });
+    return;
+  }
+  const children = root.children;
+  for (let i = 0; i < children.length; i++) {
+    collectLanternPositions(children[i], out);
+  }
+}
+
+function createLampHaloTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const cx = size * 0.5;
+  const grad = ctx.createRadialGradient(cx, cx, 0, cx, cx, cx);
+  grad.addColorStop(0.0, 'rgba(255, 255, 255, 0.95)');
+  grad.addColorStop(0.18, 'rgba(255, 255, 255, 0.55)');
+  grad.addColorStop(0.50, 'rgba(255, 255, 255, 0.16)');
+  grad.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function collectLampGlowTargets(root, out) {
+  if (!root || !root.visible) return;
+  if (root.userData && (root.userData._isPresetLanternLight || root.userData._isPresetLampHalo)) return;
+  if (isLanternObject(root)) {
+    if (root.isMesh && root.geometry?.attributes?.position) {
+      if (!root.geometry.boundingBox) root.geometry.computeBoundingBox();
+      _lanternBox.copy(root.geometry.boundingBox).applyMatrix4(root.matrixWorld);
+      if (!_lanternBox.isEmpty()) _lanternBox.getCenter(_lanternPos);
+      else root.getWorldPosition(_lanternPos);
+    } else {
+      root.getWorldPosition(_lanternPos);
+    }
+    out.push({
+      pos: _lanternPos.clone(),
+      color: root.userData?.lanternColor ?? 0xffa84c,
+      isLantern: true,
+    });
+    return;
+  }
+  if (root.isMesh && !root.isInstancedMesh && root.geometry?.type === 'SphereGeometry') {
+    if (!root.geometry.boundingSphere) root.geometry.computeBoundingSphere();
+    const rad = root.geometry.boundingSphere?.radius ?? 1;
+    const mat = root.material;
+    const hasEmissive = Boolean(mat?.emissive && typeof mat.emissiveIntensity === 'number' && mat.emissiveIntensity >= 0.8);
+    const isBrightBulb = Boolean(mat?.isMeshBasicMaterial && mat.toneMapped === false && mat.color && (mat.color.r > 0.75 || mat.color.g > 0.75));
+    if (rad <= 0.45 && (hasEmissive || isBrightBulb)) {
+      root.getWorldPosition(_lanternPos);
+      out.push({
+        pos: _lanternPos.clone(),
+        color: hasEmissive ? mat.emissive.getHex() : mat.color.getHex(),
+        isLantern: false,
+      });
+    }
+  }
+  const children = root.children;
+  for (let i = 0; i < children.length; i++) {
+    collectLampGlowTargets(children[i], out);
+  }
+}
+
+function addMoodDirectional(scene, added, { color, intensity, dir, scalar = 48, shadowRange = 32, far = 135, radius = 3.0 }) {
+  const light = new THREE.DirectionalLight(color, intensity);
+  light.position.copy(dir).multiplyScalar(scalar);
+  light.castShadow = true;
+  light.shadow.mapSize.set(2048, 2048);
+  light.shadow.camera.left = -shadowRange;
+  light.shadow.camera.right = shadowRange;
+  light.shadow.camera.top = shadowRange;
+  light.shadow.camera.bottom = -shadowRange;
+  light.shadow.camera.near = 1;
+  light.shadow.camera.far = far;
+  light.shadow.bias = -0.0005;
+  light.shadow.normalBias = 0.025;
+  light.shadow.radius = radius;
+  scene.add(light);
+  added.push(light);
+  return light;
+}
 
 function createGodRayShaderMaterial() {
   return new THREE.ShaderMaterial({
@@ -79,6 +357,19 @@ export function applyPreset(scene, name, opts = {}) {
   const added = [];
   const disposables = [];
   const updaters = [];
+  const beforeRenderHooks = [];
+  const hadOwnBeforeRender = Object.prototype.hasOwnProperty.call(scene, 'onBeforeRender');
+  const prevOnBeforeRender = scene.onBeforeRender;
+  const prevEnvIntensity = scene.environmentIntensity;
+  let envIntensityChanged = false;
+  let lastCamera = null;
+
+  function setEnvIntensity(val) {
+    if (typeof prevEnvIntensity === 'number') {
+      scene.environmentIntensity = Math.min(prevEnvIntensity, val);
+      envIntensityChanged = true;
+    }
+  }
 
   let keyLight = null;
   let hemiLight = null;
@@ -95,6 +386,39 @@ export function applyPreset(scene, name, opts = {}) {
     saturation: 1.15,
     vignette: 0.28,
   };
+
+  function registerSkyDome(skyCfg) {
+    const { skyMesh, skyGeo, skyMat } = createMoodSkyDome(skyCfg);
+    scene.add(skyMesh);
+    added.push(skyMesh);
+    disposables.push(skyGeo, skyMat);
+    beforeRenderHooks.push((cam) => {
+      if (cam) skyMesh.position.set(cam.position.x, 0, cam.position.z);
+    });
+    return skyMesh;
+  }
+
+  function registerFogSheets(colorHex, opacity) {
+    const { sheets, geo, mats } = createDriftingFogSheets(colorHex, opacity);
+    for (const s of sheets) {
+      scene.add(s.mesh);
+      added.push(s.mesh);
+    }
+    disposables.push(geo, ...mats);
+    updaters.push((frame) => {
+      const tSec = frame / 30;
+      for (const m of mats) m.uniforms.uTime.value = tSec;
+    });
+    const _fwd = new THREE.Vector3();
+    beforeRenderHooks.push((cam) => {
+      if (!cam) return;
+      _fwd.set(0, 0, -1).applyQuaternion(cam.quaternion);
+      for (const s of sheets) {
+        s.mesh.position.copy(cam.position).addScaledVector(_fwd, s.dist);
+        s.mesh.quaternion.copy(cam.quaternion);
+      }
+    });
+  }
 
   if (name === 'exterior-sunny') {
     keyDir.set(-0.5, 0.75, 0.45).normalize();
@@ -1105,6 +1429,403 @@ export function applyPreset(scene, name, opts = {}) {
     grade.gain = [1.03, 1.06, 1.08];
     grade.saturation = 1.16;
     grade.vignette = vignette;
+  } else if (name === 'warm-day') {
+    keyDir.set(-0.86, 0.28, -0.42).normalize();
+    keyLight = addMoodDirectional(scene, added, {
+      color: 0xffbe66,
+      intensity: 2.55,
+      dir: keyDir,
+      scalar: 48,
+      shadowRange: 34,
+      far: 140,
+      radius: 3.5,
+    });
+
+    hemiLight = new THREE.HemisphereLight(0x7ca2d6, 0x8a4e24, 0.55);
+    ambientLight = new THREE.AmbientLight(0xa36434, 0.32);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+    setEnvIntensity(0.55);
+
+    registerSkyDome({
+      top: 0x4b89cf,
+      mid: 0x8bb6df,
+      horizon: 0xf2c685,
+      sunDir: keyDir,
+      sunColor: 0xffc870,
+    });
+
+    ambientColor.set(0xf5d6a4);
+    scene.background = new THREE.Color(0xebc68e);
+    scene.fog = new THREE.Fog(0xebc68e, 26, 92);
+
+    bloom = 0.36;
+    vignette = 0.20;
+    grade.lift = [0.012, 0.004, -0.008];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.08, 0.99, 0.84];
+    grade.saturation = 1.16;
+    grade.vignette = vignette;
+  } else if (name === 'night-lanterns') {
+    keyDir.set(0.45, 0.72, -0.52).normalize();
+    keyLight = addMoodDirectional(scene, added, {
+      color: 0x5c80c8,
+      intensity: 0.70,
+      dir: keyDir,
+      scalar: 56,
+      shadowRange: 36,
+      far: 150,
+      radius: 2.5,
+    });
+
+    hemiLight = new THREE.HemisphereLight(0x284478, 0x0a101d, 0.48);
+    ambientLight = new THREE.AmbientLight(0x182848, 0.25);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+    setEnvIntensity(0.18);
+
+    rim = {
+      dir: keyDir.clone(),
+      color: 0x8bb8ff,
+      strength: 1.0,
+    };
+
+    const MAX_LANTERN_LIGHTS = 8;
+    const lanternPool = [];
+    for (let i = 0; i < MAX_LANTERN_LIGHTS; i++) {
+      const pt = new THREE.PointLight(0xffa84c, 0, 9.5, 1.5);
+      pt.visible = false;
+      pt.userData._isPresetLanternLight = true;
+      scene.add(pt);
+      added.push(pt);
+      lanternPool.push(pt);
+    }
+
+    const syncLanternLights = (cam) => {
+      scene.updateMatrixWorld(true);
+      const found = [];
+      collectLanternPositions(scene, found);
+      const refPos = cam ? cam.position : _lanternOrigin;
+      for (let i = 0; i < found.length; i++) {
+        found[i].distSq = found[i].pos.distanceToSquared(refPos);
+      }
+      found.sort((a, b) => {
+        const d = a.distSq - b.distSq;
+        if (Math.abs(d) > 1e-6) return d;
+        if (a.pos.x !== b.pos.x) return a.pos.x - b.pos.x;
+        if (a.pos.y !== b.pos.y) return a.pos.y - b.pos.y;
+        return a.pos.z - b.pos.z;
+      });
+      const activeCount = Math.min(MAX_LANTERN_LIGHTS, found.length);
+      for (let i = 0; i < MAX_LANTERN_LIGHTS; i++) {
+        const pt = lanternPool[i];
+        if (i < activeCount) {
+          const item = found[i];
+          pt.position.copy(item.pos);
+          pt.color.set(item.color);
+          pt.intensity = item.intensity;
+          pt.distance = item.distance;
+          pt.visible = true;
+        } else {
+          pt.intensity = 0;
+          pt.visible = false;
+        }
+      }
+    };
+
+    syncLanternLights(null);
+    updaters.push(() => syncLanternLights(lastCamera));
+    beforeRenderHooks.push((cam) => syncLanternLights(cam));
+
+    registerSkyDome({
+      top: 0x071026,
+      horizon: 0x162b54,
+      stars: true,
+    });
+
+    ambientColor.set(0x688cd4);
+    scene.background = new THREE.Color(0x0b152d);
+    scene.fog = new THREE.Fog(0x0d1936, 22, 85);
+
+    bloom = 0.36;
+    vignette = 0.26;
+    grade.lift = [0.004, 0.008, 0.016];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [0.98, 1.00, 1.08];
+    grade.saturation = 1.06;
+    grade.vignette = vignette;
+  } else if (name === 'night-meadow') {
+    keyDir.set(0.38, 0.78, -0.49).normalize();
+    keyLight = addMoodDirectional(scene, added, {
+      color: 0x9ec0f0,
+      intensity: 1.35,
+      dir: keyDir,
+      scalar: 56,
+      shadowRange: 38,
+      far: 155,
+      radius: 2.5,
+    });
+
+    hemiLight = new THREE.HemisphereLight(0x3a5a8c, 0x0d1522, 0.95);
+    ambientLight = new THREE.AmbientLight(0x1c2f4f, 0.42);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    rim = {
+      dir: keyDir.clone(),
+      color: 0xa4ccff,
+      strength: 0.9,
+    };
+
+    registerSkyDome({
+      top: 0x06101f,
+      horizon: 0x11253d,
+      stars: true,
+    });
+
+    ambientColor.set(0x5c82bf);
+    scene.background = new THREE.Color(0x0c192c);
+    scene.fog = new THREE.Fog(0x0e1d33, 18, 72);
+
+    bloom = 0.28;
+    vignette = 0.28;
+    grade.lift = [0.0, 0.006, 0.018];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [0.90, 0.97, 1.10];
+    grade.saturation = 0.96;
+    grade.vignette = vignette;
+  } else if (name === 'fog-night') {
+    keyDir.set(0.42, 0.76, 0.48).normalize();
+    keyLight = addMoodDirectional(scene, added, {
+      color: 0x6285c0,
+      intensity: 0.95,
+      dir: keyDir,
+      scalar: 48,
+      shadowRange: 30,
+      far: 130,
+      radius: 3.5,
+    });
+
+    hemiLight = new THREE.HemisphereLight(0x2c4268, 0x0e1624, 0.75);
+    ambientLight = new THREE.AmbientLight(0x1e2e4a, 0.40);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+    setEnvIntensity(0.20);
+
+    rim = {
+      dir: keyDir.clone(),
+      color: 0x7ea6e0,
+      strength: 0.85,
+    };
+
+    const fogNear = 5.5;
+    const fogFar = 29.0;
+    const haloTex = createLampHaloTexture();
+    disposables.push(haloTex);
+
+    const MAX_FOG_HALOS = 12;
+    const haloPool = [];
+    for (let i = 0; i < MAX_FOG_HALOS; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: haloTex,
+        color: 0xffd278,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        depthTest: true,
+        fog: false,
+        toneMapped: false,
+      });
+      const sp = new THREE.Sprite(mat);
+      sp.visible = false;
+      sp.renderOrder = 3;
+      sp.userData._isPresetLampHalo = true;
+      scene.add(sp);
+      added.push(sp);
+      disposables.push(mat);
+      haloPool.push(sp);
+    }
+
+    const MAX_FOG_LIGHTS = 4;
+    const fogLightPool = [];
+    for (let i = 0; i < MAX_FOG_LIGHTS; i++) {
+      const pt = new THREE.PointLight(0xffa84c, 0, 14, 1.5);
+      pt.visible = false;
+      pt.userData._isPresetLanternLight = true;
+      scene.add(pt);
+      added.push(pt);
+      fogLightPool.push(pt);
+    }
+
+    const syncFogLamps = (cam) => {
+      scene.updateMatrixWorld(true);
+      const found = [];
+      collectLampGlowTargets(scene, found);
+      const refPos = cam ? cam.position : _lanternOrigin;
+      for (let i = 0; i < found.length; i++) {
+        found[i].distSq = found[i].pos.distanceToSquared(refPos);
+      }
+      found.sort((a, b) => {
+        const d = a.distSq - b.distSq;
+        if (Math.abs(d) > 1e-6) return d;
+        if (a.pos.x !== b.pos.x) return a.pos.x - b.pos.x;
+        if (a.pos.y !== b.pos.y) return a.pos.y - b.pos.y;
+        return a.pos.z - b.pos.z;
+      });
+
+      const activeHalos = Math.min(MAX_FOG_HALOS, found.length);
+      for (let i = 0; i < MAX_FOG_HALOS; i++) {
+        const sp = haloPool[i];
+        if (i < activeHalos) {
+          const item = found[i];
+          const dist = Math.sqrt(item.distSq);
+          if (dist > 45) {
+            sp.visible = false;
+            continue;
+          }
+          const fogVis = clamp(1 - (dist - fogNear) / (fogFar - fogNear), 0.22, 1.0);
+          const scale = item.isLantern ? 1.5 : 2.6;
+          sp.position.copy(item.pos);
+          sp.scale.set(scale, scale, 1);
+          sp.material.color.setHex(item.color);
+          sp.material.opacity = 0.75 * fogVis;
+          sp.visible = true;
+        } else {
+          sp.visible = false;
+        }
+      }
+
+      const activeLights = Math.min(MAX_FOG_LIGHTS, found.length);
+      for (let i = 0; i < MAX_FOG_LIGHTS; i++) {
+        const pt = fogLightPool[i];
+        if (i < activeLights && found[i].distSq < 36 * 36) {
+          pt.position.copy(found[i].pos);
+          pt.color.setHex(found[i].color);
+          pt.intensity = 9.5;
+          pt.distance = 14;
+          pt.visible = true;
+        } else {
+          pt.intensity = 0;
+          pt.visible = false;
+        }
+      }
+    };
+
+    syncFogLamps(null);
+    updaters.push(() => syncFogLamps(lastCamera));
+    beforeRenderHooks.push((cam) => syncFogLamps(cam));
+
+    registerSkyDome({
+      top: 0x0b1422,
+      horizon: 0x132036,
+    });
+    registerFogSheets(0x1b2c47, 0.09);
+
+    ambientColor.set(0x6480ad);
+    scene.background = new THREE.Color(0x132036);
+    scene.fog = new THREE.Fog(0x132036, fogNear, fogFar);
+
+    bloom = 0.34;
+    vignette = 0.26;
+    grade.lift = [0.004, 0.008, 0.016];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [0.95, 0.98, 1.06];
+    grade.saturation = 0.94;
+    grade.vignette = vignette;
+  } else if (name === 'fog-day') {
+    keyDir.set(-0.45, 0.72, 0.52).normalize();
+    keyLight = addMoodDirectional(scene, added, {
+      color: 0xf2f4f8,
+      intensity: 2.1,
+      dir: keyDir,
+      scalar: 48,
+      shadowRange: 30,
+      far: 130,
+      radius: 4.0,
+    });
+
+    hemiLight = new THREE.HemisphereLight(0xd4dee8, 0x8a8c88, 1.15);
+    ambientLight = new THREE.AmbientLight(0xc2ccd6, 0.45);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    registerSkyDome({
+      top: 0xb2c0cc,
+      horizon: 0xc9d4dc,
+    });
+    registerFogSheets(0xdbe3e8, 0.22);
+
+    ambientColor.set(0xd2dce6);
+    scene.background = new THREE.Color(0xc9d4dc);
+    scene.fog = new THREE.Fog(0xc9d4dc, 3.8, 11.5);
+
+    bloom = 0.24;
+    vignette = 0.22;
+    grade.lift = [0.008, 0.010, 0.012];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [0.98, 1.0, 1.02];
+    grade.saturation = 0.88;
+    grade.vignette = vignette;
+  } else if (name === 'dawn') {
+    keyDir.set(0.75, 0.28, -0.60).normalize();
+    keyLight = addMoodDirectional(scene, added, {
+      color: 0xff8c6b,
+      intensity: 2.65,
+      dir: keyDir,
+      scalar: 48,
+      shadowRange: 34,
+      far: 140,
+      radius: 3.0,
+    });
+
+    const fillLight = new THREE.DirectionalLight(0xc49ae8, 0.95);
+    fillLight.position.set(-20, 18, 30);
+    scene.add(fillLight);
+    added.push(fillLight);
+
+    hemiLight = new THREE.HemisphereLight(0xd992b8, 0x6b3a3a, 1.05);
+    ambientLight = new THREE.AmbientLight(0x523648, 0.35);
+    scene.add(hemiLight, ambientLight);
+    added.push(hemiLight, ambientLight);
+
+    rim = {
+      dir: keyDir.clone(),
+      color: 0xffa07a,
+      strength: 0.95,
+    };
+
+    registerSkyDome({
+      top: 0x3d3b72,
+      mid: 0xd96b78,
+      horizon: 0xffa064,
+      sunDir: keyDir,
+      sunColor: 0xffb078,
+    });
+
+    ambientColor.set(0xd8b8d0);
+    scene.background = new THREE.Color(0xe68b6e);
+    scene.fog = new THREE.Fog(0xe68b6e, 30, 130);
+
+    bloom = 0.38;
+    vignette = 0.22;
+    grade.lift = [0.020, 0.008, 0.016];
+    grade.gamma = [1.0, 1.0, 1.0];
+    grade.gain = [1.06, 0.98, 0.96];
+    grade.saturation = 1.10;
+    grade.vignette = vignette;
+  }
+
+  if (beforeRenderHooks.length > 0) {
+    scene.onBeforeRender = function onPresetBeforeRender(renderer, s, cam, rt) {
+      if (typeof prevOnBeforeRender === 'function') {
+        prevOnBeforeRender.call(this, renderer, s, cam, rt);
+      }
+      if (cam) lastCamera = cam;
+      for (let i = 0; i < beforeRenderHooks.length; i++) {
+        beforeRenderHooks[i](cam);
+      }
+    };
   }
 
   const baseState = {
@@ -1155,6 +1876,13 @@ export function applyPreset(scene, name, opts = {}) {
       }
     },
     dispose() {
+      if (envIntensityChanged) {
+        scene.environmentIntensity = prevEnvIntensity;
+      }
+      if (beforeRenderHooks.length > 0) {
+        if (hadOwnBeforeRender) scene.onBeforeRender = prevOnBeforeRender;
+        else delete scene.onBeforeRender;
+      }
       for (const obj of added) scene.remove(obj);
       for (const d of disposables) d.dispose();
     },

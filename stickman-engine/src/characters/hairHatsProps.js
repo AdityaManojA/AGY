@@ -763,6 +763,142 @@ export function createHairOrHat(def, H, outlineMat) {
     );
     badgeGold.position.set(0, brimCenterY + 0.175 * H, 0.0025);
     hatGroup.add(badgeOut, badgeGold);
+  } else if (hatKey === 'brodie') {
+    // WW1 round steel Brodie helmet, olive green
+    const brimCenterY = 0.375 * H + wigLift;
+    const olive = 0x6c7146;
+    const domePts = [];
+    const domeSegs = 18;
+    for (let i = 0; i <= domeSegs; i++) {
+      const a = (i / domeSegs) * Math.PI;
+      domePts.push([Math.cos(a) * -0.38 * H, brimCenterY + Math.sin(a) * 0.23 * H]);
+    }
+    addOutlinedPart(hatGroup, domePts, olive, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Subtle steel highlight arc on upper-left dome
+    const sheenMat = makeInkMaterial(0x8d9362, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    const sheen = new THREE.Mesh(new THREE.CircleGeometry(0.068 * H, 16), sheenMat);
+    sheen.scale.set(1.5, 0.55, 1);
+    sheen.rotation.z = 0.32;
+    sheen.position.set(-0.14 * H, brimCenterY + 0.145 * H, 0.0018);
+    hatGroup.add(sheen);
+
+    // Wide shallow pressed-steel rim
+    const brimPts = [
+      [-0.58 * H, brimCenterY - 0.036 * H],
+      [-0.24 * H, brimCenterY - 0.022 * H],
+      [0.24 * H, brimCenterY - 0.022 * H],
+      [0.58 * H, brimCenterY - 0.036 * H],
+      [0.57 * H, brimCenterY + 0.012 * H],
+      [0.24 * H, brimCenterY + 0.030 * H],
+      [-0.24 * H, brimCenterY + 0.030 * H],
+      [-0.57 * H, brimCenterY + 0.012 * H],
+    ];
+    addOutlinedPart(hatGroup, brimPts, 0x62673e, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Small steel rivet on front rim
+    const rivet = new THREE.Mesh(
+      new THREE.CircleGeometry(0.016 * H, 12),
+      makeInkMaterial(0x3a3d24, { offsetFactor: -2.2, offsetUnits: -2.2 })
+    );
+    rivet.position.set(0.24 * H, brimCenterY - 0.002 * H, 0.0036);
+    hatGroup.add(rivet);
+  } else if (hatKey === 'stahlhelm') {
+    // Coal-scuttle steel helmet, field grey, with front visor above brow line
+    const lift = wigLift;
+    const fieldGrey = 0x5c665a;
+    const helmPts = [
+      [-0.44 * H, 0.290 * H + lift],
+      [0.00 * H, 0.305 * H + lift],
+      [0.44 * H, 0.290 * H + lift],
+      [0.55 * H, 0.245 * H + lift],
+      [0.52 * H, 0.330 * H + lift],
+      [0.45 * H, 0.430 * H + lift],
+      [0.39 * H, 0.560 * H + lift],
+      [0.24 * H, 0.665 * H + lift],
+      [0.00 * H, 0.700 * H + lift],
+      [-0.24 * H, 0.665 * H + lift],
+      [-0.39 * H, 0.560 * H + lift],
+      [-0.45 * H, 0.430 * H + lift],
+      [-0.52 * H, 0.330 * H + lift],
+      [-0.55 * H, 0.245 * H + lift],
+    ];
+    addOutlinedPart(hatGroup, helmPts, fieldGrey, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // Visor shadow ridge + crown steel gleam + side vent lug
+    const visorBand = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.84 * H, 0.036 * H),
+      makeInkMaterial(0x41483f, { offsetFactor: -1.9, offsetUnits: -1.9 })
+    );
+    visorBand.position.set(0, 0.312 * H + lift, 0.0026);
+    const sheen = new THREE.Mesh(
+      new THREE.CircleGeometry(0.072 * H, 16),
+      makeInkMaterial(0x7e8a7c, { offsetFactor: -1.9, offsetUnits: -1.9 })
+    );
+    sheen.scale.set(1.4, 0.55, 1);
+    sheen.rotation.z = 0.28;
+    sheen.position.set(-0.15 * H, 0.565 * H + lift, 0.0026);
+    const lug = new THREE.Mesh(
+      new THREE.CircleGeometry(0.020 * H, 12),
+      makeInkMaterial(0x363c35, { offsetFactor: -2.1, offsetUnits: -2.1 })
+    );
+    lug.position.set(0.39 * H, 0.425 * H + lift, 0.0028);
+    hatGroup.add(visorBand, sheen, lug);
+  } else if (hatKey === 'campaign') {
+    // Wide-brim olive-khaki drill-sergeant hat with 4-dent pinched crown and cord
+    const brimCenterY = 0.3864 * H + wigLift;
+    const feltColor = 0x767048;
+    const crownPts = [
+      [-0.32 * H, brimCenterY],
+      [0.32 * H, brimCenterY],
+      [0.24 * H, brimCenterY + 0.34 * H],
+      [0.16 * H, brimCenterY + 0.40 * H],
+      [0.07 * H, brimCenterY + 0.33 * H],
+      [0.00 * H, brimCenterY + 0.45 * H],
+      [-0.07 * H, brimCenterY + 0.33 * H],
+      [-0.16 * H, brimCenterY + 0.40 * H],
+      [-0.24 * H, brimCenterY + 0.34 * H],
+    ];
+    addOutlinedPart(hatGroup, crownPts, feltColor, outlineMat, 0.001, hatOutlineMeshes, hatRimMeshes, contours);
+
+    const creaseMat = makeInkMaterial(0x524d30, { offsetFactor: -1.6, offsetUnits: -1.6 });
+    for (const sx of [-1, 1]) {
+      const dentShape = new THREE.Shape();
+      dentShape.moveTo(sx * 0.03 * H, brimCenterY + 0.14 * H);
+      dentShape.lineTo(sx * 0.14 * H, brimCenterY + 0.13 * H);
+      dentShape.lineTo(sx * 0.15 * H, brimCenterY + 0.37 * H);
+      dentShape.lineTo(sx * 0.07 * H, brimCenterY + 0.32 * H);
+      dentShape.closePath();
+      const dentMesh = new THREE.Mesh(new THREE.ShapeGeometry(dentShape), creaseMat);
+      dentMesh.position.z = 0.0014;
+      hatGroup.add(dentMesh);
+    }
+
+    const band = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.62 * H, 0.068 * H),
+      makeInkMaterial(0x2d261d, { offsetFactor: -2, offsetUnits: -2 })
+    );
+    band.position.set(0, brimCenterY + 0.055 * H, 0.002);
+    hatGroup.add(band);
+
+    // Thin pale-blue cord & twin keeper tips
+    const cordMat = makeInkMaterial(0x88adc4, { offsetFactor: -2.2, offsetUnits: -2.2 });
+    const cord = new THREE.Mesh(new THREE.PlaneGeometry(0.62 * H, 0.018 * H), cordMat);
+    cord.position.set(0, brimCenterY + 0.038 * H, 0.0024);
+    hatGroup.add(cord);
+    for (const sx of [-1, 1]) {
+      const tip = new THREE.Mesh(new THREE.CircleGeometry(0.018 * H, 10), cordMat);
+      tip.position.set(0.11 * H + sx * 0.035 * H, brimCenterY - 0.006 * H, 0.0034);
+      hatGroup.add(tip);
+    }
+
+    const brimPts = [
+      [-0.66 * H, brimCenterY - 0.028 * H],
+      [0.66 * H, brimCenterY - 0.028 * H],
+      [0.64 * H, brimCenterY + 0.028 * H],
+      [-0.64 * H, brimCenterY + 0.028 * H],
+    ];
+    addOutlinedPart(hatGroup, brimPts, feltColor, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -1017,8 +1153,64 @@ export function createHairOrHat(def, H, outlineMat) {
     group.children[group.children.length - 1].position.z = 0.0018;
     addInkBar(group, 0.03 * H, 0.39 * H, 0.28 * H, 0.36 * H, 0.014 * H, partMat);
     group.children[group.children.length - 1].position.z = 0.0018;
+  } else if (hairKey === 'blondtuft') {
+    // Spiky yellow hair tuft peeking out cleanly from under a hat brim (tips stay above brow line)
+    const tuftPts = [
+      [-0.45 * H, 0.22 * H],
+      [-0.47 * H, 0.31 * H],
+      [-0.36 * H, 0.43 * H],
+      [-0.12 * H, 0.50 * H],
+      [0.14 * H, 0.50 * H],
+      [0.37 * H, 0.43 * H],
+      [0.47 * H, 0.30 * H],
+      [0.45 * H, 0.21 * H],
+      [0.34 * H, 0.31 * H],
+      [0.24 * H, 0.265 * H],
+      [0.14 * H, 0.325 * H],
+      [0.02 * H, 0.258 * H],
+      [-0.08 * H, 0.325 * H],
+      [-0.20 * H, 0.262 * H],
+      [-0.31 * H, 0.320 * H],
+    ];
+    addOutlinedPart(group, tuftPts, 0xf2c641, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+  } else if (hairKey === 'curlybrown') {
+    // Rich brown curly hair framing crown & temples (visible bare or peeking under helmets/hats)
+    const curlPts = [
+      [-0.50 * H, 0.02 * H],
+      [-0.56 * H, 0.10 * H],
+      [-0.52 * H, 0.19 * H],
+      [-0.55 * H, 0.28 * H],
+      [-0.46 * H, 0.36 * H],
+      [-0.39 * H, 0.46 * H],
+      [-0.26 * H, 0.49 * H],
+      [-0.14 * H, 0.53 * H],
+      [0.00 * H, 0.51 * H],
+      [0.14 * H, 0.53 * H],
+      [0.26 * H, 0.49 * H],
+      [0.39 * H, 0.46 * H],
+      [0.46 * H, 0.36 * H],
+      [0.55 * H, 0.28 * H],
+      [0.52 * H, 0.19 * H],
+      [0.56 * H, 0.10 * H],
+      [0.50 * H, 0.02 * H],
+      [0.43 * H, 0.12 * H],
+      [0.40 * H, 0.26 * H],
+      [0.26 * H, 0.32 * H],
+      [0.00 * H, 0.33 * H],
+      [-0.26 * H, 0.32 * H],
+      [-0.40 * H, 0.26 * H],
+      [-0.43 * H, 0.12 * H],
+    ];
+    addOutlinedPart(group, curlPts, 0x6b4226, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+    const curlLineMat = makeInkMaterial(0x422512, { offsetFactor: -1.9, offsetUnits: -1.9 });
+    for (const s of [-1, 1]) {
+      addInkBar(group, s * 0.45 * H, 0.14 * H, s * 0.52 * H, 0.16 * H, 0.016 * H, curlLineMat);
+      group.children[group.children.length - 1].position.z = 0.0016;
+      addInkBar(group, s * 0.42 * H, 0.25 * H, s * 0.50 * H, 0.27 * H, 0.016 * H, curlLineMat);
+      group.children[group.children.length - 1].position.z = 0.0016;
+    }
   }
-  // 'bald' or none: leaves clean head silhouette
+  // 'bald', 'baldshine', or none: leaves clean head silhouette
 
   return {
     group,
@@ -2474,8 +2666,8 @@ export function createPropsSet(H, outlineMat, def = {}) {
     babyGroup.visible = false;
     lifebeltGroup.visible = false;
   }
-
   const bodyH = typeof def.bodyH === 'number' ? def.bodyH : 1.0;
+
   const shY = bodyH * 0.72;
   const isHitlerHair = normKey(def.hair) === 'hitlerhair';
 

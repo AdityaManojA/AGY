@@ -9,7 +9,8 @@ import { clamp, lerp, ease } from './core/time.js';
 //   hpbar:   label, max (100), keys[{ t, v, label? }] in film seconds
 //   stat:    header, title, tier ('common'|'cursed'|'legendary'|'debuff'), lines[], times[]?
 //   float:   text, color, x, y, size (default 84)
-export const CARD_KINDS = ['panel', 'counter', 'badge', 'hpbar', 'stat', 'float'];
+//   title:   text (optional {word} highlight in yellow), y (default 0.20), w (default 0.86), size (default 66)
+export const CARD_KINDS = ['panel', 'counter', 'badge', 'hpbar', 'stat', 'float', 'title'];
 
 const TIER_COLORS = {
   common: '#5ad16a',
@@ -20,6 +21,22 @@ const TIER_COLORS = {
 
 const MONO = `'Consolas', 'Courier New', monospace`;
 const BOLD = `'Poppins-ExtraBold', 'Poppins', 'Arial Black', sans-serif`;
+
+let titleFontRegistered = false;
+function ensureTitleFont() {
+  if (titleFontRegistered || typeof FontFace === 'undefined' || typeof document === 'undefined') return;
+  titleFontRegistered = true;
+  for (const url of ['./assets/fonts/Poppins-ExtraBold.woff2', './assets/fonts/Poppins-ExtraBold.ttf']) {
+    try {
+      const face = new FontFace('Poppins-ExtraBold', `url('${url}')`, { weight: '800', style: 'normal' });
+      document.fonts.add(face);
+      face.load().catch(() => {});
+      break;
+    } catch {
+      // Ignore if FontFace construction fails
+    }
+  }
+}
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -351,8 +368,187 @@ function drawFloat(ctx, c, W, H, tIn, tOut) {
   ctx.restore();
 }
 
+function parseTitleWords(rawText) {
+  const s = String(rawText || '').trim();
+  const words = [];
+  let inBrace = false;
+  let currentRuns = [];
+  let buf = '';
+  let bufHighlight = false;
+
+  const flushRun = () => {
+    if (buf.length > 0) {
+      currentRuns.push({ str: buf, highlight: bufHighlight });
+      buf = '';
+    }
+  };
+  const flushWord = () => {
+    flushRun();
+    if (currentRuns.length > 0) {
+      words.push(currentRuns);
+      currentRuns = [];
+    }
+  };
+
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '{') {
+      flushRun();
+      inBrace = true;
+      bufHighlight = true;
+    } else if (ch === '}') {
+      flushRun();
+      inBrace = false;
+      bufHighlight = false;
+    } else if (/\s/.test(ch)) {
+      flushWord();
+      bufHighlight = inBrace;
+    } else {
+      if (buf.length === 0) bufHighlight = inBrace;
+      buf += ch;
+    }
+  }
+  flushWord();
+  return words;
+}
+
+function measureWordRunsWidth(ctx, runs) {
+  let w = 0;
+  for (let i = 0; i < runs.length; i++) {
+    w += ctx.measureText(runs[i].str).width;
+  }
+  return w;
+}
+
+function measureLineWordsWidth(ctx, lineWords, spaceW) {
+  if (lineWords.length === 0) return 0;
+  let w = 0;
+  for (let i = 0; i < lineWords.length; i++) {
+    if (i > 0) w += spaceW;
+    w += measureWordRunsWidth(ctx, lineWords[i]);
+  }
+  return w;
+}
+
+function layoutTitleLines(ctx, words, startSize, maxW) {
+  let size = startSize;
+  ctx.font = `800 ${size}px ${BOLD}`;
+  if (words.length === 0) return { lines: [], size, spaceW: 0, lineWidths: [] };
+
+  let spaceW = ctx.measureText(' ').width;
+  const fullW = measureLineWordsWidth(ctx, words, spaceW);
+
+  let lines;
+  if (words.length === 1) {
+    lines = [words];
+  } else if (fullW <= maxW * 0.72 && words.length <= 3) {
+    lines = [words];
+  } else {
+    // Choose split into 2 balanced lines minimizing width difference and peak width.
+    let bestSplit = 1;
+    let bestScore = Infinity;
+    for (let k = 1; k < words.length; k++) {
+      const w1 = measureLineWordsWidth(ctx, words.slice(0, k), spaceW);
+      const w2 = measureLineWordsWidth(ctx, words.slice(k), spaceW);
+      const score = Math.max(w1, w2) * 1.2 + Math.abs(w1 - w2);
+      if (score < bestScore) {
+        bestScore = score;
+        bestSplit = k;
+      }
+    }
+    lines = [words.slice(0, bestSplit), words.slice(bestSplit)];
+  }
+
+  let lineWidths = lines.map((lw) => measureLineWordsWidth(ctx, lw, spaceW));
+  let widest = Math.max(...lineWidths);
+  if (widest > maxW && widest > 0) {
+    size = Math.max(28, Math.floor(size * (maxW / widest)));
+    ctx.font = `800 ${size}px ${BOLD}`;
+    spaceW = ctx.measureText(' ').width;
+    lineWidths = lines.map((lw) => measureLineWordsWidth(ctx, lw, spaceW));
+  }
+
+  return { lines, size, spaceW, lineWidths };
+}
+
+function drawTitle(ctx, c, W, H, fps, tIn, tOut) {
+  const words = parseTitleWords(c.text);
+  if (words.length === 0) return;
+
+  const fadeOutSec = 6 / fps;
+  const fadeOut = clamp(tOut / fadeOutSec, 0, 1);
+  const fadeIn = c.t0 <= 0 ? 1 : clamp(tIn / (3 / fps), 0, 1);
+  const alpha = Math.min(fadeIn, fadeOut);
+  if (alpha <= 0) return;
+
+  const maxW = Math.min(0.86, c.w ?? 0.86) * W;
+  const { lines, size, spaceW, lineWidths } = layoutTitleLines(ctx, words, c.size ?? 66, maxW);
+  const lineH = Math.round(size * 1.22);
+  const strokeW = Math.max(8, Math.round(size * 0.19));
+  const totalH = lines.length * lineH;
+
+  // Keep top edge clear of IG top bar (>= 14% H) and bottom well above 70.5% captions.
+  const minCy = 0.14 * H + totalH * 0.5;
+  const maxCy = 0.56 * H - totalH * 0.5;
+  const cy = clamp((c.y ?? 0.20) * H, minCy, Math.max(minCy, maxCy));
+  const cx = (c.x ?? 0.5) * W;
+  const startY = cy - ((lines.length - 1) * lineH) * 0.5;
+
+  const highlightColor = c.highlightColor || '#ffe14a';
+  const baseColor = c.color || '#FDFCFB';
+
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.font = `800 ${size}px ${BOLD}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.lineWidth = strokeW;
+  ctx.strokeStyle = '#0a0204';
+
+  for (let li = 0; li < lines.length; li++) {
+    const lineWords = lines[li];
+    const lw = lineWidths[li];
+    const lineY = startY + li * lineH;
+    const lineStartX = clamp(cx - lw * 0.5, W * 0.07, Math.max(W * 0.07, W * 0.93 - lw));
+
+    // Pass 1: stroke + soft drop shadow behind all fills
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.78)';
+    ctx.shadowBlur = Math.round(size * 0.24);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = Math.round(size * 0.08);
+    let x = lineStartX;
+    for (let wi = 0; wi < lineWords.length; wi++) {
+      if (wi > 0) x += spaceW;
+      const runs = lineWords[wi];
+      for (let ri = 0; ri < runs.length; ri++) {
+        ctx.strokeText(runs[ri].str, x, lineY);
+        x += ctx.measureText(runs[ri].str).width;
+      }
+    }
+
+    // Pass 2: crisp fills with shadow cleared
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    x = lineStartX;
+    for (let wi = 0; wi < lineWords.length; wi++) {
+      if (wi > 0) x += spaceW;
+      const runs = lineWords[wi];
+      for (let ri = 0; ri < runs.length; ri++) {
+        ctx.fillStyle = runs[ri].highlight ? highlightColor : baseColor;
+        ctx.fillText(runs[ri].str, x, lineY);
+        x += ctx.measureText(runs[ri].str).width;
+      }
+    }
+  }
+  ctx.restore();
+}
+
 export function createCards(cards = [], { fps = 30, width = 1080, height = 1920 } = {}) {
   if (!cards.length) return { draw() {} };
+  if (cards.some((c) => c.kind === 'title')) ensureTitleFont();
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -379,6 +575,10 @@ export function createCards(cards = [], { fps = 30, width = 1080, height = 1920 
       const accent = c.accent || '#e7c35a';
       if (c.kind === 'float') {
         drawFloat(ctx, c, width, height, tIn, tOut);
+        continue;
+      }
+      if (c.kind === 'title') {
+        drawTitle(ctx, c, width, height, fps, tIn, tOut);
         continue;
       }
       if (c.kind === 'hpbar') {

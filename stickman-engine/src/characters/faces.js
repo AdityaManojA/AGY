@@ -1,25 +1,85 @@
 import * as THREE from 'three';
 import { rng } from '../core/time.js';
 import { gloss } from '../materials/gloss.js';
-import { OUTLINE_COLOR, HEAD_BASE_COLOR, makeInkMaterial } from './shapes.js';
+import { OUTLINE_COLOR, HEAD_BASE_COLOR, makeInkMaterial, buildHeadContour, shapeGeometryFromContour } from './shapes.js';
+
+/**
+ * Face expressions, features & presets (`src/characters/faces.js`).
+ *
+ * Expression presets (`"expr": "<name>"` in film.json face keys; explicit
+ * `eyes`, `brows`, `mouth`, or `extras` in the same key override the preset):
+ *
+ *   preset      | eyes       | brows   | mouth    | extras
+ *   ------------|------------|---------|----------|---------------------
+ *   shocked     | shock      | raised  | gasp     | []
+ *   scared      | wide       | worried | wobble   | ["sweatdrop"]
+ *   pale        | wide       | worried | wobble   | ["pale", "sweatbig"]
+ *   angry       | angry      | angryv  | frown    | []
+ *   furious     | angry      | furious | clench   | ["redface", "anger"]
+ *   smug        | smug       | oneup   | smirk    | []
+ *   proud       | happy      | raised  | smirk    | ["sparkle"]
+ *   sad         | sad        | sad     | frown    | []
+ *   crying      | tears      | sad     | wobble   | []
+ *   determined  | determined | angryv  | clench   | []
+ *   laughing    | happy      | raised  | bigsmile | ["blush"]
+ *   asleep      | sleep      | none    | closed   | ["zzz"]
+ *   dizzy       | dizzy      | worried | wobble   | []
+ *   confused    | side       | oneup   | o        | []
+ *   relieved    | happy      | worried | smirk    | ["sweatdrop"]
+ */
 
 const TALK_SHAPES = ['talkA', 'talkE', 'talkO', 'closed'];
+
+export const EXPRESSION_PRESETS = {
+  shocked:    { eyes: 'shock',      brows: 'raised',  mouth: 'gasp',     extras: [] },
+  scared:     { eyes: 'wide',       brows: 'worried', mouth: 'wobble',   extras: ['sweatdrop'] },
+  pale:       { eyes: 'wide',       brows: 'worried', mouth: 'wobble',   extras: ['pale', 'sweatbig'] },
+  angry:      { eyes: 'angry',      brows: 'angryv',  mouth: 'frown',    extras: [] },
+  furious:    { eyes: 'angry',      brows: 'furious', mouth: 'clench',   extras: ['redface', 'anger'] },
+  smug:       { eyes: 'smug',       brows: 'oneup',   mouth: 'smirk',    extras: [] },
+  proud:      { eyes: 'happy',      brows: 'raised',  mouth: 'smirk',    extras: ['sparkle'] },
+  sad:        { eyes: 'sad',        brows: 'sad',     mouth: 'frown',    extras: [] },
+  crying:     { eyes: 'tears',      brows: 'sad',     mouth: 'wobble',   extras: [] },
+  determined: { eyes: 'determined', brows: 'angryv',  mouth: 'clench',   extras: [] },
+  laughing:   { eyes: 'happy',      brows: 'raised',  mouth: 'bigsmile', extras: ['blush'] },
+  asleep:     { eyes: 'sleep',      brows: 'none',    mouth: 'closed',   extras: ['zzz'] },
+  dizzy:      { eyes: 'dizzy',      brows: 'worried', mouth: 'wobble',   extras: [] },
+  confused:   { eyes: 'side',       brows: 'oneup',   mouth: 'o',        extras: [] },
+  relieved:   { eyes: 'happy',      brows: 'worried', mouth: 'smirk',    extras: ['sweatdrop'] },
+};
 
 function normKey(s) {
   return String(s || '').trim().toLowerCase().replace(/[-_\s]+/g, '');
 }
 
-function makeCircleMesh(r, color, z = 0) {
-  const geo = new THREE.CircleGeometry(r, 20);
-  const mesh = new THREE.Mesh(geo, makeInkMaterial(color, { offsetFactor: -2, offsetUnits: -2 }));
+export function resolveFaceSpec(faceSpec = {}) {
+  if (!faceSpec || typeof faceSpec !== 'object') {
+    return { eyes: 'dot', brows: 'flat', mouth: 'line', extras: [] };
+  }
+  const exprKey = normKey(faceSpec.expr);
+  const preset = exprKey ? EXPRESSION_PRESETS[exprKey] : null;
+  const baseExtras = preset?.extras ? [...preset.extras] : [];
+  const hasExplicitExtras = Array.isArray(faceSpec.extras);
+  return {
+    eyes: faceSpec.eyes ?? preset?.eyes ?? 'dot',
+    brows: faceSpec.brows ?? preset?.brows ?? 'flat',
+    mouth: faceSpec.mouth ?? preset?.mouth ?? 'line',
+    extras: hasExplicitExtras ? [...faceSpec.extras] : baseExtras,
+  };
+}
+
+function makeCircleMesh(r, color, z = 0, offset = -2, segs = 56) {
+  const geo = new THREE.CircleGeometry(r, segs);
+  const mesh = new THREE.Mesh(geo, makeInkMaterial(color, { offsetFactor: offset, offsetUnits: offset }));
   mesh.position.z = z;
   return mesh;
 }
 
-function makeArcStroke(pts, width, color, z = 0) {
+function makeArcStroke(pts, width, color, z = 0, offset = -2, capEnds = true) {
   const shape = new THREE.Shape();
   const left = [];
   const right = [];
+  const normals = [];
   const half = width * 0.5;
   for (let i = 0; i < pts.length; i++) {
     const prev = pts[Math.max(0, i - 1)];
@@ -31,31 +91,72 @@ function makeArcStroke(pts, width, color, z = 0) {
     ty /= len;
     const nx = -ty * half;
     const ny = tx * half;
+    normals.push([nx, ny]);
     left.push([pts[i][0] + nx, pts[i][1] + ny]);
     right.push([pts[i][0] - nx, pts[i][1] - ny]);
   }
   shape.moveTo(left[0][0], left[0][1]);
   for (let i = 1; i < left.length; i++) shape.lineTo(left[i][0], left[i][1]);
+
+  if (capEnds && pts.length >= 2) {
+    const last = pts[pts.length - 1];
+    const [nxEnd, nyEnd] = normals[pts.length - 1];
+    const aEnd = Math.atan2(nyEnd, nxEnd);
+    const capSegs = 6;
+    for (let c = 1; c < capSegs; c++) {
+      const a = aEnd - (c / capSegs) * Math.PI;
+      shape.lineTo(last[0] + Math.cos(a) * half, last[1] + Math.sin(a) * half);
+    }
+  }
+
   for (let i = right.length - 1; i >= 0; i--) shape.lineTo(right[i][0], right[i][1]);
+
+  if (capEnds && pts.length >= 2) {
+    const first = pts[0];
+    const [nxStart, nyStart] = normals[0];
+    const aStart = Math.atan2(nyStart, nxStart);
+    const capSegs = 6;
+    for (let c = 1; c < capSegs; c++) {
+      const a = aStart + Math.PI - (c / capSegs) * Math.PI;
+      shape.lineTo(first[0] + Math.cos(a) * half, first[1] + Math.sin(a) * half);
+    }
+  }
+
   shape.closePath();
 
   const geo = new THREE.ShapeGeometry(shape);
-  const mesh = new THREE.Mesh(geo, makeInkMaterial(color, { offsetFactor: -2, offsetUnits: -2 }));
+  const mesh = new THREE.Mesh(geo, makeInkMaterial(color, { offsetFactor: offset, offsetUnits: offset }));
   mesh.position.z = z;
   return mesh;
 }
 
-function makeFilledShape(pts, color, z = 0) {
+function makeFilledShape(pts, color, z = 0, offset = -2) {
   const shape = new THREE.Shape();
   shape.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length; i++) shape.lineTo(pts[i][0], pts[i][1]);
   shape.closePath();
   const mesh = new THREE.Mesh(
     new THREE.ShapeGeometry(shape),
-    makeInkMaterial(color, { offsetFactor: -2, offsetUnits: -2 })
+    makeInkMaterial(color, { offsetFactor: offset, offsetUnits: offset })
   );
   mesh.position.z = z;
   return mesh;
+}
+
+function buildWashTexture(topRgba, midRgba, botRgba, midStop = 0.52) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0.0, topRgba);
+  g.addColorStop(midStop, midRgba);
+  g.addColorStop(1.0, botRgba);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 128);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 
 function buildSunsetTexture() {
@@ -113,7 +214,7 @@ export function createFaceLayer(H) {
 
   reg(eyesMap, 'smug', (g) => {
     for (const s of [-1, 1]) {
-      const semiGeo = new THREE.CircleGeometry(0.044 * H, 16, Math.PI, Math.PI);
+      const semiGeo = new THREE.CircleGeometry(0.044 * H, 36, Math.PI, Math.PI);
       const d = new THREE.Mesh(semiGeo, makeInkMaterial(ink, { offsetFactor: -2, offsetUnits: -2 }));
       d.position.set(s * eyeX, eyeY + 0.004 * H, 0);
       g.add(d);
@@ -127,14 +228,14 @@ export function createFaceLayer(H) {
 
   reg(eyesMap, 'wide', (g) => {
     for (const s of [-1, 1]) {
-      const ringOut = makeCircleMesh(0.11 * H, ink, 0);
+      const ringOut = makeCircleMesh(0.11 * H, ink, 0, -2.0);
       ringOut.position.set(s * eyeX, eyeY + 0.01 * H, 0);
       g.add(ringOut);
-      const sclera = makeCircleMesh(0.088 * H, white, 0.0004);
-      sclera.position.set(s * eyeX, eyeY + 0.01 * H, 0.0004);
+      const sclera = makeCircleMesh(0.088 * H, white, 0.0012, -2.8);
+      sclera.position.set(s * eyeX, eyeY + 0.01 * H, 0.0012);
       g.add(sclera);
-      const pupil = makeCircleMesh(0.024 * H, ink, 0.0008);
-      pupil.position.set(s * eyeX, eyeY + 0.01 * H, 0.0008);
+      const pupil = makeCircleMesh(0.024 * H, ink, 0.0022, -3.5);
+      pupil.position.set(s * eyeX, eyeY + 0.01 * H, 0.0022);
       g.add(pupil);
     }
   });
@@ -143,8 +244,8 @@ export function createFaceLayer(H) {
     for (const s of [-1, 1]) {
       const cx = s * eyeX;
       const pts = [];
-      for (let i = 0; i <= 8; i++) {
-        const t = i / 8;
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16;
         const x = cx + (t - 0.5) * 0.11 * H;
         const y = eyeY + Math.sin(t * Math.PI) * 0.055 * H - 0.01 * H;
         pts.push([x, y]);
@@ -181,13 +282,168 @@ export function createFaceLayer(H) {
     for (const s of [-1, 1]) {
       const cx = s * eyeX;
       const pts = [];
-      for (let i = 0; i <= 8; i++) {
-        const t = i / 8;
+      for (let i = 0; i <= 18; i++) {
+        const t = i / 18;
         const x = cx + (t - 0.5) * 0.11 * H;
         const y = eyeY - Math.sin(t * Math.PI) * 0.04 * H + 0.01 * H;
         pts.push([x, y]);
       }
       g.add(makeArcStroke(pts, strokeW * 0.9, ink));
+    }
+  });
+
+  reg(eyesMap, 'shock', (g) => {
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const cy = eyeY + 0.014 * H;
+      const ringOut = makeCircleMesh(0.122 * H, ink, 0, -2.0);
+      ringOut.scale.set(1.0, 1.08, 1);
+      ringOut.position.set(cx, cy, 0);
+      g.add(ringOut);
+      const sclera = makeCircleMesh(0.099 * H, white, 0.0012, -2.8);
+      sclera.scale.set(1.0, 1.08, 1);
+      sclera.position.set(cx, cy, 0.0012);
+      g.add(sclera);
+      const pupil = makeCircleMesh(0.016 * H, ink, 0.0022, -3.5);
+      pupil.position.set(cx, cy, 0.0022);
+      g.add(pupil);
+    }
+  });
+
+  reg(eyesMap, 'angry', (g) => {
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const cy = eyeY - 0.002 * H;
+      const tilt = -s * 0.25;
+      const semiGeo = new THREE.CircleGeometry(0.056 * H, 36, Math.PI, Math.PI);
+      const eye = new THREE.Mesh(semiGeo, makeInkMaterial(ink, { offsetFactor: -2.0, offsetUnits: -2.0 }));
+      eye.position.set(cx, cy, 0);
+      eye.rotation.z = tilt;
+      g.add(eye);
+      const dx = Math.cos(tilt) * 0.068 * H;
+      const dy = Math.sin(tilt) * 0.068 * H;
+      g.add(makeArcStroke([[cx - dx, cy - dy], [cx + dx, cy + dy]], strokeW * 1.05, ink, 0.0008, -2.4));
+    }
+  });
+
+  function addSadEyeCore(g) {
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const cy = eyeY;
+      const tilt = s * 0.30;
+      const semiGeo = new THREE.CircleGeometry(0.052 * H, 36, Math.PI, Math.PI);
+      const eye = new THREE.Mesh(semiGeo, makeInkMaterial(ink, { offsetFactor: -2.0, offsetUnits: -2.0 }));
+      eye.position.set(cx, cy, 0);
+      eye.rotation.z = tilt;
+      g.add(eye);
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+      const lidPts = [];
+      for (let i = 0; i <= 14; i++) {
+        const u = i / 14;
+        const lx = (u - 0.5) * 0.135 * H;
+        const ly = Math.sin(u * Math.PI) * 0.012 * H;
+        lidPts.push([cx + lx * cosT - ly * sinT, cy + lx * sinT + ly * cosT]);
+      }
+      g.add(makeArcStroke(lidPts, strokeW * 0.95, ink, 0.0008, -2.4));
+    }
+  }
+
+  reg(eyesMap, 'sad', (g) => {
+    addSadEyeCore(g);
+  });
+
+  reg(eyesMap, 'tears', (g) => {
+    addSadEyeCore(g);
+    const tearBlue = 0x6ec5f5;
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const tilt = s * 0.30;
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+      const wetPts = [];
+      for (let i = 0; i <= 10; i++) {
+        const a = Math.PI + (i / 10) * Math.PI;
+        const lx = Math.cos(a) * 0.058 * H;
+        const ly = Math.sin(a) * 0.058 * H - 0.006 * H;
+        wetPts.push([cx + lx * cosT - ly * sinT, eyeY + lx * sinT + ly * cosT]);
+      }
+      g.add(makeArcStroke(wetPts, strokeW * 0.72, tearBlue, 0.0012, -2.6));
+      const glint = makeCircleMesh(0.010 * H, white, 0.0018, -3.0);
+      glint.position.set(cx + s * 0.025 * H, eyeY - 0.044 * H, 0.0018);
+      g.add(glint);
+    }
+    const tx = eyeX + 0.052 * H;
+    const ty = eyeY - 0.088 * H;
+    const dropOut = makeFilledShape([
+      [tx, ty + 0.054 * H],
+      [tx + 0.032 * H, ty],
+      [tx + 0.022 * H, ty - 0.034 * H],
+      [tx, ty - 0.044 * H],
+      [tx - 0.022 * H, ty - 0.034 * H],
+      [tx - 0.032 * H, ty],
+    ], ink, 0.0010, -2.5);
+    const dropIn = makeFilledShape([
+      [tx, ty + 0.036 * H],
+      [tx + 0.020 * H, ty],
+      [tx + 0.014 * H, ty - 0.022 * H],
+      [tx, ty - 0.028 * H],
+      [tx - 0.014 * H, ty - 0.022 * H],
+      [tx - 0.020 * H, ty],
+    ], tearBlue, 0.0016, -2.9);
+    const dropHi = makeCircleMesh(0.007 * H, white, 0.0020, -3.2);
+    dropHi.position.set(tx - 0.006 * H, ty - 0.004 * H, 0.0020);
+    g.add(dropOut, dropIn, dropHi);
+  });
+
+  reg(eyesMap, 'dizzy', (g) => {
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const cy = eyeY + 0.006 * H;
+      const pts = [];
+      const steps = 56;
+      const turns = 2.25;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const theta = u * turns * Math.PI * 2;
+        const r = (0.015 + u * 0.075) * H;
+        pts.push([cx + s * Math.cos(theta) * r, cy + Math.sin(theta) * r]);
+      }
+      g.add(makeArcStroke(pts, strokeW * 0.52, ink, 0.0012, -2.6));
+      const dot = makeCircleMesh(0.014 * H, ink, 0.0012, -2.6, 20);
+      dot.position.set(cx + s * 0.014 * H, cy, 0.0012);
+      g.add(dot);
+    }
+  });
+
+  reg(eyesMap, 'determined', (g) => {
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const cy = eyeY;
+      const tilt = -s * 0.08;
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+      const rotPt = (lx, ly) => [cx + lx * cosT - ly * sinT, cy + lx * sinT + ly * cosT];
+      const makeEyeContour = (pad) => {
+        const pts = [];
+        const hw = 0.082 * H + pad;
+        const topY = 0.024 * H + pad;
+        const botY = -0.052 * H - pad;
+        pts.push(rotPt(-hw, topY));
+        pts.push(rotPt(0, topY + 0.006 * H));
+        pts.push(rotPt(hw, topY));
+        for (let i = 1; i < 18; i++) {
+          const a = (i / 18) * Math.PI;
+          pts.push(rotPt(Math.cos(a) * hw, topY - Math.sin(a) * (topY - botY)));
+        }
+        return pts;
+      };
+      g.add(makeFilledShape(makeEyeContour(0.017 * H), ink, 0, -2.0));
+      g.add(makeFilledShape(makeEyeContour(0), white, 0.0012, -2.8));
+      const pupil = makeCircleMesh(0.026 * H, ink, 0.0022, -3.5);
+      pupil.position.set(cx, cy - 0.010 * H, 0.0022);
+      g.add(pupil);
+      g.add(makeArcStroke([rotPt(-0.088 * H, 0.026 * H), rotPt(0, 0.032 * H), rotPt(0.088 * H, 0.026 * H)], strokeW * 0.95, ink, 0.0026, -3.8));
     }
   });
 
@@ -247,6 +503,39 @@ export function createFaceLayer(H) {
   // Brows "none" in film.json (eyebrows, gone):
   //   "faces": [{ "t": 0.0, "eyes": "squint", "brows": "none", "mouth": "line" }]
   reg(browsMap, 'none', () => {});
+
+  reg(browsMap, 'sad', (g) => {
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const pts = [];
+      for (let i = 0; i <= 16; i++) {
+        const u = i / 16;
+        const lx = (u - 0.5) * 0.145 * H * -s;
+        const ly = -0.026 * H + Math.pow(u, 0.85) * 0.090 * H + Math.sin(u * Math.PI) * 0.016 * H;
+        pts.push([cx + lx, browY + ly]);
+      }
+      g.add(makeArcStroke(pts, strokeW * 1.15, ink, 0.0024, -3.5));
+    }
+  });
+
+  reg(browsMap, 'furious', (g) => {
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      g.add(makeArcStroke(
+        [
+          [cx + s * 0.075 * H, browY + 0.072 * H],
+          [cx - s * 0.088 * H, browY - 0.054 * H],
+        ],
+        strokeW * 1.78, ink, 0.0024, -3.5
+      ));
+    }
+    for (const s of [-1, 1]) {
+      g.add(makeArcStroke(
+        [[s * 0.026 * H, browY - 0.012 * H], [s * 0.032 * H, browY + 0.042 * H]],
+        strokeW * 0.62, ink, 0.0024, -3.5
+      ));
+    }
+  });
 
   // --- MOUTHS ---
   reg(mouthsMap, 'line', (g) => {
@@ -375,6 +664,108 @@ export function createFaceLayer(H) {
     m.position.set(0, mouthY - 0.005 * H, 0);
     m.scale.set(0.85, 1.15, 1);
     g.add(m);
+  });
+
+  reg(mouthsMap, 'frown', (g) => {
+    const pts = [];
+    for (let i = 0; i <= 20; i++) {
+      const u = i / 20;
+      const x = (u - 0.5) * 0.17 * H;
+      const y = mouthY - 0.028 * H + Math.sin(u * Math.PI) * 0.052 * H;
+      pts.push([x, y]);
+    }
+    g.add(makeArcStroke(pts, strokeW * 1.05, ink, 0, -2.0));
+  });
+
+  reg(mouthsMap, 'bigsmile', (g) => {
+    const w = 0.168 * H;
+    const topY = mouthY + 0.056 * H;
+    const h = 0.145 * H;
+    const dPts = [];
+    for (let i = 0; i <= 10; i++) {
+      const u = i / 10;
+      const x = -w + u * 2 * w;
+      const cornerLift = Math.pow(Math.abs(u - 0.5) * 2, 2) * 0.020 * H;
+      dPts.push([x, topY - 0.006 * H + cornerLift]);
+    }
+    for (let i = 1; i <= 16; i++) {
+      const a = -(i / 16) * Math.PI;
+      dPts.push([Math.cos(a) * w, topY + Math.sin(a) * h]);
+    }
+    g.add(makeFilledShape(dPts, ink, 0, -2.0));
+
+    const teethPts = [];
+    for (let i = 0; i <= 10; i++) {
+      const u = i / 10;
+      const x = -(w * 0.86) + u * (w * 1.72);
+      const cornerLift = Math.pow(Math.abs(u - 0.5) * 2, 2) * 0.014 * H;
+      teethPts.push([x, topY - 0.012 * H + cornerLift]);
+    }
+    for (let i = 10; i >= 0; i--) {
+      const u = i / 10;
+      const x = -(w * 0.80) + u * (w * 1.60);
+      teethPts.push([x, topY - 0.036 * H]);
+    }
+    g.add(makeFilledShape(teethPts, white, 0.0010, -2.5));
+
+    const tonguePts = [];
+    for (let i = 0; i <= 12; i++) {
+      const a = (i / 12) * Math.PI;
+      tonguePts.push([Math.cos(a) * 0.092 * H, topY - h * 0.84 + Math.sin(a) * 0.056 * H]);
+    }
+    g.add(makeFilledShape(tonguePts, tongueColor, 0.0016, -2.9));
+  });
+
+  reg(mouthsMap, 'clench', (g) => {
+    const w = 0.155 * H;
+    const topY = mouthY + 0.040 * H;
+    const botY = mouthY - 0.042 * H;
+    const outPts = [
+      [-w - 0.020 * H, topY + 0.014 * H],
+      [0, topY + 0.022 * H],
+      [w + 0.020 * H, topY + 0.014 * H],
+      [w + 0.024 * H, mouthY],
+      [w + 0.016 * H, botY - 0.018 * H],
+      [0, botY - 0.022 * H],
+      [-w - 0.016 * H, botY - 0.018 * H],
+      [-w - 0.024 * H, mouthY],
+    ];
+    g.add(makeFilledShape(outPts, ink, 0, -2.0));
+    const teethPts = [
+      [-w, topY],
+      [w, topY],
+      [w * 0.96, botY],
+      [-w * 0.96, botY],
+    ];
+    g.add(makeFilledShape(teethPts, white, 0.0010, -2.5));
+    g.add(makeArcStroke([[-w, mouthY], [w, mouthY]], strokeW * 0.65, ink, 0.0018, -3.0, false));
+    for (const tx of [-0.088 * H, -0.029 * H, 0.029 * H, 0.088 * H]) {
+      g.add(makeArcStroke([[tx, topY], [tx, botY]], strokeW * 0.50, ink, 0.0018, -3.0, false));
+    }
+  });
+
+  reg(mouthsMap, 'wobble', (g) => {
+    const pts = [];
+    const steps = 28;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const x = (u - 0.5) * 0.23 * H;
+      const y = mouthY + Math.sin(u * Math.PI * 3.5 - Math.PI * 0.25) * 0.020 * H;
+      pts.push([x, y]);
+    }
+    g.add(makeArcStroke(pts, strokeW * 0.95, ink, 0, -2.0));
+  });
+
+  reg(mouthsMap, 'gasp', (g) => {
+    const cy = mouthY - 0.012 * H;
+    const outer = makeCircleMesh(0.080 * H, ink, 0, -2.0);
+    outer.position.set(0, cy, 0);
+    outer.scale.set(0.86, 1.32, 1);
+    g.add(outer);
+    const inner = makeCircleMesh(0.058 * H, 0x4a1620, 0.0010, -2.5);
+    inner.position.set(0, cy, 0.0010);
+    inner.scale.set(0.84, 1.30, 1);
+    g.add(inner);
   });
 
   // --- EXTRAS ---
@@ -855,6 +1246,313 @@ export function createFaceLayer(H) {
   root.add(wetGroup);
   extrasMap.wet = wetGroup;
 
+  // --- NEW EXTRAS: pale, redface, anger, sweatbig, zzz, sparkle, freckles, stubble ---
+  const washContour = buildHeadContour(H * 0.985, 72);
+
+  function buildPaleWashTexture() {
+    const size = 128;
+    const data = new Uint8Array(size * size * 4);
+    for (let iy = 0; iy < size; iy++) {
+      const yH = (iy / (size - 1) - 0.5) * 0.92;
+      for (let ix = 0; ix < size; ix++) {
+        const xH = ix / (size - 1) - 0.5;
+        const ax = Math.abs(xH);
+        const dCheek = Math.pow((ax - 0.20) / 0.185, 2) + Math.pow((yH + 0.075) / 0.105, 2);
+        const aCheek = dCheek < 1 ? Math.pow(1 - dCheek, 2) * 0.56 : 0;
+        const dEye = Math.pow((ax - 0.165) / 0.125, 2) + Math.pow((yH + 0.065) / 0.060, 2);
+        const aEye = dEye < 1 ? Math.pow(1 - dEye, 2) * 0.42 : 0;
+        const topT = Math.max(0, Math.min(1, (yH - 0.16) / 0.28));
+        const aTop = topT * topT * 0.24;
+        const alpha = Math.min(0.72, aCheek + aEye * (1 - aCheek) + aTop * 0.6);
+        const idx = (iy * size + ix) * 4;
+        data[idx] = 78;
+        data[idx + 1] = 104;
+        data[idx + 2] = 138;
+        data[idx + 3] = Math.round(alpha * 255);
+      }
+    }
+    const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.wrapS = THREE.ClampToEdgeWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function buildStubbleWashTexture() {
+    const size = 128;
+    const data = new Uint8Array(size * size * 4);
+    for (let iy = 0; iy < size; iy++) {
+      const yH = (iy / (size - 1) - 0.5) * 0.92;
+      for (let ix = 0; ix < size; ix++) {
+        const xH = ix / (size - 1) - 0.5;
+        const jawRatio = Math.min(1, Math.abs(xH) / 0.40);
+        const topY = -0.185 + 0.020 * jawRatio * jawRatio;
+        const t = Math.max(0, Math.min(1, (topY - yH) / 0.060));
+        const s = t * t * (3 - 2 * t);
+        const alpha = s * 0.36;
+        const idx = (iy * size + ix) * 4;
+        data[idx] = 114;
+        data[idx + 1] = 134;
+        data[idx + 2] = 158;
+        data[idx + 3] = Math.round(alpha * 255);
+      }
+    }
+    const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.wrapS = THREE.ClampToEdgeWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  const paleWashTex = buildPaleWashTexture();
+  const redfaceWashTex = buildWashTexture(
+    'rgba(220, 56, 48, 0.0)',
+    'rgba(224, 62, 52, 0.36)',
+    'rgba(212, 36, 32, 0.74)',
+    0.38
+  );
+  const stubbleWashTex = buildStubbleWashTexture();
+
+  function makeWashMesh(tex, z, offset, planar = false) {
+    const geo = shapeGeometryFromContour(washContour, !planar);
+    if (planar) {
+      const pos = geo.attributes.position;
+      const uv = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        uv[i * 2] = 0.5 + pos.getX(i) / H;
+        uv[i * 2 + 1] = 0.5 + pos.getY(i) / (0.92 * H);
+      }
+      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    }
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex,
+      transparent: true,
+      toneMapped: false,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: offset,
+      polygonOffsetUnits: offset,
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.position.z = z;
+    return m;
+  }
+
+  // Placed behind hair/hats (z = -0.0055 -> 0.0095 in headGroup) and ahead of headFill (0.008)
+  reg(extrasMap, 'pale', (g) => {
+    g.add(makeWashMesh(paleWashTex, -0.0055, -1.4, true));
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const pts = [];
+      for (let i = 0; i <= 10; i++) {
+        const u = i / 10;
+        const dx = (u - 0.5) * 0.17 * H;
+        const dy = -Math.sin(u * Math.PI) * 0.022 * H;
+        pts.push([cx + dx, eyeY - 0.082 * H + dy]);
+      }
+      const bag = makeArcStroke(pts, strokeW * 0.65, 0x627ea3, -0.001, -1.6);
+      bag.material.transparent = true;
+      bag.material.opacity = 0.52;
+      bag.material.depthWrite = false;
+      g.add(bag);
+    }
+  });
+
+  reg(extrasMap, 'redface', (g) => {
+    g.add(makeWashMesh(redfaceWashTex, -0.0053, -1.45));
+  });
+
+  // Cartoon cross-vein mark at the right temple, clear of hat brims (y <= 0.223 H)
+  reg(extrasMap, 'anger', (g) => {
+    const cx = 0.315 * H;
+    const cy = 0.185 * H;
+    const arms = [
+      [[cx - 0.038 * H, cy + 0.012 * H], [cx - 0.013 * H, cy + 0.013 * H], [cx - 0.012 * H, cy + 0.038 * H]],
+      [[cx + 0.012 * H, cy + 0.038 * H], [cx + 0.013 * H, cy + 0.013 * H], [cx + 0.038 * H, cy + 0.012 * H]],
+      [[cx + 0.038 * H, cy - 0.012 * H], [cx + 0.013 * H, cy - 0.013 * H], [cx + 0.012 * H, cy - 0.038 * H]],
+      [[cx - 0.012 * H, cy - 0.038 * H], [cx - 0.013 * H, cy - 0.013 * H], [cx - 0.038 * H, cy - 0.012 * H]],
+    ];
+    for (const pts of arms) {
+      g.add(makeArcStroke(pts, strokeW * 1.12, ink, 0.0018, -3.0));
+      g.add(makeArcStroke(pts, strokeW * 0.56, 0xe83232, 0.0022, -3.4));
+    }
+  });
+
+  // Two large sweat drops at temples/cheeks, well below hat brims
+  const sweatBigGroup = new THREE.Group();
+  sweatBigGroup.visible = false;
+  function buildBigDrop(scale) {
+    const dg = new THREE.Group();
+    const out = makeFilledShape([
+      [0, 0.088 * H],
+      [0.052 * H, 0],
+      [0.038 * H, -0.056 * H],
+      [0, -0.072 * H],
+      [-0.038 * H, -0.056 * H],
+      [-0.052 * H, 0],
+    ], ink, 0.0014, -2.6);
+    const fill = makeFilledShape([
+      [0, 0.064 * H],
+      [0.036 * H, 0],
+      [0.025 * H, -0.040 * H],
+      [0, -0.052 * H],
+      [-0.025 * H, -0.040 * H],
+      [-0.036 * H, 0],
+    ], 0x6ec7f5, 0.0018, -3.0);
+    const glint = makeCircleMesh(0.010 * H, white, 0.0022, -3.4, 16);
+    glint.position.set(-0.012 * H, -0.012 * H, 0.0022);
+    dg.add(out, fill, glint);
+    dg.scale.setScalar(scale);
+    return dg;
+  }
+  const bigDropR = buildBigDrop(1.08);
+  const bigDropL = buildBigDrop(0.86);
+  sweatBigGroup.add(bigDropR, bigDropL);
+  root.add(sweatBigGroup);
+  extrasMap.sweatbig = sweatBigGroup;
+
+  // Three small Zs floating up and drifting deterministically from frame time
+  const zzzGroup = new THREE.Group();
+  zzzGroup.visible = false;
+  const zMeshes = [];
+  for (let i = 0; i < 3; i++) {
+    const zg = new THREE.Group();
+    const zw = 0.038 * H;
+    const zh = 0.046 * H;
+    const zSegs = [
+      [[-zw, zh], [zw, zh]],
+      [[zw, zh], [-zw, -zh]],
+      [[-zw, -zh], [zw, -zh]],
+    ];
+    for (const seg of zSegs) {
+      zg.add(makeArcStroke(seg, strokeW * 1.15, ink, 0.0014, -2.6));
+      zg.add(makeArcStroke(seg, strokeW * 0.56, 0xf2f7ff, 0.0020, -3.2));
+    }
+    zzzGroup.add(zg);
+    zMeshes.push(zg);
+  }
+  root.add(zzzGroup);
+  extrasMap.zzz = zzzGroup;
+
+  // Two small 4-point stars beside the head for pride/smugness, clear of hats and frame edges
+  const sparkleGroup = new THREE.Group();
+  sparkleGroup.visible = false;
+  function buildStar(outerR, innerR) {
+    const sg = new THREE.Group();
+    const makeStarPts = (rOut, rIn) => {
+      const pts = [];
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 - Math.PI * 0.5;
+        const r = i % 2 === 0 ? rOut : rIn;
+        pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+      }
+      return pts;
+    };
+    sg.add(makeFilledShape(makeStarPts(outerR, innerR), ink, 0.0012, -2.4));
+    sg.add(makeFilledShape(makeStarPts(outerR * 0.78, innerR * 0.72), 0xffd94a, 0.0018, -3.0));
+    return sg;
+  }
+  const sparkleStars = [
+    { mesh: buildStar(0.082 * H, 0.022 * H), x: 0.58 * H, y: 0.15 * H },
+    { mesh: buildStar(0.064 * H, 0.017 * H), x: -0.57 * H, y: 0.05 * H },
+  ];
+  for (const s of sparkleStars) {
+    s.mesh.position.set(s.x, s.y, 0);
+    sparkleGroup.add(s.mesh);
+  }
+  root.add(sparkleGroup);
+  extrasMap.sparkle = sparkleGroup;
+
+  // Freckles across both cheeks
+  reg(extrasMap, 'freckles', (g) => {
+    const freckleColor = 0xc06830;
+    const cluster = [
+      [0, 0, 0.013],
+      [0.048, 0.017, 0.011],
+      [-0.044, 0.012, 0.010],
+      [0.025, -0.024, 0.012],
+      [-0.030, -0.020, 0.010],
+    ];
+    for (const s of [-1, 1]) {
+      const cx = s * 0.255 * H;
+      const cy = -0.068 * H;
+      for (const [ox, oy, r] of cluster) {
+        const dot = makeCircleMesh(r * H, freckleColor, -0.0002, -2.1, 16);
+        dot.position.set(cx + s * ox * H, cy + oy * H, -0.0002);
+        g.add(dot);
+      }
+    }
+  });
+
+  // Lower-third jaw & chin blue-grey stubble shadow + closely packed fine dark-grey dashes
+  reg(extrasMap, 'stubble', (g) => {
+    g.add(makeWashMesh(stubbleWashTex, -0.0006, -1.7, true));
+
+    const r = rng('stubble');
+    const positions = [];
+    const indices = [];
+    let vertOffset = 0;
+
+    const dx = 0.038;
+    const dy = 0.030;
+    let row = 0;
+    for (let y = -0.415; y <= -0.175; y += dy) {
+      const xShift = (row % 2) * (dx * 0.5);
+      row++;
+      for (let x = -0.43 + xShift; x <= 0.43; x += dx) {
+        const px = x + (r() - 0.5) * 0.015;
+        const py = y + (r() - 0.5) * 0.011;
+        if ((px / 0.445) * (px / 0.445) + (py / 0.415) * (py / 0.415) > 1.0) continue;
+        const jawRatio = Math.min(1, Math.abs(px) / 0.38);
+        const topLimit = -0.192 + 0.020 * jawRatio * jawRatio;
+        if (py > topLimit) continue;
+        if (Math.abs(px) < 0.095 && py > -0.215) continue;
+
+        const halfLen = (0.0055 + r() * 0.0025) * H;
+        const halfWid = 0.0018 * H;
+        const ang = Math.PI * 0.5 - px * 0.55 + (r() - 0.5) * 0.24;
+        const ca = Math.cos(ang);
+        const sa = Math.sin(ang);
+        const cx = px * H;
+        const cy = py * H;
+
+        const corners = [
+          [-halfLen, -halfWid],
+          [halfLen, -halfWid],
+          [halfLen, halfWid],
+          [-halfLen, halfWid],
+        ];
+        for (const [lx, ly] of corners) {
+          positions.push(cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, 0);
+        }
+        indices.push(vertOffset, vertOffset + 1, vertOffset + 2, vertOffset, vertOffset + 2, vertOffset + 3);
+        vertOffset += 4;
+      }
+    }
+
+    const dashGeo = new THREE.BufferGeometry();
+    dashGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    dashGeo.setIndex(indices);
+    const dashMat = makeInkMaterial(0x4b5768, {
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      offsetFactor: -1.9,
+      offsetUnits: -1.9,
+    });
+    const dashMesh = new THREE.Mesh(dashGeo, dashMat);
+    dashMesh.position.z = -0.0003;
+    g.add(dashMesh);
+  });
+
+
   function setGroup(map, key, fallback) {
     const k = normKey(key);
     const chosen = map[k] ? k : fallback;
@@ -864,13 +1562,14 @@ export function createFaceLayer(H) {
   }
 
   function apply(faceSpec = {}, persistentExtras = [], frame = 0, ctx = {}) {
-    setGroup(eyesMap, faceSpec.eyes, 'dot');
-    setGroup(browsMap, faceSpec.brows, 'flat');
-    setGroup(mouthsMap, faceSpec.mouth, 'line');
+    const resolved = resolveFaceSpec(faceSpec);
+    setGroup(eyesMap, resolved.eyes, 'dot');
+    setGroup(browsMap, resolved.brows, 'flat');
+    setGroup(mouthsMap, resolved.mouth, 'line');
 
     const activeExtras = new Set([
       ...(Array.isArray(persistentExtras) ? persistentExtras.map(normKey) : []),
-      ...(Array.isArray(faceSpec.extras) ? faceSpec.extras.map(normKey) : []),
+      ...(Array.isArray(resolved.extras) ? resolved.extras.map(normKey) : []),
     ]);
     for (const name of Object.keys(extrasMap)) {
       // Alias mustache -> moustachecurl
@@ -880,6 +1579,34 @@ export function createFaceLayer(H) {
     if (extrasMap.sweatdrop.visible) {
       const slide = (frame % 15) * 0.006 * H;
       extrasMap.sweatdrop.position.set(0.35 * H, 0.22 * H - slide, 0);
+    }
+    if (extrasMap.sweatbig.visible) {
+      const sR = (frame % 18) * 0.0038 * H;
+      const sL = ((frame + 9) % 18) * 0.0034 * H;
+      bigDropR.position.set(0.40 * H, 0.11 * H - sR, 0);
+      bigDropL.position.set(-0.41 * H, 0.05 * H - sL, 0);
+    }
+    if (extrasMap.zzz.visible) {
+      const t = frame / 30;
+      const hasHat = Boolean(ctx.hasHat);
+      const baseX = hasHat ? 0.45 * H : 0.36 * H;
+      const baseY = hasHat ? 0.49 * H : 0.33 * H;
+      for (let i = 0; i < zMeshes.length; i++) {
+        const u = ((t * 0.45 + i / zMeshes.length) % 1 + 1) % 1;
+        const sway = Math.sin(u * Math.PI * 2 + i * 2.1) * 0.035 * H;
+        const sc = 0.45 + 0.65 * Math.sin(u * Math.PI);
+        zMeshes[i].position.set(baseX + u * 0.22 * H + sway, baseY + u * 0.42 * H, 0);
+        zMeshes[i].scale.setScalar(sc);
+        zMeshes[i].rotation.z = -0.14 + Math.sin(u * Math.PI * 2 + i) * 0.10;
+        zMeshes[i].visible = sc > 0.12;
+      }
+    }
+    if (extrasMap.sparkle.visible) {
+      const t = frame / 30;
+      for (let i = 0; i < sparkleStars.length; i++) {
+        const sc = 0.88 + 0.18 * Math.sin(t * 5.2 + i * 2.1);
+        sparkleStars[i].mesh.scale.setScalar(sc);
+      }
     }
     if (extrasMap.sick.visible) {
       const slide = (frame % 18) * 0.0045 * H;
@@ -927,6 +1654,9 @@ export function createFaceLayer(H) {
 
   function dispose() {
     sunsetTex.dispose();
+    paleWashTex.dispose();
+    redfaceWashTex.dispose();
+    stubbleWashTex.dispose();
     root.traverse((obj) => {
       if (obj.isMesh) {
         obj.geometry?.dispose?.();

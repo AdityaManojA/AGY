@@ -1,0 +1,316 @@
+{
+  "slug": "u2-dress",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 10
+    }
+  },
+  "cast": {
+    "mason": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#8c5a32",
+      "hair": "sidepart",
+      "hat": "flatcap",
+      "extras": ["belt"]
+    },
+    "runner": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#c83b2b",
+      "hair": "tuft",
+      "hat": "laurel",
+      "extras": ["chiton"]
+    },
+    "tourist": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#2f90b8",
+      "hair": "sidepart",
+      "hat": "bowler",
+      "extras": ["braces"]
+    },
+    "scout": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#6b783c",
+      "hair": "tuft",
+      "hat": "flatcap",
+      "extras": ["belt"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.5,
+      "set": "pisa",
+      "setOpts": {
+        "era": "1200",
+        "dress": {
+          "ground": "dirt",
+          "clutter": ["stones", "clods", "grass", "flowers"],
+          "density": 1.0,
+          "area": [-4.8, 6.5, 7.5],
+          "keepClear": [[-4.8, 6.0, 1.0]],
+          "cameraClear": [[-4.5, 9.3, 1.6]],
+          "props": [
+            { "kind": "pins", "count": 6, "area": [-3.6, 7.0, 1.6] },
+            { "kind": "crates", "count": 3, "area": [-5.9, 7.2, 1.2] }
+          ]
+        }
+      },
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": { "pos": [-4.7, 1.08, 9.7], "target": [-4.1, 0.70, 5.2] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-4.5, 1.05, 9.3], "target": [-4.1, 0.68, 5.2] },
+        "drift": { "push": 0.04, "rollDeg": 0.5 },
+        "focus": 3.31
+      },
+      "actors": [
+        {
+          "id": "mason",
+          "at": "plaza.left",
+          "poses": [{ "t": 0.0, "pose": "handonhip" }],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 0.75, "eyes": "smug", "brows": "oneup", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "tower",
+          "anim": [{ "t": 0.0, "do": "lean", "from": 4.0, "to": 4.0 }]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.5,
+      "t1": 3.0,
+      "set": "outback",
+      "setOpts": {
+        "dress": {
+          "ground": "mud",
+          "clutter": ["clods", "pebbles", "planks", "debris"],
+          "density": 1.1,
+          "area": [0, 22.5, 8.0],
+          "cameraClear": [[0.0, 25.8, 2.2]],
+          "props": [
+            { "kind": "sandbags", "count": 6, "area": [-1.2, 21.8, 1.8] },
+            { "kind": "lanterns", "count": 4, "area": [1.0, 22.0, 2.0] }
+          ]
+        }
+      },
+      "light": "outback-dusk",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "truck",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-0.35, 0.30, 26.0], "target": [0.0, 0.22, 21.5] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.0, 0.28, 25.8], "target": [0.0, 0.22, 21.5] },
+        "drift": { "truck": 0.22, "rollDeg": 0.5 },
+        "focus": 3.8
+      },
+      "actors": []
+    },
+    {
+      "id": "s03",
+      "t0": 3.0,
+      "t1": 4.5,
+      "set": "greece",
+      "setOpts": {
+        "time": "day",
+        "dress": {
+          "ground": "sand",
+          "clutter": ["stones", "pebbles", "grass", "wheat"],
+          "density": 1.0,
+          "area": [-90, 1.5, 8.0],
+          "keepClear": [[-90, 0, 1.0]],
+          "cameraClear": [[-89.6, 3.6, 1.6]],
+          "props": [
+            { "kind": "barrels", "count": 4, "area": [-91.6, 1.6, 1.4] },
+            { "kind": "rocks-big", "count": 4, "area": [-88.2, 2.0, 1.6] }
+          ]
+        }
+      },
+      "light": "golden-hour",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "orbit",
+        "mm": 24,
+        "arrive": {
+          "from": { "pos": [-90.2, 1.12, 4.0], "target": [-90.0, 0.72, 0.0] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-89.6, 1.08, 3.6], "target": [-90.0, 0.70, 0.0] },
+        "drift": { "push": 0.03, "orbitDeg": 5, "rollDeg": 0.5 },
+        "focus": 3.64
+      },
+      "actors": [
+        {
+          "id": "runner",
+          "at": "plain.centre",
+          "poses": [{ "t": 0.0, "pose": "armswide" }],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "openshout" },
+            { "t": 0.8, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 4.5,
+      "t1": 6.0,
+      "set": "pisa",
+      "setOpts": {
+        "era": "today",
+        "dress": {
+          "ground": "cobble",
+          "clutter": ["pebbles", "leaves", "debris", "grass"],
+          "density": 1.0,
+          "area": [-4.5, 6.5, 7.5],
+          "keepClear": [[-4.5, 6.2, 1.0]],
+          "cameraClear": [[-4.8, 9.2, 1.6]],
+          "props": [
+            { "kind": "lanterns", "count": 4, "area": [-3.4, 7.2, 1.6] },
+            { "kind": "crates", "count": 3, "area": [-5.8, 7.2, 1.3] }
+          ]
+        }
+      },
+      "light": "golden-hour",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": { "pos": [-5.0, 1.08, 9.6], "target": [-4.4, 0.72, 5.5] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-4.8, 1.05, 9.2], "target": [-4.4, 0.72, 5.5] },
+        "drift": { "push": 0.04, "rollDeg": -0.5 },
+        "focus": 3.04
+      },
+      "actors": [
+        {
+          "id": "tourist",
+          "at": "plaza.left",
+          "offset": [0.3, 0, 0.2],
+          "poses": [{ "t": 0.0, "pose": "point" }],
+          "faces": [
+            { "t": 0.0, "eyes": "side", "brows": "oneup", "mouth": "o" },
+            { "t": 0.75, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "tower",
+          "anim": [{ "t": 0.0, "do": "lean", "from": 5.5, "to": 5.5 }]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 6.0,
+      "t1": 7.5,
+      "set": "outback",
+      "setOpts": {
+        "dress": {
+          "ground": "grass",
+          "clutter": ["grass", "wheat", "flowers", "stones"],
+          "density": 1.1,
+          "area": [14, 21.5, 8.0],
+          "keepClear": [[14, 21, 1.0]],
+          "cameraClear": [[14.3, 24.4, 1.6]],
+          "props": [
+            { "kind": "pins", "count": 5, "area": [15.3, 22.2, 1.4] },
+            { "kind": "barrels", "count": 3, "area": [12.4, 21.8, 1.2] }
+          ]
+        }
+      },
+      "light": "outback-noon",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": { "pos": [14.5, 1.10, 24.8], "target": [14.0, 0.68, 20.8] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [14.3, 1.08, 24.4], "target": [14.0, 0.68, 20.8] },
+        "drift": { "push": 0.04, "rollDeg": 0.5 },
+        "focus": 3.45
+      },
+      "actors": [
+        {
+          "id": "scout",
+          "at": "field.edge",
+          "offset": [0, 0, 17],
+          "poses": [{ "t": 0.0, "pose": "wave" }],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "grinteeth" },
+            { "t": 0.7, "eyes": "squint", "brows": "flat", "mouth": "smirk" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 7.5,
+      "t1": 9.0,
+      "set": "greece",
+      "setOpts": {
+        "time": "dusk",
+        "dress": {
+          "ground": "dirt",
+          "clutter": ["stones", "clods", "planks", "debris", "leaves"],
+          "density": 1.2,
+          "area": [-90, 5.5, 8.0],
+          "cameraClear": [[-90.1, 8.8, 2.2]],
+          "props": [
+            { "kind": "sandbags", "count": 5, "area": [-91.1, 5.5, 1.6] },
+            { "kind": "lanterns", "count": 4, "area": [-89.0, 5.8, 1.8] },
+            { "kind": "rocks-big", "count": 4, "area": [-90.2, 3.8, 2.2] }
+          ]
+        }
+      },
+      "light": "greek-dusk",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [-90.3, 0.36, 9.2], "target": [-90.0, 0.28, 4.5] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-90.1, 0.34, 8.8], "target": [-90.0, 0.28, 4.5] },
+        "drift": { "push": 0.05, "rollDeg": 0.5 },
+        "focus": 3.6
+      },
+      "actors": []
+    }
+  ]
+}
