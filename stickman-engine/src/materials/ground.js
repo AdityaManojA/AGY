@@ -27,7 +27,7 @@ const GROUND_PALETTES = {
     dark: ['#24180f', '#2d1e13'],
     strokes: ['#78593f', '#24180f', '#543c29', '#38281c'],
     roughness: 0.92,
-    metalness: 0.04,
+    metalness: 0.0,
   },
   sand: {
     base: '#d6b67a',
@@ -313,154 +313,80 @@ function drawCobbles(ctx, size, spec, rand) {
 function drawMudDetails(ctx, roughCtx, size, rSize, spec, rand) {
   const rScale = rSize / size;
 
-  const drawWrappedRut = (baseX, baseY, slopeY, a1, a2, p1, p2) => {
-    const steps = 40;
-    const buildPts = (ox, oy) => {
-      const pts = [];
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const px = ox + t * size;
-        const wiggle = a1 * Math.sin(Math.PI * 2 * t + p1) + a2 * Math.sin(Math.PI * 4 * t + p2);
-        const py = oy + t * slopeY * size + wiggle;
-        pts.push({ x: px, y: py });
-      }
-      return pts;
-    };
-
-    const offsets = [-size, 0, size];
-    for (const ox of offsets) {
-      for (const oy of offsets) {
-        const pts = buildPts(baseX + ox, baseY + oy);
-        const trace = (c, sc) => {
-          c.beginPath();
-          c.moveTo(pts[0].x * sc, pts[0].y * sc);
-          for (let i = 1; i < pts.length; i++) {
-            c.lineTo(pts[i].x * sc, pts[i].y * sc);
-          }
-        };
-
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        trace(ctx, 1);
-        ctx.globalAlpha = 0.24;
-        ctx.strokeStyle = '#654b35';
-        ctx.lineWidth = 17;
-        ctx.stroke();
-
-        trace(ctx, 1);
-        ctx.globalAlpha = 0.42;
-        ctx.strokeStyle = '#1f140c';
-        ctx.lineWidth = 9.5;
-        ctx.stroke();
-
-        roughCtx.lineCap = 'round';
-        roughCtx.lineJoin = 'round';
-        trace(roughCtx, rScale);
-        roughCtx.globalAlpha = 0.65;
-        roughCtx.strokeStyle = '#383838';
-        roughCtx.lineWidth = 7.5 * rScale;
-        roughCtx.stroke();
-      }
-    }
-  };
-
-  for (let p = 0; p < 2; p++) {
-    const bx = rand() * size;
-    const by = rand() * size;
-    const slopeY = p === 0 ? 1 : -1;
-    const a1 = (rand() - 0.5) * 18;
-    const a2 = (rand() - 0.5) * 9;
-    const p1 = rand() * Math.PI * 2;
-    const p2 = rand() * Math.PI * 2;
-    drawWrappedRut(bx, by, slopeY, a1, a2, p1, p2);
-    drawWrappedRut(bx + 76, by, slopeY, a1, a2, p1 + 0.1, p2);
-  }
-
-  for (let t = 0; t < 4; t++) {
-    let x = rand() * size;
-    let y = rand() * size;
-    const dir = rand() * Math.PI * 2;
-    const steps = 4 + Math.floor(rand() * 3);
-    for (let s = 0; s < steps; s++) {
-      const side = (s % 2 === 0 ? 1 : -1) * 7;
-      const sx = ((x + Math.cos(dir + Math.PI * 0.5) * side) % size + size) % size;
-      const sy = ((y + Math.sin(dir + Math.PI * 0.5) * side) % size + size) % size;
-      const ang = dir + (rand() - 0.5) * 0.22;
-      forWrapped(sx, sy, 14, size, (wx, wy) => {
-        ctx.globalAlpha = 0.22;
-        ctx.fillStyle = '#5e442f';
-        ctx.beginPath();
-        ctx.ellipse(wx, wy, 7.5, 4.6, ang, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.globalAlpha = 0.48;
-        ctx.fillStyle = '#1a110a';
-        ctx.beginPath();
-        ctx.ellipse(wx, wy, 5.8, 3.2, ang, 0, Math.PI * 2);
-        ctx.fill();
-
-        roughCtx.globalAlpha = 0.55;
-        roughCtx.fillStyle = '#484848';
-        roughCtx.beginPath();
-        roughCtx.ellipse(wx * rScale, wy * rScale, 5.8 * rScale, 3.2 * rScale, ang, 0, Math.PI * 2);
-        roughCtx.fill();
-      });
-      const stepDist = 20 + rand() * 8;
-      x += Math.cos(dir) * stepDist;
-      y += Math.sin(dir) * stepDist;
-    }
-  }
-
-  for (let i = 0; i < 16; i++) {
+  // Organic damp mud patches (non-grid subtle moisture variation; ruts & puddles are world decals in dress.js)
+  for (let i = 0; i < 10; i++) {
     const cx = rand() * size;
     const cy = rand() * size;
     const lobes = 3 + Math.floor(rand() * 3);
     const pool = [];
     let maxExtent = 0;
     for (let l = 0; l < lobes; l++) {
-      const ox = (rand() - 0.5) * 34;
+      const ox = (rand() - 0.5) * 32;
       const oy = (rand() - 0.5) * 26;
-      const rx = 16 + rand() * 26;
+      const rx = 18 + rand() * 28;
       const ry = rx * (0.45 + rand() * 0.35);
       const ang = rand() * Math.PI;
-      maxExtent = Math.max(maxExtent, Math.hypot(ox, oy) + rx + 10);
+      maxExtent = Math.max(maxExtent, Math.hypot(ox, oy) + rx + 8);
       pool.push({ ox, oy, rx, ry, ang });
     }
 
     forWrapped(cx, cy, maxExtent, size, (wx, wy) => {
       for (const lb of pool) {
-        ctx.globalAlpha = 0.30;
-        ctx.fillStyle = '#261a10';
+        ctx.globalAlpha = 0.14;
+        ctx.fillStyle = '#3c2b1d';
         ctx.beginPath();
-        ctx.ellipse(wx + lb.ox, wy + lb.oy, lb.rx + 7, lb.ry + 6, lb.ang, 0, Math.PI * 2);
+        ctx.ellipse(wx + lb.ox, wy + lb.oy, lb.rx + 6, lb.ry + 5, lb.ang, 0, Math.PI * 2);
         ctx.fill();
 
-        roughCtx.globalAlpha = 0.70;
-        roughCtx.fillStyle = '#5a5a5a';
-        roughCtx.beginPath();
-        roughCtx.ellipse((wx + lb.ox) * rScale, (wy + lb.oy) * rScale, (lb.rx + 6) * rScale, (lb.ry + 5) * rScale, lb.ang, 0, Math.PI * 2);
-        roughCtx.fill();
-      }
-      for (const lb of pool) {
-        ctx.globalAlpha = 0.62;
-        ctx.fillStyle = '#1b1410';
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = '#2a1c11';
         ctx.beginPath();
         ctx.ellipse(wx + lb.ox, wy + lb.oy, lb.rx, lb.ry, lb.ang, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.globalAlpha = 0.22;
-        ctx.fillStyle = '#3e434a';
-        ctx.beginPath();
-        ctx.ellipse(wx + lb.ox, wy + lb.oy, lb.rx * 0.78, lb.ry * 0.72, lb.ang, 0, Math.PI * 2);
-        ctx.fill();
-
-        roughCtx.globalAlpha = 0.92;
-        roughCtx.fillStyle = '#121212';
+        roughCtx.globalAlpha = 0.60;
+        roughCtx.fillStyle = '#9c9c9c';
         roughCtx.beginPath();
         roughCtx.ellipse((wx + lb.ox) * rScale, (wy + lb.oy) * rScale, lb.rx * rScale, lb.ry * rScale, lb.ang, 0, Math.PI * 2);
         roughCtx.fill();
       }
     });
+  }
+
+  // Small, subtle boot print trails
+  for (let t = 0; t < 3; t++) {
+    let x = rand() * size;
+    let y = rand() * size;
+    const dir = rand() * Math.PI * 2;
+    const steps = 3 + Math.floor(rand() * 3);
+    for (let s = 0; s < steps; s++) {
+      const side = (s % 2 === 0 ? 1 : -1) * 6.5;
+      const sx = ((x + Math.cos(dir + Math.PI * 0.5) * side) % size + size) % size;
+      const sy = ((y + Math.sin(dir + Math.PI * 0.5) * side) % size + size) % size;
+      const ang = dir + (rand() - 0.5) * 0.22;
+      forWrapped(sx, sy, 14, size, (wx, wy) => {
+        ctx.globalAlpha = 0.15;
+        ctx.fillStyle = '#5e442f';
+        ctx.beginPath();
+        ctx.ellipse(wx, wy, 7.0, 4.1, ang, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = 0.36;
+        ctx.fillStyle = '#1b120b';
+        ctx.beginPath();
+        ctx.ellipse(wx, wy, 5.4, 2.9, ang, 0, Math.PI * 2);
+        ctx.fill();
+
+        roughCtx.globalAlpha = 0.55;
+        roughCtx.fillStyle = '#949494';
+        roughCtx.beginPath();
+        roughCtx.ellipse(wx * rScale, wy * rScale, 5.4 * rScale, 2.9 * rScale, ang, 0, Math.PI * 2);
+        roughCtx.fill();
+      });
+      const stepDist = 19 + rand() * 7;
+      x += Math.cos(dir) * stepDist;
+      y += Math.sin(dir) * stepDist;
+    }
   }
 
   roughCtx.globalAlpha = 1.0;
@@ -525,12 +451,12 @@ export function createGroundMaterial(kind, seed = 'ground', disposables = null) 
   if (kind === 'cobble') drawCobbles(ctx, size, spec, rand);
   let roughTex = null;
   if (kind === 'mud') {
-    const rSize = 256;
+    const rSize = size;
     const rCanvas = document.createElement('canvas');
     rCanvas.width = rSize;
     rCanvas.height = rSize;
     const rCtx = rCanvas.getContext('2d');
-    rCtx.fillStyle = '#dcdcdc';
+    rCtx.fillStyle = '#e2e2e2';
     rCtx.fillRect(0, 0, rSize, rSize);
     drawMudDetails(ctx, rCtx, size, rSize, spec, rand);
     roughTex = new THREE.CanvasTexture(rCanvas);
@@ -560,10 +486,36 @@ export function createGroundMaterial(kind, seed = 'ground', disposables = null) 
   };
   if (roughTex) {
     matOpts.roughnessMap = roughTex;
-    matOpts.envMapIntensity = 1.35;
+    matOpts.envMapIntensity = 0.42;
   }
 
   const mat = new THREE.MeshStandardMaterial(matOpts);
+  if (kind === 'mud') {
+    mat.customProgramCacheKey = () => 'ground-mud-v2';
+    mat.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <lights_fragment_end>',
+        `
+        #include <lights_fragment_end>
+        {
+          vec3 mudDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+          float mudLuma = max(dot(mudDiffuse, vec3(0.2126, 0.7152, 0.0722)), 0.002);
+          float indSpecLuma = dot(reflectedLight.indirectSpecular, vec3(0.2126, 0.7152, 0.0722));
+          float maxIndSpec = mudLuma * 0.24;
+          if (indSpecLuma > maxIndSpec && indSpecLuma > 1e-6) {
+            reflectedLight.indirectSpecular *= maxIndSpec / indSpecLuma;
+          }
+          reflectedLight.indirectSpecular *= vec3(0.86, 0.72, 0.62);
+          float dirSpecLuma = dot(reflectedLight.directSpecular, vec3(0.2126, 0.7152, 0.0722));
+          float maxDirSpec = mudLuma * 0.45;
+          if (dirSpecLuma > maxDirSpec && dirSpecLuma > 1e-6) {
+            reflectedLight.directSpecular *= maxDirSpec / dirSpecLuma;
+          }
+        }
+        `
+      );
+    };
+  }
 
   if (Array.isArray(disposables)) {
     disposables.push(tex, mat);
