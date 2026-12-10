@@ -17,7 +17,6 @@ import { buildThames } from './thames.js';
 import { buildParis } from './paris.js';
 import { buildPisa } from './pisa.js';
 import { buildManhattan } from './manhattan.js';
-import { buildLiner } from './liner.js';
 
 export const BUILDERS = {
   harbour: buildHarbour,
@@ -40,7 +39,6 @@ export const BUILDERS = {
   paris: buildParis,
   pisa: buildPisa,
   manhattan: buildManhattan,
-  liner: buildLiner,
 };
 
 const setCache = new Map();
