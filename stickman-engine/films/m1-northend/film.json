@@ -1,0 +1,303 @@
+{
+  "slug": "m1-northend",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 8
+    }
+  },
+  "cast": {
+    "pasquale": {
+      "body": "bean",
+      "bodyH": 0.85,
+      "color": "#3d6b9c",
+      "hair": "tuft",
+      "hat": "flatcap",
+      "extras": ["tincup"]
+    },
+    "workman": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#5a4636",
+      "hair": "sidepart",
+      "hat": "flatcap"
+    },
+    "runner": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#4f5d6b",
+      "hair": "sidepart",
+      "hat": "bowler"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.5,
+      "set": "northend",
+      "setOpts": {
+        "tank": "intact",
+        "dress": {
+          "seed": "m1-s01",
+          "ground": "cobble",
+          "clutter": ["pebbles", "leaves", "debris"],
+          "density": 1.0,
+          "area": [0.0, 2.0, 14.0],
+          "keepClear": [[4.6, -2.0, 2.4]],
+          "cameraClear": [[2.8, 13.5, 2.5]],
+          "props": [
+            { "kind": "crates", "count": 5, "area": [5.8, 5.5, 2.0] },
+            { "kind": "barrels", "count": 5, "area": [-5.8, 5.0, 1.8] }
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 25,
+        "arrive": {
+          "from": { "pos": [2.9, 2.25, 14.5], "target": [0.3, 5.5, -16.0] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [2.8, 2.2, 13.5], "target": [0.3, 5.5, -16.0] },
+        "drift": { "push": 0.04, "rollDeg": 0.35 },
+        "focus": 28.0
+      },
+      "actors": []
+    },
+    {
+      "id": "s02",
+      "t0": 1.5,
+      "t1": 3.0,
+      "set": "northend",
+      "setOpts": {
+        "tank": "intact",
+        "dress": {
+          "seed": "m1-s02",
+          "ground": "cobble",
+          "clutter": ["pebbles", "leaves"],
+          "density": 1.0,
+          "area": [6.0, -9.0, 6.5],
+          "keepClear": [[8.0, -12.1, 1.1]],
+          "cameraClear": [[6.4, -9.5, 1.7]],
+          "props": [
+            { "kind": "barrels", "count": 3, "area": [4.8, -11.0, 1.1] },
+            { "kind": "crates", "count": 3, "area": [9.8, -9.8, 1.0] }
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 30,
+        "arrive": {
+          "from": { "pos": [6.2, 0.80, -9.2], "target": [8.0, 1.15, -12.1] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [6.4, 0.85, -9.5], "target": [8.0, 1.15, -12.1] },
+        "drift": { "push": 0.04, "rollDeg": -0.35 },
+        "focus": 2.9
+      },
+      "actors": [
+        {
+          "id": "pasquale",
+          "at": "tank.drip",
+          "offset": [0.0, 0.014, 0.0],
+          "scale": 0.85,
+          "poses": [{ "t": 0.0, "pose": "lookup" }],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "bigsmile" },
+            { "t": 0.75, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 3.0,
+      "t1": 4.5,
+      "set": "northend",
+      "setOpts": {
+        "tank": "popping",
+        "dress": {
+          "seed": "m1-s03",
+          "ground": "cobble",
+          "clutter": ["pebbles", "leaves", "debris"],
+          "density": 1.0,
+          "area": [5.5, -11.0, 8.0],
+          "keepClear": [[2.5, -14.5, 1.2]],
+          "cameraClear": [[10.8, -5.2, 2.0]],
+          "props": [
+            { "kind": "crates", "count": 3, "area": [0.2, -11.5, 1.1] },
+            { "kind": "barrels", "count": 3, "area": [7.2, -9.2, 1.1] }
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 22,
+        "arrive": {
+          "from": { "pos": [11.0, 1.80, -4.8], "target": [2.2, 6.2, -20.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [10.8, 1.85, -5.2], "target": [2.2, 6.2, -20.0] },
+        "drift": { "push": 0.05, "rollDeg": 0.4 },
+        "focus": 11.0
+      },
+      "actors": [
+        {
+          "id": "workman",
+          "at": [2.5, 0.0, -14.5],
+          "scale": 1.0,
+          "poses": [{ "t": 0.0, "pose": "grabhead" }],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 4.5,
+      "t1": 6.0,
+      "set": "northend",
+      "setOpts": {
+        "tank": "burst",
+        "wave": { "from": 0.42, "to": 0.58 },
+        "dress": {
+          "seed": "m1-s04",
+          "ground": "cobble",
+          "clutter": ["pebbles", "leaves"],
+          "density": 1.0,
+          "area": [0.4, 16.5, 8.0],
+          "keepClear": [[1.35, 14.2, 1.5]],
+          "cameraClear": [[0.6, 20.4, 2.5]],
+          "props": [
+            { "kind": "crates", "count": 3, "area": [-5.6, 15.5, 1.2] },
+            { "kind": "barrels", "count": 3, "area": [5.6, 15.5, 1.2] }
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pullOut",
+        "mm": 19,
+        "arrive": {
+          "from": { "pos": [0.6, 0.88, 19.8], "target": [0.3, 3.65, 8.8] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.6, 0.92, 20.4], "target": [0.3, 3.65, 8.8] },
+        "drift": { "push": -0.04, "rollDeg": -0.45 },
+        "focus": 7.8
+      },
+      "actors": [
+        {
+          "id": "runner",
+          "at": "street.runner",
+          "scale": 1.0,
+          "poses": [{ "t": 0.0, "pose": "run" }],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 6.0,
+      "t1": 7.5,
+      "set": "northend",
+      "setOpts": {
+        "tank": "burst",
+        "after": true,
+        "dress": {
+          "seed": "m1-s05",
+          "ground": "cobble",
+          "clutter": ["pebbles", "debris"],
+          "density": 0.8,
+          "area": [-8.5, -2.0, 4.5],
+          "cameraClear": [[-0.8, 5.5, 2.5]],
+          "props": []
+        }
+      },
+      "light": "dawn",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 19,
+        "arrive": {
+          "from": { "pos": [-0.9, 3.25, 6.2], "target": [4.2, 4.4, -18.0] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.8, 3.20, 5.5], "target": [4.2, 4.4, -18.0] },
+        "drift": { "push": 0.04, "rollDeg": 0.35 },
+        "focus": 20.0
+      },
+      "actors": []
+    },
+    {
+      "id": "s06",
+      "t0": 7.5,
+      "t1": 9.0,
+      "set": "northend",
+      "setOpts": {
+        "tank": "gone",
+        "after": true,
+        "dress": {
+          "seed": "m1-s06",
+          "ground": "cobble",
+          "clutter": ["pebbles", "leaves", "debris"],
+          "density": 1.0,
+          "area": [5.5, -36.5, 4.5],
+          "keepClear": [[4.0, -42.5, 1.1]],
+          "cameraClear": [[3.2, -46.8, 1.8]],
+          "props": [
+            { "kind": "crates", "count": 2, "area": [8.4, -36.5, 1.1] },
+            { "kind": "barrels", "count": 2, "area": [1.8, -36.5, 1.1] }
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "arrive": {
+          "from": { "pos": [3.1, 1.88, -47.2], "target": [2.6, 1.55, -36.0] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [3.2, 1.85, -46.8], "target": [2.6, 1.55, -36.0] },
+        "drift": { "push": 0.03, "rollDeg": -0.35 },
+        "focus": 4.4
+      },
+      "actors": [
+        {
+          "id": "pasquale",
+          "at": "wharf",
+          "scale": 0.85,
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [
+            { "t": 0.0, "expr": "sad" },
+            { "t": 0.75, "eyes": "sad", "brows": "sad", "mouth": "wobble" }
+          ]
+        }
+      ]
+    }
+  ]
+}

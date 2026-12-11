@@ -2157,6 +2157,89 @@ export function createPropsSet(H, outlineMat, def = {}) {
   mug.add(beerMesh, foamMesh, foamPuff);
   root.add(mug);
 
+  // 8b. Small grey dented tin cup (prop key "tincup", held in right hand, no foam, a little dark syrup inside)
+  const hasTincup = extras.includes('tincup');
+  const tincup = new THREE.Group();
+  tincup.visible = hasTincup;
+  const tinHandlePts = [
+    [-0.035 * H, -0.01 * H],
+    [0.032 * H, -0.01 * H],
+    [0.035 * H, 0.08 * H],
+    [-0.035 * H, 0.08 * H],
+    [-0.035 * H, 0.062 * H],
+    [0.016 * H, 0.062 * H],
+    [0.016 * H, 0.008 * H],
+    [-0.035 * H, 0.008 * H],
+  ];
+  addOutlinedPart(tincup, tinHandlePts, 0x7a828c, outlineMat, 0, outlineMeshes);
+  const tinBodyPts = [
+    [-0.165 * H, -0.075 * H],
+    [-0.035 * H, -0.075 * H],
+    [-0.032 * H, 0.02 * H],
+    [-0.034 * H, 0.115 * H],
+    [-0.174 * H, 0.115 * H],
+    [-0.168 * H, 0.055 * H],
+    [-0.148 * H, 0.025 * H],
+    [-0.166 * H, -0.015 * H],
+  ];
+  addOutlinedPart(tincup, tinBodyPts, 0x8c949e, outlineMat, 0.0002, outlineMeshes);
+  const tinShade = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.036 * H, 0.165 * H),
+    makeInkMaterial(0x6c747e, { offsetFactor: -2.0, offsetUnits: -2.0 })
+  );
+  tinShade.position.set(-0.062 * H, 0.02 * H, 0.0004);
+  const tinHi = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.022 * H, 0.155 * H),
+    makeInkMaterial(0xb4bcc4, { offsetFactor: -2.0, offsetUnits: -2.0 })
+  );
+  tinHi.position.set(-0.132 * H, 0.02 * H, 0.0004);
+  const tinRimOut = new THREE.Mesh(
+    new THREE.CircleGeometry(0.072 * H, 16),
+    inkMat
+  );
+  tinRimOut.scale.set(1.04, 0.30, 1);
+  tinRimOut.position.set(-0.103 * H, 0.114 * H, 0.0005);
+  const tinRimIn = new THREE.Mesh(
+    new THREE.CircleGeometry(0.058 * H, 16),
+    makeInkMaterial(0x4a5058, { offsetFactor: -2.1, offsetUnits: -2.1 })
+  );
+  tinRimIn.scale.set(1.02, 0.25, 1);
+  tinRimIn.position.set(-0.103 * H, 0.114 * H, 0.0007);
+  const syrupPool = new THREE.Mesh(
+    new THREE.CircleGeometry(0.044 * H, 14),
+    makeInkMaterial(0x2b1005, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  syrupPool.scale.set(1.0, 0.24, 1);
+  syrupPool.position.set(-0.103 * H, 0.109 * H, 0.0009);
+  const syrupDrip = new THREE.Mesh(
+    new THREE.CircleGeometry(0.015 * H, 10),
+    makeInkMaterial(0x2b1005, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  syrupDrip.scale.set(0.7, 1.5, 1);
+  syrupDrip.position.set(-0.125 * H, 0.088 * H, 0.0008);
+  tincup.add(tinShade, tinHi, tinRimOut, tinRimIn, syrupPool, syrupDrip);
+  if (hasTincup) {
+    const origUpdateMW = tincup.updateMatrixWorld.bind(tincup);
+    tincup.updateMatrixWorld = function (force) {
+      const limbMeshes = root.parent?.children?.filter(
+        (c) => c.isMesh && c.geometry?.userData?.segments === 14
+      );
+      const armR = limbMeshes?.[3];
+      const posAttr = armR?.geometry?.attributes?.position;
+      if (posAttr) {
+        const segs = armR.geometry.userData.segments;
+        const idx = segs * 2;
+        if (idx + 1 < posAttr.count) {
+          const hx = 0.5 * (posAttr.getX(idx) + posAttr.getX(idx + 1)) + armR.position.x;
+          const hy = 0.5 * (posAttr.getY(idx) + posAttr.getY(idx + 1)) + armR.position.y;
+          tincup.position.set(hx, hy, 0.002);
+        }
+      }
+      origUpdateMW(force);
+    };
+  }
+  root.add(tincup);
+
   // Helper: single toilet paper roll in a pastel wrapper (shared by roll & armful)
   function buildTpRollGroup(wrapperColor, zBase = 0) {
     const g = new THREE.Group();

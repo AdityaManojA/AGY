@@ -589,6 +589,14 @@ export const BUILDERS = {
     legL: { root: [-0.16, 0.02], ctrl: [-0.46, -0.10], end: [-0.24, -0.58] },
     legR: { root: [0.16, 0.02], ctrl: [0.46, -0.10], end: [0.24, -0.58] },
   }),
+
+  holdup: (shY) => makePose(shY, {
+    bodyTilt: 0.04,
+    squash: 1.02,
+    headTilt: 0.06,
+    armL: { root: [-0.38, shY], ctrl: [-0.52, shY - 0.32], end: [-0.46, shY - 0.72] },
+    armR: { root: [0.38, shY], ctrl: [0.72, shY + 0.18], end: [0.64, shY + 0.54] },
+  }),
 };
 
 export const POSE_NAMES = Object.keys(BUILDERS);
