@@ -1,0 +1,1727 @@
+{
+  "slug": "blackclover",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": {
+    "vo": "films/blackclover/audio/vo.wav",
+    "mix": "films/blackclover/audio/mix.wav"
+  },
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 7,
+    "maxWordsPerCard": 2,
+    "shadowPx": 10
+  },
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 12,
+      "maxBlur": 12
+    }
+  },
+  "cards": [
+    {
+      "t0": 0.0,
+      "t1": 54.6,
+      "kind": "hpbar",
+      "x": 0.05,
+      "y": 0.04,
+      "w": 0.62,
+      "label": "LV 15  BLACK ASTA",
+      "max": 100,
+      "keys": [
+        { "t": 0.0, "v": 100, "label": "LV 15  BLACK ASTA" },
+        { "t": 4.78, "v": 100, "label": "LV 1  ASTA" },
+        { "t": 14.8, "v": 100, "label": "LV 15  ASTA" },
+        { "t": 22.0, "v": 45 },
+        { "t": 25.1, "v": 60 },
+        { "t": 29.0, "v": 100 },
+        { "t": 31.8, "v": 85 },
+        { "t": 39.1, "v": 20 },
+        { "t": 42.4, "v": 45 },
+        { "t": 48.6, "v": 80 },
+        { "t": 51.5, "v": 100, "label": "LV 15  ASTA  +  LIEBE" },
+        { "t": 52.2, "v": 100, "label": "LV 15  ASTA" }
+      ]
+    },
+    {
+      "t0": 0.25,
+      "t1": 4.6,
+      "kind": "stat",
+      "header": "STATUS",
+      "title": "MANA: 0 / 0",
+      "tier": "debuff",
+      "x": 0.06,
+      "y": 0.13,
+      "w": 0.88,
+      "lines": [
+        "Magic: none",
+        "Error: build not supported"
+      ],
+      "times": [1.6, 3.0]
+    },
+    {
+      "t0": 6.1,
+      "t1": 9.9,
+      "kind": "badge",
+      "text": "HAGE VILLAGE  FORSAKEN REALM",
+      "x": 0.08,
+      "y": 0.12,
+      "accent": "#c9a43a"
+    },
+    {
+      "t0": 11.0,
+      "t1": 12.1,
+      "kind": "float",
+      "text": "WIND MAGIC",
+      "color": "#7ee0a0",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 64
+    },
+    {
+      "t0": 12.8,
+      "t1": 13.4,
+      "kind": "float",
+      "text": "+1 STR",
+      "color": "#f2c94c",
+      "x": 0.5,
+      "y": 0.44,
+      "size": 64
+    },
+    {
+      "t0": 13.4,
+      "t1": 13.9,
+      "kind": "float",
+      "text": "+1 STR",
+      "color": "#f2c94c",
+      "x": 0.56,
+      "y": 0.42,
+      "size": 64
+    },
+    {
+      "t0": 13.9,
+      "t1": 14.6,
+      "kind": "float",
+      "text": "+1000 STR",
+      "color": "#f2c94c",
+      "x": 0.5,
+      "y": 0.4,
+      "size": 84
+    },
+    {
+      "t0": 14.75,
+      "t1": 16.7,
+      "kind": "badge",
+      "text": "GRIMOIRE CEREMONY  AGE 15",
+      "x": 0.08,
+      "y": 0.12,
+      "accent": "#c9a43a"
+    },
+    {
+      "t0": 17.3,
+      "t1": 19.25,
+      "kind": "stat",
+      "header": "LEGENDARY DROP",
+      "title": "4-LEAF GRIMOIRE",
+      "tier": "legendary",
+      "x": 0.06,
+      "y": 0.13,
+      "w": 0.88,
+      "lines": [
+        "Owner: Yuno"
+      ],
+      "times": [17.9]
+    },
+    {
+      "t0": 19.7,
+      "t1": 20.2,
+      "kind": "float",
+      "text": "NO DROP",
+      "color": "#bdbdbd",
+      "x": 0.5,
+      "y": 0.44,
+      "size": 84
+    },
+    {
+      "t0": 22.0,
+      "t1": 22.55,
+      "kind": "float",
+      "text": "-55 HP",
+      "color": "#e05a4a",
+      "x": 0.5,
+      "y": 0.46,
+      "size": 84
+    },
+    {
+      "t0": 20.3,
+      "t1": 22.55,
+      "kind": "badge",
+      "text": "BOSS: REVCHI  CHAIN MAGIC",
+      "x": 0.08,
+      "y": 0.12,
+      "accent": "#9a6ad8"
+    },
+    {
+      "t0": 25.1,
+      "t1": 28.2,
+      "kind": "stat",
+      "header": "HIDDEN ITEM UNLOCKED",
+      "title": "5-LEAF GRIMOIRE",
+      "tier": "cursed",
+      "x": 0.06,
+      "y": 0.13,
+      "w": 0.88,
+      "lines": [
+        "Torn. Black. Five leaves.",
+        "Weapon: Demon-Slayer Sword"
+      ],
+      "times": [25.6, 27.0]
+    },
+    {
+      "t0": 28.4,
+      "t1": 29.9,
+      "kind": "stat",
+      "header": "SKILL UNLOCKED",
+      "title": "NEVER GIVE UP",
+      "tier": "legendary",
+      "x": 0.06,
+      "y": 0.13,
+      "w": 0.88,
+      "lines": [
+        "Type: anti-magic"
+      ],
+      "times": [29.0]
+    },
+    {
+      "t0": 29.1,
+      "t1": 29.9,
+      "kind": "float",
+      "text": "CHAINS BROKEN",
+      "color": "#f2f2f2",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 72
+    },
+    {
+      "t0": 30.0,
+      "t1": 32.4,
+      "kind": "badge",
+      "text": "MAGIC KNIGHT EXAM",
+      "x": 0.08,
+      "y": 0.12,
+      "accent": "#f2f2f2"
+    },
+    {
+      "t0": 31.85,
+      "t1": 32.4,
+      "kind": "float",
+      "text": "FAIL",
+      "color": "#e05a4a",
+      "x": 0.5,
+      "y": 0.44,
+      "size": 84
+    },
+    {
+      "t0": 33.6,
+      "t1": 34.7,
+      "kind": "float",
+      "text": "0 / 9 OFFERS",
+      "color": "#bdbdbd",
+      "x": 0.5,
+      "y": 0.44,
+      "size": 84
+    },
+    {
+      "t0": 36.6,
+      "t1": 37.4,
+      "kind": "badge",
+      "text": "CAPTAIN YAMI SUKEHIRO",
+      "x": 0.08,
+      "y": 0.12,
+      "accent": "#d4af37"
+    },
+    {
+      "t0": 37.5,
+      "t1": 38.85,
+      "kind": "stat",
+      "header": "GUILD JOINED",
+      "title": "BLACK BULLS",
+      "tier": "common",
+      "x": 0.06,
+      "y": 0.13,
+      "w": 0.88,
+      "lines": [
+        "+ Black Bulls robe"
+      ],
+      "times": [37.9]
+    },
+    {
+      "t0": 39.1,
+      "t1": 42.2,
+      "kind": "stat",
+      "header": "DEBUFF",
+      "title": "CURSED ARMS",
+      "tier": "debuff",
+      "x": 0.06,
+      "y": 0.13,
+      "w": 0.88,
+      "lines": [
+        "Weapon: locked",
+        "Healers: no cure"
+      ],
+      "times": [40.0, 41.4]
+    },
+    {
+      "t0": 42.45,
+      "t1": 43.3,
+      "kind": "float",
+      "text": "OVERRIDE",
+      "color": "#f2c94c",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 72
+    },
+    {
+      "t0": 44.4,
+      "t1": 46.8,
+      "kind": "badge",
+      "text": "DEVIL: LIEBE  MANA 0",
+      "x": 0.08,
+      "y": 0.12,
+      "accent": "#d92b2b"
+    },
+    {
+      "t0": 48.6,
+      "t1": 49.25,
+      "kind": "stat",
+      "header": "CONTRACT",
+      "title": "EQUALS",
+      "tier": "legendary",
+      "x": 0.06,
+      "y": 0.13,
+      "w": 0.88,
+      "lines": [
+        "Asta + Liebe"
+      ],
+      "times": [48.9]
+    },
+    {
+      "t0": 49.35,
+      "t1": 52.1,
+      "kind": "badge",
+      "text": "SURPASS YOUR LIMITS",
+      "x": 0.08,
+      "y": 0.12,
+      "accent": "#d92b2b"
+    },
+    {
+      "t0": 51.6,
+      "t1": 52.1,
+      "kind": "float",
+      "text": "-9999",
+      "color": "#d92b2b",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 96
+    },
+    {
+      "t0": 52.3,
+      "t1": 54.6,
+      "kind": "badge",
+      "text": "NEXT QUEST: WIZARD KING",
+      "x": 0.08,
+      "y": 0.12,
+      "accent": "#d4af37"
+    }
+  ],
+  "cast": {
+    "asta": {
+      "body": "bean",
+      "bodyH": 0.9,
+      "color": "#1e2436",
+      "hair": "astaspikes",
+      "extras": ["collarv", "headband"]
+    },
+    "kidasta": {
+      "body": "bean",
+      "bodyH": 0.62,
+      "color": "#e8e2d2",
+      "hair": "astaspikes"
+    },
+    "yuno": {
+      "body": "bean",
+      "bodyH": 0.98,
+      "color": "#141519",
+      "hair": "yunohair",
+      "extras": ["belt"]
+    },
+    "kidyuno": {
+      "body": "bean",
+      "bodyH": 0.66,
+      "color": "#a68a64",
+      "hair": "yunohair"
+    },
+    "lily": {
+      "body": "bean",
+      "bodyH": 0.98,
+      "color": "#1d1e24",
+      "hat": "nunveil"
+    },
+    "revchi": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#4a3b5a",
+      "hat": "hood",
+      "extras": ["robe"]
+    },
+    "yami": {
+      "body": "bean",
+      "bodyH": 1.12,
+      "color": "#22242a",
+      "hair": "slickback",
+      "extras": ["bullsrobe", "sash"]
+    },
+    "liebe": {
+      "body": "bean",
+      "bodyH": 0.78,
+      "color": "#18181c",
+      "hair": "liebehair",
+      "extras": ["devilwings", "devtail"]
+    },
+    "cap1": {
+      "body": "bean",
+      "bodyH": 1.02,
+      "color": "#c9a43a",
+      "hair": "sidepart",
+      "extras": ["robe"]
+    },
+    "cap2": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#7a2f2f",
+      "hair": "curly",
+      "extras": ["robe"]
+    },
+    "cap3": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#2f5a7a",
+      "hat": "crown",
+      "extras": ["robe"]
+    },
+    "teen1": {
+      "body": "bean",
+      "bodyH": 0.9,
+      "color": "#8a6a4a",
+      "hair": "tuft"
+    },
+    "teen2": {
+      "body": "bean",
+      "bodyH": 0.9,
+      "color": "#5a7a5a",
+      "hair": "curly"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 4.68,
+      "set": "clover",
+      "setOpts": {},
+      "light": "outback-dusk",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "focus": 3.61,
+        "arrive": {
+          "from": { "pos": [0.3, 0.88, 3.95], "target": [0.0, 1.15, 0.0] },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.2, 0.9, 3.6], "target": [0.0, 1.15, 0.0] },
+        "drift": { "push": 0.14, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "battle.hero",
+          "poses": [
+            { "t": 0.0, "pose": "swordswing" }
+          ],
+          "holds": [
+            { "t": 1.0, "dur": 2.85 }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "openshout", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 0.3, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 0.6, "eyes": "angry", "brows": "furious", "mouth": "clench", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 0.9, "eyes": "determined", "brows": "furious", "mouth": "grinteeth", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 1.2, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 1.5, "eyes": "squint", "brows": "angryv", "mouth": "grinteeth", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 1.8, "eyes": "determined", "brows": "furious", "mouth": "clench", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 2.1, "eyes": "angry", "brows": "angryv", "mouth": "grimace", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 2.4, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 2.7, "eyes": "squint", "brows": "furious", "mouth": "grinteeth", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 3.0, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 3.3, "eyes": "squint", "brows": "angryv", "mouth": "smirk", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 3.6, "eyes": "determined", "brows": "oneup", "mouth": "smirk", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 3.85, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 4.15, "eyes": "smug", "brows": "raised", "mouth": "grinteeth", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 4.42, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe", "blackform", "bigsword"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "slash",
+          "anim": [
+            { "t": -0.08, "do": "slash", "dur": 1.15, "at": "battle.hero" }
+          ]
+        },
+        {
+          "id": "wisps",
+          "anim": [
+            { "t": -1.0, "do": "wisps", "dur": 6.0, "at": "battle.hero" }
+          ]
+        },
+        {
+          "id": "battle",
+          "anim": [
+            { "t": 1.0, "do": "freeze" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.3, "name": "whoosh" }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 4.68,
+      "t1": 6.05,
+      "set": "clover",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "whip", "frames": 6, "dir": "left" },
+      "camera": {
+        "move": "whip",
+        "mm": 28,
+        "focus": 15.75,
+        "arrive": {
+          "from": { "pos": [82.8, 2.1, 10.5], "target": [80.0, 4.0, -6.0] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [80.6, 1.9, 9.6], "target": [80.0, 4.0, -6.0] },
+        "drift": { "push": 0.08, "rollDeg": 1.0 }
+      },
+      "actors": [],
+      "props": [
+        { "id": "babybasket", "anim": [] }
+      ],
+      "sfx": [
+        { "t": 0.02, "name": "whoosh" }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 6.05,
+      "t1": 9.92,
+      "set": "clover",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "crane",
+        "mm": 36,
+        "focus": 4.01,
+        "arrive": {
+          "from": { "pos": [80.3, 1.28, 2.2], "target": [80.3, 1.1, -2.2] },
+          "frames": 62,
+          "ease": "inOutCubic"
+        },
+        "to": { "pos": [80.3, 1.25, 1.8], "target": [80.3, 1.1, -2.2] },
+        "drift": { "push": -1.4, "pedestal": 2.8, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "lily",
+          "at": "church.door",
+          "offset": [-0.2, 0, 0],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.8, "pose": "jawdrop" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.3, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 0.6, "eyes": "side", "brows": "raised", "mouth": "o" },
+            { "t": 0.8, "eyes": "shock", "brows": "raised", "mouth": "gasp" },
+            { "t": 1.1, "eyes": "wide", "brows": "worried", "mouth": "gasp" },
+            { "t": 1.4, "eyes": "shock", "brows": "raised", "mouth": "o" },
+            { "t": 1.7, "eyes": "wide", "brows": "raised", "mouth": "gasp" },
+            { "t": 2.0, "eyes": "happy", "brows": "worried", "mouth": "smirk" },
+            { "t": 2.3, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 2.6, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 2.9, "eyes": "dot", "brows": "worried", "mouth": "line" },
+            { "t": 3.2, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 3.5, "eyes": "wide", "brows": "raised", "mouth": "bigsmile" }
+          ]
+        }
+      ],
+      "props": [
+        { "id": "babybasket", "anim": [] }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s04",
+      "t0": 9.92,
+      "t1": 12.21,
+      "set": "clover",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "whip", "frames": 6, "dir": "right" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "focus": 4.8,
+        "arrive": {
+          "from": { "pos": [80.0, 1.18, 6.7], "target": [80.0, 1.05, 1.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [80.0, 1.15, 6.3], "target": [80.0, 1.05, 1.5] },
+        "drift": { "push": 0.06, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "kidasta",
+          "at": "church.yard",
+          "offset": [-0.45, 0, 0],
+          "poses": [
+            { "t": 0.0, "pose": "wave" },
+            { "t": 1.08, "pose": "shrug" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "bigsmile" },
+            { "t": 0.3, "eyes": "determined", "brows": "angryv", "mouth": "grinteeth" },
+            { "t": 0.6, "eyes": "happy", "brows": "raised", "mouth": "bigsmile" },
+            { "t": 0.9, "eyes": "side", "brows": "oneup", "mouth": "o" },
+            { "t": 1.08, "eyes": "shock", "brows": "raised", "mouth": "gasp" },
+            { "t": 1.38, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 1.68, "eyes": "shock", "brows": "raised", "mouth": "openshout" },
+            { "t": 1.98, "eyes": "wide", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        },
+        {
+          "id": "kidyuno",
+          "at": "church.yard",
+          "offset": [0.45, 0, 0],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 1.08, "pose": "armswide" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.33, "eyes": "dot", "brows": "flat", "mouth": "closed" },
+            { "t": 0.66, "eyes": "smug", "brows": "oneup", "mouth": "smirk" },
+            { "t": 1.08, "eyes": "determined", "brows": "flat", "mouth": "line" },
+            { "t": 1.4, "eyes": "smug", "brows": "raised", "mouth": "smirk" },
+            { "t": 1.72, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 2.02, "eyes": "smug", "brows": "oneup", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "flash",
+          "anim": [
+            { "t": 1.08, "do": "flash", "dur": 0.25 }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s05",
+      "t0": 12.21,
+      "t1": 14.7,
+      "set": "clover",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "wipeForeground", "frames": 6, "dir": "left" },
+      "camera": {
+        "move": "snapZoom",
+        "mm": 30,
+        "snapAt": 1.2,
+        "focus": 2.82,
+        "arrive": {
+          "from": { "pos": [80.35, 0.78, 4.6], "target": [80.35, 0.45, 1.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [80.35, 0.75, 4.3], "target": [80.35, 0.45, 1.5], "mm": 44 },
+        "drift": { "push": 0.05, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "kidasta",
+          "at": "church.yard",
+          "poses": [
+            { "t": 0.0, "pose": "pushup" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "clench" },
+            { "t": 0.3, "eyes": "squint", "brows": "furious", "mouth": "grimace" },
+            { "t": 0.6, "eyes": "determined", "brows": "angryv", "mouth": "clench" },
+            { "t": 0.9, "eyes": "angry", "brows": "furious", "mouth": "openshout" },
+            { "t": 1.2, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["redface"] },
+            { "t": 1.5, "eyes": "squint", "brows": "furious", "mouth": "clench", "extras": ["redface"] },
+            { "t": 1.8, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["redface", "anger"] },
+            { "t": 2.1, "eyes": "determined", "brows": "furious", "mouth": "grinteeth", "extras": ["redface", "anger"] },
+            { "t": 2.35, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["redface", "anger"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s06",
+      "t0": 14.7,
+      "t1": 16.7,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "focus": 8.3,
+        "arrive": {
+          "from": { "pos": [160.0, 1.4, 9.2], "target": [160.0, 1.25, 0.5] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [160.0, 1.35, 8.8], "target": [160.0, 1.25, 0.5] },
+        "drift": { "push": 0.05, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "teen1",
+          "at": "tower.a",
+          "poses": [{ "t": 0.0, "pose": "cheer" }],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "bigsmile" },
+            { "t": 0.7, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 1.4, "eyes": "happy", "brows": "raised", "mouth": "smirk" }
+          ]
+        },
+        {
+          "id": "yuno",
+          "at": "tower.b",
+          "poses": [{ "t": 0.0, "pose": "cheer" }],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.7, "eyes": "determined", "brows": "flat", "mouth": "closed" },
+            { "t": 1.4, "eyes": "dot", "brows": "raised", "mouth": "line" }
+          ]
+        },
+        {
+          "id": "teen2",
+          "at": "tower.c",
+          "poses": [{ "t": 0.0, "pose": "cheer" }],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 0.7, "eyes": "happy", "brows": "raised", "mouth": "bigsmile" },
+            { "t": 1.4, "eyes": "wide", "brows": "raised", "mouth": "gasp" }
+          ]
+        },
+        {
+          "id": "asta",
+          "at": "tower.d",
+          "poses": [{ "t": 0.0, "pose": "cheer" }],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "raised", "mouth": "openshout" },
+            { "t": 0.6, "eyes": "wide", "brows": "raised", "mouth": "bigsmile" },
+            { "t": 1.3, "eyes": "determined", "brows": "angryv", "mouth": "grinteeth" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "grimoires",
+          "anim": [
+            { "t": 0.3, "do": "descend", "dur": 2.4 }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s07",
+      "t0": 16.7,
+      "t1": 19.31,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "whip", "frames": 6, "dir": "left" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 36,
+        "focus": 4.4,
+        "arrive": {
+          "from": { "pos": [159.45, 1.34, 5.2], "target": [159.45, 1.2, 0.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [159.45, 1.3, 4.9], "target": [159.45, 1.2, 0.5] },
+        "drift": { "push": 0.08, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "yuno",
+          "at": "tower.b",
+          "poses": [
+            { "t": 0.0, "pose": "cheer" },
+            { "t": 0.65, "pose": "holdup" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.3, "eyes": "determined", "brows": "flat", "mouth": "closed" },
+            { "t": 0.6, "eyes": "determined", "brows": "flat", "mouth": "line", "extras": ["grimoire4"] },
+            { "t": 0.9, "eyes": "dot", "brows": "raised", "mouth": "smirk", "extras": ["grimoire4"] },
+            { "t": 1.2, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["grimoire4"] },
+            { "t": 1.5, "eyes": "determined", "brows": "flat", "mouth": "line", "extras": ["grimoire4"] },
+            { "t": 1.8, "eyes": "smug", "brows": "flat", "mouth": "smirk", "extras": ["grimoire4"] },
+            { "t": 2.1, "eyes": "dot", "brows": "flat", "mouth": "line", "extras": ["grimoire4"] },
+            { "t": 2.38, "eyes": "determined", "brows": "oneup", "mouth": "smirk", "extras": ["grimoire4"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "grimoires",
+          "anim": [
+            { "t": -1.7, "do": "descend", "dur": 2.4 }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s08",
+      "t0": 19.31,
+      "t1": 20.24,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 38,
+        "focus": 2.9,
+        "arrive": {
+          "from": { "pos": [161.65, 1.26, 3.65], "target": [161.65, 1.2, 0.5] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [161.65, 1.25, 3.4], "target": [161.65, 1.2, 0.5] },
+        "drift": { "push": 0.06, "rollDeg": -1.5 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "tower.d",
+          "poses": [{ "t": 0.0, "pose": "cheer" }],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.18, "eyes": "side", "brows": "worried", "mouth": "line" },
+            { "t": 0.32, "eyes": "wide", "brows": "worried", "mouth": "wobble" },
+            { "t": 0.62, "eyes": "shock", "brows": "worried", "mouth": "wobble", "extras": ["pale"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s09",
+      "t0": 20.24,
+      "t1": 22.59,
+      "set": "clover",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "focus": 7.01,
+        "shake": { "deg": 1.6, "hz": 10 },
+        "arrive": {
+          "from": { "pos": [240.0, 1.5, 8.6], "target": [240.0, 1.25, 0.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [240.0, 1.45, 8.2], "target": [240.0, 1.25, 0.0] },
+        "drift": { "push": 0.06, "rollDeg": 1.2 }
+      },
+      "actors": [
+        {
+          "id": "revchi",
+          "at": "ruins.thief",
+          "poses": [{ "t": 0.0, "pose": "point" }],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "smirk", "extras": ["stubble"] },
+            { "t": 1.1, "eyes": "smug", "brows": "oneup", "mouth": "grinteeth", "extras": ["stubble"] }
+          ]
+        },
+        {
+          "id": "yuno",
+          "at": "ruins.yuno",
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "clench" },
+            { "t": 0.6, "eyes": "angry", "brows": "angryv", "mouth": "grimace" }
+          ]
+        },
+        {
+          "id": "asta",
+          "at": "ruins.asta",
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.96, "pose": "run" },
+            { "t": 1.76, "pose": "knocked" }
+          ],
+          "impacts": [1.76],
+          "faces": [
+            { "t": 0.0, "eyes": "shock", "brows": "angryv", "mouth": "openshout" },
+            { "t": 0.96, "eyes": "angry", "brows": "furious", "mouth": "openshout" },
+            { "t": 1.76, "eyes": "squint", "brows": "worried", "mouth": "grimace", "extras": ["bruised"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "chains",
+          "anim": [
+            { "t": 0.36, "do": "bind", "from": "ruins.thief", "to": "ruins.yuno" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 1.76, "name": "thud" }
+      ]
+    },
+    {
+      "id": "s10",
+      "t0": 22.59,
+      "t1": 23.68,
+      "set": "clover",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 36,
+        "focus": 4.21,
+        "arrive": {
+          "from": { "pos": [239.6, 0.7, 5.4], "target": [239.6, 1.05, 0.9] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [239.6, 0.72, 5.1], "target": [239.6, 1.05, 0.9] },
+        "drift": { "push": 0.07, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "ruins.down",
+          "poses": [{ "t": 0.0, "pose": "getup" }],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "clench", "extras": ["bruised"] },
+            { "t": 0.28, "eyes": "determined", "brows": "furious", "mouth": "grimace", "extras": ["bruised"] },
+            { "t": 0.56, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["bruised"] },
+            { "t": 0.84, "eyes": "determined", "brows": "furious", "mouth": "clench", "extras": ["bruised"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s11",
+      "t0": 23.68,
+      "t1": 26.51,
+      "set": "clover",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 30,
+        "focus": 7.8,
+        "arrive": {
+          "from": { "pos": [240.0, 1.65, 9.0], "target": [240.0, 1.35, 1.2] },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [240.0, 1.45, 7.6], "target": [240.0, 1.25, 1.2] },
+        "drift": { "push": 0.25, "rollDeg": 1.5, "orbitDeg": 0, "pedestal": 0, "truck": 0 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "ruins.asta",
+          "poses": [
+            { "t": 0.0, "pose": "lookup" },
+            { "t": 1.42, "pose": "holdup" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["bruised"] },
+            { "t": 0.4, "eyes": "shock", "brows": "raised", "mouth": "gasp", "extras": ["bruised"] },
+            { "t": 0.9, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": ["bruised"] },
+            { "t": 1.42, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bruised", "grimoire5"] },
+            { "t": 1.92, "eyes": "angry", "brows": "furious", "mouth": "grinteeth", "extras": ["bruised", "grimoire5"] },
+            { "t": 2.35, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bruised", "grimoire5"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "fivebook",
+          "anim": [
+            { "t": 0.12, "do": "drop", "dur": 1.3, "to": [240.45, 0.95, 1.35] }
+          ]
+        },
+        {
+          "id": "chains",
+          "anim": [
+            { "t": -4.0, "do": "bind", "from": "ruins.thief", "to": "ruins.yuno" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 1.42, "name": "levelUp" }
+      ]
+    },
+    {
+      "id": "s12",
+      "t0": 26.51,
+      "t1": 28.28,
+      "set": "clover",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 30,
+        "focus": 3.25,
+        "arrive": {
+          "from": { "pos": [240.0, 1.4, 6.0], "target": [240.0, 1.25, 1.2], "roll": 1.5, "mm": 30 },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [239.85, 1.22, 4.45], "target": [239.8, 1.18, 1.2], "roll": 1.5, "mm": 36 },
+        "drift": { "push": 0.08, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "ruins.asta",
+          "poses": [
+            { "t": 0.0, "pose": "holdup" },
+            { "t": 0.55, "pose": "swordready" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["bruised", "grimoire5"] },
+            { "t": 0.25, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bruised", "grimoire5"] },
+            { "t": 0.49, "eyes": "determined", "brows": "furious", "mouth": "grinteeth", "extras": ["bruised", "grimoire5", "bigsword"] },
+            { "t": 0.78, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["bruised", "grimoire5", "bigsword"] },
+            { "t": 1.06, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bruised", "grimoire5", "bigsword"] },
+            { "t": 1.34, "eyes": "angry", "brows": "furious", "mouth": "grinteeth", "extras": ["bruised", "grimoire5", "bigsword"] },
+            { "t": 1.58, "eyes": "determined", "brows": "furious", "mouth": "openshout", "extras": ["bruised", "grimoire5", "bigsword"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "fivebook",
+          "anim": [
+            { "t": 0.09, "do": "open", "to": [240.45, 0.95, 1.35] }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s13",
+      "t0": 28.28,
+      "t1": 29.93,
+      "set": "clover",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "wipeForeground", "frames": 6, "dir": "right" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 34,
+        "focus": 5.05,
+        "shake": { "deg": 2.4, "hz": 14 },
+        "arrive": {
+          "from": { "pos": [240.5, 1.38, 6.6], "target": [240.5, 1.22, 0.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [240.5, 1.35, 6.2], "target": [240.5, 1.22, 0.6] },
+        "drift": { "push": 0.08, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "ruins.asta",
+          "poses": [
+            { "t": 0.0, "pose": "swordready" },
+            { "t": 0.42, "pose": "swordswing" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "furious", "mouth": "clench", "extras": ["grimoire5", "bigsword"] },
+            { "t": 0.3, "eyes": "angry", "brows": "furious", "mouth": "grinteeth", "extras": ["grimoire5", "bigsword"] },
+            { "t": 0.6, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["grimoire5", "bigsword"] },
+            { "t": 0.9, "eyes": "determined", "brows": "furious", "mouth": "openshout", "extras": ["grimoire5", "bigsword"] },
+            { "t": 1.2, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["grimoire5", "bigsword"] },
+            { "t": 1.45, "eyes": "determined", "brows": "angryv", "mouth": "grinteeth", "extras": ["grimoire5", "bigsword"] }
+          ]
+        },
+        {
+          "id": "yuno",
+          "at": "ruins.yuno",
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.82, "pose": "armswide" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" },
+            { "t": 0.45, "eyes": "shock", "brows": "raised", "mouth": "gasp" },
+            { "t": 0.82, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 1.15, "eyes": "happy", "brows": "raised", "mouth": "smirk" },
+            { "t": 1.45, "eyes": "smug", "brows": "oneup", "mouth": "smirk" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "chains",
+          "anim": [
+            { "t": -8.0, "do": "bind", "from": "ruins.thief", "to": "ruins.yuno" },
+            { "t": 0.82, "do": "shatter" }
+          ]
+        },
+        {
+          "id": "slash",
+          "anim": [
+            { "t": 0.62, "do": "slash", "dur": 0.6, "at": "ruins.asta" }
+          ]
+        },
+        {
+          "id": "flash",
+          "anim": [
+            { "t": 0.82, "do": "flash", "dur": 0.28 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 0.12, "name": "levelUp" },
+        { "t": 0.62, "name": "whoosh" },
+        { "t": 0.82, "name": "slam" }
+      ]
+    },
+    {
+      "id": "s14",
+      "t0": 29.93,
+      "t1": 32.42,
+      "set": "clover",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 7.41,
+        "arrive": {
+          "from": { "pos": [320.0, 1.45, 8.3], "target": [320.0, 1.12, 0.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [320.0, 1.4, 7.9], "target": [320.0, 1.12, 0.5] },
+        "drift": { "push": 0.06, "rollDeg": -1.5 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "arena.center",
+          "poses": [
+            { "t": 0.0, "pose": "broomride" },
+            { "t": 1.87, "pose": "knocked" }
+          ],
+          "impacts": [1.87],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "wobble", "extras": ["broom"] },
+            { "t": 0.6, "eyes": "dizzy", "brows": "worried", "mouth": "openshout", "extras": ["broom"] },
+            { "t": 1.2, "eyes": "shock", "brows": "raised", "mouth": "gasp", "extras": ["broom"] },
+            { "t": 1.87, "eyes": "dizzy", "brows": "worried", "mouth": "grimace" },
+            { "t": 2.2, "eyes": "squint", "brows": "sad", "mouth": "frown" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "broomprop",
+          "anim": [
+            { "t": 0.07, "do": "wobble", "dur": 1.75 },
+            { "t": 1.87, "do": "drop" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 1.87, "name": "thud" }
+      ]
+    },
+    {
+      "id": "s15",
+      "t0": 32.42,
+      "t1": 34.74,
+      "set": "clover",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "whip", "frames": 6, "dir": "up" },
+      "camera": {
+        "move": "whip",
+        "mm": 36,
+        "focus": 5.8,
+        "arrive": {
+          "from": { "pos": [320.0, 4.4, -1.0], "target": [320.0, 5.45, -7.2] },
+          "frames": 8,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [320.0, 5.55, -1.4], "target": [320.0, 5.45, -7.2] },
+        "drift": { "push": 0.05, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "cap1",
+          "at": "arena.balcony1",
+          "offset": [0.3, 0, 0],
+          "poses": [{ "t": 0.0, "pose": "armscrossed" }],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.4, "eyes": "squint", "brows": "flat", "mouth": "closed" },
+            { "t": 0.8, "eyes": "dot", "brows": "oneup", "mouth": "line" },
+            { "t": 1.2, "eyes": "squint", "brows": "flat", "mouth": "line" },
+            { "t": 1.6, "eyes": "side", "brows": "flat", "mouth": "closed" },
+            { "t": 2.0, "eyes": "dot", "brows": "flat", "mouth": "line" }
+          ]
+        },
+        {
+          "id": "cap2",
+          "at": "arena.balcony2",
+          "offset": [-0.45, 0, 0],
+          "poses": [{ "t": 0.0, "pose": "armscrossed" }],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "line" },
+            { "t": 0.4, "eyes": "dot", "brows": "flat", "mouth": "closed" },
+            { "t": 0.8, "eyes": "squint", "brows": "flat", "mouth": "frown" },
+            { "t": 1.2, "eyes": "side", "brows": "flat", "mouth": "line" },
+            { "t": 1.6, "eyes": "squint", "brows": "angryv", "mouth": "line" },
+            { "t": 2.0, "eyes": "dot", "brows": "flat", "mouth": "closed" }
+          ]
+        },
+        {
+          "id": "cap3",
+          "at": "arena.balcony2",
+          "offset": [0.45, 0, 0],
+          "poses": [{ "t": 0.0, "pose": "armscrossed" }],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "closed" },
+            { "t": 0.4, "eyes": "side", "brows": "oneup", "mouth": "line" },
+            { "t": 0.8, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 1.2, "eyes": "squint", "brows": "flat", "mouth": "closed" },
+            { "t": 1.6, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 2.0, "eyes": "side", "brows": "flat", "mouth": "closed" }
+          ]
+        },
+        {
+          "id": "yami",
+          "at": "arena.balcony3",
+          "offset": [-0.3, 0, 0],
+          "poses": [{ "t": 0.0, "pose": "armscrossed" }],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 0.4, "eyes": "dot", "brows": "oneup", "mouth": "line", "extras": ["stubble", "katana"] },
+            { "t": 0.8, "eyes": "squint", "brows": "angryv", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 1.2, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 1.6, "eyes": "squint", "brows": "angryv", "mouth": "grinteeth", "extras": ["stubble", "katana"] },
+            { "t": 2.0, "eyes": "angry", "brows": "angryv", "mouth": "smirk", "extras": ["stubble", "katana"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s16",
+      "t0": 34.74,
+      "t1": 37.41,
+      "set": "clover",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "wipeForeground", "frames": 6, "dir": "down" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 36,
+        "focus": 5.4,
+        "shake": { "deg": 2.0, "hz": 12 },
+        "arrive": {
+          "from": { "pos": [321.2, 2.2, 8.6], "target": [321.5, 1.8, -1.0], "mm": 32 },
+          "frames": 41,
+          "ease": "inOutCubic"
+        },
+        "to": { "pos": [321.6, 1.4, 6.2], "target": [321.6, 1.32, 0.8], "mm": 36 },
+        "drift": { "push": 0.14, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "yami",
+          "at": "arena.land",
+          "poses": [
+            { "t": 0.0, "pose": "jump" },
+            { "t": 1.36, "pose": "stand" },
+            { "t": 1.86, "pose": "armscrossed" }
+          ],
+          "impacts": [1.36],
+          "leaps": [0.26],
+          "faces": [
+            { "t": 0.0, "eyes": "angry", "brows": "angryv", "mouth": "grinteeth", "extras": ["stubble", "katana"] },
+            { "t": 0.45, "eyes": "squint", "brows": "furious", "mouth": "clench", "extras": ["stubble", "katana"] },
+            { "t": 0.9, "eyes": "angry", "brows": "furious", "mouth": "grinteeth", "extras": ["stubble", "katana"] },
+            { "t": 1.36, "eyes": "angry", "brows": "furious", "mouth": "clench", "extras": ["stubble", "katana"] },
+            { "t": 1.66, "eyes": "squint", "brows": "angryv", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 1.96, "eyes": "angry", "brows": "furious", "mouth": "line", "extras": ["stubble", "katana"] },
+            { "t": 2.26, "eyes": "squint", "brows": "angryv", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 2.5, "eyes": "smug", "brows": "oneup", "mouth": "grinteeth", "extras": ["stubble", "katana"] }
+          ]
+        },
+        {
+          "id": "asta",
+          "at": "arena.center",
+          "poses": [{ "t": 0.0, "pose": "lookup" }],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 1.36, "eyes": "shock", "brows": "raised", "mouth": "gasp" }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        { "t": 1.36, "name": "thud" }
+      ]
+    },
+    {
+      "id": "s17",
+      "t0": 37.41,
+      "t1": 38.87,
+      "set": "clover",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 6 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 38,
+        "focus": 3.64,
+        "arrive": {
+          "from": { "pos": [321.6, 1.35, 4.75], "target": [321.6, 1.22, 0.81] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [321.6, 1.32, 4.45], "target": [321.6, 1.22, 0.81] },
+        "drift": { "push": 0.06, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "arena.land",
+          "offset": [-0.31, 0, 0],
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" },
+            { "t": 0.09, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe"] },
+            { "t": 0.4, "eyes": "shock", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe", "blush"] },
+            { "t": 0.7, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["bullsrobe", "blush"] },
+            { "t": 1.0, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe"] },
+            { "t": 1.28, "eyes": "determined", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe"] }
+          ]
+        },
+        {
+          "id": "yami",
+          "at": "arena.land",
+          "offset": [0.31, 0, 0.03],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.09, "pose": "handonhead" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 0.3, "eyes": "angry", "brows": "angryv", "mouth": "grinteeth", "extras": ["stubble", "katana"] },
+            { "t": 0.6, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 0.9, "eyes": "happy", "brows": "raised", "mouth": "grinteeth", "extras": ["stubble", "katana"] },
+            { "t": 1.2, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["stubble", "katana"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        { "t": 0.09, "name": "levelUp" }
+      ]
+    },
+    {
+      "id": "s18",
+      "t0": 38.87,
+      "t1": 42.23,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 38,
+        "focus": 4.4,
+        "arrive": {
+          "from": { "pos": [398.0, 1.28, 4.1], "target": [398.0, 1.12, -0.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [398.0, 1.24, 3.8], "target": [398.0, 1.12, -0.6] },
+        "drift": { "push": 0.1, "rollDeg": 1.0, "orbitDeg": 0, "pedestal": 0, "truck": 0 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "hideout.sofa",
+          "poses": [{ "t": 0.0, "pose": "sofa" }],
+          "faces": [
+            { "t": 0.0, "eyes": "sad", "brows": "sad", "mouth": "frown", "extras": ["bullsrobe"] },
+            { "t": 0.03, "eyes": "sad", "brows": "sad", "mouth": "frown", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 0.33, "eyes": "squint", "brows": "worried", "mouth": "wobble", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 0.63, "eyes": "sad", "brows": "sad", "mouth": "frown", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 0.93, "eyes": "side", "brows": "worried", "mouth": "line", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 1.23, "eyes": "sad", "brows": "sad", "mouth": "grimace", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 1.53, "eyes": "squint", "brows": "sad", "mouth": "frown", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 1.83, "eyes": "sad", "brows": "worried", "mouth": "wobble", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 2.13, "eyes": "side", "brows": "sad", "mouth": "frown", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 2.43, "eyes": "squint", "brows": "worried", "mouth": "clench", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 2.73, "eyes": "sad", "brows": "sad", "mouth": "grimace", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 3.03, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bullsrobe", "cursearms"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        { "t": 0.23, "name": "groan" }
+      ]
+    },
+    {
+      "id": "s19",
+      "t0": 42.23,
+      "t1": 43.35,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 38,
+        "focus": 3.4,
+        "arrive": {
+          "from": { "pos": [398.0, 1.228, 3.36], "target": [398.0, 1.12, -0.6], "roll": 1.0, "mm": 38 },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [398.0, 1.32, 2.8], "target": [398.0, 1.22, -0.6], "roll": 1.5, "mm": 38 },
+        "drift": { "push": 0.08, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "hideout.sofa",
+          "poses": [
+            { "t": 0.0, "pose": "getup" },
+            { "t": 0.25, "pose": "swordready" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 0.17, "eyes": "angry", "brows": "furious", "mouth": "grinteeth", "extras": ["bullsrobe", "cursearms", "bigsword"] },
+            { "t": 0.48, "eyes": "determined", "brows": "furious", "mouth": "openshout", "extras": ["bullsrobe", "cursearms", "bigsword"] },
+            { "t": 0.8, "eyes": "happy", "brows": "angryv", "mouth": "bigsmile", "extras": ["bullsrobe", "cursearms", "bigsword"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    },
+    {
+      "id": "s20",
+      "t0": 43.35,
+      "t1": 46.81,
+      "set": "clover",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 24,
+        "focus": 6.2,
+        "arrive": {
+          "from": { "pos": [480.0, 1.65, 6.8], "target": [480.0, 1.3, 0.3] },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [480.0, 1.55, 6.5], "target": [480.0, 1.3, 0.3] },
+        "drift": { "push": 0.1, "rollDeg": 1.2, "orbitDeg": 0, "pedestal": 0, "truck": 0 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "ritual.asta",
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "line", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 1.05, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 2.2, "eyes": "determined", "brows": "flat", "mouth": "smirk", "extras": ["bullsrobe", "cursearms"] }
+          ]
+        },
+        {
+          "id": "liebe",
+          "at": "ritual.liebe",
+          "offset": [0, -0.4, 0],
+          "travel": [0, 0.4, 0],
+          "poses": [{ "t": 0.0, "pose": "float" }],
+          "faces": [
+            { "t": 0.0, "eyes": "angry", "brows": "angryv", "mouth": "smirk", "extras": ["devileyes"] },
+            { "t": 1.05, "eyes": "wide", "brows": "angryv", "mouth": "grinteeth", "extras": ["devileyes"] },
+            { "t": 2.2, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["devileyes"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "ritual",
+          "anim": [
+            { "t": 0.15, "do": "glow", "dur": 3.3 }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s21",
+      "t0": 46.81,
+      "t1": 49.28,
+      "set": "clover",
+      "setOpts": {},
+      "light": "street-night",
+      "transitionIn": { "type": "continuous" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 34,
+        "focus": 4.1,
+        "arrive": {
+          "from": { "pos": [480.0, 1.525, 5.88], "target": [480.0, 1.3, 0.3], "roll": 1.2, "mm": 24 },
+          "frames": 14,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [480.0, 1.32, 4.4], "target": [480.0, 1.2, 0.3], "roll": 1.5, "mm": 34 },
+        "drift": { "push": 0.08, "rollDeg": 1.0 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "ritual.asta",
+          "offset": [0.4, 0, 0],
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.59, "pose": "armswide" },
+            { "t": 1.79, "pose": "fistbump" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "line", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 0.3, "eyes": "side", "brows": "flat", "mouth": "frown", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 0.59, "eyes": "determined", "brows": "angryv", "mouth": "openshout", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 0.89, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 1.19, "eyes": "determined", "brows": "raised", "mouth": "grinteeth", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 1.49, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 1.79, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe", "cursearms"] },
+            { "t": 2.1, "eyes": "determined", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe", "cursearms"] }
+          ]
+        },
+        {
+          "id": "liebe",
+          "at": "ritual.liebe",
+          "offset": [-0.4, -0.3, 0],
+          "poses": [
+            { "t": 0.0, "pose": "float" },
+            { "t": 1.79, "pose": "fistbump" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "angry", "brows": "angryv", "mouth": "smirk", "extras": ["devileyes"] },
+            { "t": 0.3, "eyes": "side", "brows": "oneup", "mouth": "line", "extras": ["devileyes"] },
+            { "t": 0.6, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["devileyes"] },
+            { "t": 0.9, "eyes": "shock", "brows": "raised", "mouth": "gasp", "extras": ["devileyes"] },
+            { "t": 1.2, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": ["devileyes"] },
+            { "t": 1.5, "eyes": "side", "brows": "raised", "mouth": "o", "extras": ["devileyes"] },
+            { "t": 1.79, "eyes": "shock", "brows": "raised", "mouth": "o", "extras": ["devileyes"] },
+            { "t": 2.1, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["devileyes"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "ritual",
+          "anim": [
+            { "t": -3.3, "do": "glow", "dur": 5.8 }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 1.79, "name": "levelUp" }
+      ]
+    },
+    {
+      "id": "s22",
+      "t0": 49.28,
+      "t1": 52.17,
+      "set": "clover",
+      "setOpts": {},
+      "light": "outback-dusk",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 38,
+        "focus": 3.65,
+        "shake": { "deg": 2.2, "hz": 12 },
+        "arrive": {
+          "from": { "pos": [0.0, 1.38, 3.95], "target": [0.0, 1.24, -0.05] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0.0, 1.35, 3.6], "target": [0.0, 1.24, -0.05] },
+        "drift": { "push": 0.1, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "battle.hero",
+          "offset": [-0.42, 0, 0],
+          "poses": [
+            { "t": 0.0, "pose": "swordready" },
+            { "t": 2.05, "pose": "swordswing" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 0.3, "eyes": "angry", "brows": "furious", "mouth": "grinteeth", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 0.6, "eyes": "determined", "brows": "furious", "mouth": "clench", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 0.9, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 1.2, "eyes": "determined", "brows": "angryv", "mouth": "grinteeth", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 1.5, "eyes": "angry", "brows": "furious", "mouth": "clench", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 1.8, "eyes": "determined", "brows": "furious", "mouth": "grinteeth", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 2.05, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 2.35, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["bullsrobe", "blackform", "bigsword"] },
+            { "t": 2.65, "eyes": "determined", "brows": "furious", "mouth": "grinteeth", "extras": ["bullsrobe", "blackform", "bigsword"] }
+          ]
+        },
+        {
+          "id": "yami",
+          "at": "battle.hero",
+          "offset": [0.45, 0, -0.15],
+          "poses": [
+            { "t": 0.0, "pose": "swordready" },
+            { "t": 2.1, "pose": "swordswing" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 0.3, "eyes": "angry", "brows": "furious", "mouth": "grinteeth", "extras": ["stubble", "katana"] },
+            { "t": 0.6, "eyes": "smug", "brows": "oneup", "mouth": "smirk", "extras": ["stubble", "katana"] },
+            { "t": 0.9, "eyes": "angry", "brows": "furious", "mouth": "clench", "extras": ["stubble", "katana"] },
+            { "t": 1.2, "eyes": "squint", "brows": "angryv", "mouth": "grinteeth", "extras": ["stubble", "katana"] },
+            { "t": 1.5, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["stubble", "katana"] },
+            { "t": 1.8, "eyes": "squint", "brows": "furious", "mouth": "clench", "extras": ["stubble", "katana"] },
+            { "t": 2.1, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["stubble", "katana"] },
+            { "t": 2.42, "eyes": "smug", "brows": "angryv", "mouth": "grinteeth", "extras": ["stubble", "katana"] }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "wisps",
+          "anim": [
+            { "t": 0.72, "do": "wisps", "dur": 2.2, "at": "battle.hero" }
+          ]
+        },
+        {
+          "id": "slash",
+          "anim": [
+            { "t": 2.32, "do": "slash", "dur": 0.65, "at": "battle.hero" }
+          ]
+        }
+      ],
+      "sfx": [
+        { "t": 2.32, "name": "whoosh" }
+      ]
+    },
+    {
+      "id": "s23",
+      "t0": 52.17,
+      "t1": 54.6,
+      "set": "clover",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": { "type": "whip", "frames": 6, "dir": "up" },
+      "camera": {
+        "move": "crane",
+        "mm": 28,
+        "focus": 6.62,
+        "arrive": {
+          "from": { "pos": [559.6, 1.35, 8.2], "target": [560.0, 1.35, -2.5] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [559.6, 1.45, 7.8], "target": [560.0, 1.35, -2.5] },
+        "drift": { "push": -0.1, "pedestal": 1.5, "rollDeg": 1.5 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "skulltop.edge",
+          "poses": [
+            { "t": 0.0, "pose": "stand" },
+            { "t": 0.83, "pose": "point" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "raised", "mouth": "grinteeth", "extras": ["bullsrobe", "bigsword"] },
+            { "t": 0.83, "eyes": "happy", "brows": "raised", "mouth": "openshout", "extras": ["bullsrobe", "bigsword"] },
+            { "t": 1.6, "eyes": "determined", "brows": "raised", "mouth": "bigsmile", "extras": ["bullsrobe", "bigsword"] }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": []
+    }
+  ]
+}

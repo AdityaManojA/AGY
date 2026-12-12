@@ -1,0 +1,91 @@
+21:11:53 INFO video ref.mp4 720x1280 30.00fps 91.10s
+21:12:08 INFO detected 74 shots
+21:12:14 INFO separating stems (vocals / music) in the background
+21:12:14 INFO packaging layer: subtitle timeline, 花字, stickers
+21:16:24 INFO shot_001 00:00.000-00:01.933 det=ai_video(58%) dynamic
+21:16:26 INFO shot_002 00:01.933-00:02.533 det=ai_video(48%) dynamic
+21:16:29 INFO shot_003 00:02.533-00:02.667 det=cg_3d(53%) dynamic
+21:16:34 INFO shot_004 00:02.667-00:03.500 det=cg_3d(55%) dynamic
+21:16:37 INFO shot_005 00:03.500-00:04.233 det=ai_video(41%) dynamic
+21:16:40 INFO shot_006 00:04.233-00:06.333 det=ai_video(55%) dynamic
+21:16:43 INFO shot_007 00:06.333-00:07.233 det=ai_video(47%) dynamic
+21:16:45 INFO shot_008 00:07.233-00:08.967 det=ai_video(53%) dynamic
+21:16:48 INFO shot_009 00:08.967-00:10.600 det=ai_video(53%) dynamic
+21:16:51 INFO shot_010 00:10.600-00:11.567 det=ai_video(54%) dynamic
+21:16:53 INFO shot_011 00:11.567-00:12.900 det=cg_3d(39%) dynamic
+21:16:55 INFO shot_012 00:12.900-00:13.033 det=cg_3d(53%) dynamic
+21:16:58 INFO shot_013 00:13.033-00:13.867 det=cg_3d(56%) dynamic
+21:17:00 INFO shot_014 00:13.867-00:14.600 det=ai_video(50%) dynamic
+21:17:04 INFO shot_015 00:14.600-00:16.900 det=still_motion(84%) planar
+21:17:06 INFO shot_016 00:16.900-00:17.467 det=ai_video(49%) dynamic
+21:17:09 INFO shot_017 00:17.467-00:19.133 det=ai_video(67%) dynamic
+21:17:12 INFO shot_018 00:19.133-00:20.600 det=cg_3d(41%) dynamic
+21:17:16 INFO shot_019 00:20.600-00:21.533 det=cg_3d(57%) dynamic
+21:17:19 INFO shot_020 00:21.533-00:22.000 det=cg_3d(53%) dynamic
+21:17:22 INFO shot_021 00:22.000-00:22.400 det=cg_3d(58%) dynamic
+21:17:25 INFO shot_022 00:22.400-00:23.267 det=cg_3d(55%) dynamic
+21:17:28 INFO shot_023 00:23.267-00:23.733 det=cg_3d(57%) dynamic
+21:17:30 INFO shot_024 00:23.733-00:25.200 det=ai_video(53%) dynamic
+21:17:32 INFO shot_025 00:25.200-00:26.133 det=ai_video(48%) dynamic
+21:17:35 INFO shot_026 00:26.133-00:26.533 det=cg_3d(55%) dynamic
+21:17:39 INFO shot_027 00:26.533-00:26.900 det=cg_3d(54%) dynamic
+21:17:41 INFO shot_028 00:26.900-00:28.400 det=ai_video(56%) dynamic
+21:17:43 INFO shot_029 00:28.400-00:29.233 det=ai_video(45%) dynamic
+21:17:46 INFO shot_030 00:29.233-00:31.167 det=ai_video(48%) dynamic
+21:17:48 INFO shot_031 00:31.167-00:33.100 det=cg_3d(39%) dynamic
+21:17:52 INFO shot_032 00:33.100-00:34.000 det=ai_video(38%) dynamic
+21:17:55 INFO shot_033 00:34.000-00:35.133 det=cg_3d(45%) dynamic
+21:17:57 INFO shot_034 00:35.133-00:37.200 det=ai_video(54%) dynamic
+21:18:01 INFO shot_035 00:37.200-00:38.133 det=cg_3d(62%) dynamic
+21:18:03 INFO shot_036 00:38.133-00:38.900 det=ai_video(41%) dynamic
+21:18:06 INFO shot_037 00:38.900-00:40.067 det=ai_video(62%) dynamic
+21:18:09 INFO shot_038 00:40.067-00:41.633 det=ai_video(55%) dynamic
+21:18:12 INFO shot_039 00:41.633-00:43.533 det=ai_video(59%) dynamic
+21:18:17 INFO shot_040 00:43.533-00:45.300 det=cg_3d(54%) dynamic
+21:18:21 INFO shot_041 00:45.300-00:46.233 det=cg_3d(42%) dynamic
+21:18:23 INFO shot_042 00:46.233-00:47.533 det=cg_3d(45%) dynamic
+21:18:28 INFO shot_043 00:47.533-00:48.533 det=cg_3d(50%) dynamic
+21:18:32 INFO shot_044 00:48.533-00:49.500 det=cg_3d(51%) dynamic
+21:18:37 INFO shot_045 00:49.500-00:50.300 det=cg_3d(47%) dynamic
+21:18:41 INFO shot_046 00:50.300-00:51.733 det=cg_3d(51%) dynamic
+21:18:44 INFO shot_047 00:51.733-00:53.867 det=cg_3d(53%) dynamic
+21:18:48 INFO shot_048 00:53.867-00:55.967 det=cg_3d(48%) dynamic
+21:18:52 INFO shot_049 00:55.967-00:56.667 det=cg_3d(62%) dynamic
+21:18:54 INFO shot_050 00:56.667-00:56.900 det=cg_3d(64%) dynamic
+21:18:58 INFO shot_051 00:56.900-00:57.233 det=cg_3d(60%) dynamic
+21:19:01 INFO shot_052 00:57.233-00:57.567 det=cg_3d(61%) dynamic
+21:19:03 INFO shot_053 00:57.567-00:58.700 det=cg_3d(44%) dynamic
+21:19:07 INFO shot_054 00:58.700-01:01.300 det=still_motion(83%) planar
+21:19:10 INFO shot_055 01:01.300-01:04.167 det=cg_3d(41%) dynamic
+21:19:13 INFO shot_056 01:04.167-01:06.300 det=ai_video(57%) dynamic
+21:19:15 INFO shot_057 01:06.300-01:07.367 det=ai_video(56%) dynamic
+21:19:17 INFO shot_058 01:07.367-01:08.200 det=cg_3d(38%) dynamic
+21:19:19 INFO shot_059 01:08.200-01:08.767 det=ai_video(41%) dynamic
+21:19:21 INFO shot_060 01:08.767-01:10.400 det=ai_video(61%) dynamic
+21:19:23 INFO shot_061 01:10.400-01:12.133 det=cg_3d(40%) dynamic
+21:19:26 INFO shot_062 01:12.133-01:13.967 det=cg_3d(52%) dynamic
+21:19:29 INFO shot_063 01:13.967-01:15.067 det=ai_video(44%) dynamic
+21:19:31 INFO shot_064 01:15.067-01:18.033 det=ai_video(59%) dynamic
+21:19:33 INFO shot_065 01:18.033-01:21.067 det=ai_video(54%) dynamic
+21:19:36 INFO shot_066 01:21.067-01:21.833 det=cg_3d(46%) dynamic
+21:19:39 INFO shot_067 01:21.833-01:22.333 det=cg_3d(64%) dynamic
+21:19:41 INFO shot_068 01:22.333-01:22.800 det=cg_3d(67%) dynamic
+21:19:44 INFO shot_069 01:22.800-01:23.567 det=ai_video(45%) dynamic
+21:19:46 INFO shot_070 01:23.567-01:25.267 det=ai_video(52%) dynamic
+21:19:48 INFO shot_071 01:25.267-01:27.367 det=cg_3d(43%) dynamic
+21:19:51 INFO shot_072 01:27.367-01:29.467 det=ai_video(42%) dynamic
+21:19:53 INFO shot_073 01:29.467-01:30.400 det=ai_video(50%) dynamic
+21:19:56 INFO shot_074 01:30.400-01:31.100 det=cg_3d(65%) dynamic
+21:19:56 WARNING --vlm requested but no VLM config found (GEMINI_API_KEY / REA_VLM_*); continuing without it
+21:21:44 INFO separating speakers (vocal stem)
+21:22:10 INFO transcribing speech (vocal stem)
+21:22:33 INFO done in 641.0s -> D:\Projects\AGY\Inbounds\rea\town-reel\out
+{
+  "out": "town-reel\\out",
+  "verdict": "Mixed production: live action or AI, to confirm 51% + 3D render 43% + still image + pan/zoom 5%; overlays: animated sticker / GIF, text labels, static graphics, subtitles, title (composited in code / an editor); real material used: live footage (whether it is filmed at all, and own footage or a film / drama clip, confirm by looking) (4.9s), UI screenshot (2.6s); audio: voice + music 143.6BPM (to confirm, leaning stock library music) + 36 sound effects; packaging: text labels ×160, stickers / GIFs ×3, 25 sound effects land on text / sticker pops",
+  "shots": 74,
+  "confidence": 0.522,
+  "vlm": "VLM requested but no configuration found, so this run had no VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+  "report": "town-reel\\out\\report.html",
+  "next": "33 shots have not been through an image model yet and stay unconfirmed: an agent that can see images runs rea-video review town-reel\\out, looks at the frames and runs apply-review before answering whether it is AI; an agent that cannot should configure a VLM and rerun with --vlm"
+}

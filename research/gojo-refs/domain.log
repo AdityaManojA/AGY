@@ -1,0 +1,44 @@
+13:24:19 INFO video 6BBWABvoHKM.mp4 1920x1080 60.00fps 31.13s
+13:24:25 INFO detected 26 shots
+13:24:27 INFO separating stems (vocals / music) in the background
+13:24:27 INFO packaging layer: subtitle timeline, 花字, stickers
+13:25:31 INFO shot_001 00:00.000-00:00.333 det=code_render(84%) frozen
+13:25:32 INFO shot_002 00:00.333-00:01.767 det=code_render(66%) mostly_static
+13:25:34 INFO shot_003 00:01.767-00:02.700 det=code_render(65%) mostly_static
+13:25:37 INFO shot_004 00:02.700-00:04.367 det=still_motion(72%) planar
+13:25:37 INFO shot_005 00:04.367-00:05.700 det=ai_video(41%) dynamic
+13:25:39 INFO shot_006 00:05.700-00:07.600 det=cg_3d(54%) dynamic
+13:25:41 INFO shot_007 00:07.600-00:08.300 det=cg_3d(62%) dynamic
+13:25:43 INFO shot_008 00:08.300-00:08.667 det=code_render(78%) mostly_static
+13:25:45 INFO shot_009 00:08.667-00:10.433 det=code_render(58%) mostly_static
+13:25:47 INFO shot_010 00:10.433-00:11.500 det=code_render(66%) mostly_static
+13:25:49 INFO shot_011 00:11.500-00:12.367 det=code_render(67%) mostly_static
+13:25:50 INFO shot_012 00:12.367-00:13.567 det=code_render(56%) mostly_static
+13:25:51 INFO shot_013 00:13.567-00:17.200 det=cg_3d(43%) dynamic
+13:25:52 INFO shot_014 00:17.200-00:18.000 det=ai_video(52%) dynamic
+13:25:53 INFO shot_015 00:18.000-00:18.400 det=ai_video(45%) mostly_static
+13:25:55 INFO shot_016 00:18.400-00:19.067 det=code_render(37%) mostly_static
+13:25:58 INFO shot_017 00:19.067-00:19.667 det=code_render(64%) mostly_static
+13:26:01 INFO shot_018 00:19.667-00:20.333 det=cg_3d(62%) dynamic
+13:26:02 INFO shot_019 00:20.333-00:21.683 det=cg_3d(46%) dynamic
+13:26:04 INFO shot_020 00:21.683-00:22.900 det=cg_3d(67%) dynamic
+13:26:06 INFO shot_021 00:22.900-00:23.500 det=cg_3d(63%) dynamic
+13:26:09 INFO shot_022 00:23.500-00:24.367 det=cg_3d(43%) dynamic
+13:26:12 INFO shot_023 00:24.367-00:26.333 det=cg_3d(67%) dynamic
+13:26:13 INFO shot_024 00:26.333-00:27.033 det=code_render(57%) mostly_static
+13:26:16 INFO shot_025 00:27.033-00:29.617 det=cg_3d(58%) dynamic
+13:26:18 INFO shot_026 00:29.617-00:31.133 det=code_render(92%) mostly_static
+13:26:18 WARNING --vlm requested but no VLM config found (GEMINI_API_KEY / REA_VLM_*); continuing without it
+13:27:14 INFO separating speakers (vocal stem)
+13:27:17 INFO transcribing speech (vocal stem)
+13:27:21 INFO rendered shots: scenes, full-size frames and the drawn layer (frames/)
+13:27:54 INFO done in 214.8s -> D:\Projects\AGY\research\gojo-refs\out\domain
+{
+  "out": "out\\domain",
+  "verdict": "Mixed production: 3D render 54% + code / template render 37% + still image + pan/zoom 5% + AI-generated video 4%; overlays: text labels, static graphics (composited in code / an editor); audio: music 178.2BPM (to confirm, leaning stock library music) + 9 sound effects",
+  "shots": 26,
+  "confidence": 0.57,
+  "vlm": "VLM requested but no configuration found, so this run had no VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+  "report": "out\\domain\\report.html",
+  "next": "2 shots have not been through an image model yet and stay unconfirmed: an agent that can see images runs rea-video review out\\domain, looks at the frames and runs apply-review before answering whether it is AI; an agent that cannot should configure a VLM and rerun with --vlm"
+}

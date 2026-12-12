@@ -1,0 +1,224 @@
+[
+ {
+  "t0": 0.0,
+  "t1": 42.0,
+  "kind": "hpbar",
+  "x": 0.05,
+  "y": 0.04,
+  "w": 0.62,
+  "label": "LV 15  ASTA",
+  "max": 100,
+  "keys": [
+   {
+    "t": 0.0,
+    "v": 100
+   },
+   {
+    "t": 14.2,
+    "v": 100
+   },
+   {
+    "t": 16.6,
+    "v": 70
+   },
+   {
+    "t": 16.9,
+    "v": 45
+   },
+   {
+    "t": 17.2,
+    "v": 20
+   },
+   {
+    "t": 35.0,
+    "v": 20
+   },
+   {
+    "t": 40.6,
+    "v": 5
+   }
+  ]
+ },
+ {
+  "t0": 0.3,
+  "t1": 1.45,
+  "kind": "badge",
+  "text": "CAPTAIN YAMI SUKEHIRO",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#d4af37"
+ },
+ {
+  "t0": 1.5,
+  "t1": 3.0,
+  "kind": "stat",
+  "header": "SKILL",
+  "title": "DIMENSION SLASH",
+  "tier": "legendary",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Cuts: space itself"
+  ],
+  "times": [
+   2.2
+  ]
+ },
+ {
+  "t0": 6.4,
+  "t1": 7.7,
+  "kind": "float",
+  "text": "SKIPPED THE LINE",
+  "color": "#f2c94c",
+  "x": 0.5,
+  "y": 0.4,
+  "size": 64
+ },
+ {
+  "t0": 7.9,
+  "t1": 11.0,
+  "kind": "stat",
+  "header": "RULE #1",
+  "title": "NEVER INTERRUPT",
+  "tier": "debuff",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Location: bathroom",
+   "Penalty: unknown"
+  ],
+  "times": [
+   9.4,
+   10.4
+  ]
+ },
+ {
+  "t0": 11.15,
+  "t1": 13.2,
+  "kind": "badge",
+  "text": "BOSS: DUNGEON GOLEM",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#9a6ad8"
+ },
+ {
+  "t0": 14.2,
+  "t1": 14.75,
+  "kind": "float",
+  "text": "0 DMG",
+  "color": "#bdbdbd",
+  "x": 0.5,
+  "y": 0.42,
+  "size": 72
+ },
+ {
+  "t0": 15.6,
+  "t1": 16.25,
+  "kind": "float",
+  "text": "0 DMG",
+  "color": "#bdbdbd",
+  "x": 0.5,
+  "y": 0.42,
+  "size": 72
+ },
+ {
+  "t0": 16.6,
+  "t1": 17.0,
+  "kind": "float",
+  "text": "-25",
+  "color": "#e05a4a",
+  "x": 0.3,
+  "y": 0.44,
+  "size": 72
+ },
+ {
+  "t0": 16.9,
+  "t1": 17.3,
+  "kind": "float",
+  "text": "-25",
+  "color": "#e05a4a",
+  "x": 0.5,
+  "y": 0.44,
+  "size": 72
+ },
+ {
+  "t0": 17.2,
+  "t1": 17.7,
+  "kind": "float",
+  "text": "-25",
+  "color": "#e05a4a",
+  "x": 0.7,
+  "y": 0.44,
+  "size": 72
+ },
+ {
+  "t0": 18.4,
+  "t1": 19.8,
+  "kind": "float",
+  "text": "RULE #1 BROKEN",
+  "color": "#e05a4a",
+  "x": 0.5,
+  "y": 0.4,
+  "size": 72
+ },
+ {
+  "t0": 25.7,
+  "t1": 26.85,
+  "kind": "float",
+  "text": "-9999",
+  "color": "#d92b2b",
+  "x": 0.5,
+  "y": 0.42,
+  "size": 96
+ },
+ {
+  "t0": 27.0,
+  "t1": 30.0,
+  "kind": "badge",
+  "text": "BOSS DEFEATED",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#5ad16a"
+ },
+ {
+  "t0": 29.4,
+  "t1": 30.0,
+  "kind": "float",
+  "text": "+ ONE HILL",
+  "color": "#f2c94c",
+  "x": 0.5,
+  "y": 0.48,
+  "size": 64
+ },
+ {
+  "t0": 36.6,
+  "t1": 39.8,
+  "kind": "stat",
+  "header": "QUEST",
+  "title": "CLEAN 40 TOILETS",
+  "tier": "cursed",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Assigned by: Yami",
+   "Reward: none"
+  ],
+  "times": [
+   37.6,
+   38.8
+  ]
+ },
+ {
+  "t0": 40.6,
+  "t1": 41.95,
+  "kind": "float",
+  "text": "39 LEFT",
+  "color": "#f2c94c",
+  "x": 0.5,
+  "y": 0.28,
+  "size": 84
+ }
+]

@@ -1,0 +1,165 @@
+Loading faster_whisper base cpu int8...
+Running: C:\Users\adity\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe -m yt_dlp --no-update --js-runtimes node -f ba/b -x --audio-format wav -o D:\Projects\AGY\research\blackclover\yami\y1_TjZhfF50VgE.%(ext)s https://www.youtube.com/watch?v=TjZhfF50VgE
+
+=== Scanning y1_TjZhfF50VgE.wav (dur=284.20s) ===
+  [  2.32 -   3.16] (nsp=0.34, lp=-0.24) Captain Yummy?
+  [  3.74 -   5.06] (nsp=0.34, lp=-0.24) What are you doing here?
+  [  5.60 -   7.32] (nsp=0.34, lp=-0.24) I guess I must have gotten lost.
+  [  7.62 -   9.62] (nsp=0.34, lp=-0.24) Anybody know where the bar is?
+  [ 10.24 -  12.84] (nsp=0.34, lp=-0.24) You see the captain here is a wielder of dark magic. *** HIT ***
+      words: You(10.24-10.38) see(10.38-10.58) the(10.58-10.74) captain(10.74-11.10) here(11.10-11.40) is(11.40-11.56) a(11.56-11.64) wielder(11.64-11.94) of(11.94-12.10) dark(12.10-12.34) magic.(12.34-12.84)
+  [ 13.16 -  15.80] (nsp=0.34, lp=-0.24) I'll enjoy pitting my power against his in battle.
+  [ 16.24 -  17.42] (nsp=0.34, lp=-0.24) This is a katana.
+  [ 17.72 -  19.92] (nsp=0.34, lp=-0.24) It's from my native country, the land of the sun.
+  [ 20.28 -  21.30] (nsp=0.34, lp=-0.24) I blocked his hit pipe.
+  [ 21.74 -  21.98] (nsp=0.34, lp=-0.24) I'll n-
+  [ 20.00 -  22.52] (nsp=0.32, lp=-0.36) I blocked his hit pipe, I'll never mind.
+  [ 24.72 -  25.28] (nsp=0.32, lp=-0.36) Awesome!
+  [ 26.86 -  28.44] (nsp=0.32, lp=-0.36) There's more to it than that.
+  [ 29.80 -  32.62] (nsp=0.32, lp=-0.36) Very well, let's try something else then.
+  [ 38.46 -  41.98] (nsp=0.32, lp=-0.36) Except I'm pretty sure I remember if I knew somebody who could use the...
+  [ 40.00 -  42.62] (nsp=0.61, lp=-0.25) Remember, if I knew somebody who could use light magic! *** HIT ***
+      words: Remember,(40.00-40.30) if(40.46-40.50) I(40.50-40.58) knew(40.58-40.68) somebody(40.68-41.16) who(41.16-41.38) could(41.38-41.52) use(41.52-41.74) light(41.74-42.08) magic!(42.08-42.62)
+  [ 43.24 -  46.00] (nsp=0.61, lp=-0.25) My angle, let me tell you a story.
+  [ 47.42 -  50.36] (nsp=0.61, lp=-0.25) What kind of story is that? Who cares?
+  [ 50.90 -  52.18] (nsp=0.61, lp=-0.25) Planning to become a bard?
+  [ 52.96 -  55.68] (nsp=0.61, lp=-0.25) Well, I've got a story of my own you might like to hear.
+  [ 57.62 -  60.06] (nsp=0.61, lp=-0.25) And one day his boat got wrecked.
+  [ 60.22 -  61.98] (nsp=0.61, lp=-0.25) Well, I think it's a pretty good...
+  [ 60.00 -  62.52] (nsp=0.11, lp=-0.26) Well, I think it's a pretty good story.
+  [ 62.88 -  65.42] (nsp=0.11, lp=-0.26) Of course, it is half my life, so there's that.
+  [ 66.02 -  69.82] (nsp=0.11, lp=-0.26) If you're truly a foreigner, then my tale has nothing to do with you.
+  [ 70.44 -  72.30] (nsp=0.11, lp=-0.26) In which case, feel free to leave.
+  [ 73.42 -  76.78] (nsp=0.11, lp=-0.26) Are you the guy you met up with, Goliath, so bad? Huh?
+  [ 77.48 -  80.20] (nsp=0.11, lp=-0.26) These little darts wouldn't do anything to a guy like him.
+  [ 80.76 -  81.84] (nsp=0.11, lp=-0.26) He'd take you down.
+  [ 80.00 -  82.04] (nsp=0.16, lp=-0.58) Kim, he'd take you down.
+  [100.00 - 100.48] (nsp=0.35, lp=-0.46) SLAM!
+  [102.66 - 103.78] (nsp=0.35, lp=-0.46) Master lit!
+  [104.52 - 107.32] (nsp=0.35, lp=-0.46) Stop dancing around and come at me head on.
+  [107.54 - 110.36] (nsp=0.35, lp=-0.46) Now light recovery magic, healing light particles. *** HIT ***
+      words: Now(107.54-107.80) light(107.80-108.08) recovery(108.08-108.62) magic,(108.62-109.06) healing(109.28-109.48) light(109.48-109.80) particles.(109.80-110.36)
+  [113.00 - 114.54] (nsp=0.35, lp=-0.46) Can you anticipate these movements?
+  [119.44 - 121.56] (nsp=0.35, lp=-0.46) Your struggles are pointless!
+  [120.00 - 121.62] (nsp=0.06, lp=-0.37) Your struggles are pointless!
+  [130.22 - 130.90] (nsp=0.06, lp=-0.37) Goodness.
+  [131.68 - 133.96] (nsp=0.06, lp=-0.37) And here I was attempting to restrain myself.
+  [134.50 - 136.30] (nsp=0.06, lp=-0.37) Poor fools, you truly are weak.
+  [139.06 - 140.52] (nsp=0.06, lp=-0.37) No, they live?
+  [140.92 - 141.46] (nsp=0.06, lp=-0.37) Okay.
+  [140.00 - 140.56] (nsp=0.11, lp=-0.55) They live?
+  [140.94 - 141.46] (nsp=0.11, lp=-0.55) Okay.
+  [143.00 - 143.96] (nsp=0.11, lp=-0.55) This is gonna be fun.
+  [144.22 - 146.00] (nsp=0.11, lp=-0.55) Bit of whiles since I've had a real fight.
+  [158.14 - 158.78] (nsp=0.11, lp=-0.55) Jardful!
+  [159.92 - 161.00] (nsp=0.11, lp=-0.55) Lightless Flash!
+  [160.80 - 167.64] (nsp=0.45, lp=-0.36) Listen, you were telling us some weird little fairy tale earlier, but that wasn't the end of it, was it?
+  [179.74 - 181.98] (nsp=0.45, lp=-0.36) You really annoyed the hell out of me!
+  [180.00 - 182.20] (nsp=0.13, lp=-0.43) You really annoyed the hell out of me!
+  [191.38 - 192.82] (nsp=0.13, lp=-0.43) Your guard's down.
+  [193.76 - 195.42] (nsp=0.13, lp=-0.43) You sure about that?
+  [197.06 - 198.68] (nsp=0.13, lp=-0.43) It absorbed my attack.
+  [203.96 - 210.48] (nsp=0.50, lp=-0.24) Dark magic is extremely slow. Here too it stands opposed to light magic's extraordinary speed. *** HIT ***
+      words: Dark(203.96-204.52) magic(204.52-204.88) is(204.88-205.10) extremely(205.10-205.62) slow.(205.62-206.28) Here(206.58-206.96) too(206.96-207.24) it(207.24-207.40) stands(207.40-207.66) opposed(207.66-208.06) to(208.06-208.38) light(208.38-208.58) magic's(208.58-209.28) extraordinary(209.28-209.72) speed.(209.72-210.48)
+  [210.68 - 211.66] (nsp=0.50, lp=-0.24) Spot on pal.
+  [212.30 - 213.46] (nsp=0.50, lp=-0.24) That's all you're gonna say!
+  [213.86 - 217.10] (nsp=0.50, lp=-0.24) What are you waiting for anyway? You can use recovery magic can't you? *** HIT ***
+      words: What(213.86-214.02) are(214.02-214.12) you(214.12-214.14) waiting(214.14-214.40) for(214.40-214.62) anyway?(214.62-214.94) You(215.58-215.64) can(215.64-215.72) use(215.72-215.84) recovery(215.84-216.30) magic(216.30-216.64) can't(216.64-217.00) you?(217.00-217.10)
+  [217.44 - 221.38] (nsp=0.50, lp=-0.24) Hold on back up real quick. What do you mean on the second one?
+  [220.00 - 221.40] (nsp=0.56, lp=-0.21) What do you mean on the second one?
+  [221.80 - 224.44] (nsp=0.56, lp=-0.21) This shall be my most powerful spell so far.
+  [224.82 - 226.52] (nsp=0.56, lp=-0.21) Too swift for you to evade.
+  [226.96 - 228.38] (nsp=0.56, lp=-0.21) Whatever, not a chance!
+  [229.12 - 230.68] (nsp=0.56, lp=-0.21) Don't underestimate Captain Yummy!
+  [231.48 - 233.02] (nsp=0.56, lp=-0.21) And unless I surprise him somehow,
+  [233.14 - 234.32] (nsp=0.56, lp=-0.21) we can dodge on my attacks.
+  [235.10 - 236.88] (nsp=0.56, lp=-0.21) So, what to do?
+  [237.78 - 239.30] (nsp=0.56, lp=-0.21) The weight is over.
+  [240.22 - 241.76] (nsp=0.56, lp=-0.21) Your end is upon you.
+  [240.00 - 241.88] (nsp=0.13, lp=-0.40) Your end is upon you
+  [242.56 - 248.94] (nsp=0.13, lp=-0.40) What kind of spell is this? It's got to be something we could do. Hmm. Well, guess we could try not giving up
+  [250.52 - 256.98] (nsp=0.13, lp=-0.40) Ghost what happened here, are we in the wrong place? No look
+  [270.00 - 270.48] (nsp=0.29, lp=-0.46) Oh
+  [271.00 - 275.10] (nsp=0.29, lp=-0.46) Is that so then I get all the credit for beating the light mage, right?
+  [282.78 - 284.18] (nsp=0.76, lp=-0.79) You
+Running: C:\Users\adity\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe -m yt_dlp --no-update --js-runtimes node -f ba/b -x --audio-format wav -o D:\Projects\AGY\research\blackclover\yami\y1_Z8ZDAdU_Otk.%(ext)s https://www.youtube.com/watch?v=Z8ZDAdU_Otk
+
+=== Scanning y1_Z8ZDAdU_Otk.wav (dur=22.55s) ===
+  [  0.00 -   1.02] (nsp=0.40, lp=-0.85) I'll fight you!
+  [  8.20 -   8.72] (nsp=0.40, lp=-0.85) I'll fight you!
+  [ 10.20 -  10.36] (nsp=0.40, lp=-0.85) I'll fight you!
+  [ 11.70 -  11.90] (nsp=0.40, lp=-0.85) I'll fight you!
+Running: C:\Users\adity\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe -m yt_dlp --no-update --js-runtimes node -f ba/b -x --audio-format wav -o D:\Projects\AGY\research\blackclover\yami\y1_U5hR5wYigOo.%(ext)s https://www.youtube.com/watch?v=U5hR5wYigOo
+
+=== Scanning y1_U5hR5wYigOo.wav (dur=114.88s) ===
+  [  3.44 -  21.90] (nsp=0.48, lp=-1.26) If you don't like it, don't forget to subscribe to my channel and click the bell icon to be notified when I post new videos.
+  [ 40.00 -  41.26] (nsp=0.21, lp=-0.97) Zetsuboku.
+  [ 41.80 -  43.96] (nsp=0.21, lp=-0.97) Wait, what the hell are you doing?
+  [ 45.00 -  45.94] (nsp=0.21, lp=-0.97) I can't do that.
+  [ 46.34 -  47.50] (nsp=0.21, lp=-0.97) I can't do that!
+  [ 55.52 -  58.06] (nsp=0.21, lp=-0.97) Let's get out of here!
+  [ 58.40 -  59.46] (nsp=0.21, lp=-0.97) Let's get out of here!
+  [ 60.00 -  61.00] (nsp=0.01, lp=-1.28) Shigen-Guri!
+  [ 77.40 -  77.74] (nsp=0.01, lp=-1.28) No!
+  [ 78.90 -  79.48] (nsp=0.01, lp=-1.28) Zong-Yu-Shou!
+  [100.00 - 103.44] (nsp=0.43, lp=-1.57) Shingyuri, you're dead!
+Running: C:\Users\adity\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe -m yt_dlp --no-update --js-runtimes node -f ba/b -x --audio-format wav -o D:\Projects\AGY\research\blackclover\yami\y2_MYDOMYgFewA.%(ext)s https://www.youtube.com/watch?v=MYDOMYgFewA
+yt-dlp failed for MYDOMYgFewA: ERROR: unable to download video data: HTTP Error 403: Forbidden
+
+Running: C:\Users\adity\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe -m yt_dlp --no-update --js-runtimes node -f ba/b -x --audio-format wav -o D:\Projects\AGY\research\blackclover\yami\y2_Cwk0bXiVRao.%(ext)s https://www.youtube.com/watch?v=Cwk0bXiVRao
+
+=== Scanning y2_Cwk0bXiVRao.wav (dur=194.54s) ===
+  [  9.64 -  20.10] (nsp=0.27, lp=-1.51) I'll be back in the next episode.
+  [ 20.00 -  21.20] (nsp=0.05, lp=-1.20) Hiram!
+  [ 39.62 -  41.94] (nsp=0.05, lp=-1.20) I know you'll see...
+  [ 40.00 -  44.52] (nsp=0.08, lp=-1.86) How dare you call me that's the right choice, you bastard. *** HIT ***
+      words: How(40.00-40.36) dare(40.36-41.26) you(41.26-41.46) call(41.46-41.76) me(41.76-42.14) that's(42.14-42.66) the(42.66-42.66) right(42.66-42.66) choice,(42.66-42.72) you(42.86-44.24) bastard.(44.24-44.52)
+  [ 46.14 -  48.34] (nsp=0.08, lp=-1.86) I-I don't want to die!
+  [ 48.34 -  50.32] (nsp=0.08, lp=-1.86) What are you doing, you bastard? *** HIT ***
+      words: What(48.34-48.66) are(48.66-48.86) you(48.86-49.24) doing,(49.24-49.24) you(49.36-50.00) bastard?(50.00-50.32)
+  [ 51.24 -  51.94] (nsp=0.08, lp=-1.86) Don't!
+  [ 62.78 -  67.86] (nsp=0.39, lp=-2.09) I feel like I'm moving away from you.
+  [ 69.04 -  74.90] (nsp=0.39, lp=-2.09) I'm supposed to leave you alone right now, but then I'm free to go back home. *** HIT ***
+      words: I'm(69.04-70.44) supposed(70.44-70.44) to(70.44-71.50) leave(71.50-71.50) you(71.50-71.50) alone(71.50-71.50) right(71.50-71.50) now,(71.50-71.50) but(71.50-72.72) then(72.72-72.72) I'm(72.72-73.78) free(73.78-73.86) to(73.86-73.96) go(73.96-74.78) back(74.78-74.78) home.(74.78-74.90)
+  [ 76.82 -  80.06] (nsp=0.39, lp=-2.09) The newbie, you know?
+  [ 80.68 -  81.98] (nsp=0.39, lp=-2.09) Amidst this, you know.
+  [ 80.00 -  82.06] (nsp=0.22, lp=-1.95) Jien!
+  [ 84.34 -  85.74] (nsp=0.22, lp=-1.95) Hooo!
+  [ 87.24 -  88.44] (nsp=0.22, lp=-1.95) Oh my god!
+  [ 89.78 -  91.18] (nsp=0.22, lp=-1.95) Jien!
+  [ 92.76 -  93.02] (nsp=0.22, lp=-1.95) Jien!
+  [ 93.98 -  94.14] (nsp=0.22, lp=-1.95) Jien!
+  [100.94 - 101.38] (nsp=0.22, lp=-1.95) Jien!
+  [100.00 - 101.64] (nsp=0.58, lp=-2.63) I don't understand
+  [102.76 - 104.00] (nsp=0.58, lp=-2.63) I'm so tired
+  [104.00 - 107.38] (nsp=0.58, lp=-2.63) Let me be alone
+  [107.38 - 116.26] (nsp=0.58, lp=-2.63) Let the sky be red
+  [117.26 - 118.30] (nsp=0.58, lp=-2.63) Let's open my dreams
+  [118.30 - 121.98] (nsp=0.58, lp=-2.63) Please help me
+  [120.00 - 121.94] (nsp=0.06, lp=-0.96) This is the end of the world.
+  [122.68 - 125.00] (nsp=0.06, lp=-0.96) I will never forget you.
+  [127.22 - 131.42] (nsp=0.06, lp=-0.96) I will never forget you.
+  [131.46 - 136.92] (nsp=0.06, lp=-0.96) I will never forget you.
+  [136.92 - 139.88] (nsp=0.06, lp=-0.96) I will never forget you.
+  [140.00 - 143.52] (nsp=0.10, lp=-0.94) Come on, let's go!
+  [143.52 - 143.96] (nsp=0.10, lp=-0.94) Go!
+  [144.26 - 146.66] (nsp=0.10, lp=-0.94) I'll kill you!
+  [148.24 - 148.62] (nsp=0.10, lp=-0.94) Go!
+  [153.54 - 154.70] (nsp=0.10, lp=-0.94) Go!
+  [155.46 - 155.68] (nsp=0.10, lp=-0.94) Go!
+  [156.98 - 157.80] (nsp=0.10, lp=-0.94) Go!
+  [158.38 - 158.82] (nsp=0.10, lp=-0.94) Go!
+  [160.16 - 160.68] (nsp=0.10, lp=-0.94) Go!
+  [160.00 - 161.50] (nsp=0.37, lp=-0.72) I'll never let you go!
+  [162.10 - 163.48] (nsp=0.37, lp=-0.72) Never let you go!
+  [164.22 - 164.60] (nsp=0.37, lp=-0.72) I'll never let you go!
+  [164.60 - 167.50] (nsp=0.37, lp=-0.72) I'll never let you go!
+  [193.10 - 194.50] (nsp=0.76, lp=-0.89) You
+Running: C:\Users\adity\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe -m yt_dlp --no-update --js-runtimes node -f ba/b -x --audio-format wav -o D:\Projects\AGY\research\blackclover\yami\y2_mMbCTopV0zA.%(ext)s https://www.youtube.com/watch?v=mMbCTopV0zA
+
+=== Scanning y2_mMbCTopV0zA.wav (dur=20.51s) ===
+  [  1.36 -   1.92] (nsp=0.57, lp=-0.43) I
+  [  3.70 -   6.48] (nsp=0.57, lp=-0.43) Admit I came when this fight on my own
+  [  7.22 -   9.36] (nsp=0.57, lp=-0.43) This guy's creepy and insane
+  [  9.96 -  14.22] (nsp=0.57, lp=-0.43) Plus he can't die and he never runs out of mana. Hey
+  [ 16.12 -  18.16] (nsp=0.57, lp=-0.43) I'm gonna need backup over here

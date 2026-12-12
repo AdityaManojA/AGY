@@ -1,0 +1,79 @@
+9:50 successfully achieved this exact style
+9:50 that we have wanted. Some people would
+9:52 even think that this was generated with
+9:54 Opus. Now, obviously, if you still find
+9:57 some issues, always be sure to tell
+9:59 Claude. Part four, the viral Roblox
+10:01 story style. Reels like these pull an
+10:03 estimated 5 million views each.
+10:08 Now, the next style is this viral Roblox
+10:10 style, where in this world they more or
+10:12 less use a very fun script along with a
+10:15 very funny meme in order to get a
+10:17 realistic and truly engaging piece of
+10:19 content using the Roblox style. So
+10:22 that's what we're going to do, again
+10:24 using our normal method. So as always,
+10:27 pick four videos from this page and
+10:28 download them. Then in order to get
+10:30 those large detailed MD prompts with the
+10:33 reference folder, this is essentially
+10:35 the prompt structure that you should
+10:36 use. I've already done it here, but this
+10:39 is the way you want to recreate this
+10:40 style in just 3D code.
+10:42 Take note of the references, write a
+10:45 very detailed prompt together with the
+10:47 reference. Take a look at all the
+10:49 frames, how they are, how they script
+10:51 their videos, the scenes, the direction.
+10:54 I want the prompt to be very detailed
+10:56 and ensure it's a one over one replica.
+10:58 Now the whole point is that whatever
+11:00 video you see online, you can try to get
+11:02 it by just pasting in the references
+11:04 here and this. Now whichever style
+11:07 you're going for or whatever inspiration
+11:09 you're going for, you can actually maybe
+11:11 add certain scenes that you want to
+11:12 ensure are in the prompt. But this is
+11:15 just the baseline, the general outlook
+11:17 of how to get those very large essential
+11:19 prompts and guides for your other agents
+11:21 to use inside anti-gravity. Like right
+11:24 now I'm going to create a new
+11:26 conversation. Right now I've created the
+11:28 Roblox style prompt. You can see this is
+11:30 the MD file which is what we're going to
+11:32 use because it's easier for AI. And
+11:35 these are more or less the references
+11:37 and all of this. Then if you click on
+11:39 it, you can see just how detailed this
+11:42 is, really getting the AI to understand
+11:44 how to work. So now obviously the prompt
+11:47 is most important. So I can drag it in
+11:50 and also drag in the references as well.
+11:53 Like okay, once it's done reading the
+11:55 files for the create a 15 second demo
+11:59 and I'll basically send it over and it's
+12:01 going to start cooking and now it is
+12:04 finally done. It is finally done and
+12:07 this right here is the video. As you can
+12:10 see, you've replicated the style as
+12:12 well, especially the realistic lighting
+12:14 that comes with Roblox. Blocks, it has
+12:16 been able to replicate it. Obviously,
+12:18 sometimes it's not perfect. So right now
+12:21 I can tell, okay, make the characters
+12:23 move more.
+12:25 So essentially, each time you correct
+12:27 it, and I always recommend you do a
+12:29 short 10 to 15 seconds demo, I just say
+12:32 make the characters move more, just like
+12:34 that, and it's adjusted perfectly. But
+12:36 yeah, so I've gotten this style, and as
+12:39 you can see, it's very very good. No
+12:42 need to be outrageous. Please just learn
+12:44 how to do this. You can literally learn
+12:46 how to do it yourself. Part five, Zach D
+12:49 Films photoreal 3D shorts with almost 30

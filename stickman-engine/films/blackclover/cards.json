@@ -1,0 +1,374 @@
+[
+ {
+  "t0": 0.0,
+  "t1": 54.6,
+  "kind": "hpbar",
+  "x": 0.05,
+  "y": 0.04,
+  "w": 0.62,
+  "label": "LV 15  BLACK ASTA",
+  "max": 100,
+  "keys": [
+   {
+    "t": 0.0,
+    "v": 100,
+    "label": "LV 15  BLACK ASTA"
+   },
+   {
+    "t": 4.78,
+    "v": 100,
+    "label": "LV 1  ASTA"
+   },
+   {
+    "t": 14.8,
+    "v": 100,
+    "label": "LV 15  ASTA"
+   },
+   {
+    "t": 22.0,
+    "v": 45
+   },
+   {
+    "t": 25.1,
+    "v": 60
+   },
+   {
+    "t": 29.0,
+    "v": 100
+   },
+   {
+    "t": 31.8,
+    "v": 85
+   },
+   {
+    "t": 39.1,
+    "v": 20
+   },
+   {
+    "t": 42.4,
+    "v": 45
+   },
+   {
+    "t": 48.6,
+    "v": 80
+   },
+   {
+    "t": 51.5,
+    "v": 100,
+    "label": "LV 15  ASTA  +  LIEBE"
+   },
+   {
+    "t": 52.2,
+    "v": 100,
+    "label": "LV 15  ASTA"
+   }
+  ]
+ },
+ {
+  "t0": 0.25,
+  "t1": 4.6,
+  "kind": "stat",
+  "header": "STATUS",
+  "title": "MANA: 0 / 0",
+  "tier": "debuff",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Magic: none",
+   "Error: build not supported"
+  ],
+  "times": [
+   1.6,
+   3.0
+  ]
+ },
+ {
+  "t0": 6.1,
+  "t1": 9.9,
+  "kind": "badge",
+  "text": "HAGE VILLAGE  FORSAKEN REALM",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#c9a43a"
+ },
+ {
+  "t0": 11.0,
+  "t1": 12.1,
+  "kind": "float",
+  "text": "WIND MAGIC",
+  "color": "#7ee0a0",
+  "x": 0.5,
+  "y": 0.42,
+  "size": 64
+ },
+ {
+  "t0": 12.8,
+  "t1": 13.4,
+  "kind": "float",
+  "text": "+1 STR",
+  "color": "#f2c94c",
+  "x": 0.5,
+  "y": 0.44,
+  "size": 64
+ },
+ {
+  "t0": 13.4,
+  "t1": 13.9,
+  "kind": "float",
+  "text": "+1 STR",
+  "color": "#f2c94c",
+  "x": 0.56,
+  "y": 0.42,
+  "size": 64
+ },
+ {
+  "t0": 13.9,
+  "t1": 14.6,
+  "kind": "float",
+  "text": "+1000 STR",
+  "color": "#f2c94c",
+  "x": 0.5,
+  "y": 0.4,
+  "size": 84
+ },
+ {
+  "t0": 14.75,
+  "t1": 16.7,
+  "kind": "badge",
+  "text": "GRIMOIRE CEREMONY  AGE 15",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#c9a43a"
+ },
+ {
+  "t0": 17.3,
+  "t1": 19.25,
+  "kind": "stat",
+  "header": "LEGENDARY DROP",
+  "title": "4-LEAF GRIMOIRE",
+  "tier": "legendary",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Owner: Yuno"
+  ],
+  "times": [
+   17.9
+  ]
+ },
+ {
+  "t0": 19.7,
+  "t1": 20.2,
+  "kind": "float",
+  "text": "NO DROP",
+  "color": "#bdbdbd",
+  "x": 0.5,
+  "y": 0.44,
+  "size": 84
+ },
+ {
+  "t0": 22.0,
+  "t1": 22.55,
+  "kind": "float",
+  "text": "-55 HP",
+  "color": "#e05a4a",
+  "x": 0.5,
+  "y": 0.46,
+  "size": 84
+ },
+ {
+  "t0": 20.3,
+  "t1": 22.55,
+  "kind": "badge",
+  "text": "BOSS: REVCHI  CHAIN MAGIC",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#9a6ad8"
+ },
+ {
+  "t0": 25.1,
+  "t1": 28.2,
+  "kind": "stat",
+  "header": "HIDDEN ITEM UNLOCKED",
+  "title": "5-LEAF GRIMOIRE",
+  "tier": "cursed",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Torn. Black. Five leaves.",
+   "Weapon: Demon-Slayer Sword"
+  ],
+  "times": [
+   25.6,
+   27.0
+  ]
+ },
+ {
+  "t0": 28.4,
+  "t1": 29.9,
+  "kind": "stat",
+  "header": "SKILL UNLOCKED",
+  "title": "NEVER GIVE UP",
+  "tier": "legendary",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Type: anti-magic"
+  ],
+  "times": [
+   29.0
+  ]
+ },
+ {
+  "t0": 29.1,
+  "t1": 29.9,
+  "kind": "float",
+  "text": "CHAINS BROKEN",
+  "color": "#f2f2f2",
+  "x": 0.5,
+  "y": 0.42,
+  "size": 72
+ },
+ {
+  "t0": 30.0,
+  "t1": 32.4,
+  "kind": "badge",
+  "text": "MAGIC KNIGHT EXAM",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#f2f2f2"
+ },
+ {
+  "t0": 31.85,
+  "t1": 32.4,
+  "kind": "float",
+  "text": "FAIL",
+  "color": "#e05a4a",
+  "x": 0.5,
+  "y": 0.44,
+  "size": 84
+ },
+ {
+  "t0": 33.6,
+  "t1": 34.7,
+  "kind": "float",
+  "text": "0 / 9 OFFERS",
+  "color": "#bdbdbd",
+  "x": 0.5,
+  "y": 0.44,
+  "size": 84
+ },
+ {
+  "t0": 36.6,
+  "t1": 37.4,
+  "kind": "badge",
+  "text": "CAPTAIN YAMI SUKEHIRO",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#d4af37"
+ },
+ {
+  "t0": 37.5,
+  "t1": 38.85,
+  "kind": "stat",
+  "header": "GUILD JOINED",
+  "title": "BLACK BULLS",
+  "tier": "common",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "+ Black Bulls robe"
+  ],
+  "times": [
+   37.9
+  ]
+ },
+ {
+  "t0": 39.1,
+  "t1": 42.2,
+  "kind": "stat",
+  "header": "DEBUFF",
+  "title": "CURSED ARMS",
+  "tier": "debuff",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Weapon: locked",
+   "Healers: no cure"
+  ],
+  "times": [
+   40.0,
+   41.4
+  ]
+ },
+ {
+  "t0": 42.45,
+  "t1": 43.3,
+  "kind": "float",
+  "text": "OVERRIDE",
+  "color": "#f2c94c",
+  "x": 0.5,
+  "y": 0.42,
+  "size": 72
+ },
+ {
+  "t0": 44.4,
+  "t1": 46.8,
+  "kind": "badge",
+  "text": "DEVIL: LIEBE  MANA 0",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#d92b2b"
+ },
+ {
+  "t0": 48.6,
+  "t1": 49.25,
+  "kind": "stat",
+  "header": "CONTRACT",
+  "title": "EQUALS",
+  "tier": "legendary",
+  "x": 0.06,
+  "y": 0.13,
+  "w": 0.88,
+  "lines": [
+   "Asta + Liebe"
+  ],
+  "times": [
+   48.9
+  ]
+ },
+ {
+  "t0": 49.35,
+  "t1": 52.1,
+  "kind": "badge",
+  "text": "SURPASS YOUR LIMITS",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#d92b2b"
+ },
+ {
+  "t0": 51.6,
+  "t1": 52.1,
+  "kind": "float",
+  "text": "-9999",
+  "color": "#d92b2b",
+  "x": 0.5,
+  "y": 0.42,
+  "size": 96
+ },
+ {
+  "t0": 52.3,
+  "t1": 54.6,
+  "kind": "badge",
+  "text": "NEXT QUEST: WIZARD KING",
+  "x": 0.08,
+  "y": 0.12,
+  "accent": "#d4af37"
+ }
+]

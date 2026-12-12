@@ -18,6 +18,8 @@ import { buildParis } from './paris.js';
 import { buildPisa } from './pisa.js';
 import { buildManhattan } from './manhattan.js';
 import { buildLiner } from './liner.js';
+import { buildJungle } from './jungle.js';
+import { buildClover } from './clover.js';
 import { buildNorthend } from './northend.js';
 import { dressSet } from './dress.js';
 
@@ -43,6 +45,8 @@ export const BUILDERS = {
   pisa: buildPisa,
   manhattan: buildManhattan,
   liner: buildLiner,
+  jungle: buildJungle,
+  clover: buildClover,
   northend: buildNorthend,
 };
 

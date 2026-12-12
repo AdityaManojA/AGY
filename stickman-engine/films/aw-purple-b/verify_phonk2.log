@@ -1,0 +1,60 @@
+=== 1. Phonk stem 1s windows from entry (27.381s) to manga0 (40.662s) ===
+  27.381-28.381s (dur=1.000s): phonk_rms= -59.99 dB, phonk_peak= -42.67 dB | mix_rms= -16.76 dB (diff=43.23 dB)
+  28.381-29.381s (dur=1.000s): phonk_rms= -45.88 dB, phonk_peak= -30.27 dB | mix_rms= -18.61 dB (diff=27.28 dB)
+  29.381-30.381s (dur=1.000s): phonk_rms= -39.33 dB, phonk_peak= -26.91 dB | mix_rms= -17.29 dB (diff=22.04 dB)
+  30.381-31.381s (dur=1.000s): phonk_rms= -38.09 dB, phonk_peak= -25.74 dB | mix_rms= -13.83 dB (diff=24.26 dB)
+  31.381-32.381s (dur=1.000s): phonk_rms= -37.87 dB, phonk_peak= -26.42 dB | mix_rms= -11.21 dB (diff=26.66 dB)
+  32.381-33.381s (dur=1.000s): phonk_rms= -37.58 dB, phonk_peak= -25.15 dB | mix_rms= -14.36 dB (diff=23.22 dB)
+  33.381-34.381s (dur=1.000s): phonk_rms= -36.18 dB, phonk_peak= -23.58 dB | mix_rms= -23.81 dB (diff=12.37 dB)
+  34.381-35.381s (dur=1.000s): phonk_rms= -34.54 dB, phonk_peak= -20.93 dB | mix_rms= -19.47 dB (diff=15.07 dB)
+  35.381-36.381s (dur=1.000s): phonk_rms= -32.93 dB, phonk_peak= -20.19 dB | mix_rms= -19.11 dB (diff=13.82 dB)
+  36.381-37.381s (dur=1.000s): phonk_rms= -30.69 dB, phonk_peak= -18.33 dB | mix_rms= -23.62 dB (diff= 7.07 dB)
+  37.381-38.381s (dur=1.000s): phonk_rms= -28.35 dB, phonk_peak= -16.50 dB | mix_rms= -17.47 dB (diff=10.88 dB)
+  38.381-39.381s (dur=1.000s): phonk_rms= -27.70 dB, phonk_peak= -15.01 dB | mix_rms= -17.35 dB (diff=10.35 dB)
+  39.381-40.381s (dur=1.000s): phonk_rms= -26.16 dB, phonk_peak= -13.36 dB | mix_rms= -17.81 dB (diff= 8.35 dB)
+  40.381-40.662s (dur=0.281s): phonk_rms= -25.59 dB, phonk_peak= -13.48 dB | mix_rms= -24.96 dB (diff= 0.62 dB)
+  40.662-41.662s (post-drop 1s): phonk_rms= -13.86 dB, phonk_peak=  -6.21 dB
+
+=== 2. Drop onset check around 40.662s (+/- 0.05s) in 20ms bins ===
+   40.462s: rms= -27.16 dB, peak= -16.57 dB
+   40.482s: rms= -27.38 dB, peak= -16.25 dB
+   40.502s: rms= -27.73 dB, peak= -17.55 dB
+   40.522s: rms= -27.45 dB, peak= -16.81 dB
+   40.542s: rms= -28.32 dB, peak= -17.67 dB
+   40.562s: rms= -28.88 dB, peak= -18.43 dB
+   40.582s: rms= -29.42 dB, peak= -18.32 dB
+   40.602s: rms= -29.26 dB, peak= -17.86 dB
+   40.622s: rms= -25.58 dB, peak= -13.48 dB
+   40.642s: rms= -18.40 dB, peak= -13.48 dB
+   40.662s: rms= -16.41 dB, peak=  -8.19 dB
+   40.682s: rms= -14.17 dB, peak=  -6.21 dB <-- ONSET
+   40.702s: rms= -13.82 dB, peak=  -6.21 dB
+   40.722s: rms= -14.04 dB, peak=  -6.21 dB
+   40.742s: rms= -14.12 dB, peak=  -6.51 dB
+   40.762s: rms= -15.50 dB, peak=  -6.69 dB
+   40.782s: rms= -18.46 dB, peak=  -7.62 dB
+   40.802s: rms= -20.82 dB, peak= -10.46 dB
+   40.822s: rms= -22.42 dB, peak= -10.01 dB
+   40.842s: rms= -23.40 dB, peak= -12.51 dB
+Detected drop onset: 40.682s (target 40.662s, delta=+0.020s)
+
+=== 3. Old OST/wind bed stem fade-out check ===
+  25-30s (honored_one OST)            : rms= -23.04 dB, peak= -10.43 dB
+  34.4-37.4s (wind bed)               : rms= -33.53 dB, peak= -17.64 dB
+  38.0-40.4s (last ~2.4s before 40.4) : rms=-180.00 dB, peak=-180.00 dB
+  40.4-40.662s (must be < -45 dB)     : rms=-180.00 dB, peak=-180.00 dB
+  40.4-55.2s (after 40.4s)            : rms=-180.00 dB, peak=-180.00 dB
+
+=== 4. mix_phonk2.wav loudnorm verification ===
+{
+	"input_i" : "-13.76",
+	"input_tp" : "-1.50",
+	"input_lra" : "5.40",
+	"input_thresh" : "-23.89",
+	"output_i" : "-12.93",
+	"output_tp" : "-1.50",
+	"output_lra" : "4.20",
+	"output_thresh" : "-23.04",
+	"normalization_type" : "dynamic",
+	"target_offset" : "-1.07"
+}

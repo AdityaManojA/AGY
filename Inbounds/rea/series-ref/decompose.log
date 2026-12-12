@@ -1,0 +1,46 @@
+00:43:39 INFO video ref.mp4 1080x1920 60.00fps 140.07s
+C:\Users\adity\.venvs\rea-video\Lib\site-packages\numpy\lib\_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\Users\adity\.venvs\rea-video\Lib\site-packages\numpy\lib\_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+00:45:35 INFO detected 25 shots
+00:45:49 INFO separating stems (vocals / music) in the background
+00:45:52 INFO packaging layer: subtitle timeline, 花字, stickers
+00:58:54 INFO shot_001 00:00.000-00:04.233 det=live_action(54%) dynamic
+00:58:59 INFO shot_002 00:04.233-00:15.900 det=live_action(49%) dynamic
+00:59:03 INFO shot_003 00:15.900-00:24.467 det=live_action(42%) dynamic
+00:59:08 INFO shot_004 00:24.467-00:26.200 det=ai_video(42%) dynamic
+00:59:13 INFO shot_005 00:26.200-00:27.833 det=cg_3d(38%) dynamic
+00:59:17 INFO shot_006 00:27.833-00:29.967 det=live_action(50%) dynamic
+00:59:23 INFO shot_007 00:29.967-00:48.633 det=live_action(60%) dynamic
+00:59:28 INFO shot_008 00:48.633-00:50.067 det=live_action(48%) dynamic
+00:59:33 INFO shot_009 00:50.067-00:55.800 det=cg_3d(42%) dynamic
+00:59:38 INFO shot_010 00:55.800-01:05.367 det=live_action(45%) dynamic
+00:59:43 INFO shot_011 01:05.367-01:06.767 det=live_action(40%) dynamic
+00:59:49 INFO shot_012 01:06.767-01:08.000 det=ai_video(39%) dynamic
+00:59:55 INFO shot_013 01:08.000-01:09.233 det=live_action(49%) dynamic
+00:59:59 INFO shot_014 01:09.233-01:14.000 det=cg_3d(39%) dynamic
+01:00:13 INFO shot_015 01:14.000-01:16.133 det=cg_3d(57%) dynamic
+01:00:17 INFO shot_016 01:16.133-01:31.500 det=live_action(44%) dynamic
+01:00:21 INFO shot_017 01:31.500-01:45.883 det=cg_3d(38%) dynamic
+01:00:32 INFO shot_018 01:45.883-01:46.700 det=still_motion(82%) planar
+01:00:49 INFO shot_019 01:46.700-01:49.867 det=still_motion(79%) planar
+01:01:14 INFO shot_020 01:49.867-02:02.100 det=cg_3d(55%) dynamic
+01:01:20 INFO shot_021 02:02.100-02:03.200 det=ai_video(59%) dynamic
+01:01:35 INFO shot_022 02:03.200-02:05.100 det=cg_3d(49%) dynamic
+01:01:40 INFO shot_023 02:05.100-02:05.567 det=ai_video(58%) dynamic
+01:01:46 INFO shot_024 02:05.567-02:08.767 det=cg_3d(36%) dynamic
+01:01:51 INFO shot_025 02:08.767-02:20.067 det=cg_3d(37%) dynamic
+01:01:51 WARNING --vlm requested but no VLM config found (GEMINI_API_KEY / REA_VLM_*); continuing without it
+01:10:46 INFO separating speakers (vocal stem)
+01:11:34 INFO transcribing speech (vocal stem)
+01:12:13 INFO done in 1714.5s -> D:\Projects\AGY\Inbounds\rea\series-ref\out
+{
+  "out": "out",
+  "verdict": "Mixed production: live action or AI, to confirm 56% + 3D render 41% + still image + pan/zoom 3%; overlays: styled text, text labels, static graphics, subtitles, title (composited in code / an editor); real material used: live footage (whether it is filmed at all, and own footage or a film / drama clip, confirm by looking) (74.3s); audio: voice + 63 sound effects; packaging: styled text ×4, text labels ×290, 52 sound effects land on text / sticker pops",
+  "shots": 25,
+  "confidence": 0.474,
+  "vlm": "VLM requested but no configuration found, so this run had no VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+  "report": "out\\report.html",
+  "next": "14 shots have not been through an image model yet and stay unconfirmed: an agent that can see images runs rea-video review out, looks at the frames and runs apply-review before answering whether it is AI; an agent that cannot should configure a VLM and rerun with --vlm"
+}

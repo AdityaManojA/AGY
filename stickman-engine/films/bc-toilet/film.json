@@ -1,0 +1,3040 @@
+{
+ "slug": "bc-toilet",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "audio": {
+  "vo": "films/bc-toilet/audio/vo.wav",
+  "mix": "films/bc-toilet/audio/mix.wav"
+ },
+ "captions": {
+  "font": "Poppins-ExtraBold",
+  "lineHeightPx": 82,
+  "centerY": 0.705,
+  "fill": "#FDFCFB",
+  "stroke": "#0a0204",
+  "strokePx": 7,
+  "maxWordsPerCard": 2,
+  "shadowPx": 10
+ },
+ "look": {
+  "env": 0.8,
+  "dof": {
+   "aperture": 12,
+   "maxBlur": 12
+  }
+ },
+ "cards": [
+  {
+   "t0": 0.0,
+   "t1": 42.0,
+   "kind": "hpbar",
+   "x": 0.05,
+   "y": 0.04,
+   "w": 0.62,
+   "label": "LV 15  ASTA",
+   "max": 100,
+   "keys": [
+    {
+     "t": 0.0,
+     "v": 100
+    },
+    {
+     "t": 14.2,
+     "v": 100
+    },
+    {
+     "t": 16.6,
+     "v": 70
+    },
+    {
+     "t": 16.9,
+     "v": 45
+    },
+    {
+     "t": 17.2,
+     "v": 20
+    },
+    {
+     "t": 35.0,
+     "v": 20
+    },
+    {
+     "t": 40.6,
+     "v": 5
+    }
+   ]
+  },
+  {
+   "t0": 0.3,
+   "t1": 1.45,
+   "kind": "badge",
+   "text": "CAPTAIN YAMI SUKEHIRO",
+   "x": 0.08,
+   "y": 0.12,
+   "accent": "#d4af37"
+  },
+  {
+   "t0": 1.5,
+   "t1": 3.0,
+   "kind": "stat",
+   "header": "SKILL",
+   "title": "DIMENSION SLASH",
+   "tier": "legendary",
+   "x": 0.06,
+   "y": 0.13,
+   "w": 0.88,
+   "lines": [
+    "Cuts: space itself"
+   ],
+   "times": [
+    2.2
+   ]
+  },
+  {
+   "t0": 6.4,
+   "t1": 7.7,
+   "kind": "float",
+   "text": "SKIPPED THE LINE",
+   "color": "#f2c94c",
+   "x": 0.5,
+   "y": 0.4,
+   "size": 64
+  },
+  {
+   "t0": 7.9,
+   "t1": 11.0,
+   "kind": "stat",
+   "header": "RULE #1",
+   "title": "NEVER INTERRUPT",
+   "tier": "debuff",
+   "x": 0.06,
+   "y": 0.13,
+   "w": 0.88,
+   "lines": [
+    "Location: bathroom",
+    "Penalty: unknown"
+   ],
+   "times": [
+    9.4,
+    10.4
+   ]
+  },
+  {
+   "t0": 11.15,
+   "t1": 13.2,
+   "kind": "badge",
+   "text": "BOSS: DUNGEON GOLEM",
+   "x": 0.08,
+   "y": 0.12,
+   "accent": "#9a6ad8"
+  },
+  {
+   "t0": 14.2,
+   "t1": 14.75,
+   "kind": "float",
+   "text": "0 DMG",
+   "color": "#bdbdbd",
+   "x": 0.5,
+   "y": 0.42,
+   "size": 72
+  },
+  {
+   "t0": 15.6,
+   "t1": 16.25,
+   "kind": "float",
+   "text": "0 DMG",
+   "color": "#bdbdbd",
+   "x": 0.5,
+   "y": 0.42,
+   "size": 72
+  },
+  {
+   "t0": 16.6,
+   "t1": 17.0,
+   "kind": "float",
+   "text": "-25",
+   "color": "#e05a4a",
+   "x": 0.3,
+   "y": 0.44,
+   "size": 72
+  },
+  {
+   "t0": 16.9,
+   "t1": 17.3,
+   "kind": "float",
+   "text": "-25",
+   "color": "#e05a4a",
+   "x": 0.5,
+   "y": 0.44,
+   "size": 72
+  },
+  {
+   "t0": 17.2,
+   "t1": 17.7,
+   "kind": "float",
+   "text": "-25",
+   "color": "#e05a4a",
+   "x": 0.7,
+   "y": 0.44,
+   "size": 72
+  },
+  {
+   "t0": 18.4,
+   "t1": 19.8,
+   "kind": "float",
+   "text": "RULE #1 BROKEN",
+   "color": "#e05a4a",
+   "x": 0.5,
+   "y": 0.4,
+   "size": 72
+  },
+  {
+   "t0": 25.7,
+   "t1": 26.85,
+   "kind": "float",
+   "text": "-9999",
+   "color": "#d92b2b",
+   "x": 0.5,
+   "y": 0.42,
+   "size": 96
+  },
+  {
+   "t0": 27.0,
+   "t1": 30.0,
+   "kind": "badge",
+   "text": "BOSS DEFEATED",
+   "x": 0.08,
+   "y": 0.12,
+   "accent": "#5ad16a"
+  },
+  {
+   "t0": 29.4,
+   "t1": 30.0,
+   "kind": "float",
+   "text": "+ ONE HILL",
+   "color": "#f2c94c",
+   "x": 0.5,
+   "y": 0.48,
+   "size": 64
+  },
+  {
+   "t0": 36.6,
+   "t1": 39.8,
+   "kind": "stat",
+   "header": "QUEST",
+   "title": "CLEAN 40 TOILETS",
+   "tier": "cursed",
+   "x": 0.06,
+   "y": 0.13,
+   "w": 0.88,
+   "lines": [
+    "Assigned by: Yami",
+    "Reward: none"
+   ],
+   "times": [
+    37.6,
+    38.8
+   ]
+  },
+  {
+   "t0": 40.6,
+   "t1": 41.95,
+   "kind": "float",
+   "text": "39 LEFT",
+   "color": "#f2c94c",
+   "x": 0.5,
+   "y": 0.28,
+   "size": 84
+  }
+ ],
+ "cast": {
+  "asta": {
+   "body": "bean",
+   "bodyH": 0.9,
+   "color": "#1e2436",
+   "hair": "astaspikes",
+   "extras": [
+    "collarv",
+    "headband",
+    "bullsrobe"
+   ]
+  },
+  "yami": {
+   "body": "bean",
+   "bodyH": 1.12,
+   "color": "#22242a",
+   "hair": "slickback",
+   "extras": [
+    "bullsrobe",
+    "sash"
+   ]
+  },
+  "noelle": {
+   "body": "bean",
+   "bodyH": 0.92,
+   "color": "#5c3a78",
+   "hair": "twintails",
+   "extras": [
+    "bullsrobe"
+   ]
+  },
+  "magna": {
+   "body": "bean",
+   "bodyH": 1.0,
+   "color": "#2a2a30",
+   "hair": "pompadour",
+   "extras": [
+    "bullsrobe"
+   ]
+  },
+  "bull1": {
+   "body": "bean",
+   "bodyH": 0.98,
+   "color": "#6a4a3a",
+   "hair": "tuft",
+   "extras": [
+    "bullsrobe"
+   ]
+  },
+  "bull2": {
+   "body": "bean",
+   "bodyH": 1.04,
+   "color": "#3a5a6a",
+   "hair": "curly",
+   "extras": [
+    "bullsrobe"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "t0": 0.0,
+   "t1": 3.05,
+   "set": "clover",
+   "setOpts": {},
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "open"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 38,
+    "focus": 4.51,
+    "arrive": {
+     "from": {
+      "pos": [
+       726.75,
+       0.82,
+       7.85
+      ],
+      "target": [
+       726.4,
+       1.15,
+       2.85
+      ]
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      726.6,
+      0.85,
+      7.35
+     ],
+     "target": [
+      726.4,
+      1.15,
+      2.85
+     ]
+    },
+    "drift": {
+     "push": 0.08,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "yami",
+     "at": "yard.yami",
+     "poses": [
+      {
+       "t": -0.2,
+       "pose": "onehandslash"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 0.3,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 0.6,
+       "eyes": "squint",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 0.9,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 1.2,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 1.5,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 1.8,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 2.1,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 2.4,
+       "eyes": "squint",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      },
+      {
+       "t": 2.7,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "katana"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "rift",
+     "anim": [
+      {
+       "t": -0.06,
+       "do": "rift",
+       "dur": 1.5,
+       "at": "yard.yami",
+       "from": [
+        -1.05,
+        1.85,
+        0.5
+       ],
+       "to": [
+        1.05,
+        0.65,
+        0.5
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.35,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "t0": 3.05,
+   "t1": 4.99,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 35,
+    "focus": 4.1,
+    "arrive": {
+     "from": {
+      "pos": [
+       639.9,
+       1.18,
+       7.2
+      ],
+      "target": [
+       639.9,
+       1.05,
+       2.8
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      639.9,
+      1.15,
+      6.9
+     ],
+     "target": [
+      639.9,
+      1.05,
+      2.8
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [
+    {
+     "id": "asta",
+     "at": "corridor.front",
+     "offset": [
+      -0.35,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.15,
+       "pose": "wave"
+      },
+      {
+       "t": 1.1,
+       "pose": "point"
+      }
+     ],
+     "talk": [
+      {
+       "t0": 0.08,
+       "t1": 1.78
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "bigsmile"
+      },
+      {
+       "t": 0.32,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.65,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "bigsmile"
+      },
+      {
+       "t": 0.98,
+       "eyes": "determined",
+       "brows": "raised",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 1.32,
+       "eyes": "happy",
+       "brows": "raised",
+       "mouth": "bigsmile"
+      },
+      {
+       "t": 1.65,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "grinteeth"
+      }
+     ]
+    },
+    {
+     "id": "yami",
+     "at": "corridor.q4",
+     "offset": [
+      0.65,
+      0,
+      0.2
+     ],
+     "travel": [
+      -1.2,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "closed",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 0.65,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 0.98,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "closed",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 1.3,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "line",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 1.62,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "stubble"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s03",
+   "t0": 4.99,
+   "t1": 7.75,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "frames": 6,
+    "dir": "left"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 9.0,
+    "arrive": {
+     "from": {
+      "pos": [
+       640.7,
+       2.1,
+       8.6
+      ],
+      "target": [
+       640.1,
+       1.2,
+       -1.5
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      640.7,
+      2.05,
+      8.2
+     ],
+     "target": [
+      640.1,
+      1.2,
+      -1.5
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [
+    {
+     "id": "noelle",
+     "at": "corridor.q1",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      },
+      {
+       "t": 2.01,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "frown"
+      },
+      {
+       "t": 0.7,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "wobble"
+      },
+      {
+       "t": 1.4,
+       "eyes": "side",
+       "brows": "angryv",
+       "mouth": "clench"
+      },
+      {
+       "t": 2.01,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      },
+      {
+       "t": 2.4,
+       "eyes": "wide",
+       "brows": "furious",
+       "mouth": "openshout"
+      }
+     ]
+    },
+    {
+     "id": "magna",
+     "at": "corridor.q2",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      },
+      {
+       "t": 2.01,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "clench",
+       "extras": [
+        "sunglasses"
+       ]
+      },
+      {
+       "t": 1.4,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "grimace",
+       "extras": [
+        "sunglasses"
+       ]
+      },
+      {
+       "t": 2.01,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      },
+      {
+       "t": 2.4,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    },
+    {
+     "id": "bull1",
+     "at": "corridor.q3",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      },
+      {
+       "t": 2.01,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "wobble"
+      },
+      {
+       "t": 1.4,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "clench"
+      },
+      {
+       "t": 2.01,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      }
+     ]
+    },
+    {
+     "id": "bull2",
+     "at": "corridor.q4",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      },
+      {
+       "t": 2.01,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "frown"
+      },
+      {
+       "t": 1.4,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 2.01,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      }
+     ]
+    },
+    {
+     "id": "asta",
+     "at": "corridor.q5",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stomp"
+      },
+      {
+       "t": 2.01,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "clench"
+      },
+      {
+       "t": 0.3,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "grimace"
+      },
+      {
+       "t": 0.6,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "wobble"
+      },
+      {
+       "t": 0.9,
+       "eyes": "side",
+       "brows": "worried",
+       "mouth": "o"
+      },
+      {
+       "t": 1.2,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 1.5,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "clench"
+      },
+      {
+       "t": 1.8,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      },
+      {
+       "t": 2.01,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      },
+      {
+       "t": 2.38,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      }
+     ]
+    },
+    {
+     "id": "yami",
+     "at": "corridor.door",
+     "offset": [
+      1.8,
+      0,
+      0
+     ],
+     "travel": [
+      -1.8,
+      0,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "walk"
+      },
+      {
+       "t": 2.2,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 1.41,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "line",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 2.01,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "stubble"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "rift",
+     "anim": [
+      {
+       "t": 0.81,
+       "do": "rift",
+       "dur": 1.4,
+       "at": "corridor.door",
+       "from": [
+        -1.1,
+        2.0,
+        0.5
+       ],
+       "to": [
+        1.1,
+        0.7,
+        0.5
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.81,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "t0": 7.75,
+   "t1": 11.05,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 45,
+    "focus": 3.0,
+    "arrive": {
+     "from": {
+      "pos": [
+       640.18,
+       1.72,
+       -2.1
+      ],
+      "target": [
+       640.0,
+       1.8,
+       -5.48
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      640.12,
+      1.74,
+      -2.48
+     ],
+     "target": [
+      640.0,
+      1.8,
+      -5.48
+     ]
+    },
+    "drift": {
+     "push": 0.1,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "bathdoor",
+     "anim": []
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s05",
+   "t0": 11.05,
+   "t1": 13.25,
+   "set": "clover",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 31,
+    "focus": 9.0,
+    "arrive": {
+     "from": {
+      "pos": [
+       718.8,
+       1.55,
+       11.0
+      ],
+      "target": [
+       718.3,
+       1.65,
+       -1.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      718.8,
+      1.55,
+      10.6
+     ],
+     "target": [
+      718.3,
+      1.65,
+      -1.5
+     ]
+    },
+    "drift": {
+     "push": 0.05,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [
+    {
+     "id": "asta",
+     "at": "yard.asta",
+     "offset": [
+      -0.6,
+      0,
+      -2.2
+     ],
+     "travel": [
+      0.6,
+      0,
+      3.0
+     ],
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "run"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "openshout",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.5,
+       "eyes": "shock",
+       "brows": "worried",
+       "mouth": "gasp",
+       "extras": [
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 1.0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout",
+       "extras": [
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 1.5,
+       "eyes": "shock",
+       "brows": "worried",
+       "mouth": "wobble",
+       "extras": [
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 1.9,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "openshout",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "golem",
+     "anim": [
+      {
+       "t": 0.15,
+       "do": "walk",
+       "dur": 2.0,
+       "from": [
+        716.2,
+        0,
+        -5.5
+       ],
+       "to": "yard.golem"
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s06",
+   "t0": 13.25,
+   "t1": 14.8,
+   "set": "clover",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "frames": 6,
+    "dir": "right"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 36,
+    "focus": 4.06,
+    "arrive": {
+     "from": {
+      "pos": [
+       720.2,
+       1.2,
+       8.6
+      ],
+      "target": [
+       719.5,
+       1.08,
+       4.2
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      720.2,
+      1.18,
+      8.2
+     ],
+     "target": [
+      719.5,
+      1.08,
+      4.2
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "noelle",
+     "at": "yard.noelle",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.25,
+       "pose": "castspell"
+      },
+      {
+       "t": 0.95,
+       "pose": "shout"
+      }
+     ],
+     "impacts": [
+      0.95
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "determined",
+       "brows": "angryv",
+       "mouth": "clench"
+      },
+      {
+       "t": 0.3,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.62,
+       "eyes": "determined",
+       "brows": "angryv",
+       "mouth": "grinteeth"
+      },
+      {
+       "t": 0.95,
+       "eyes": "shock",
+       "brows": "worried",
+       "mouth": "gasp",
+       "extras": [
+        "wet"
+       ]
+      },
+      {
+       "t": 1.22,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "clench",
+       "extras": [
+        "wet",
+        "anger"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "flash",
+     "anim": [
+      {
+       "t": 0.95,
+       "do": "flash",
+       "dur": 0.22
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.95,
+     "name": "splash"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "t0": 14.8,
+   "t1": 16.32,
+   "set": "clover",
+   "setOpts": {},
+   "light": "exterior-sunny",
+   "transitionIn": {
+    "type": "whip",
+    "frames": 6,
+    "dir": "left"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 42,
+    "focus": 4.07,
+    "arrive": {
+     "from": {
+      "pos": [
+       721.1,
+       1.26,
+       8.2
+      ],
+      "target": [
+       721.5,
+       1.18,
+       3.8
+      ]
+     },
+     "frames": 8,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      721.1,
+      1.25,
+      7.85
+     ],
+     "target": [
+      721.5,
+      1.18,
+      3.8
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": -1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "magna",
+     "at": "yard.magna",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.2,
+       "pose": "castspell"
+      },
+      {
+       "t": 0.8,
+       "pose": "shrug"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "grinteeth",
+       "extras": [
+        "sunglasses"
+       ]
+      },
+      {
+       "t": 0.28,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "openshout",
+       "extras": [
+        "sunglasses"
+       ]
+      },
+      {
+       "t": 0.55,
+       "eyes": "smug",
+       "brows": "angryv",
+       "mouth": "grinteeth",
+       "extras": [
+        "sunglasses"
+       ]
+      },
+      {
+       "t": 0.8,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp",
+       "extras": [
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.15,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "wobble",
+       "extras": [
+        "sweatdrop"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": []
+  },
+  {
+   "id": "s08",
+   "t0": 16.32,
+   "t1": 17.78,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 6
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 6.9,
+    "shake": {
+     "deg": 2.2,
+     "hz": 12
+    },
+    "arrive": {
+     "from": {
+      "pos": [
+       400.0,
+       1.48,
+       8.6
+      ],
+      "target": [
+       400.0,
+       1.4,
+       1.5
+      ]
+     },
+     "frames": 8,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      400.0,
+      1.45,
+      8.4
+     ],
+     "target": [
+      400.0,
+      1.4,
+      1.5
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.5
+    }
+   },
+   "actors": [
+    {
+     "id": "asta",
+     "at": "hideout.fire",
+     "offset": [
+      -1.7,
+      0.8,
+      3.1
+     ],
+     "travel": [
+      3.1,
+      -0.5,
+      0
+     ],
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "knocked"
+      }
+     ],
+     "impacts": [
+      0.28,
+      0.58,
+      0.88
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "shock",
+       "brows": "worried",
+       "mouth": "openshout"
+      },
+      {
+       "t": 0.28,
+       "eyes": "dizzy",
+       "brows": "worried",
+       "mouth": "grimace",
+       "extras": [
+        "bruised"
+       ]
+      },
+      {
+       "t": 0.58,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "wobble",
+       "extras": [
+        "bruised"
+       ]
+      },
+      {
+       "t": 0.88,
+       "eyes": "dizzy",
+       "brows": "sad",
+       "mouth": "frown",
+       "extras": [
+        "bruised"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "flash",
+     "anim": [
+      {
+       "t": 0.28,
+       "do": "flash",
+       "dur": 0.18
+      },
+      {
+       "t": 0.58,
+       "do": "flash",
+       "dur": 0.18
+      },
+      {
+       "t": 0.88,
+       "do": "flash",
+       "dur": 0.18
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.28,
+     "name": "thud"
+    },
+    {
+     "t": 0.58,
+     "name": "thud"
+    },
+    {
+     "t": 0.88,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "t0": 17.78,
+   "t1": 19.9,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "frames": 6,
+    "dir": "left"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 28,
+    "focus": 4.84,
+    "arrive": {
+     "from": {
+      "pos": [
+       639.4,
+       1.48,
+       0.1
+      ],
+      "target": [
+       640.0,
+       1.35,
+       -5.55
+      ]
+     },
+     "frames": 19,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      639.4,
+      1.45,
+      -0.75
+     ],
+     "target": [
+      640.0,
+      1.35,
+      -5.55
+     ]
+    },
+    "drift": {
+     "push": 0,
+     "rollDeg": 0.01
+    }
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "wisps",
+     "anim": [
+      {
+       "t": 0.52,
+       "do": "wisps",
+       "dur": 0.45,
+       "at": "corridor.door"
+      }
+     ]
+    },
+    {
+     "id": "bathdoor",
+     "anim": [
+      {
+       "t": 0.62,
+       "do": "blast"
+      }
+     ]
+    },
+    {
+     "id": "flash",
+     "anim": [
+      {
+       "t": 0.62,
+       "do": "flash",
+       "dur": 0.22
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.62,
+     "name": "slam"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "t0": 19.9,
+   "t1": 23.75,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 38,
+    "focus": 4.5,
+    "arrive": {
+     "from": {
+      "pos": [
+       640.25,
+       1.32,
+       0.3
+      ],
+      "target": [
+       640.0,
+       1.2,
+       -4.55
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      640.25,
+      1.3,
+      -0.05
+     ],
+     "target": [
+      640.0,
+      1.2,
+      -4.55
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [
+    {
+     "id": "yami",
+     "at": "corridor.door",
+     "offset": [
+      0,
+      0,
+      -0.35
+     ],
+     "travel": [
+      0,
+      0,
+      1.4
+     ],
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.6,
+       "pose": "walk"
+      },
+      {
+       "t": 1.5,
+       "pose": "readpaper"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "side",
+       "brows": "flat",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.28,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.6,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.92,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 2.24,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 2.56,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 2.88,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 3.2,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 3.52,
+       "eyes": "smug",
+       "brows": "flat",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "bathdoor",
+     "anim": [
+      {
+       "t": -1.5,
+       "do": "blast"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.5,
+     "name": "rustle"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "t0": 23.75,
+   "t1": 26.9,
+   "set": "clover",
+   "setOpts": {},
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 38,
+    "focus": 5.4,
+    "arrive": {
+     "from": {
+      "pos": [
+       726.75,
+       0.6,
+       8.7
+      ],
+      "target": [
+       726.4,
+       1.35,
+       2.85
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      726.6,
+      0.65,
+      8.2
+     ],
+     "target": [
+      726.4,
+      1.35,
+      2.85
+     ]
+    },
+    "drift": {
+     "push": 0.1,
+     "rollDeg": 2.0
+    }
+   },
+   "actors": [
+    {
+     "id": "yami",
+     "at": "yard.yami",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "readpaper"
+      },
+      {
+       "t": 1.25,
+       "pose": "onehandslash"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.64,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "smirk",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.96,
+       "eyes": "angry",
+       "brows": "angryv",
+       "mouth": "clench",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.25,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "openshout",
+       "extras": [
+        "stubble",
+        "newspaper",
+        "katana"
+       ]
+      },
+      {
+       "t": 1.56,
+       "eyes": "determined",
+       "brows": "furious",
+       "mouth": "grinteeth",
+       "extras": [
+        "stubble",
+        "newspaper",
+        "katana"
+       ]
+      },
+      {
+       "t": 1.88,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "clench",
+       "extras": [
+        "stubble",
+        "newspaper",
+        "katana"
+       ]
+      },
+      {
+       "t": 2.2,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "smirk",
+       "extras": [
+        "stubble",
+        "newspaper",
+        "katana"
+       ]
+      },
+      {
+       "t": 2.52,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper",
+        "katana"
+       ]
+      },
+      {
+       "t": 2.84,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "smirk",
+       "extras": [
+        "stubble",
+        "newspaper",
+        "katana"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "rift",
+     "anim": [
+      {
+       "t": 1.85,
+       "do": "rift",
+       "dur": 1.2,
+       "at": "yard.yami",
+       "from": [
+        -1.3,
+        2.2,
+        0.5
+       ],
+       "to": [
+        1.3,
+        0.6,
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "flash",
+     "anim": [
+      {
+       "t": 1.95,
+       "do": "flash",
+       "dur": 0.25
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.85,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "t0": 26.9,
+   "t1": 30.05,
+   "set": "clover",
+   "setOpts": {},
+   "light": "golden-hour",
+   "transitionIn": {
+    "type": "wipeForeground",
+    "frames": 6,
+    "dir": "right"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 30,
+    "focus": 7.5,
+    "arrive": {
+     "from": {
+      "pos": [
+       719.7,
+       1.85,
+       11.8
+      ],
+      "target": [
+       719.6,
+       2.3,
+       -2.5
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      719.7,
+      1.85,
+      11.4
+     ],
+     "target": [
+      719.6,
+      2.3,
+      -2.5
+     ]
+    },
+    "drift": {
+     "push": 0.04,
+     "rollDeg": 0.8
+    }
+   },
+   "actors": [
+    {
+     "id": "asta",
+     "at": "yard.asta",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 1.0,
+       "pose": "armswide"
+      },
+      {
+       "t": 2.45,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 1.0,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      },
+      {
+       "t": 1.7,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "openshout"
+      },
+      {
+       "t": 2.45,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      }
+     ]
+    },
+    {
+     "id": "noelle",
+     "at": "yard.noelle",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 1.0,
+       "pose": "shrug"
+      },
+      {
+       "t": 2.45,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o"
+      },
+      {
+       "t": 1.0,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      },
+      {
+       "t": 2.45,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      }
+     ]
+    },
+    {
+     "id": "magna",
+     "at": "yard.magna",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 1.0,
+       "pose": "armswide"
+      },
+      {
+       "t": 2.45,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "raised",
+       "mouth": "o",
+       "extras": [
+        "sunglasses"
+       ]
+      },
+      {
+       "t": 1.0,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      },
+      {
+       "t": 2.45,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "rift",
+     "anim": [
+      {
+       "t": 0.65,
+       "do": "rift",
+       "dur": 1.2,
+       "at": "yard.golem",
+       "from": [
+        -2.5,
+        4.4,
+        1.5
+       ],
+       "to": [
+        2.5,
+        1.9,
+        1.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "golem",
+     "anim": [
+      {
+       "t": 1.0,
+       "do": "split"
+      }
+     ]
+    },
+    {
+     "id": "hill",
+     "anim": [
+      {
+       "t": 2.4,
+       "do": "split"
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s13",
+   "t0": 30.05,
+   "t1": 32.55,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 38,
+    "focus": 4.32,
+    "arrive": {
+     "from": {
+      "pos": [
+       640.25,
+       1.32,
+       0.05
+      ],
+      "target": [
+       640.2,
+       1.25,
+       -4.85
+      ]
+     },
+     "frames": 10,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      640.25,
+      1.3,
+      -0.35
+     ],
+     "target": [
+      640.2,
+      1.25,
+      -4.85
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [
+    {
+     "id": "yami",
+     "at": "corridor.door",
+     "offset": [
+      0.65,
+      0,
+      0.25
+     ],
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "readpaper"
+      },
+      {
+       "t": 0.75,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "dot",
+       "brows": "flat",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.32,
+       "eyes": "squint",
+       "brows": "flat",
+       "mouth": "closed",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.62,
+       "eyes": "dot",
+       "brows": "oneup",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.75,
+       "eyes": "side",
+       "brows": "oneup",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.06,
+       "eyes": "wide",
+       "brows": "oneup",
+       "mouth": "o",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.38,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "frown",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.72,
+       "eyes": "angry",
+       "brows": "angryv",
+       "mouth": "clench",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 2.08,
+       "eyes": "squint",
+       "brows": "furious",
+       "mouth": "frown",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "bathdoor",
+     "anim": [
+      {
+       "t": -0.05,
+       "do": "wreck"
+      }
+     ]
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "id": "s14",
+   "t0": 32.55,
+   "t1": 34.25,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "cut"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 50,
+    "focus": 3.8,
+    "arrive": {
+     "from": {
+      "pos": [
+       640.65,
+       1.26,
+       -0.6
+      ],
+      "target": [
+       640.65,
+       1.24,
+       -4.65
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      640.65,
+      1.26,
+      -0.85
+     ],
+     "target": [
+      640.65,
+      1.24,
+      -4.65
+     ]
+    },
+    "drift": {
+     "push": 0.14,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [
+    {
+     "id": "yami",
+     "at": "corridor.door",
+     "offset": [
+      0.65,
+      0,
+      0.25
+     ],
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "side",
+       "brows": "angryv",
+       "mouth": "frown",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.35,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "frown",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.62,
+       "eyes": "squint",
+       "brows": "furious",
+       "mouth": "clench",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 0.9,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "line",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.18,
+       "eyes": "squint",
+       "brows": "furious",
+       "mouth": "frown",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      },
+      {
+       "t": 1.45,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "clench",
+       "extras": [
+        "stubble",
+        "newspaper"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "bathdoor",
+     "anim": [
+      {
+       "t": -2.5,
+       "do": "wreck"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.35,
+     "name": "sting"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "t0": 34.25,
+   "t1": 39.85,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "dissolve",
+    "frames": 8
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 30,
+    "focus": 6.7,
+    "arrive": {
+     "from": {
+      "pos": [
+       800.4,
+       1.98,
+       7.5
+      ],
+      "target": [
+       800.3,
+       2.0,
+       -2.2
+      ]
+     },
+     "frames": 12,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      800.4,
+      1.95,
+      7.1
+     ],
+     "target": [
+      800.3,
+      2.0,
+      -2.2
+     ]
+    },
+    "drift": {
+     "push": 0.06,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [
+    {
+     "id": "asta",
+     "at": "toiletroom.scrub",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "stand"
+      },
+      {
+       "t": 0.25,
+       "pose": "jawdrop"
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "o",
+       "extras": [
+        "gloves",
+        "scrubbrush"
+       ]
+      },
+      {
+       "t": 0.25,
+       "eyes": "shock",
+       "brows": "raised",
+       "mouth": "gasp",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 1.4,
+       "eyes": "wide",
+       "brows": "worried",
+       "mouth": "wobble",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "pale",
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 2.35,
+       "eyes": "shock",
+       "brows": "worried",
+       "mouth": "gasp",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "pale",
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 3.8,
+       "eyes": "dizzy",
+       "brows": "sad",
+       "mouth": "wobble",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "pale",
+        "sweatbig"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yami",
+     "at": "toiletroom.door",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "armscrossed"
+      }
+     ],
+     "talk": [
+      {
+       "t0": 0.13,
+       "t1": 4.5
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "squint",
+       "brows": "angryv",
+       "mouth": "smirk",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 1.4,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 2.4,
+       "eyes": "angry",
+       "brows": "furious",
+       "mouth": "grinteeth",
+       "extras": [
+        "stubble"
+       ]
+      },
+      {
+       "t": 3.6,
+       "eyes": "smug",
+       "brows": "oneup",
+       "mouth": "smirk",
+       "extras": [
+        "stubble"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 2.35,
+     "name": "levelUp"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "t0": 39.85,
+   "t1": 42.0,
+   "set": "clover",
+   "setOpts": {},
+   "light": "day-interior-window",
+   "transitionIn": {
+    "type": "continuous"
+   },
+   "camera": {
+    "move": "pushIn",
+    "mm": 36,
+    "focus": 3.71,
+    "arrive": {
+     "from": {
+      "pos": [
+       800.394,
+       1.953,
+       6.542
+      ],
+      "target": [
+       800.3,
+       2.0,
+       -2.2
+      ],
+      "mm": 30,
+      "roll": 1.0
+     },
+     "frames": 14,
+     "ease": "outCubic"
+    },
+    "to": {
+     "pos": [
+      799.55,
+      1.08,
+      4.1
+     ],
+     "target": [
+      799.4,
+      0.92,
+      0.4
+     ],
+     "mm": 36,
+     "roll": 1.5
+    },
+    "drift": {
+     "push": 0.08,
+     "rollDeg": 1.0
+    }
+   },
+   "actors": [
+    {
+     "id": "asta",
+     "at": "toiletroom.scrub",
+     "poses": [
+      {
+       "t": 0.0,
+       "pose": "scrub"
+      }
+     ],
+     "talk": [
+      {
+       "t0": 0.2,
+       "t1": 1.03
+      }
+     ],
+     "faces": [
+      {
+       "t": 0.0,
+       "eyes": "sad",
+       "brows": "sad",
+       "mouth": "frown",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "sweatdrop"
+       ]
+      },
+      {
+       "t": 0.3,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "wobble",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 0.62,
+       "eyes": "sad",
+       "brows": "sad",
+       "mouth": "grimace",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 0.94,
+       "eyes": "dizzy",
+       "brows": "worried",
+       "mouth": "wobble",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 1.26,
+       "eyes": "sad",
+       "brows": "sad",
+       "mouth": "frown",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 1.58,
+       "eyes": "squint",
+       "brows": "worried",
+       "mouth": "wobble",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "sweatbig"
+       ]
+      },
+      {
+       "t": 1.88,
+       "eyes": "sad",
+       "brows": "sad",
+       "mouth": "frown",
+       "extras": [
+        "gloves",
+        "scrubbrush",
+        "sweatbig"
+       ]
+      }
+     ]
+    }
+   ],
+   "props": [],
+   "sfx": [
+    {
+     "t": 0.55,
+     "name": "brush"
+    }
+   ]
+  }
+ ]
+}

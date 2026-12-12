@@ -1,0 +1,229 @@
+{
+  "slug": "fell-c1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 10
+    }
+  },
+  "cast": {
+    "juliane": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#8fc1e3",
+      "hair": "blondebob",
+      "extras": ["collarv"]
+    },
+    "julold": {
+      "body": "bean",
+      "bodyH": 0.97,
+      "color": "#5f7a52",
+      "hair": "greybob",
+      "extras": ["pocket", "sleeves", "roundglasses"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.5,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.04, 7.15], "target": [0, 0.92, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.02, 6.95], "target": [0, 0.92, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "sit" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": ["roundglasses", "seatbelt"] },
+            { "t": 0.8, "eyes": "wide", "brows": "raised", "mouth": "gasp", "extras": ["roundglasses", "seatbelt"] },
+            { "t": 1.6, "eyes": "wide", "brows": "worried", "mouth": "wobble", "extras": ["roundglasses", "seatbelt"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 2.5,
+      "t1": 5.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.12, 7.15], "target": [0, 1.00, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.10, 6.95], "target": [0, 1.00, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "clutchshoulder" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "wobble", "extras": ["bruised"] },
+            { "t": 0.8, "eyes": "sad", "brows": "sad", "mouth": "grimace", "extras": ["bruised"] },
+            { "t": 1.6, "eyes": "squint", "brows": "worried", "mouth": "wobble", "extras": ["bruised"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s03",
+      "t0": 5.0,
+      "t1": 7.5,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.16, 7.15], "target": [0, 1.04, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.14, 6.95], "target": [0, 1.04, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "holdup" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["candybag"] },
+            { "t": 0.8, "eyes": "dot", "brows": "raised", "mouth": "grinteeth", "extras": ["candybag"] },
+            { "t": 1.6, "eyes": "happy", "brows": "raised", "mouth": "bigsmile", "extras": ["candybag"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s04",
+      "t0": 7.5,
+      "t1": 10.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.12, 7.15], "target": [0, 1.00, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.10, 6.95], "target": [0, 1.00, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "center",
+          "offset": [0, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "pour" },
+            { "t": 1.7, "pose": "wade" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "clench", "extras": ["fuelcan"] },
+            { "t": 0.8, "eyes": "squint", "brows": "worried", "mouth": "grimace", "extras": ["fuelcan"] },
+            { "t": 1.7, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": [] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s05",
+      "t0": 10.0,
+      "t1": 12.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.35,
+        "arrive": {
+          "from": { "pos": [0, 1.14, 7.15], "target": [0, 1.05, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.12, 6.95], "target": [0, 1.05, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "julold",
+          "at": "center",
+          "offset": [-0.50, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "smirk", "extras": ["net"] },
+            { "t": 1.0, "eyes": "dot", "brows": "flat", "mouth": "smirk", "extras": ["net"] }
+          ]
+        },
+        {
+          "id": "juliane",
+          "at": "center",
+          "offset": [0.50, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "float" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o", "extras": ["wet"] },
+            { "t": 0.9, "eyes": "squint", "brows": "worried", "mouth": "grimace", "extras": ["wet"] },
+            { "t": 1.5, "eyes": "wide", "brows": "raised", "mouth": "o", "extras": ["wet"] }
+          ]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

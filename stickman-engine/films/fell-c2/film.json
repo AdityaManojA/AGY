@@ -1,0 +1,349 @@
+{
+  "slug": "fell-c2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 12,
+      "maxBlur": 12
+    }
+  },
+  "cast": {
+    "juliane": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#8fc1e3",
+      "hair": "sidepart",
+      "extras": ["collar"]
+    },
+    "mother": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#6b5a7a",
+      "hair": "sidepart",
+      "extras": ["collar"]
+    },
+    "father": {
+      "body": "bean",
+      "bodyH": 1.04,
+      "color": "#a08a5a",
+      "hat": "slouchhat",
+      "extras": ["collar"]
+    },
+    "worker": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#c46a3a",
+      "hat": "flatcap",
+      "extras": ["collar"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.0,
+      "set": "jungle",
+      "setOpts": {},
+      "light": "storm",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "focus": 3.63,
+        "arrive": {
+          "from": { "pos": [-0.35, 1.9, 4.1], "target": [-0.45, 1.62, 0.08] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-0.35, 1.8, 3.7], "target": [-0.45, 1.6, 0.08] },
+        "drift": { "push": 0.03, "rollDeg": 0.5 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "ride": { "prop": "seatrow", "seat": "seat1" },
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "seatrow",
+          "anim": [
+            { "t": 0.0, "do": "fall", "dur": 2.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 2.0,
+      "t1": 4.0,
+      "set": "jungle",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 12.02,
+        "arrive": {
+          "from": { "pos": [80.6, 2.35, 10.7], "target": [80.5, 1.5, -2.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [80.6, 2.2, 10.0], "target": [80.5, 1.5, -2.0] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "station.porch",
+          "poses": [{ "t": 0.0, "pose": "wave" }],
+          "faces": [{ "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "bigsmile" }]
+        },
+        {
+          "id": "father",
+          "at": "station.table",
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "smirk" }]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s03",
+      "t0": 4.0,
+      "t1": 6.0,
+      "set": "jungle",
+      "setOpts": {},
+      "light": "storm",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "focus": 3.27,
+        "arrive": {
+          "from": { "pos": [159.4, 1.38, 2.55], "target": [159.05, 1.05, -1.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [159.35, 1.32, 2.25], "target": [159.05, 1.05, -1.0] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "cabin.seatA",
+          "poses": [{ "t": 0.0, "pose": "sit" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        },
+        {
+          "id": "mother",
+          "at": "cabin.seatB",
+          "poses": [{ "t": 0.0, "pose": "sit" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "line" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "cabin",
+          "anim": [
+            { "t": 0.45, "do": "flash" },
+            { "t": 0.65, "do": "shake", "dur": 1.1 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.0,
+      "t1": 8.0,
+      "set": "jungle",
+      "setOpts": {},
+      "light": "storm",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 21.32,
+        "arrive": {
+          "from": { "pos": [240.0, 3.2, 19.6], "target": [240.0, 2.2, -2.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [240.0, 3.0, 18.8], "target": [240.0, 2.1, -2.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [],
+      "props": [
+        {
+          "id": "airliner",
+          "anim": [
+            { "t": 0.0, "do": "fly", "dur": 2.0, "from": [237.4, 2.8, -2.5], "to": [242.6, 2.2, -2.5] },
+            { "t": 0.6, "do": "strike" },
+            { "t": 1.2, "do": "breakup" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 8.0,
+      "t1": 10.0,
+      "set": "jungle",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 8.06,
+        "arrive": {
+          "from": { "pos": [320.4, 1.9, 8.2], "target": [320.0, 0.9, -0.4] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [320.3, 1.8, 7.6], "target": [320.0, 0.9, -0.4] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "floor.seat",
+          "poses": [{ "t": 0.0, "pose": "sit" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "line" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "wreckseat",
+          "anim": []
+        },
+        {
+          "id": "candy",
+          "anim": []
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 10.0,
+      "t1": 12.0,
+      "set": "jungle",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 8.06,
+        "arrive": {
+          "from": { "pos": [400.2, 1.7, 8.6], "target": [400.0, 0.65, 0.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [400.2, 1.6, 8.0], "target": [400.0, 0.65, 0.0] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "stream.wade",
+          "poses": [{ "t": 0.0, "pose": "walk" }],
+          "faces": [{ "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "line" }]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s07",
+      "t0": 12.0,
+      "t1": 14.0,
+      "set": "jungle",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 11.76,
+        "arrive": {
+          "from": { "pos": [480.6, 2.55, 11.8], "target": [480.4, 0.5, -0.4] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [480.6, 2.4, 11.2], "target": [480.4, 0.5, -0.4] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "river.swim",
+          "poses": [{ "t": 0.0, "pose": "swim" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        },
+        {
+          "id": "worker",
+          "ride": { "prop": "canoe", "seat": "c1" },
+          "faces": [{ "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "o" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "canoe",
+          "anim": [
+            { "t": 0.0, "do": "arrive", "dur": 1.6, "from": [489.0, 0.0, -1.8], "to": [481.6, 0.0, -0.4] },
+            { "t": 0.0, "do": "bob" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "t0": 14.0,
+      "t1": 16.0,
+      "set": "jungle",
+      "setOpts": {},
+      "light": "outback-dusk",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 10.04,
+        "arrive": {
+          "from": { "pos": [560.4, 2.0, 9.4], "target": [560.0, 1.1, -1.2] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [560.3, 1.9, 8.8], "target": [560.0, 1.1, -1.2] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "juliane",
+          "at": "hut.floor",
+          "poses": [{ "t": 0.0, "pose": "sit" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "line" }]
+        },
+        {
+          "id": "worker",
+          "at": "hut.path",
+          "travel": [2.4, 0, 0],
+          "poses": [{ "t": 0.0, "pose": "walk" }],
+          "faces": [{ "t": 0.0, "eyes": "dot", "brows": "raised", "mouth": "o" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "fuelcan",
+          "anim": []
+        }
+      ]
+    }
+  ]
+}

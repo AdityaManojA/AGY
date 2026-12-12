@@ -899,6 +899,50 @@ export function createHairOrHat(def, H, outlineMat) {
       [-0.64 * H, brimCenterY + 0.028 * H],
     ];
     addOutlinedPart(hatGroup, brimPts, feltColor, outlineMat, 0.003, hatOutlineMeshes, hatRimMeshes, contours);
+  } else if (hatKey === 'nunveil') {
+    // Black nun's veil (#1d1e24) with a crisp white band (#f0f0f2) framing the face
+    const veilPts = [
+      [-0.24 * H, -0.58 * H],
+      [-0.58 * H, -0.54 * H],
+      [-0.57 * H, -0.14 * H],
+      [-0.55 * H, 0.22 * H],
+      [-0.40 * H, 0.48 * H],
+      [0.00 * H, 0.58 * H],
+      [0.40 * H, 0.48 * H],
+      [0.55 * H, 0.22 * H],
+      [0.57 * H, -0.14 * H],
+      [0.58 * H, -0.54 * H],
+      [0.24 * H, -0.58 * H],
+      [0.37 * H, -0.26 * H],
+      [0.41 * H, 0.08 * H],
+      [0.33 * H, 0.27 * H],
+      [0.00 * H, 0.30 * H],
+      [-0.33 * H, 0.27 * H],
+      [-0.41 * H, 0.08 * H],
+      [-0.37 * H, -0.26 * H],
+    ];
+    addOutlinedPart(hatGroup, veilPts, 0x1d1e24, outlineMat, 0.002, hatOutlineMeshes, hatRimMeshes, contours);
+
+    // White wimple / band framing forehead, cheeks, and chin
+    const wimplePts = [
+      [-0.18 * H, -0.47 * H],
+      [-0.42 * H, -0.26 * H],
+      [-0.44 * H, 0.12 * H],
+      [-0.34 * H, 0.31 * H],
+      [0.00 * H, 0.36 * H],
+      [0.34 * H, 0.31 * H],
+      [0.44 * H, 0.12 * H],
+      [0.42 * H, -0.26 * H],
+      [0.18 * H, -0.47 * H],
+      [0.33 * H, -0.24 * H],
+      [0.36 * H, 0.08 * H],
+      [0.28 * H, 0.23 * H],
+      [0.00 * H, 0.255 * H],
+      [-0.28 * H, 0.23 * H],
+      [-0.36 * H, 0.08 * H],
+      [-0.33 * H, -0.24 * H],
+    ];
+    addOutlinedPart(hatGroup, wimplePts, 0xf0f0f2, outlineMat, 0.0032, hatOutlineMeshes, hatRimMeshes, contours);
   }
 
   if (hairKey === 'sidepart' || hairKey === 'greysidepart') {
@@ -1153,6 +1197,79 @@ export function createHairOrHat(def, H, outlineMat) {
     group.children[group.children.length - 1].position.z = 0.0018;
     addInkBar(group, 0.03 * H, 0.39 * H, 0.28 * H, 0.36 * H, 0.014 * H, partMat);
     group.children[group.children.length - 1].position.z = 0.0018;
+  } else if (hairKey === 'blondebob' || hairKey === 'greybob') {
+    const hairColor = hairKey === 'greybob' ? 0xcfcac0 : 0xe6c87a;
+    const accentColor = hairKey === 'greybob' ? 0x9b958b : 0xbfa155;
+
+    // Back shoulder-length bob curtain behind headFill (z = -0.005)
+    const backBobPts = [
+      [-0.51 * H, 0.24 * H],
+      [-0.44 * H, 0.43 * H],
+      [-0.20 * H, 0.52 * H],
+      [0.00 * H, 0.53 * H],
+      [0.20 * H, 0.52 * H],
+      [0.44 * H, 0.43 * H],
+      [0.51 * H, 0.24 * H],
+      [0.57 * H, -0.04 * H],
+      [0.60 * H, -0.34 * H],
+      [0.56 * H, -0.56 * H],
+      [0.44 * H, -0.63 * H],
+      [0.22 * H, -0.61 * H],
+      [0.00 * H, -0.60 * H],
+      [-0.22 * H, -0.61 * H],
+      [-0.44 * H, -0.63 * H],
+      [-0.56 * H, -0.56 * H],
+      [-0.60 * H, -0.34 * H],
+      [-0.57 * H, -0.04 * H],
+    ];
+    addOutlinedPart(group, backBobPts, hairColor, outlineMat, -0.005, outlineMeshes, rimMeshes, contours);
+
+    // Front bob crown, diagonal side fringe, and cheek-framing shoulder locks (z = 0.001)
+    const frontBobPts = [
+      [-0.49 * H, 0.24 * H],
+      [-0.42 * H, 0.42 * H],
+      [-0.22 * H, 0.515 * H],
+      [0.00 * H, 0.535 * H],
+      [0.24 * H, 0.515 * H],
+      [0.44 * H, 0.41 * H],
+      [0.51 * H, 0.24 * H],
+      [0.57 * H, -0.04 * H],
+      [0.60 * H, -0.34 * H],
+      [0.56 * H, -0.56 * H],
+      [0.44 * H, -0.62 * H],
+      [0.38 * H, -0.52 * H],
+      [0.46 * H, -0.26 * H],
+      [0.45 * H, 0.00 * H],
+      [0.42 * H, 0.16 * H],
+      [0.32 * H, 0.22 * H],
+      [0.16 * H, 0.27 * H],
+      [-0.02 * H, 0.32 * H],
+      [-0.18 * H, 0.37 * H],
+      [-0.22 * H, 0.41 * H],
+      [-0.28 * H, 0.35 * H],
+      [-0.40 * H, 0.25 * H],
+      [-0.45 * H, 0.10 * H],
+      [-0.46 * H, -0.26 * H],
+      [-0.38 * H, -0.52 * H],
+      [-0.44 * H, -0.62 * H],
+      [-0.56 * H, -0.56 * H],
+      [-0.60 * H, -0.34 * H],
+      [-0.57 * H, -0.04 * H],
+    ];
+    addOutlinedPart(group, frontBobPts, hairColor, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Side part, swept fringe strand, and bob tip tuck marks
+    const partMat = makeInkMaterial(accentColor, { offsetFactor: -2.0, offsetUnits: -2.0 });
+    addInkBar(group, -0.22 * H, 0.41 * H, -0.22 * H, 0.515 * H, 0.017 * H, partMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
+    addInkBar(group, -0.18 * H, 0.45 * H, 0.12 * H, 0.37 * H, 0.014 * H, partMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
+    addInkBar(group, 0.12 * H, 0.37 * H, 0.36 * H, 0.26 * H, 0.014 * H, partMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
+    for (const s of [-1, 1]) {
+      addInkBar(group, s * 0.50 * H, -0.42 * H, s * 0.44 * H, -0.56 * H, 0.013 * H, partMat);
+      group.children[group.children.length - 1].position.z = 0.0018;
+    }
   } else if (hairKey === 'blondtuft') {
     // Spiky yellow hair tuft peeking out cleanly from under a hat brim (tips stay above brow line)
     const tuftPts = [
@@ -1209,6 +1326,388 @@ export function createHairOrHat(def, H, outlineMat) {
       addInkBar(group, s * 0.42 * H, 0.25 * H, s * 0.50 * H, 0.27 * H, 0.016 * H, curlLineMat);
       group.children[group.children.length - 1].position.z = 0.0016;
     }
+  } else if (hairKey === 'astaspikes') {
+    // Messy spiky ash-blond hair (#c9c7bd, darker #9b988e accents) with fringe and ONE long upright crown strand
+    const ashBase = 0xc9c7bd;
+    const ashDark = 0x9b988e;
+
+    // Back spikes flaring behind ears/neck so head silhouette reads from front and 3/4
+    const backSpikePts = [
+      [-0.49 * H, -0.02 * H],
+      [-0.62 * H, 0.04 * H],
+      [-0.53 * H, 0.14 * H],
+      [-0.66 * H, 0.24 * H],
+      [-0.52 * H, 0.34 * H],
+      [-0.58 * H, 0.46 * H],
+      [-0.36 * H, 0.50 * H],
+      [0.36 * H, 0.50 * H],
+      [0.58 * H, 0.46 * H],
+      [0.52 * H, 0.34 * H],
+      [0.66 * H, 0.24 * H],
+      [0.53 * H, 0.14 * H],
+      [0.62 * H, 0.04 * H],
+      [0.49 * H, -0.02 * H],
+    ];
+    addOutlinedPart(group, backSpikePts, ashDark, outlineMat, -0.004, outlineMeshes, rimMeshes, contours);
+
+    // Front spiky crown, fringe, side locks, and signature tall upright strand
+    const frontSpikePts = [
+      [-0.48 * H, 0.08 * H],
+      [-0.59 * H, 0.18 * H],
+      [-0.51 * H, 0.26 * H],
+      [-0.61 * H, 0.38 * H],
+      [-0.44 * H, 0.43 * H],
+      [-0.48 * H, 0.57 * H],
+      [-0.28 * H, 0.51 * H],
+      [-0.22 * H, 0.65 * H],
+      [-0.08 * H, 0.53 * H],
+      [-0.04 * H, 0.89 * H],
+      [0.04 * H, 0.86 * H],
+      [0.06 * H, 0.54 * H],
+      [0.21 * H, 0.64 * H],
+      [0.27 * H, 0.51 * H],
+      [0.46 * H, 0.56 * H],
+      [0.43 * H, 0.42 * H],
+      [0.60 * H, 0.37 * H],
+      [0.50 * H, 0.26 * H],
+      [0.58 * H, 0.18 * H],
+      [0.48 * H, 0.08 * H],
+      [0.42 * H, 0.16 * H],
+      [0.37 * H, 0.28 * H],
+      [0.29 * H, 0.20 * H],
+      [0.21 * H, 0.28 * H],
+      [0.10 * H, 0.20 * H],
+      [0.01 * H, 0.29 * H],
+      [-0.09 * H, 0.20 * H],
+      [-0.20 * H, 0.28 * H],
+      [-0.29 * H, 0.20 * H],
+      [-0.37 * H, 0.28 * H],
+      [-0.42 * H, 0.16 * H],
+    ];
+    addOutlinedPart(group, frontSpikePts, ashBase, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Darker ash-blond (#9b988e) accent wedges on spikes & fringe
+    const accentMat = makeInkMaterial(ashDark, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    const wedges = [
+      [[-0.03 * H, 0.54 * H], [0.00 * H, 0.78 * H], [0.03 * H, 0.54 * H]],
+      [[-0.36 * H, 0.42 * H], [-0.45 * H, 0.54 * H], [-0.28 * H, 0.46 * H]],
+      [[0.36 * H, 0.42 * H], [0.44 * H, 0.53 * H], [0.28 * H, 0.46 * H]],
+      [[-0.24 * H, 0.30 * H], [-0.29 * H, 0.21 * H], [-0.20 * H, 0.28 * H]],
+      [[0.24 * H, 0.30 * H], [0.29 * H, 0.21 * H], [0.20 * H, 0.28 * H]],
+    ];
+    for (const pts of wedges) {
+      const m = new THREE.Mesh(shapeGeometryFromContour(pts, false), accentMat);
+      m.position.z = 0.0015;
+      group.add(m);
+    }
+  } else if (hairKey === 'yunohair') {
+    // Messy black hair (#191a20) with long swept bangs framing the face
+    const yunoColor = 0x191a20;
+    const yunoBackPts = [
+      [-0.49 * H, -0.08 * H],
+      [-0.56 * H, 0.04 * H],
+      [-0.54 * H, 0.22 * H],
+      [-0.45 * H, 0.42 * H],
+      [-0.18 * H, 0.54 * H],
+      [0.18 * H, 0.54 * H],
+      [0.45 * H, 0.42 * H],
+      [0.54 * H, 0.22 * H],
+      [0.56 * H, 0.04 * H],
+      [0.49 * H, -0.08 * H],
+    ];
+    addOutlinedPart(group, yunoBackPts, 0x121318, outlineMat, -0.004, outlineMeshes, rimMeshes, contours);
+
+    const yunoFrontPts = [
+      [-0.49 * H, 0.02 * H],
+      [-0.54 * H, 0.18 * H],
+      [-0.48 * H, 0.34 * H],
+      [-0.36 * H, 0.49 * H],
+      [-0.16 * H, 0.56 * H],
+      [-0.04 * H, 0.53 * H],
+      [0.08 * H, 0.58 * H],
+      [0.24 * H, 0.53 * H],
+      [0.42 * H, 0.45 * H],
+      [0.53 * H, 0.28 * H],
+      [0.55 * H, 0.12 * H],
+      [0.49 * H, 0.00 * H],
+      [0.43 * H, 0.14 * H],
+      [0.37 * H, 0.26 * H],
+      [0.25 * H, 0.19 * H],
+      [0.18 * H, 0.29 * H],
+      [0.04 * H, 0.20 * H],
+      [-0.04 * H, 0.31 * H],
+      [-0.16 * H, 0.21 * H],
+      [-0.24 * H, 0.32 * H],
+      [-0.37 * H, 0.25 * H],
+      [-0.43 * H, 0.12 * H],
+    ];
+    addOutlinedPart(group, yunoFrontPts, yunoColor, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    const sheenMat = makeInkMaterial(0x303340, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    addInkBar(group, -0.18 * H, 0.44 * H, 0.16 * H, 0.46 * H, 0.015 * H, sheenMat);
+    group.children[group.children.length - 1].position.z = 0.0016;
+  } else if (hairKey === 'slickback') {
+    // Yami's black hair combed back, slightly messy
+    const yamiColor = 0x1a1a1e;
+    const backPts = [
+      [-0.51 * H, -0.16 * H],
+      [-0.55 * H, 0.02 * H],
+      [-0.52 * H, 0.26 * H],
+      [0.52 * H, 0.26 * H],
+      [0.55 * H, 0.02 * H],
+      [0.51 * H, -0.16 * H],
+    ];
+    addOutlinedPart(group, backPts, 0x131317, outlineMat, -0.004, outlineMeshes, rimMeshes, contours);
+
+    const slickPts = [
+      [-0.49 * H, 0.08 * H],
+      [-0.54 * H, 0.22 * H],
+      [-0.47 * H, 0.38 * H],
+      [-0.34 * H, 0.49 * H],
+      [-0.14 * H, 0.56 * H],
+      [0.04 * H, 0.54 * H],
+      [0.20 * H, 0.57 * H],
+      [0.39 * H, 0.47 * H],
+      [0.52 * H, 0.32 * H],
+      [0.54 * H, 0.16 * H],
+      [0.49 * H, 0.08 * H],
+      [0.42 * H, 0.20 * H],
+      [0.34 * H, 0.32 * H],
+      [0.14 * H, 0.36 * H],
+      [0.00 * H, 0.32 * H],
+      [-0.14 * H, 0.36 * H],
+      [-0.34 * H, 0.32 * H],
+      [-0.42 * H, 0.20 * H],
+    ];
+    addOutlinedPart(group, slickPts, yamiColor, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    const streakMat = makeInkMaterial(0x363842, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    for (const sx of [-0.18 * H, 0.02 * H, 0.20 * H]) {
+      addInkBar(group, sx, 0.37 * H, sx * 1.15, 0.51 * H, 0.015 * H, streakMat);
+      group.children[group.children.length - 1].position.z = 0.0016;
+    }
+  } else if (hairKey === 'liebehair') {
+    // Spiky white hair (#eaecef) with two curved black ram horns
+    const whiteSpikePts = [
+      [-0.49 * H, 0.06 * H],
+      [-0.60 * H, 0.18 * H],
+      [-0.51 * H, 0.27 * H],
+      [-0.59 * H, 0.40 * H],
+      [-0.42 * H, 0.45 * H],
+      [-0.40 * H, 0.58 * H],
+      [-0.22 * H, 0.51 * H],
+      [-0.10 * H, 0.63 * H],
+      [0.02 * H, 0.53 * H],
+      [0.16 * H, 0.62 * H],
+      [0.26 * H, 0.50 * H],
+      [0.44 * H, 0.57 * H],
+      [0.42 * H, 0.44 * H],
+      [0.59 * H, 0.39 * H],
+      [0.51 * H, 0.27 * H],
+      [0.60 * H, 0.18 * H],
+      [0.49 * H, 0.06 * H],
+      [0.42 * H, 0.16 * H],
+      [0.34 * H, 0.29 * H],
+      [0.22 * H, 0.21 * H],
+      [0.10 * H, 0.30 * H],
+      [0.00 * H, 0.21 * H],
+      [-0.11 * H, 0.30 * H],
+      [-0.22 * H, 0.21 * H],
+      [-0.34 * H, 0.29 * H],
+      [-0.42 * H, 0.16 * H],
+    ];
+    addOutlinedPart(group, whiteSpikePts, 0xeaecef, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Subtle cool-grey base shading so white spikes separate cleanly from the near-white head
+    const shadeMat = makeInkMaterial(0xc6cbd4, { offsetFactor: -1.7, offsetUnits: -1.7 });
+    for (const s of [-1, 1]) {
+      const wPts = [
+        [s * 0.24 * H, 0.31 * H],
+        [s * 0.42 * H, 0.43 * H],
+        [s * 0.35 * H, 0.30 * H],
+      ];
+      const wMesh = new THREE.Mesh(shapeGeometryFromContour(wPts, false), shadeMat);
+      wMesh.position.z = 0.0014;
+      group.add(wMesh);
+    }
+
+    // Two curved black ram horns
+    const ridgeMat = makeInkMaterial(0x3a3c46, { offsetFactor: -1.9, offsetUnits: -1.9 });
+    for (const s of [-1, 1]) {
+      const hornPts = [
+        [s * 0.22 * H, 0.36 * H],
+        [s * 0.36 * H, 0.44 * H],
+        [s * 0.50 * H, 0.58 * H],
+        [s * 0.54 * H, 0.74 * H],
+        [s * 0.42 * H, 0.84 * H],
+        [s * 0.26 * H, 0.78 * H],
+        [s * 0.36 * H, 0.74 * H],
+        [s * 0.42 * H, 0.64 * H],
+        [s * 0.32 * H, 0.52 * H],
+        [s * 0.16 * H, 0.42 * H],
+      ];
+      addOutlinedPart(group, hornPts, 0x18181c, outlineMat, 0.0022, outlineMeshes, rimMeshes, contours);
+      addInkBar(group, s * 0.27 * H, 0.44 * H, s * 0.44 * H, 0.62 * H, 0.016 * H, ridgeMat);
+      group.children[group.children.length - 1].position.z = 0.0026;
+    }
+  } else if (hairKey === 'twintails') {
+    // Noelle Silva: long silver (#d5dbe5) twin high pigtails with centre bangs
+    const silvBase = 0xd5dbe5;
+    const silvBack = 0xb8c1ce;
+    const silvLine = 0x8e99aa;
+    const tieColor = 0x3b2a54;
+
+    // Back nape hair behind ears (z = -0.005)
+    const napePts = [
+      [-0.46 * H, -0.14 * H],
+      [-0.50 * H, 0.16 * H],
+      [-0.36 * H, 0.38 * H],
+      [0.36 * H, 0.38 * H],
+      [0.50 * H, 0.16 * H],
+      [0.46 * H, -0.14 * H],
+    ];
+    addOutlinedPart(group, napePts, silvBack, outlineMat, -0.0055, outlineMeshes, rimMeshes, contours);
+
+    // Long twin high pigtails sweeping out and down past the shoulders (z = -0.0045)
+    const lineMat = makeInkMaterial(silvLine, { offsetFactor: -1.8, offsetUnits: -1.8 });
+    for (const s of [-1, 1]) {
+      const tailPts = [
+        [s * 0.42 * H, 0.34 * H],
+        [s * 0.62 * H, 0.48 * H],
+        [s * 0.74 * H, 0.30 * H],
+        [s * 0.78 * H, -0.06 * H],
+        [s * 0.75 * H, -0.48 * H],
+        [s * 0.80 * H, -0.84 * H],
+        [s * 0.68 * H, -1.04 * H],
+        [s * 0.56 * H, -0.80 * H],
+        [s * 0.54 * H, -0.44 * H],
+        [s * 0.58 * H, -0.06 * H],
+        [s * 0.52 * H, 0.22 * H],
+        [s * 0.40 * H, 0.27 * H],
+      ];
+      addOutlinedPart(group, tailPts, silvBase, outlineMat, -0.0045, outlineMeshes, rimMeshes, contours);
+
+      // Flow strand highlight inside each pigtail
+      addInkBar(group, s * 0.65 * H, 0.26 * H, s * 0.67 * H, -0.34 * H, 0.014 * H, lineMat);
+      group.children[group.children.length - 1].position.z = -0.0038;
+      addInkBar(group, s * 0.67 * H, -0.34 * H, s * 0.69 * H, -0.84 * H, 0.013 * H, lineMat);
+      group.children[group.children.length - 1].position.z = -0.0038;
+    }
+
+    // Front crown, centre bangs, and cheek-framing side locks (z = 0.001)
+    const frontPts = [
+      [-0.46 * H, -0.22 * H],
+      [-0.51 * H, 0.04 * H],
+      [-0.50 * H, 0.26 * H],
+      [-0.41 * H, 0.44 * H],
+      [-0.18 * H, 0.53 * H],
+      [0.00 * H, 0.51 * H],
+      [0.18 * H, 0.53 * H],
+      [0.41 * H, 0.44 * H],
+      [0.50 * H, 0.26 * H],
+      [0.51 * H, 0.04 * H],
+      [0.46 * H, -0.22 * H],
+      [0.40 * H, -0.10 * H],
+      [0.42 * H, 0.14 * H],
+      [0.37 * H, 0.26 * H],
+      [0.22 * H, 0.32 * H],
+      [0.12 * H, 0.21 * H],
+      [0.04 * H, 0.32 * H],
+      [0.00 * H, 0.20 * H],
+      [-0.04 * H, 0.32 * H],
+      [-0.12 * H, 0.21 * H],
+      [-0.22 * H, 0.32 * H],
+      [-0.37 * H, 0.26 * H],
+      [-0.42 * H, 0.14 * H],
+      [-0.40 * H, -0.10 * H],
+    ];
+    addOutlinedPart(group, frontPts, silvBase, outlineMat, 0.001, outlineMeshes, rimMeshes, contours);
+
+    // Centre part and subtle silver bang lines
+    addInkBar(group, 0, 0.33 * H, 0, 0.51 * H, 0.016 * H, lineMat);
+    group.children[group.children.length - 1].position.z = 0.0016;
+    for (const s of [-1, 1]) {
+      addInkBar(group, s * 0.03 * H, 0.43 * H, s * 0.32 * H, 0.35 * H, 0.014 * H, lineMat);
+      group.children[group.children.length - 1].position.z = 0.0016;
+
+      // High pigtail hair tie at crown corner
+      const tiePts = [
+        [s * 0.39 * H, 0.34 * H],
+        [s * 0.46 * H, 0.41 * H],
+        [s * 0.51 * H, 0.35 * H],
+        [s * 0.44 * H, 0.27 * H],
+      ];
+      addOutlinedPart(group, tiePts, tieColor, outlineMat, 0.0022, outlineMeshes, rimMeshes, contours);
+    }
+  } else if (hairKey === 'pompadour') {
+    // Magna Swing: tall forward-swept blond (#e8c84a) pompadour with shaved sides
+    const pompBase = 0xe8c84a;
+    const pompShade = 0xc49e2c;
+    const pompHi = 0xf8e27d;
+    const shavedColor = 0xb4afa2;
+
+    // Subtle buzzed/shaved temple strips hugging inside the head contour (z = 0.0005)
+    for (const s of [-1, 1]) {
+      const sidePts = [
+        [s * 0.42 * H, 0.03 * H],
+        [s * 0.485 * H, 0.03 * H],
+        [s * 0.465 * H, 0.14 * H],
+        [s * 0.405 * H, 0.25 * H],
+        [s * 0.36 * H, 0.27 * H],
+        [s * 0.39 * H, 0.14 * H],
+      ];
+      const sideMesh = new THREE.Mesh(
+        shapeGeometryFromContour(sidePts, false),
+        makeInkMaterial(shavedColor, { offsetFactor: -1.7, offsetUnits: -1.7 })
+      );
+      sideMesh.position.z = 0.0005;
+      group.add(sideMesh);
+    }
+
+    // Tall forward-swept blond pompadour (z = 0.0012)
+    const pompPts = [
+      [-0.41 * H, 0.26 * H],
+      [-0.43 * H, 0.44 * H],
+      [-0.34 * H, 0.64 * H],
+      [-0.14 * H, 0.80 * H],
+      [0.12 * H, 0.90 * H],
+      [0.39 * H, 0.88 * H],
+      [0.57 * H, 0.76 * H],
+      [0.60 * H, 0.56 * H],
+      [0.49 * H, 0.38 * H],
+      [0.34 * H, 0.30 * H],
+      [0.14 * H, 0.28 * H],
+      [-0.14 * H, 0.27 * H],
+    ];
+    addOutlinedPart(group, pompPts, pompBase, outlineMat, 0.0012, outlineMeshes, rimMeshes, contours);
+
+    // Underside shadow along the rolled forward prow
+    const shadePts = [
+      [0.10 * H, 0.28 * H],
+      [0.34 * H, 0.30 * H],
+      [0.49 * H, 0.38 * H],
+      [0.54 * H, 0.48 * H],
+      [0.24 * H, 0.38 * H],
+    ];
+    const shadeMesh = new THREE.Mesh(
+      shapeGeometryFromContour(shadePts, false),
+      makeInkMaterial(pompShade, { offsetFactor: -1.8, offsetUnits: -1.8 })
+    );
+    shadeMesh.position.z = 0.0016;
+    group.add(shadeMesh);
+
+    // Blond crest highlight & swept comb streaks
+    const hiMat = makeInkMaterial(pompHi, { offsetFactor: -1.9, offsetUnits: -1.9 });
+    addInkBar(group, -0.10 * H, 0.71 * H, 0.16 * H, 0.81 * H, 0.026 * H, hiMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
+    addInkBar(group, 0.16 * H, 0.81 * H, 0.44 * H, 0.74 * H, 0.024 * H, hiMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
+
+    const streakMat = makeInkMaterial(0x9e7d1e, { offsetFactor: -1.9, offsetUnits: -1.9 });
+    addInkBar(group, -0.26 * H, 0.42 * H, 0.08 * H, 0.62 * H, 0.015 * H, streakMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
+    addInkBar(group, -0.14 * H, 0.36 * H, 0.24 * H, 0.54 * H, 0.015 * H, streakMat);
+    group.children[group.children.length - 1].position.z = 0.0018;
   }
   // 'bald', 'baldshine', or none: leaves clean head silhouette
 
@@ -1949,7 +2448,6 @@ export function createPropsSet(H, outlineMat, def = {}) {
   const hasMug = extras.includes('mug');
   const hasRoll = extras.includes('roll');
   const hasArmful = extras.includes('armful');
-  const hasNewspaper = extras.includes('newspaper');
   const hasPricegun = extras.includes('pricegun');
   const hasScroll = extras.includes('scroll');
   const hasShield = extras.includes('shield');
@@ -2724,6 +3222,798 @@ export function createPropsSet(H, outlineMat, def = {}) {
   }
   root.add(lifebeltGroup);
 
+  const bodyH = typeof def.bodyH === 'number' ? def.bodyH : 1.0;
+  const hBody = bodyH * H;
+
+  // 22. Candybag (white paper bag with red vertical stripes, folded top, two wrapped candies peeking out; ~0.5 H tall)
+  const candybagGroup = new THREE.Group();
+  const bagPts = [
+    [-0.14 * H, -0.04 * H],
+    [0.14 * H, -0.04 * H],
+    [0.15 * H, 0.32 * H],
+    [-0.15 * H, 0.32 * H],
+  ];
+  addOutlinedPart(candybagGroup, bagPts, 0xf4f1ea, outlineMat, 0, outlineMeshes);
+  const stripeRedMat = makeInkMaterial(0xd13232, { offsetFactor: -2.0, offsetUnits: -2.0 });
+  for (const sx of [-0.08 * H, 0, 0.08 * H]) {
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.034 * H, 0.33 * H), stripeRedMat);
+    stripe.position.set(sx, 0.135 * H, 0.0005);
+    candybagGroup.add(stripe);
+  }
+  const addWrappedCandy = (cx, cy, rot, hexColor) => {
+    const cg = new THREE.Group();
+    cg.position.set(cx, cy, 0.0003);
+    cg.rotation.z = rot;
+    const bodyPts = [
+      [-0.042 * H, -0.026 * H],
+      [0.042 * H, -0.026 * H],
+      [0.042 * H, 0.026 * H],
+      [-0.042 * H, 0.026 * H],
+    ];
+    const twistLPts = [
+      [-0.040 * H, 0],
+      [-0.075 * H, -0.022 * H],
+      [-0.075 * H, 0.022 * H],
+    ];
+    const twistRPts = [
+      [0.040 * H, 0],
+      [0.075 * H, 0.022 * H],
+      [0.075 * H, -0.022 * H],
+    ];
+    addOutlinedPart(cg, twistLPts, hexColor, outlineMat, 0, outlineMeshes);
+    addOutlinedPart(cg, twistRPts, hexColor, outlineMat, 0, outlineMeshes);
+    addOutlinedPart(cg, bodyPts, hexColor, outlineMat, 0.0002, outlineMeshes);
+    candybagGroup.add(cg);
+  };
+  addWrappedCandy(-0.062 * H, 0.375 * H, 1.92, 0xf2c138);
+  addWrappedCandy(0.064 * H, 0.378 * H, 1.18, 0xe65c8a);
+
+  const cuffPts = [
+    [-0.155 * H, 0.275 * H],
+    [0.155 * H, 0.275 * H],
+    [0.155 * H, 0.355 * H],
+    [0.08 * H, 0.340 * H],
+    [0.00 * H, 0.360 * H],
+    [-0.08 * H, 0.340 * H],
+    [-0.155 * H, 0.355 * H],
+  ];
+  addOutlinedPart(candybagGroup, cuffPts, 0xe8e2d5, outlineMat, 0.0014, outlineMeshes);
+  addInkBar(candybagGroup, -0.145 * H, 0.305 * H, 0.145 * H, 0.305 * H, 0.012 * H, inkMat);
+  candybagGroup.children[candybagGroup.children.length - 1].position.z = 0.0018;
+  root.add(candybagGroup);
+
+  // 23. Fuelcan (small red metal jerrycan with handle, spout, and animated translucent amber pour stream)
+  const fuelcanGroup = new THREE.Group();
+  const fcBodyPts = [
+    [-0.16 * H, -0.18 * H],
+    [0.16 * H, -0.18 * H],
+    [0.16 * H, 0.16 * H],
+    [0.09 * H, 0.20 * H],
+    [-0.11 * H, 0.20 * H],
+    [-0.16 * H, 0.14 * H],
+  ];
+  addOutlinedPart(fuelcanGroup, fcBodyPts, 0xc82c28, outlineMat, 0, outlineMeshes);
+  const fcEmbossMat = makeInkMaterial(0x8f1a18, { offsetFactor: -1.9, offsetUnits: -1.9 });
+  addInkBar(fuelcanGroup, -0.09 * H, -0.10 * H, 0.09 * H, 0.08 * H, 0.022 * H, fcEmbossMat);
+  fuelcanGroup.children[fuelcanGroup.children.length - 1].position.z = 0.0005;
+  addInkBar(fuelcanGroup, -0.09 * H, 0.08 * H, 0.09 * H, -0.10 * H, 0.022 * H, fcEmbossMat);
+  fuelcanGroup.children[fuelcanGroup.children.length - 1].position.z = 0.0005;
+
+  // Top carry handle
+  const fcHandlePts = [
+    [-0.02 * H, 0.20 * H],
+    [0.13 * H, 0.20 * H],
+    [0.13 * H, 0.27 * H],
+    [-0.02 * H, 0.27 * H],
+  ];
+  addOutlinedPart(fuelcanGroup, fcHandlePts, 0xc82c28, outlineMat, 0.0002, outlineMeshes);
+  const fcHandleHole = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.085 * H, 0.032 * H),
+    makeInkMaterial(0x231a17, { offsetFactor: -2.1, offsetUnits: -2.1 })
+  );
+  fcHandleHole.position.set(0.055 * H, 0.228 * H, 0.0006);
+  fuelcanGroup.add(fcHandleHole);
+
+  // Metal pouring spout on top-left corner
+  const fcSpoutPts = [
+    [-0.11 * H, 0.18 * H],
+    [-0.15 * H, 0.13 * H],
+    [-0.27 * H, 0.24 * H],
+    [-0.23 * H, 0.28 * H],
+  ];
+  addOutlinedPart(fuelcanGroup, fcSpoutPts, 0x5b636e, outlineMat, 0.0003, outlineMeshes);
+
+  // Translucent amber pour stream anchored at spout tip (counter-rotated to always fall straight down)
+  const amberStreamGroup = new THREE.Group();
+  amberStreamGroup.position.set(-0.25 * H, 0.26 * H, 0.0012);
+  amberStreamGroup.visible = false;
+  const amberMat = makeInkMaterial(0xf5a623, {
+    transparent: true,
+    opacity: 0.72,
+    depthWrite: false,
+    offsetFactor: -2.2,
+    offsetUnits: -2.2,
+  });
+  const amberCoreMat = makeInkMaterial(0xffcf5c, {
+    transparent: true,
+    opacity: 0.58,
+    depthWrite: false,
+    offsetFactor: -2.4,
+    offsetUnits: -2.4,
+  });
+  const streamPts = [];
+  const streamRight = [];
+  const streamCorePts = [];
+  const streamCoreRight = [];
+  for (let i = 0; i <= 10; i++) {
+    const u = i / 10;
+    const sx = -u * 0.08 * H;
+    const sy = -u * u * 0.42 * H - u * 0.04 * H;
+    const hw = (0.018 - u * 0.006) * H;
+    const hwc = (0.009 - u * 0.003) * H;
+    streamPts.push([sx - hw, sy]);
+    streamRight.unshift([sx + hw, sy]);
+    streamCorePts.push([sx - hwc, sy]);
+    streamCoreRight.unshift([sx + hwc, sy]);
+  }
+  const streamShape = new THREE.Shape();
+  const fullStream = [...streamPts, ...streamRight];
+  streamShape.moveTo(fullStream[0][0], fullStream[0][1]);
+  for (let i = 1; i < fullStream.length; i++) streamShape.lineTo(fullStream[i][0], fullStream[i][1]);
+  streamShape.closePath();
+  amberStreamGroup.add(new THREE.Mesh(new THREE.ShapeGeometry(streamShape), amberMat));
+
+  const coreShape = new THREE.Shape();
+  const fullCore = [...streamCorePts, ...streamCoreRight];
+  coreShape.moveTo(fullCore[0][0], fullCore[0][1]);
+  for (let i = 1; i < fullCore.length; i++) coreShape.lineTo(fullCore[i][0], fullCore[i][1]);
+  coreShape.closePath();
+  const coreMesh = new THREE.Mesh(new THREE.ShapeGeometry(coreShape), amberCoreMat);
+  coreMesh.position.z = 0.0002;
+  amberStreamGroup.add(coreMesh);
+
+  const amberDrops = [];
+  for (let i = 0; i < 4; i++) {
+    const drop = new THREE.Mesh(new THREE.CircleGeometry(0.020 * H, 10), i % 2 === 0 ? amberMat : amberCoreMat);
+    drop.position.z = 0.0004;
+    amberStreamGroup.add(drop);
+    amberDrops.push(drop);
+  }
+  fuelcanGroup.add(amberStreamGroup);
+  root.add(fuelcanGroup);
+
+  // 24. Butterfly net (thin pole ~2.5 H long with white mesh bag ring)
+  const netGroup = new THREE.Group();
+  const netPolePts = [
+    [-0.022 * H, -0.35 * H],
+    [0.022 * H, -0.35 * H],
+    [0.018 * H, 2.15 * H],
+    [-0.018 * H, 2.15 * H],
+  ];
+  addOutlinedPart(netGroup, netPolePts, 0x9c6e3b, outlineMat, 0.0002, outlineMeshes);
+  for (const ny of [0.35 * H, 1.05 * H, 1.75 * H]) {
+    addInkBar(netGroup, -0.018 * H, ny, 0.018 * H, ny, 0.010 * H, makeInkMaterial(0x6b4720, { offsetFactor: -2.0, offsetUnits: -2.0 }));
+    netGroup.children[netGroup.children.length - 1].position.z = 0.0005;
+  }
+
+  // White mesh bag hanging from hoop ring
+  const ringCx = 0;
+  const ringCy = 2.34 * H;
+  const ringRx = 0.34 * H;
+  const ringRy = 0.19 * H;
+  const bagShape = new THREE.Shape();
+  bagShape.moveTo(-ringRx, ringCy);
+  bagShape.quadraticCurveTo(-0.32 * H, ringCy - 0.38 * H, -0.06 * H, ringCy - 0.62 * H);
+  bagShape.quadraticCurveTo(0.04 * H, ringCy - 0.66 * H, 0.14 * H, ringCy - 0.56 * H);
+  bagShape.quadraticCurveTo(0.32 * H, ringCy - 0.34 * H, ringRx, ringCy);
+  bagShape.closePath();
+  const meshFill = new THREE.Mesh(
+    new THREE.ShapeGeometry(bagShape),
+    makeInkMaterial(0xeeeae0, {
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+      offsetFactor: -1.6,
+      offsetUnits: -1.6,
+    })
+  );
+  meshFill.position.z = -0.0005;
+  netGroup.add(meshFill);
+  const meshLineMat = makeInkMaterial(0xc0bab0, { offsetFactor: -1.8, offsetUnits: -1.8 });
+  for (const [x0, y0, x1, y1] of [
+    [-0.26 * H, ringCy - 0.08 * H, 0.12 * H, ringCy - 0.52 * H],
+    [-0.10 * H, ringCy - 0.12 * H, 0.22 * H, ringCy - 0.36 * H],
+    [0.24 * H, ringCy - 0.08 * H, -0.10 * H, ringCy - 0.54 * H],
+    [0.08 * H, ringCy - 0.12 * H, -0.22 * H, ringCy - 0.34 * H],
+  ]) {
+    addInkBar(netGroup, x0, y0, x1, y1, 0.010 * H, meshLineMat);
+    netGroup.children[netGroup.children.length - 1].position.z = -0.0002;
+  }
+  const meshOutlinePts = [
+    [-ringRx, ringCy],
+    [-0.29 * H, ringCy - 0.28 * H],
+    [-0.16 * H, ringCy - 0.52 * H],
+    [-0.04 * H, ringCy - 0.63 * H],
+    [0.10 * H, ringCy - 0.58 * H],
+    [0.24 * H, ringCy - 0.36 * H],
+    [ringRx, ringCy],
+  ];
+  for (let i = 0; i < meshOutlinePts.length - 1; i++) {
+    addInkBar(netGroup, meshOutlinePts[i][0], meshOutlinePts[i][1], meshOutlinePts[i + 1][0], meshOutlinePts[i + 1][1], 0.020 * H, inkMat);
+    netGroup.children[netGroup.children.length - 1].position.z = -0.0001;
+  }
+
+  // Elliptical metal hoop ring at top of pole
+  const ringSegs = 28;
+  const ringOuterPts = [];
+  const ringInnerPts = [];
+  for (let i = 0; i < ringSegs; i++) {
+    const a = (i / ringSegs) * Math.PI * 2;
+    ringOuterPts.push([ringCx + Math.cos(a) * (ringRx + 0.024 * H), ringCy + Math.sin(a) * (ringRy + 0.020 * H)]);
+    ringInnerPts.push([ringCx + Math.cos(a) * (ringRx - 0.020 * H), ringCy + Math.sin(a) * (ringRy - 0.016 * H)]);
+  }
+  const ringShape = new THREE.Shape();
+  ringShape.moveTo(ringOuterPts[0][0], ringOuterPts[0][1]);
+  for (let i = 1; i < ringSegs; i++) ringShape.lineTo(ringOuterPts[i][0], ringOuterPts[i][1]);
+  ringShape.closePath();
+  const ringHole = new THREE.Path();
+  ringHole.moveTo(ringInnerPts[0][0], ringInnerPts[0][1]);
+  for (let i = ringSegs - 1; i >= 1; i--) ringHole.lineTo(ringInnerPts[i][0], ringInnerPts[i][1]);
+  ringHole.closePath();
+  ringShape.holes.push(ringHole);
+  const ringMesh = new THREE.Mesh(
+    new THREE.ShapeGeometry(ringShape),
+    makeInkMaterial(0xd8dde2, { offsetFactor: -2.0, offsetUnits: -2.0 })
+  );
+  ringMesh.position.z = 0.0004;
+  netGroup.add(ringMesh);
+  const ringOuterOut = createOutlineRibbon(ringOuterPts, outlineMat, 0.0007);
+  netGroup.add(ringOuterOut);
+  outlineMeshes.push(ringOuterOut);
+  for (let i = 0; i < ringSegs; i++) {
+    const p0 = ringInnerPts[i];
+    const p1 = ringInnerPts[(i + 1) % ringSegs];
+    addInkBar(netGroup, p0[0], p0[1], p1[0], p1[1], 0.016 * H, inkMat);
+    netGroup.children[netGroup.children.length - 1].position.z = 0.0007;
+  }
+  root.add(netGroup);
+
+  // 25. Seatbelt (grey lap-belt strap with silver buckle across waist, body-attached and timed via face keys)
+  const seatbeltGroup = new THREE.Group();
+  const sbY = hBody * 0.24;
+  const sbPts = [
+    [-0.45 * H, sbY - 0.055 * H],
+    [0.45 * H, sbY - 0.055 * H],
+    [0.45 * H, sbY + 0.055 * H],
+    [-0.45 * H, sbY + 0.055 * H],
+  ];
+  addOutlinedPart(seatbeltGroup, sbPts, 0x626a75, outlineMat, 0, outlineMeshes);
+  const sbStitchMat = makeInkMaterial(0x464d56, { offsetFactor: -1.8, offsetUnits: -1.8 });
+  addInkBar(seatbeltGroup, -0.43 * H, sbY + 0.032 * H, 0.43 * H, sbY + 0.032 * H, 0.010 * H, sbStitchMat);
+  seatbeltGroup.children[seatbeltGroup.children.length - 1].position.z = 0.0003;
+  addInkBar(seatbeltGroup, -0.43 * H, sbY - 0.032 * H, 0.43 * H, sbY - 0.032 * H, 0.010 * H, sbStitchMat);
+  seatbeltGroup.children[seatbeltGroup.children.length - 1].position.z = 0.0003;
+  const bucklePts = [
+    [-0.075 * H, sbY - 0.068 * H],
+    [0.075 * H, sbY - 0.068 * H],
+    [0.075 * H, sbY + 0.068 * H],
+    [-0.075 * H, sbY + 0.068 * H],
+  ];
+  addOutlinedPart(seatbeltGroup, bucklePts, 0xd0d6de, outlineMat, 0.0006, outlineMeshes);
+  const buckleSlot = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.062 * H, 0.076 * H),
+    makeInkMaterial(0x3a4048, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  buckleSlot.position.set(0.015 * H, sbY, 0.0010);
+  const buckleLatch = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.022 * H, 0.095 * H),
+    makeInkMaterial(0xe6ebf0, { offsetFactor: -2.3, offsetUnits: -2.3 })
+  );
+  buckleLatch.position.set(-0.022 * H, sbY, 0.0012);
+  seatbeltGroup.add(buckleSlot, buckleLatch);
+  root.add(seatbeltGroup);
+
+  // 26. Black Bulls robe (short black mantle over shoulders to mid-back, gold trim, gold bull-skull chest clasp)
+  const bullsrobeGroup = new THREE.Group();
+  const robeGoldMat = makeInkMaterial(0xd4af37, { offsetFactor: -2.0, offsetUnits: -2.0 });
+  const backMantlePts = [
+    [-0.39 * H, hBody * 0.94],
+    [0.39 * H, hBody * 0.94],
+    [0.56 * H, hBody * 0.16],
+    [0.42 * H, hBody * 0.22],
+    [0.24 * H, hBody * 0.12],
+    [0.04 * H, hBody * 0.20],
+    [-0.16 * H, hBody * 0.12],
+    [-0.36 * H, hBody * 0.21],
+    [-0.56 * H, hBody * 0.16],
+  ];
+  addOutlinedPart(bullsrobeGroup, backMantlePts, 0x151518, outlineMat, -0.026, outlineMeshes);
+  addInkBar(bullsrobeGroup, -0.53 * H, hBody * 0.18, 0.53 * H, hBody * 0.18, 0.024 * H, robeGoldMat);
+  bullsrobeGroup.children[bullsrobeGroup.children.length - 1].position.z = -0.0254;
+
+  for (const s of [-1, 1]) {
+    const lapelPts = [
+      [s * 0.13 * H, hBody * 0.95],
+      [s * 0.43 * H, hBody * 0.88],
+      [s * 0.50 * H, hBody * 0.50],
+      [s * 0.16 * H, hBody * 0.62],
+    ];
+    addOutlinedPart(bullsrobeGroup, lapelPts, 0x151518, outlineMat, -0.019, outlineMeshes);
+    addInkBar(bullsrobeGroup, s * 0.13 * H, hBody * 0.95, s * 0.16 * H, hBody * 0.62, 0.024 * H, robeGoldMat);
+    bullsrobeGroup.children[bullsrobeGroup.children.length - 1].position.z = -0.0185;
+    addInkBar(bullsrobeGroup, s * 0.16 * H, hBody * 0.62, s * 0.50 * H, hBody * 0.50, 0.024 * H, robeGoldMat);
+    bullsrobeGroup.children[bullsrobeGroup.children.length - 1].position.z = -0.0185;
+  }
+  const claspOut = new THREE.Mesh(new THREE.CircleGeometry(0.068 * H, 16), inkMat);
+  claspOut.position.set(0, hBody * 0.78, -0.0184);
+  const claspGold = new THREE.Mesh(
+    new THREE.CircleGeometry(0.052 * H, 16),
+    makeInkMaterial(0xd4af37, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  claspGold.position.set(0, hBody * 0.78, -0.0181);
+  const claspSkull = new THREE.Mesh(
+    new THREE.CircleGeometry(0.026 * H, 12),
+    makeInkMaterial(0x151518, { offsetFactor: -2.3, offsetUnits: -2.3 })
+  );
+  claspSkull.position.set(0, hBody * 0.77, -0.0178);
+  bullsrobeGroup.add(claspOut, claspGold, claspSkull);
+  for (const s of [-1, 1]) {
+    addInkBar(bullsrobeGroup, s * 0.016 * H, hBody * 0.79, s * 0.040 * H, hBody * 0.82, 0.014 * H, robeGoldMat);
+    bullsrobeGroup.children[bullsrobeGroup.children.length - 1].position.z = -0.0176;
+  }
+  root.add(bullsrobeGroup);
+
+  // 27. Yami pale cloth waist sash (#c9c2b2)
+  const sashGroup = new THREE.Group();
+  const sashY = hBody * 0.25;
+  const sashPts = [
+    [-0.47 * H, sashY - 0.065 * H],
+    [0.47 * H, sashY - 0.065 * H],
+    [0.47 * H, sashY + 0.065 * H],
+    [-0.47 * H, sashY + 0.065 * H],
+  ];
+  addOutlinedPart(sashGroup, sashPts, 0xc9c2b2, outlineMat, 0, outlineMeshes);
+  const sashFoldMat = makeInkMaterial(0x9e9788, { offsetFactor: -1.9, offsetUnits: -1.9 });
+  addInkBar(sashGroup, -0.44 * H, sashY + 0.02 * H, 0.44 * H, sashY - 0.01 * H, 0.014 * H, sashFoldMat);
+  sashGroup.children[sashGroup.children.length - 1].position.z = 0.0003;
+  const tail1Pts = [
+    [-0.28 * H, sashY - 0.04 * H],
+    [-0.18 * H, sashY - 0.04 * H],
+    [-0.22 * H, sashY - 0.28 * H],
+    [-0.32 * H, sashY - 0.25 * H],
+  ];
+  addOutlinedPart(sashGroup, tail1Pts, 0xc9c2b2, outlineMat, 0.0005, outlineMeshes);
+  const sashKnotOut = new THREE.Mesh(new THREE.CircleGeometry(0.064 * H, 14), inkMat);
+  sashKnotOut.position.set(-0.23 * H, sashY - 0.02 * H, 0.0008);
+  const sashKnot = new THREE.Mesh(
+    new THREE.CircleGeometry(0.048 * H, 14),
+    makeInkMaterial(0xd6cfc0, { offsetFactor: -2.2, offsetUnits: -2.2 })
+  );
+  sashKnot.position.set(-0.23 * H, sashY - 0.02 * H, 0.0010);
+  sashGroup.add(sashKnotOut, sashKnot);
+  root.add(sashGroup);
+
+  // 28. Devil wings (two small black bat wings on the back)
+  const devilwingsGroup = new THREE.Group();
+  const wingStrutMat = makeInkMaterial(0x363844, { offsetFactor: -1.8, offsetUnits: -1.8 });
+  for (const s of [-1, 1]) {
+    const wingPts = [
+      [s * 0.24 * H, hBody * 0.66],
+      [s * 0.56 * H, hBody * 0.96],
+      [s * 0.96 * H, hBody * 0.92],
+      [s * 0.88 * H, hBody * 0.50],
+      [s * 0.70 * H, hBody * 0.56],
+      [s * 0.54 * H, hBody * 0.44],
+      [s * 0.38 * H, hBody * 0.52],
+      [s * 0.26 * H, hBody * 0.46],
+    ];
+    addOutlinedPart(devilwingsGroup, wingPts, 0x18181c, outlineMat, 0, outlineMeshes);
+    addInkBar(devilwingsGroup, s * 0.30 * H, hBody * 0.68, s * 0.90 * H, hBody * 0.88, 0.016 * H, wingStrutMat);
+    devilwingsGroup.children[devilwingsGroup.children.length - 1].position.z = 0.0004;
+    addInkBar(devilwingsGroup, s * 0.54 * H, hBody * 0.84, s * 0.70 * H, hBody * 0.57, 0.013 * H, wingStrutMat);
+    devilwingsGroup.children[devilwingsGroup.children.length - 1].position.z = 0.0004;
+  }
+  root.add(devilwingsGroup);
+
+  // 29. Devil tail (thin black tail with arrow tip, gentle sway as a pure function of time)
+  const devtailGroup = new THREE.Group();
+  const devtailPivot = new THREE.Group();
+  devtailPivot.position.set(0.18 * H, hBody * 0.20, 0);
+  const tailPts = [
+    [0.00 * H, -0.020 * H],
+    [0.24 * H, -0.045 * H],
+    [0.44 * H, 0.030 * H],
+    [0.54 * H, 0.145 * H],
+    [0.51 * H, 0.165 * H],
+    [0.42 * H, 0.062 * H],
+    [0.23 * H, -0.010 * H],
+    [0.00 * H, 0.018 * H],
+  ];
+  addOutlinedPart(devtailPivot, tailPts, 0x18181c, outlineMat, 0, outlineMeshes);
+  const arrowPts = [
+    [0.49 * H, 0.12 * H],
+    [0.59 * H, 0.11 * H],
+    [0.62 * H, 0.25 * H],
+    [0.47 * H, 0.21 * H],
+  ];
+  addOutlinedPart(devtailPivot, arrowPts, 0x18181c, outlineMat, 0.0003, outlineMeshes);
+  devtailGroup.add(devtailPivot);
+  root.add(devtailGroup);
+
+  // 30. Curse arms (black bandage-like curse wraps on both forearms, timed via face keys)
+  const curseArmsGroup = new THREE.Group();
+  const curseWrapPairs = [[], []];
+  const wrapFoldMat = makeInkMaterial(0x3a3742, { offsetFactor: -2.0, offsetUnits: -2.0 });
+  for (let ai = 0; ai < 2; ai++) {
+    for (let wi = 0; wi < 4; wi++) {
+      const wg = new THREE.Group();
+      const wPts = [
+        [-0.044 * H, -0.018 * H],
+        [0.044 * H, -0.018 * H],
+        [0.044 * H, 0.018 * H],
+        [-0.044 * H, 0.018 * H],
+      ];
+      addOutlinedPart(wg, wPts, 0x16161b, outlineMat, 0, outlineMeshes);
+      addInkBar(wg, -0.036 * H, 0.004 * H, 0.036 * H, -0.004 * H, 0.008 * H, wrapFoldMat);
+      wg.children[wg.children.length - 1].position.z = 0.0004;
+      curseArmsGroup.add(wg);
+      curseWrapPairs[ai].push(wg);
+    }
+  }
+  root.add(curseArmsGroup);
+
+  // 31. Five-leaf Grimoire (0.60 H tall x 0.44 H wide, tattered black book with dark five-leaf clover)
+  const grimoire5Group = new THREE.Group();
+  const g5Glow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.36 * H, 20),
+    makeInkMaterial(0x8f1822, { transparent: true, opacity: 0.28, depthWrite: false, offsetFactor: -1.4, offsetUnits: -1.4 })
+  );
+  g5Glow.position.z = -0.0006;
+  grimoire5Group.add(g5Glow);
+  const g5BookPts = [
+    [-0.22 * H, -0.30 * H],
+    [0.21 * H, -0.30 * H],
+    [0.22 * H, -0.14 * H],
+    [0.19 * H, -0.10 * H],
+    [0.22 * H, -0.05 * H],
+    [0.22 * H, 0.29 * H],
+    [0.04 * H, 0.30 * H],
+    [-0.02 * H, 0.27 * H],
+    [-0.22 * H, 0.30 * H],
+  ];
+  addOutlinedPart(grimoire5Group, g5BookPts, 0x232327, outlineMat, 0, outlineMeshes);
+  const g5Pages = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.05 * H, 0.54 * H),
+    makeInkMaterial(0x4a4339, { offsetFactor: -1.9, offsetUnits: -1.9 })
+  );
+  g5Pages.position.set(0.18 * H, 0, 0.0004);
+  const g5Spine = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.05 * H, 0.58 * H),
+    makeInkMaterial(0x161619, { offsetFactor: -1.9, offsetUnits: -1.9 })
+  );
+  g5Spine.position.set(-0.18 * H, 0, 0.0004);
+  grimoire5Group.add(g5Pages, g5Spine);
+  const g5CloverRimMat = makeInkMaterial(0x9e2228, { offsetFactor: -2.0, offsetUnits: -2.0 });
+  const g5CloverMat = makeInkMaterial(0x101014, { offsetFactor: -2.2, offsetUnits: -2.2 });
+  for (let i = 0; i < 5; i++) {
+    const a = Math.PI * 0.5 + (i / 5) * Math.PI * 2;
+    const lx = Math.cos(a) * 0.044 * H;
+    const ly = 0.02 * H + Math.sin(a) * 0.044 * H;
+    const rimLeaf = new THREE.Mesh(new THREE.CircleGeometry(0.031 * H, 12), g5CloverRimMat);
+    rimLeaf.position.set(lx, ly, 0.0006);
+    const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.024 * H, 12), g5CloverMat);
+    leaf.position.set(lx, ly, 0.0008);
+    grimoire5Group.add(rimLeaf, leaf);
+  }
+  addInkBar(grimoire5Group, 0, 0.01 * H, 0, -0.09 * H, 0.016 * H, g5CloverRimMat);
+  grimoire5Group.children[grimoire5Group.children.length - 1].position.z = 0.0006;
+  root.add(grimoire5Group);
+
+  // 32. Four-leaf Grimoire (0.60 H tall x 0.44 H wide, clean gold-and-green book with glowing four-leaf clover)
+  const grimoire4Group = new THREE.Group();
+  const g4HaloOuter = new THREE.Mesh(
+    new THREE.CircleGeometry(0.46 * H, 24),
+    makeInkMaterial(0xffd95a, { transparent: true, opacity: 0.24, depthWrite: false, offsetFactor: -1.2, offsetUnits: -1.2 })
+  );
+  g4HaloOuter.position.z = -0.0008;
+  const g4HaloInner = new THREE.Mesh(
+    new THREE.CircleGeometry(0.32 * H, 24),
+    makeInkMaterial(0xffe680, { transparent: true, opacity: 0.34, depthWrite: false, offsetFactor: -1.3, offsetUnits: -1.3 })
+  );
+  g4HaloInner.position.z = -0.0005;
+  grimoire4Group.add(g4HaloOuter, g4HaloInner);
+  const g4BookPts = [
+    [-0.22 * H, -0.30 * H],
+    [0.22 * H, -0.30 * H],
+    [0.22 * H, 0.30 * H],
+    [-0.22 * H, 0.30 * H],
+  ];
+  addOutlinedPart(grimoire4Group, g4BookPts, 0x2e6f40, outlineMat, 0, outlineMeshes);
+  const g4GoldMat = makeInkMaterial(0xc8a24a, { offsetFactor: -1.9, offsetUnits: -1.9 });
+  addInkBar(grimoire4Group, -0.19 * H, 0.27 * H, 0.19 * H, 0.27 * H, 0.022 * H, g4GoldMat);
+  grimoire4Group.children[grimoire4Group.children.length - 1].position.z = 0.0004;
+  addInkBar(grimoire4Group, -0.19 * H, -0.27 * H, 0.19 * H, -0.27 * H, 0.022 * H, g4GoldMat);
+  grimoire4Group.children[grimoire4Group.children.length - 1].position.z = 0.0004;
+  const g4Pages = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.048 * H, 0.54 * H),
+    makeInkMaterial(0xf4ebd2, { offsetFactor: -1.9, offsetUnits: -1.9 })
+  );
+  g4Pages.position.set(0.18 * H, 0, 0.0004);
+  grimoire4Group.add(g4Pages);
+  const g4CloverGlowMat = makeInkMaterial(0xffe169, { offsetFactor: -2.2, offsetUnits: -2.2 });
+  for (let i = 0; i < 4; i++) {
+    const a = Math.PI * 0.25 + (i / 4) * Math.PI * 2;
+    const lx = Math.cos(a) * 0.044 * H;
+    const ly = 0.02 * H + Math.sin(a) * 0.044 * H;
+    const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.030 * H, 12), g4CloverGlowMat);
+    leaf.position.set(lx, ly, 0.0008);
+    grimoire4Group.add(leaf);
+  }
+  addInkBar(grimoire4Group, 0, 0.01 * H, 0, -0.09 * H, 0.016 * H, g4CloverGlowMat);
+  grimoire4Group.children[grimoire4Group.children.length - 1].position.z = 0.0008;
+  root.add(grimoire4Group);
+
+  // 33. Demon-Slayer bigsword (2.40 H long rough black greatsword with faint crimson rim)
+  const bigswordGroup = new THREE.Group();
+  const bsGripPts = [
+    [-0.036 * H, -0.28 * H],
+    [0.036 * H, -0.28 * H],
+    [0.038 * H, 0.16 * H],
+    [-0.038 * H, 0.16 * H],
+  ];
+  addOutlinedPart(bigswordGroup, bsGripPts, 0x18181c, outlineMat, 0, outlineMeshes);
+  const bsGuardPts = [
+    [-0.21 * H, 0.14 * H],
+    [0.21 * H, 0.14 * H],
+    [0.19 * H, 0.24 * H],
+    [-0.19 * H, 0.24 * H],
+  ];
+  addOutlinedPart(bigswordGroup, bsGuardPts, 0x1f2026, outlineMat, 0.0004, outlineMeshes);
+  const bsBladePts = [
+    [-0.18 * H, 0.24 * H],
+    [0.18 * H, 0.24 * H],
+    [0.17 * H, 0.92 * H],
+    [0.14 * H, 0.96 * H],
+    [0.17 * H, 1.02 * H],
+    [0.16 * H, 1.66 * H],
+    [0.00 * H, 2.12 * H],
+    [-0.16 * H, 1.66 * H],
+    [-0.17 * H, 1.24 * H],
+    [-0.14 * H, 1.18 * H],
+    [-0.17 * H, 1.12 * H],
+    [-0.17 * H, 0.24 * H],
+  ];
+  addOutlinedPart(bigswordGroup, bsBladePts, 0x26272c, outlineMat, 0.0002, outlineMeshes);
+  const bsFuller = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.06 * H, 1.48 * H),
+    makeInkMaterial(0x16171b, { offsetFactor: -1.9, offsetUnits: -1.9 })
+  );
+  bsFuller.position.set(0, 1.02 * H, 0.0005);
+  bigswordGroup.add(bsFuller);
+  const bsCrimsonMat = makeInkMaterial(0xc92424, {
+    transparent: true,
+    opacity: 0.78,
+    depthWrite: false,
+    offsetFactor: -2.1,
+    offsetUnits: -2.1,
+  });
+  addInkBar(bigswordGroup, 0.168 * H, 0.25 * H, 0.155 * H, 1.66 * H, 0.022 * H, bsCrimsonMat);
+  bigswordGroup.children[bigswordGroup.children.length - 1].position.z = 0.0006;
+  addInkBar(bigswordGroup, 0.155 * H, 1.66 * H, 0.00 * H, 2.10 * H, 0.020 * H, bsCrimsonMat);
+  bigswordGroup.children[bigswordGroup.children.length - 1].position.z = 0.0006;
+  root.add(bigswordGroup);
+
+  // 34. Yami's katana (1.85 H long dark-scabbard katana with gold fittings)
+  const katanaGroup = new THREE.Group();
+  const katHiltPts = [
+    [-0.028 * H, -0.24 * H],
+    [0.028 * H, -0.24 * H],
+    [0.028 * H, 0.12 * H],
+    [-0.028 * H, 0.12 * H],
+  ];
+  addOutlinedPart(katanaGroup, katHiltPts, 0x22232a, outlineMat, 0, outlineMeshes);
+  const katTsuba = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.14 * H, 0.036 * H),
+    makeInkMaterial(0xd4af37, { offsetFactor: -2.1, offsetUnits: -2.1 })
+  );
+  katTsuba.position.set(0, 0.125 * H, 0.0004);
+  katanaGroup.add(katTsuba);
+  const katBladePts = [
+    [-0.030 * H, 0.14 * H],
+    [0.030 * H, 0.14 * H],
+    [0.044 * H, 0.90 * H],
+    [0.068 * H, 1.61 * H],
+    [0.014 * H, 1.56 * H],
+    [-0.012 * H, 0.90 * H],
+  ];
+  addOutlinedPart(katanaGroup, katBladePts, 0x18181d, outlineMat, 0.0002, outlineMeshes);
+  const katTipGold = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.052 * H, 0.05 * H),
+    makeInkMaterial(0xd4af37, { offsetFactor: -2.1, offsetUnits: -2.1 })
+  );
+  katTipGold.position.set(0.014 * H, 0.18 * H, 0.0005);
+  katanaGroup.add(katTipGold);
+  root.add(katanaGroup);
+
+  // 35. Straw broom (2.40 H long: wooden handle + flared straw bristle head)
+  const broomGroup = new THREE.Group();
+  const broomStickPts = [
+    [-0.028 * H, -0.82 * H],
+    [0.028 * H, -0.82 * H],
+    [0.026 * H, 1.02 * H],
+    [-0.026 * H, 1.02 * H],
+  ];
+  addOutlinedPart(broomGroup, broomStickPts, 0x8a5a32, outlineMat, 0, outlineMeshes);
+  const broomStrawPts = [
+    [-0.044 * H, -0.78 * H],
+    [0.044 * H, -0.78 * H],
+    [0.130 * H, -1.36 * H],
+    [0.055 * H, -1.32 * H],
+    [0.000 * H, -1.38 * H],
+    [-0.055 * H, -1.32 * H],
+    [-0.130 * H, -1.36 * H],
+  ];
+  addOutlinedPart(broomGroup, broomStrawPts, 0xd9b45a, outlineMat, 0.0003, outlineMeshes);
+  const broomBand = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.11 * H, 0.046 * H),
+    makeInkMaterial(0x3b2818, { offsetFactor: -2.0, offsetUnits: -2.0 })
+  );
+  broomBand.position.set(0, -0.80 * H, 0.0006);
+  broomGroup.add(broomBand);
+  const broomBristleMat = makeInkMaterial(0xa88435, { offsetFactor: -1.9, offsetUnits: -1.9 });
+  for (const bx of [-0.04 * H, 0.04 * H]) {
+    addInkBar(broomGroup, bx * 0.5, -0.84 * H, bx * 1.8, -1.30 * H, 0.012 * H, broomBristleMat);
+    broomGroup.children[broomGroup.children.length - 1].position.z = 0.0006;
+  }
+  root.add(broomGroup);
+
+  // 36. Folded grey newspaper with printed line texture (face-key extra "newspaper"; held open in one hand)
+  const greyNewspaperProp = new THREE.Group();
+  const gnpPts = [
+    [-0.24 * H, -0.18 * H],
+    [0.00 * H, -0.16 * H],
+    [0.24 * H, -0.18 * H],
+    [0.25 * H, 0.19 * H],
+    [0.00 * H, 0.17 * H],
+    [-0.25 * H, 0.19 * H],
+  ];
+  addOutlinedPart(greyNewspaperProp, gnpPts, 0xc2c6cc, outlineMat, 0, outlineMeshes);
+  const gnpCanvas = document.createElement('canvas');
+  gnpCanvas.width = 256;
+  gnpCanvas.height = 192;
+  const gCtx = gnpCanvas.getContext('2d');
+  gCtx.fillStyle = '#c4c8ce';
+  gCtx.fillRect(0, 0, 128, 192);
+  gCtx.fillStyle = '#b4b9c0';
+  gCtx.fillRect(128, 0, 128, 192);
+  gCtx.fillStyle = '#8b919a';
+  gCtx.fillRect(125, 0, 6, 192);
+  gCtx.fillStyle = '#24262b';
+  gCtx.fillRect(14, 14, 102, 12);
+  gCtx.fillRect(140, 14, 102, 12);
+  gCtx.fillStyle = '#4a4f57';
+  gCtx.fillRect(14, 34, 102, 6);
+  gCtx.fillRect(140, 34, 102, 6);
+  gCtx.fillStyle = '#787e87';
+  gCtx.fillRect(16, 48, 96, 52);
+  for (let row = 0; row < 4; row++) {
+    gCtx.fillStyle = '#3f444c';
+    gCtx.fillRect(142, 50 + row * 14, 98, 7);
+  }
+  for (let row = 0; row < 5; row++) {
+    gCtx.fillStyle = '#3f444c';
+    gCtx.fillRect(16, 110 + row * 14, 98, 7);
+    gCtx.fillRect(142, 110 + row * 14, 98, 7);
+  }
+  const gnpTex = new THREE.CanvasTexture(gnpCanvas);
+  gnpTex.colorSpace = THREE.SRGBColorSpace;
+  const gnpFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.46 * H, 0.33 * H),
+    new THREE.MeshBasicMaterial({ map: gnpTex, toneMapped: false, side: THREE.DoubleSide })
+  );
+  gnpFace.position.set(0, 0.005 * H, 0.001);
+  greyNewspaperProp.add(gnpFace);
+  root.add(greyNewspaperProp);
+
+  // 37. Toilet scrub brush (0.94 H long x 0.20 H wide: blue plastic grip, cream shaft, oval bristle head)
+  const scrubbrushGroup = new THREE.Group();
+  const sbGripPts = [
+    [-0.030 * H, 0.02 * H],
+    [0.030 * H, 0.02 * H],
+    [0.034 * H, 0.20 * H],
+    [-0.034 * H, 0.20 * H],
+  ];
+  addOutlinedPart(scrubbrushGroup, sbGripPts, 0x347ab0, outlineMat, 0.0002, outlineMeshes);
+  const sbShaftPts = [
+    [-0.022 * H, -0.50 * H],
+    [0.022 * H, -0.50 * H],
+    [0.022 * H, 0.04 * H],
+    [-0.022 * H, 0.04 * H],
+  ];
+  addOutlinedPart(scrubbrushGroup, sbShaftPts, 0xf2efe6, outlineMat, 0, outlineMeshes);
+  const sbCollarPts = [
+    [-0.046 * H, -0.51 * H],
+    [0.046 * H, -0.51 * H],
+    [0.042 * H, -0.44 * H],
+    [-0.042 * H, -0.44 * H],
+  ];
+  addOutlinedPart(scrubbrushGroup, sbCollarPts, 0x347ab0, outlineMat, 0.0003, outlineMeshes);
+  const sbBristlePts = [];
+  const sbSegs = 16;
+  for (let i = 0; i < sbSegs; i++) {
+    const a = (i / sbSegs) * Math.PI * 2;
+    sbBristlePts.push([Math.cos(a) * 0.10 * H, -0.61 * H + Math.sin(a) * 0.13 * H]);
+  }
+  addOutlinedPart(scrubbrushGroup, sbBristlePts, 0xf4f1e6, outlineMat, 0.0001, outlineMeshes);
+  const sbTuftMat = makeInkMaterial(0x7c8692, { offsetFactor: -2.0, offsetUnits: -2.0 });
+  for (const ty of [-0.55 * H, -0.61 * H, -0.67 * H]) {
+    addInkBar(scrubbrushGroup, -0.072 * H, ty, 0.072 * H, ty, 0.011 * H, sbTuftMat);
+    scrubbrushGroup.children[scrubbrushGroup.children.length - 1].position.z = 0.0006;
+  }
+  root.add(scrubbrushGroup);
+
+  // 38. Bright yellow rubber gloves up to the elbow (timed via face keys like cursearms)
+  const glovesGroup = new THREE.Group();
+  const gloveFillMat = makeInkMaterial(0xf7d02c, { offsetFactor: -2.0, offsetUnits: -2.0 });
+  const gloveCuffMat = makeInkMaterial(0xebc01e, { offsetFactor: -2.1, offsetUnits: -2.1 });
+  const gloveInkMat = makeInkMaterial(OUTLINE_COLOR, { offsetFactor: -1.8, offsetUnits: -1.8 });
+  const GLOVE_SEGS = 8; // arm segments 7..14 (elbow to hand)
+  function makeGloveRibbonMesh(mat) {
+    const pos = new Float32Array(GLOVE_SEGS * 2 * 3);
+    const idx = [];
+    for (let i = 0; i < GLOVE_SEGS - 1; i++) {
+      const a = i * 2;
+      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false;
+    return mesh;
+  }
+  function updateGloveRibbon(mesh, pts, widths) {
+    const pos = mesh.geometry.attributes.position;
+    for (let k = 0; k < pts.length; k++) {
+      const prev = pts[Math.max(0, k - 1)];
+      const next = pts[Math.min(pts.length - 1, k + 1)];
+      let tx = next[0] - prev[0];
+      let ty = next[1] - prev[1];
+      const len = Math.hypot(tx, ty) || 1;
+      tx /= len;
+      ty /= len;
+      const hw = widths[k];
+      const nx = -ty * hw;
+      const ny = tx * hw;
+      pos.setXYZ(k * 2, pts[k][0] + nx, pts[k][1] + ny, 0);
+      pos.setXYZ(k * 2 + 1, pts[k][0] - nx, pts[k][1] - ny, 0);
+    }
+    pos.needsUpdate = true;
+    mesh.geometry.computeBoundingSphere();
+  }
+  const gloveArms = [];
+  for (let ai = 0; ai < 2; ai++) {
+    const ag = new THREE.Group();
+    const inkRibbon = makeGloveRibbonMesh(gloveInkMat);
+    inkRibbon.position.z = -0.0001;
+    const fillRibbon = makeGloveRibbonMesh(gloveFillMat);
+    fillRibbon.position.z = 0;
+    const cuffGroup = new THREE.Group();
+    const cuffOut = new THREE.Mesh(new THREE.PlaneGeometry(0.132 * H, 0.056 * H), gloveInkMat);
+    cuffOut.position.z = 0.0001;
+    const cuffFill = new THREE.Mesh(new THREE.PlaneGeometry(0.106 * H, 0.036 * H), gloveCuffMat);
+    cuffFill.position.z = 0.0002;
+    cuffGroup.add(cuffOut, cuffFill);
+    const handOut = new THREE.Mesh(new THREE.CircleGeometry(0.082 * H, 16), gloveInkMat);
+    handOut.position.z = 0.0003;
+    const handFill = new THREE.Mesh(new THREE.CircleGeometry(0.064 * H, 16), gloveFillMat);
+    handFill.position.z = 0.0005;
+    ag.add(inkRibbon, fillRibbon, cuffGroup, handOut, handFill);
+    glovesGroup.add(ag);
+    gloveArms.push({ group: ag, inkRibbon, fillRibbon, cuffGroup, handOut, handFill });
+  }
+  root.add(glovesGroup);
+
   function hideAll() {
     purseGroup.visible = false;
     coinsGroup.visible = false;
@@ -2748,8 +4038,24 @@ export function createPropsSet(H, outlineMat, def = {}) {
     toothbrushGroup.visible = false;
     babyGroup.visible = false;
     lifebeltGroup.visible = false;
+    candybagGroup.visible = false;
+    fuelcanGroup.visible = false;
+    netGroup.visible = false;
+    seatbeltGroup.visible = false;
+    bullsrobeGroup.visible = false;
+    sashGroup.visible = false;
+    devilwingsGroup.visible = false;
+    devtailGroup.visible = false;
+    curseArmsGroup.visible = false;
+    grimoire5Group.visible = false;
+    grimoire4Group.visible = false;
+    bigswordGroup.visible = false;
+    katanaGroup.visible = false;
+    broomGroup.visible = false;
+    greyNewspaperProp.visible = false;
+    scrubbrushGroup.visible = false;
+    glovesGroup.visible = false;
   }
-  const bodyH = typeof def.bodyH === 'number' ? def.bodyH : 1.0;
 
   const shY = bodyH * 0.72;
   const isHitlerHair = normKey(def.hair) === 'hitlerhair';
@@ -2767,6 +4073,31 @@ export function createPropsSet(H, outlineMat, def = {}) {
     const hasToothbrush = activeExtras.has('brush') && !isHitlerHair;
     const hasBaby = activeExtras.has('baby');
     const hasLifebelt = activeExtras.has('lifebelt');
+    const hasCandybag = activeExtras.has('candybag');
+    const hasFuelcan = activeExtras.has('fuelcan');
+    const hasNet = activeExtras.has('net');
+    const hasSeatbelt = activeExtras.has('seatbelt');
+    const hasBullsrobe = activeExtras.has('bullsrobe');
+    const hasSash = activeExtras.has('sash');
+    const hasDevilwings = activeExtras.has('devilwings');
+    const hasDevtail = activeExtras.has('devtail');
+    const hasCursearms = activeExtras.has('cursearms');
+    const hasGrimoire5 = activeExtras.has('grimoire5');
+    const hasGrimoire4 = activeExtras.has('grimoire4');
+    const hasBigsword = activeExtras.has('bigsword');
+    const hasKatana = activeExtras.has('katana');
+    const hasBroom = activeExtras.has('broom');
+    const hasNewspaperCast = extras.includes('newspaper');
+    const hasNewspaperFace = Array.isArray(faceExtras) && faceExtras.map(normKey).includes('newspaper');
+    const hasNewspaperActive = hasNewspaperCast || hasNewspaperFace;
+    const hasScrubbrush = activeExtras.has('scrubbrush');
+    const hasGloves = activeExtras.has('gloves');
+    const bodyGrp = root.parent?.children?.[0];
+    const bx = bodyGrp ? bodyGrp.position.x : 0;
+    const by = bodyGrp ? bodyGrp.position.y : 1.0 * H;
+    const brot = bodyGrp ? bodyGrp.rotation.z : 0;
+    const bsx = bodyGrp ? bodyGrp.scale.x : 1;
+    const bsy = bodyGrp ? bodyGrp.scale.y : 1;
     if (hasHookstick) {
       hookstick.visible = true;
       hookstick.position.set(armRWorld[0], armRWorld[1], 0.001);
@@ -2892,6 +4223,53 @@ export function createPropsSet(H, outlineMat, def = {}) {
       lifebeltGroup.position.set(cx, chestY, 0.0028);
       lifebeltGroup.scale.set(1, Math.min(1, bodyH / 0.85), 1);
     }
+    if (hasSeatbelt) {
+      seatbeltGroup.visible = true;
+      const bodyGrp = root.parent?.children?.[0];
+      if (bodyGrp) {
+        seatbeltGroup.position.set(bodyGrp.position.x, bodyGrp.position.y, -0.006);
+        seatbeltGroup.rotation.z = bodyGrp.rotation.z;
+        seatbeltGroup.scale.set(bodyGrp.scale.x, bodyGrp.scale.y, 1);
+      } else {
+        seatbeltGroup.position.set(0, 1.0 * H, -0.006);
+        seatbeltGroup.rotation.z = 0;
+        seatbeltGroup.scale.set(1, 1, 1);
+      }
+    }
+    if (hasCandybag) {
+      candybagGroup.visible = true;
+      candybagGroup.position.set(armRWorld[0], armRWorld[1] + 0.08 * H, 0.002);
+      candybagGroup.rotation.z = k === 'holdup' ? -0.06 : 0.04;
+    }
+    if (hasFuelcan) {
+      fuelcanGroup.visible = true;
+      const tilt = k === 'pour' ? 0.78 : 0.48;
+      fuelcanGroup.position.set(armRWorld[0] - 0.02 * H, armRWorld[1] - 0.04 * H, 0.002);
+      fuelcanGroup.rotation.z = tilt;
+      amberStreamGroup.visible = true;
+      amberStreamGroup.rotation.z = -tilt;
+      const t = frame / 30;
+      for (let i = 0; i < amberDrops.length; i++) {
+        const u = ((t * 1.6 + i * 0.25) % 1 + 1) % 1;
+        amberDrops[i].position.set(-u * 0.08 * H, -u * u * 0.42 * H - u * 0.04 * H, 0.0004);
+        amberDrops[i].scale.setScalar(0.65 + Math.sin(u * Math.PI) * 0.55);
+      }
+    }
+    if (hasNet) {
+      netGroup.visible = true;
+      netGroup.position.set(armRWorld[0], armRWorld[1], 0.002);
+      if (k === 'wade') {
+        netGroup.rotation.z = -0.28 + Math.sin((frame / 30) * 1.1 * Math.PI * 2) * 0.14;
+      } else if (k === 'walk') {
+        netGroup.rotation.z = -0.28 + Math.sin((frame / 30) * 1.8 * Math.PI * 2) * 0.14;
+      } else if (k === 'swingstick') {
+        netGroup.rotation.z = -0.35 + Math.sin((frame / 30) * 2.2 * Math.PI * 2) * 0.75;
+      } else if (k === 'holdup') {
+        netGroup.rotation.z = 0.10;
+      } else {
+        netGroup.rotation.z = -0.28;
+      }
+    }
     if (hasRoll) {
       rollProp.visible = true;
       rollProp.position.set(armRWorld[0], armRWorld[1] + 0.04 * H, 0.002);
@@ -2902,14 +4280,34 @@ export function createPropsSet(H, outlineMat, def = {}) {
       const my = (armLWorld[1] + armRWorld[1]) * 0.5;
       armfulProp.position.set(mx, my + 0.08 * H, 0.002);
     }
-    if (hasNewspaper) {
-      newspaperProp.visible = true;
-      if (Math.abs(armRWorld[0] - armLWorld[0]) > 0.75 * H) {
-        newspaperProp.position.set(armRWorld[0], armRWorld[1] + 0.04 * H, 0.002);
+    if (hasNewspaperActive) {
+      if (hasNewspaperFace || k === 'onehandslash') {
+        greyNewspaperProp.visible = true;
+        if (k === 'onehandslash') {
+          greyNewspaperProp.position.set(armLWorld[0] - 0.03 * H, armLWorld[1] + 0.07 * H, 0.002);
+          greyNewspaperProp.rotation.z = 0.08;
+        } else if (k === 'readpaper') {
+          greyNewspaperProp.position.set(armLWorld[0] + 0.10 * H, armLWorld[1] + 0.06 * H, 0.002);
+          greyNewspaperProp.rotation.z = 0.03;
+        } else if (hasKatana || Math.abs(armRWorld[0] - armLWorld[0]) > 0.75 * H) {
+          const hand = hasKatana ? armLWorld : armRWorld;
+          greyNewspaperProp.position.set(hand[0], hand[1] + 0.05 * H, 0.002);
+          greyNewspaperProp.rotation.z = 0.04;
+        } else {
+          const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+          const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+          greyNewspaperProp.position.set(mx, my + 0.06 * H, 0.002);
+          greyNewspaperProp.rotation.z = 0;
+        }
       } else {
-        const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
-        const my = (armLWorld[1] + armRWorld[1]) * 0.5;
-        newspaperProp.position.set(mx, my + 0.06 * H, 0.002);
+        newspaperProp.visible = true;
+        if (Math.abs(armRWorld[0] - armLWorld[0]) > 0.75 * H) {
+          newspaperProp.position.set(armRWorld[0], armRWorld[1] + 0.04 * H, 0.002);
+        } else {
+          const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+          const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+          newspaperProp.position.set(mx, my + 0.06 * H, 0.002);
+        }
       }
     }
     if (hasPricegun) {
@@ -2964,7 +4362,7 @@ export function createPropsSet(H, outlineMat, def = {}) {
       rolledPaper.visible = true;
       rolledPaper.position.set(armRWorld[0], armRWorld[1], 0);
       rolledPaper.rotation.z = k === 'slamlectern' ? -1.15 : -0.35;
-    } else if (k === 'readpaper' && !hasNewspaper) {
+    } else if (k === 'readpaper' && !hasNewspaperActive) {
       openPaper.visible = true;
       const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
       const my = (armLWorld[1] + armRWorld[1]) * 0.5;
@@ -2988,6 +4386,166 @@ export function createPropsSet(H, outlineMat, def = {}) {
       const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
       const my = (armLWorld[1] + armRWorld[1]) * 0.5;
       binocularsHeld.position.set(mx, my, 0.004);
+    }
+
+    if (hasBullsrobe) {
+      bullsrobeGroup.visible = true;
+      bullsrobeGroup.position.set(bx, by, 0);
+      bullsrobeGroup.rotation.z = brot;
+      bullsrobeGroup.scale.set(bsx, bsy, 1);
+    }
+    if (hasSash) {
+      sashGroup.visible = true;
+      sashGroup.position.set(bx, by, -0.0188);
+      sashGroup.rotation.z = brot;
+      sashGroup.scale.set(bsx, bsy, 1);
+    }
+    if (hasDevilwings) {
+      devilwingsGroup.visible = true;
+      devilwingsGroup.position.set(bx, by, -0.042);
+      devilwingsGroup.rotation.z = brot;
+      devilwingsGroup.scale.set(bsx, bsy, 1);
+    }
+    if (hasDevtail) {
+      devtailGroup.visible = true;
+      devtailGroup.position.set(bx, by, -0.041);
+      devtailGroup.rotation.z = brot;
+      devtailGroup.scale.set(bsx, bsy, 1);
+      devtailPivot.rotation.z = Math.sin((frame / 30) * 2.4) * 0.14;
+    }
+    if (hasCursearms && root.parent) {
+      curseArmsGroup.visible = true;
+      const limbMeshes = root.parent.children.filter(
+        (c) => c.isMesh && c.geometry?.userData?.segments === 14
+      );
+      const armMeshes = [limbMeshes[0], limbMeshes[3]];
+      const segIndices = [8, 10, 12, 13];
+      for (let ai = 0; ai < 2; ai++) {
+        const armMesh = armMeshes[ai];
+        const wraps = curseWrapPairs[ai];
+        const posAttr = armMesh?.geometry?.attributes?.position;
+        if (!armMesh || !posAttr) {
+          for (const w of wraps) w.visible = false;
+          continue;
+        }
+        const zLocal = armMesh.position.z + 0.0006 - 0.022;
+        for (let wi = 0; wi < segIndices.length; wi++) {
+          const si = segIndices[wi];
+          const cx = 0.5 * (posAttr.getX(si * 2) + posAttr.getX(si * 2 + 1));
+          const cy = 0.5 * (posAttr.getY(si * 2) + posAttr.getY(si * 2 + 1));
+          const px = 0.5 * (posAttr.getX((si - 1) * 2) + posAttr.getX((si - 1) * 2 + 1));
+          const py = 0.5 * (posAttr.getY((si - 1) * 2) + posAttr.getY((si - 1) * 2 + 1));
+          const nx = 0.5 * (posAttr.getX((si + 1) * 2) + posAttr.getX((si + 1) * 2 + 1));
+          const ny = 0.5 * (posAttr.getY((si + 1) * 2) + posAttr.getY((si + 1) * 2 + 1));
+          const ang = Math.atan2(ny - py, nx - px);
+          wraps[wi].visible = true;
+          wraps[wi].position.set(cx, cy, zLocal);
+          wraps[wi].rotation.z = ang + (wi % 2 === 0 ? 0.25 : -0.25);
+        }
+      }
+    }
+    if (hasGrimoire5) {
+      grimoire5Group.visible = true;
+      if (k === 'holdup' || k === 'holdpaper') {
+        grimoire5Group.position.set(armRWorld[0], armRWorld[1] + 0.08 * H, 0.002);
+        grimoire5Group.rotation.z = -0.06;
+      } else {
+        const t = frame / 30;
+        const bob = Math.sin(t * 3.0) * 0.04 * H;
+        grimoire5Group.position.set(armRWorld[0] + 0.26 * H, armRWorld[1] + 0.24 * H + bob, 0.002);
+        grimoire5Group.rotation.z = Math.sin(t * 2.1) * 0.08;
+      }
+    }
+    if (hasGrimoire4) {
+      grimoire4Group.visible = true;
+      grimoire4Group.position.set(armRWorld[0] + 0.02 * H, armRWorld[1] + 0.06 * H, 0.002);
+      grimoire4Group.rotation.z = -0.08;
+    }
+    if (hasBigsword) {
+      bigswordGroup.visible = true;
+      if (k === 'swordready' || k === 'swordswing') {
+        const mx = (armLWorld[0] + armRWorld[0]) * 0.5;
+        const my = (armLWorld[1] + armRWorld[1]) * 0.5;
+        const ang = Math.atan2(armRWorld[1] - armLWorld[1], armRWorld[0] - armLWorld[0]);
+        bigswordGroup.position.set(mx, my, 0.001);
+        bigswordGroup.rotation.z = ang - Math.PI * 0.5;
+      } else {
+        bigswordGroup.position.set(armRWorld[0], armRWorld[1], 0.001);
+        bigswordGroup.rotation.z = -0.45;
+      }
+    }
+    if (hasKatana) {
+      katanaGroup.visible = true;
+      if (k === 'swordready' || k === 'swordswing' || k === 'point' || k === 'onehandslash') {
+        katanaGroup.position.set(armRWorld[0], armRWorld[1], 0.001);
+        if (k === 'onehandslash') {
+          const shRx = bx + Math.cos(brot) * (0.38 * H) * bsx - Math.sin(brot) * (shY * H) * bsy;
+          const shRy = by + Math.sin(brot) * (0.38 * H) * bsx + Math.cos(brot) * (shY * H) * bsy;
+          katanaGroup.rotation.z = Math.atan2(armRWorld[1] - shRy, armRWorld[0] - shRx) - Math.PI * 0.5;
+        } else {
+          katanaGroup.rotation.z = k === 'swordswing'
+            ? Math.atan2(armRWorld[1] - armLWorld[1], armRWorld[0] - armLWorld[0]) - Math.PI * 0.5
+            : -0.42;
+        }
+      } else {
+        katanaGroup.position.set(bx - 0.14 * H, by + hBody * 0.30, -0.0182);
+        katanaGroup.rotation.z = -1.95 + brot;
+      }
+    }
+    if (hasBroom) {
+      broomGroup.visible = true;
+      if (k === 'broomride') {
+        const wob = Math.sin((frame / 30) * 2.6) * 0.04;
+        broomGroup.position.set(bx, by - 0.10 * H, -0.020);
+        broomGroup.rotation.z = -Math.PI * 0.5 + brot + wob;
+      } else {
+        broomGroup.position.set(armRWorld[0], armRWorld[1], 0.001);
+        broomGroup.rotation.z = -0.25;
+      }
+    }
+    if (hasScrubbrush) {
+      scrubbrushGroup.visible = true;
+      scrubbrushGroup.position.set(armRWorld[0], armRWorld[1], 0.002);
+      if (k === 'scrub') {
+        scrubbrushGroup.rotation.z = -0.52 + Math.sin((frame / 30) * 3.2 * Math.PI * 2) * 0.24;
+      } else {
+        scrubbrushGroup.rotation.z = -0.35;
+      }
+    }
+    if (hasGloves && root.parent) {
+      glovesGroup.visible = true;
+      const limbMeshes = root.parent.children.filter(
+        (c) => c.isMesh && c.geometry?.userData?.segments === 14
+      );
+      const armMeshes = [limbMeshes[0], limbMeshes[3]];
+      const handWorlds = [armLWorld, armRWorld];
+      const fillWidths = [0.036, 0.031, 0.029, 0.028, 0.027, 0.026, 0.025, 0.024].map((w) => w * H);
+      const inkWidths = fillWidths.map((w) => w + 0.015 * H);
+      for (let ai = 0; ai < 2; ai++) {
+        const armMesh = armMeshes[ai];
+        const ga = gloveArms[ai];
+        const posAttr = armMesh?.geometry?.attributes?.position;
+        if (!armMesh || !posAttr) {
+          ga.group.visible = false;
+          continue;
+        }
+        ga.group.visible = true;
+        ga.group.position.z = armMesh.position.z + 0.0008 - 0.022;
+        const pts = [];
+        for (let si = 7; si <= 14; si++) {
+          const cx = 0.5 * (posAttr.getX(si * 2) + posAttr.getX(si * 2 + 1));
+          const cy = 0.5 * (posAttr.getY(si * 2) + posAttr.getY(si * 2 + 1));
+          pts.push([cx, cy]);
+        }
+        updateGloveRibbon(ga.inkRibbon, pts, inkWidths);
+        updateGloveRibbon(ga.fillRibbon, pts, fillWidths);
+        const dx = pts[1][0] - pts[0][0];
+        const dy = pts[1][1] - pts[0][1];
+        ga.cuffGroup.position.set(pts[0][0], pts[0][1], 0);
+        ga.cuffGroup.rotation.z = Math.atan2(dy, dx) - Math.PI * 0.5;
+        ga.handOut.position.set(handWorlds[ai][0], handWorlds[ai][1], 0.0003);
+        ga.handFill.position.set(handWorlds[ai][0], handWorlds[ai][1], 0.0005);
+      }
     }
   }
 

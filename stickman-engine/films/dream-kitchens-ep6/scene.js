@@ -510,7 +510,9 @@ function applyState(t) {
   setAlpha(K.shelves, ramp(t, 29.8, 30.3));
   setAlpha(K.track, ramp(t, 30.0, 30.5));
   const fin = t >= 42.4 ? 1 : 0; // tip 4 swaps on the kitchen happen while it is off screen
-  for (const [b, a] of [[K.tallBefore, K.tallAfter], [K.counterBefore, K.counterAfter], [K.splashBefore, K.splashAfter], [K.islandBefore, K.islandAfter]]) { setAlpha(b, 1 - fin); setAlpha(a, fin); }
+  setAlpha(K.tallBefore, 1 - fin); setAlpha(K.tallAfter, fin);
+  // tiles, counter and island top join the 2-3 colour palette in tip 1 (L04), with the cabinets and floor
+  for (const [b, a] of [[K.counterBefore, K.counterAfter], [K.splashBefore, K.splashAfter], [K.islandBefore, K.islandAfter]]) { setAlpha(a, ramp(t, 13.0, 13.8)); setAlpha(b, 1 - ramp(t, 13.6, 13.8)); }
   // exploded set
   const e = easeOut(clamp01((t - 34.0) / 0.8)) * (1 - smooth(clamp01((t - 41.6) / 0.8)));
   for (const [n, o] of Object.entries(EXPLODE)) parts[n].position.set(o[0] * e, o[1] * e, o[2] * e);
@@ -614,7 +616,12 @@ function drawHeader(g, t) {
   g.fillStyle = '#1f1b1b'; g.strokeStyle = '#1f1b1b'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   g.font = `58px ${FONT}`; boldText(g, 'KITCHEN DESIGN', 540, 282, 3.4);
   BOXES.push({ name: 'HEADER', x: 300, y: 200, w: 480, h: 140, full: true });
-  g.font = `32px ${FONT}`; boldText(g, '@dreamkitchens', 540, 326, 2);
+  // Season has no lowercase (small caps), so the name uses Ink Free; Ink Free's @ reads badly, so the @ stays in Season
+  g.font = '34px InkFree'; const nw = g.measureText('dreamkitchens.in').width;
+  g.font = `30px ${FONT}`; const aw = g.measureText('@').width;
+  g.textAlign = 'left'; const x0 = 540 - (aw + nw) / 2;
+  boldText(g, '@', x0, 325, 1.2);
+  g.font = '34px InkFree'; boldText(g, 'dreamkitchens.in', x0 + aw, 326, 1.2);
   g.restore();
 }
 function drawSwatches(g, t) {
@@ -728,6 +735,8 @@ function renderFrame(i) {
 async function init() {
   const font = new FontFace(FONT, `url(${BASE}fonts/Season.otf)`);
   await font.load(); document.fonts.add(font);
+  const ink = new FontFace('InkFree', `url(${BASE}fonts/Inkfree.ttf)`);
+  await ink.load(); document.fonts.add(ink);
   Object.assign(cues, await (await fetch(BASE + 'cues.json')).json());
   const out = document.getElementById('c');
   ctx = out.getContext('2d');

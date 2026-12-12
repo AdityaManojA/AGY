@@ -1,0 +1,58 @@
+00:38:43 INFO video ref.mp4 1920x1080 30.00fps 210.00s
+00:38:59 INFO detected 41 shots
+00:39:12 INFO separating stems (vocals / music) in the background
+00:39:13 INFO packaging layer: subtitle timeline, 花字, stickers
+00:54:09 INFO shot_001 00:00.000-00:02.500 det=cg_3d(45%) dynamic
+00:54:39 INFO shot_002 00:02.500-00:05.567 det=cg_3d(46%) dynamic
+00:55:03 INFO shot_003 00:05.567-00:07.567 det=cg_3d(45%) dynamic
+00:55:19 INFO shot_004 00:07.567-00:10.000 det=cg_3d(40%) dynamic
+00:55:47 INFO shot_005 00:10.000-00:17.033 det=still_motion(79%) planar
+00:56:13 INFO shot_006 00:17.033-00:19.633 det=cg_3d(47%) dynamic
+00:56:37 INFO shot_007 00:19.633-00:22.800 det=still_motion(84%) planar
+00:57:03 INFO shot_008 00:22.800-00:27.000 det=cg_3d(48%) dynamic
+00:57:29 INFO shot_009 00:27.000-00:30.867 det=still_motion(84%) planar
+00:57:55 INFO shot_010 00:30.867-00:37.867 det=cg_3d(46%) dynamic
+00:58:12 INFO shot_011 00:37.867-00:44.300 det=still_motion(84%) planar
+00:58:31 INFO shot_012 00:44.300-00:47.233 det=cg_3d(65%) dynamic
+00:58:51 INFO shot_013 00:47.233-00:51.300 det=still_motion(79%) planar
+00:59:05 INFO shot_014 00:51.300-00:57.033 det=still_motion(84%) planar
+00:59:13 INFO shot_015 00:57.033-01:04.100 det=cg_3d(43%) dynamic
+00:59:20 INFO shot_016 01:04.100-01:11.133 det=cg_3d(40%) dynamic
+00:59:40 INFO shot_017 01:11.133-01:17.333 det=still_motion(84%) planar
+01:00:05 INFO shot_018 01:17.333-01:25.633 det=cg_3d(51%) dynamic
+01:00:18 INFO shot_019 01:25.633-01:32.333 det=cg_3d(47%) dynamic
+01:00:34 INFO shot_020 01:32.333-01:40.533 det=still_motion(81%) planar
+01:00:53 INFO shot_021 01:40.533-01:46.533 det=cg_3d(41%) dynamic
+01:01:14 INFO shot_022 01:46.533-01:52.933 det=still_motion(83%) planar
+01:01:34 INFO shot_023 01:52.933-01:59.733 det=still_motion(79%) planar
+01:01:55 INFO shot_024 01:59.733-02:01.533 det=cg_3d(47%) dynamic
+01:02:08 INFO shot_025 02:01.533-02:07.400 det=ai_video(40%) dynamic
+01:02:27 INFO shot_026 02:07.400-02:15.233 det=still_motion(85%) planar
+01:02:45 INFO shot_027 02:15.233-02:22.067 det=cg_3d(45%) dynamic
+01:02:58 INFO shot_028 02:22.067-02:29.000 det=cg_3d(47%) dynamic
+01:03:10 INFO shot_029 02:29.000-02:31.200 det=cg_3d(46%) dynamic
+01:03:27 INFO shot_030 02:31.200-02:34.100 det=cg_3d(51%) dynamic
+01:03:40 INFO shot_031 02:34.100-02:36.033 det=cg_3d(46%) dynamic
+01:03:47 INFO shot_032 02:36.033-02:44.133 det=still_motion(82%) planar
+01:03:56 INFO shot_033 02:44.133-02:50.400 det=ai_video(43%) dynamic
+01:04:11 INFO shot_034 02:50.400-02:53.467 det=still_motion(85%) planar
+01:04:26 INFO shot_035 02:53.467-02:58.100 det=still_motion(74%) planar
+01:04:32 INFO shot_036 02:58.100-03:08.267 det=ai_video(42%) dynamic
+01:04:45 INFO shot_037 03:08.267-03:14.833 det=cg_3d(51%) dynamic
+01:05:03 INFO shot_038 03:14.833-03:21.700 det=cg_3d(63%) dynamic
+01:05:14 INFO shot_039 03:21.700-03:23.700 det=still_motion(81%) planar
+01:05:28 INFO shot_040 03:23.700-03:27.533 det=cg_3d(50%) dynamic
+01:05:35 INFO shot_041 03:27.533-03:30.000 det=still_motion(85%) planar
+01:05:35 WARNING --vlm requested but no VLM config found (GEMINI_API_KEY / REA_VLM_*); continuing without it
+01:13:38 INFO separating speakers (vocal stem)
+01:14:19 INFO transcribing speech (vocal stem)
+01:14:47 INFO done in 2164.6s -> D:\Projects\AGY\Inbounds\rea\DgmivAHMu71\out\ref
+{
+  "out": "out\\ref",
+  "verdict": "Mixed production: 3D render 48% + still image + pan/zoom 41% + AI-generated video 11%; overlays: styled text, text labels, static graphics, static sticker, subtitles, title (composited in code / an editor); real material used: UI screenshot (7.7s); audio: voice + 13 sound effects; packaging: 139 subtitle lines, styled text ×3, title ×1, text labels ×23, stickers / GIFs ×1, 5 sound effects land on text / sticker pops",
+  "shots": 41,
+  "confidence": 0.611,
+  "vlm": "VLM requested but no configuration found, so this run had no VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+  "report": "out\\ref\\report.html",
+  "next": "3 shots have not been through an image model yet and stay unconfirmed: an agent that can see images runs rea-video review out\\ref, looks at the frames and runs apply-review before answering whether it is AI; an agent that cannot should configure a VLM and rerun with --vlm"
+}

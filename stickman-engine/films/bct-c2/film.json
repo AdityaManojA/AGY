@@ -1,0 +1,325 @@
+{
+  "slug": "bct-c2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 12,
+      "maxBlur": 12
+    }
+  },
+  "cast": {
+    "hero": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#1e2436",
+      "hair": "sidepart",
+      "extras": ["collar"]
+    },
+    "rival": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#141519",
+      "hair": "sidepart",
+      "extras": ["collar"]
+    },
+    "thief": {
+      "body": "bean",
+      "bodyH": 1.04,
+      "color": "#4a3b5a",
+      "hat": "slouchhat",
+      "extras": ["collar"]
+    },
+    "captain": {
+      "body": "bean",
+      "bodyH": 1.05,
+      "color": "#22242a",
+      "hair": "sidepart",
+      "extras": ["collar"]
+    },
+    "teen": {
+      "body": "bean",
+      "bodyH": 0.92,
+      "color": "#8a6a4a",
+      "hat": "flatcap",
+      "extras": ["collar"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.0,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 8.5,
+        "arrive": {
+          "from": { "pos": [641.8, 2.2, 7.6], "target": [640.0, 1.3, -1.8] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [641.6, 2.1, 7.1], "target": [640.0, 1.3, -1.8] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "teen",
+          "at": "corridor.q1",
+          "poses": [{ "t": 0.0, "pose": "shrug" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        },
+        {
+          "id": "rival",
+          "at": "corridor.q2",
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "worried", "mouth": "line" }]
+        },
+        {
+          "id": "thief",
+          "at": "corridor.q3",
+          "poses": [{ "t": 0.0, "pose": "handonhip" }],
+          "faces": [{ "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }]
+        },
+        {
+          "id": "captain",
+          "at": "corridor.q4",
+          "poses": [{ "t": 0.0, "pose": "armscrossed" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "smirk" }]
+        },
+        {
+          "id": "hero",
+          "at": "corridor.q5",
+          "poses": [{ "t": 0.0, "pose": "stomp" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "rift",
+          "anim": [{ "t": 0.5, "do": "rift", "at": "corridor.door", "from": [-1.2, 2.1, 0.5], "to": [1.2, 0.7, 0.5] }]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 2.0,
+      "t1": 4.0,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 38,
+        "focus": 4.12,
+        "arrive": {
+          "from": { "pos": [640.4, 1.45, -0.4], "target": [640.0, 1.25, -5.2] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [640.4, 1.4, -0.8], "target": [640.0, 1.25, -5.2] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "captain",
+          "at": "corridor.door",
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" },
+            { "t": 0.45, "eyes": "wide", "brows": "raised", "mouth": "o" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "bathdoor",
+          "anim": [{ "t": 0.4, "do": "blast" }]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 4.0,
+      "t1": 6.0,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 5.54,
+        "arrive": {
+          "from": { "pos": [640.6, 1.6, 1.1], "target": [640.0, 1.35, -5.2] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [640.6, 1.55, 0.6], "target": [640.0, 1.35, -5.2] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "captain",
+          "at": "corridor.door",
+          "poses": [{ "t": 0.0, "pose": "armscrossed" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "line" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "bathdoor",
+          "anim": [{ "t": 0.0, "do": "wreck" }]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 6.0,
+      "t1": 8.0,
+      "set": "clover",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 10.5,
+        "arrive": {
+          "from": { "pos": [720.0, 2.5, 13.0], "target": [719.6, 2.5, -2.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [720.0, 2.4, 12.4], "target": [719.6, 2.5, -2.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "hero",
+          "at": "yard.asta",
+          "poses": [{ "t": 0.0, "pose": "shout" }],
+          "faces": [{ "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "o" }]
+        },
+        {
+          "id": "teen",
+          "at": "yard.noelle",
+          "poses": [{ "t": 0.0, "pose": "shrug" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        },
+        {
+          "id": "thief",
+          "at": "yard.magna",
+          "poses": [{ "t": 0.0, "pose": "point" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "angryv", "mouth": "smirk" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "golem",
+          "anim": [
+            { "t": 0.0, "do": "walk", "dur": 0.8, "from": [716.4, 0, -5.2], "to": "yard.golem" },
+            { "t": 0.85, "do": "punch" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 8.0,
+      "t1": 10.0,
+      "set": "clover",
+      "setOpts": {},
+      "light": "golden-hour",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 11.5,
+        "arrive": {
+          "from": { "pos": [720.0, 2.5, 13.0], "target": [719.6, 2.5, -2.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [720.0, 2.4, 12.4], "target": [719.6, 2.5, -2.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "hero",
+          "at": "yard.asta",
+          "poses": [{ "t": 0.0, "pose": "armswide" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" }]
+        },
+        {
+          "id": "teen",
+          "at": "yard.noelle",
+          "poses": [{ "t": 0.0, "pose": "shrug" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" }]
+        },
+        {
+          "id": "thief",
+          "at": "yard.magna",
+          "poses": [{ "t": 0.0, "pose": "stand" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "raised", "mouth": "o" }]
+        }
+      ],
+      "props": [
+        {
+          "id": "rift",
+          "anim": [{ "t": 0.3, "do": "rift", "at": "yard.golem", "from": [-2.5, 4.4, 1.5], "to": [2.5, 1.9, 1.5] }]
+        },
+        {
+          "id": "golem",
+          "anim": [{ "t": 0.6, "do": "split" }]
+        },
+        {
+          "id": "hill",
+          "anim": [{ "t": 1.2, "do": "split" }]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 10.0,
+      "t1": 12.0,
+      "set": "clover",
+      "setOpts": {},
+      "light": "day-interior-window",
+      "transitionIn": { "type": "cut" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "focus": 7.5,
+        "arrive": {
+          "from": { "pos": [800.4, 2.1, 7.6], "target": [800.1, 1.8, -2.5] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [800.4, 2.0, 7.1], "target": [800.1, 1.8, -2.5] },
+        "drift": { "push": 0.02, "rollDeg": 0.2 }
+      },
+      "actors": [
+        {
+          "id": "hero",
+          "at": "toiletroom.scrub",
+          "poses": [{ "t": 0.0, "pose": "shrug" }],
+          "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "o" }]
+        },
+        {
+          "id": "captain",
+          "at": "toiletroom.door",
+          "poses": [{ "t": 0.0, "pose": "armscrossed" }],
+          "faces": [{ "t": 0.0, "eyes": "squint", "brows": "flat", "mouth": "smirk" }]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

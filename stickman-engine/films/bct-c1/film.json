@@ -1,0 +1,234 @@
+{
+  "slug": "bct-c1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 10
+    }
+  },
+  "cast": {
+    "yami": {
+      "body": "bean",
+      "bodyH": 1.12,
+      "color": "#22242a",
+      "hair": "slickback",
+      "extras": ["stubble", "bullsrobe", "sash"]
+    },
+    "noelle": {
+      "body": "bean",
+      "bodyH": 0.92,
+      "color": "#5c3a78",
+      "hair": "twintails",
+      "extras": ["bullsrobe"]
+    },
+    "magna": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#2a2a30",
+      "hair": "pompadour",
+      "extras": ["sunglasses", "bullsrobe"]
+    },
+    "asta": {
+      "body": "bean",
+      "bodyH": 0.9,
+      "color": "#1e2436",
+      "hair": "astaspikes",
+      "extras": ["headband", "bullsrobe"]
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.5,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.4,
+        "arrive": {
+          "from": { "pos": [0, 1.18, 7.2], "target": [0, 1.04, 1.6] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.16, 7.0], "target": [0, 1.04, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "yami",
+          "at": "center",
+          "offset": [-0.18, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "readpaper" },
+            { "t": 1.2, "pose": "onehandslash" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "flat", "mouth": "line", "extras": ["newspaper"] },
+            { "t": 1.2, "eyes": "angry", "brows": "angryv", "mouth": "clench", "extras": ["newspaper", "katana"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s02",
+      "t0": 2.5,
+      "t1": 5.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.4,
+        "arrive": {
+          "from": { "pos": [0, 1.16, 7.2], "target": [0, 1.04, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 1.14, 7.0], "target": [0, 1.04, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "noelle",
+          "at": "center",
+          "offset": [-0.46, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "castspell" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "determined", "brows": "angryv", "mouth": "openshout" },
+            { "t": 1.2, "eyes": "angry", "brows": "furious", "mouth": "clench" }
+          ]
+        },
+        {
+          "id": "magna",
+          "at": "center",
+          "offset": [0.46, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "castspell" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "angryv", "mouth": "grinteeth" },
+            { "t": 1.2, "eyes": "angry", "brows": "furious", "mouth": "openshout" }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s03",
+      "t0": 5.0,
+      "t1": 7.5,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 45,
+        "focus": 5.4,
+        "arrive": {
+          "from": { "pos": [0, 0.92, 7.2], "target": [0, 0.78, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 0.90, 7.0], "target": [0, 0.78, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "center",
+          "offset": [-0.10, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "scrub" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "grimace", "extras": ["gloves", "scrubbrush", "sweatdrop"] },
+            { "t": 1.2, "eyes": "angry", "brows": "furious", "mouth": "openshout", "extras": ["gloves", "scrubbrush", "sweatbig"] }
+          ]
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s04",
+      "t0": 7.5,
+      "t1": 10.0,
+      "set": "placeholder",
+      "setOpts": {},
+      "light": "exterior-sunny",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "focus": 6.2,
+        "arrive": {
+          "from": { "pos": [0, 0.96, 8.0], "target": [0, 0.85, 1.6] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [0, 0.94, 7.8], "target": [0, 0.85, 1.6] },
+        "drift": { "push": 0.03, "rollDeg": 0.4 }
+      },
+      "actors": [
+        {
+          "id": "asta",
+          "at": "center",
+          "offset": [-1.14, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "happy", "brows": "raised", "mouth": "bigsmile" }
+          ]
+        },
+        {
+          "id": "noelle",
+          "at": "center",
+          "offset": [-0.38, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "oneup", "mouth": "smirk" }
+          ]
+        },
+        {
+          "id": "magna",
+          "at": "center",
+          "offset": [0.38, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "smug", "brows": "raised", "mouth": "grinteeth" }
+          ]
+        },
+        {
+          "id": "yami",
+          "at": "center",
+          "offset": [1.14, 0, 1.6],
+          "poses": [
+            { "t": 0.0, "pose": "stand" }
+          ],
+          "faces": [
+            { "t": 0.0, "eyes": "dot", "brows": "flat", "mouth": "line" }
+          ]
+        }
+      ],
+      "props": []
+    }
+  ]
+}

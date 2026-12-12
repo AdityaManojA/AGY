@@ -1,0 +1,30 @@
+15:01:52 INFO video T8PLPnh06Xo.mp4 1920x1080 60.00fps 33.97s
+C:\Users\adity\.venvs\rea-video\Lib\site-packages\numpy\lib\_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+C:\Users\adity\.venvs\rea-video\Lib\site-packages\numpy\lib\_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+15:02:08 INFO detected 9 shots
+15:02:13 INFO separating stems (vocals / music) in the background
+15:02:14 INFO packaging layer: subtitle timeline, 花字, stickers
+15:11:40 INFO shot_001 00:00.000-00:01.317 det=ai_video(58%) mostly_static
+15:11:42 INFO shot_002 00:01.317-00:04.817 det=live_action(61%) dynamic
+15:11:44 INFO shot_003 00:04.817-00:09.783 det=live_action(45%) dynamic
+15:11:45 INFO shot_004 00:09.783-00:10.900 det=live_action(64%) dynamic
+15:11:47 INFO shot_005 00:10.900-00:14.850 det=live_action(63%) dynamic
+15:11:49 INFO shot_006 00:14.850-00:19.017 det=ai_video(62%) dynamic
+15:11:50 INFO shot_007 00:19.017-00:19.900 det=ai_video(62%) dynamic
+15:11:56 INFO shot_008 00:19.900-00:25.283 det=code_render(73%) dynamic
+15:11:58 INFO shot_009 00:25.283-00:33.967 det=ai_video(67%) dynamic
+15:11:58 INFO separating speakers (vocal stem)
+15:12:17 INFO transcribing speech (vocal stem)
+15:12:31 INFO rendered shots: scenes, full-size frames and the drawn layer (frames/)
+15:12:52 INFO done in 659.4s -> D:\Projects\AGY\research\gojo-purple\out\hp200
+{
+  "out": "out\\hp200",
+  "verdict": "Mixed production: live action or AI, to confirm 84% + code / template render 16%; overlays: styled text, text labels, subtitles, title (composited in code / an editor); real material used: live footage (whether it is filmed at all, and own footage or a film / drama clip, confirm by looking) (14.4s), UI screenshot (5.4s); audio: music 147.7BPM (to confirm, leaning stock library music) + 10 sound effects; packaging: styled text ×18, text labels ×47, 6 sound effects land on text / sticker pops",
+  "shots": 9,
+  "confidence": 0.547,
+  "vlm": "No VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. An agent that can see images: run rea-video review, look at each shot and merge with apply-review; otherwise configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+  "report": "out\\hp200\\report.html",
+  "next": "8 shots have not been through an image model yet and stay unconfirmed: an agent that can see images runs rea-video review out\\hp200, looks at the frames and runs apply-review before answering whether it is AI; an agent that cannot should configure a VLM and rerun with --vlm"
+}

@@ -1,0 +1,192 @@
+{
+  "story_duration": 31.1,
+  "manga0": 31.1,
+  "beat": 0.5108,
+  "manga_beat": 0.5341,
+  "manga_beats": 22,
+  "manga_len": 11.75,
+  "end_card": 1.3,
+  "total": 44.15,
+  "duration": 44.15,
+  "phonk": {
+    "id": "mD0Wp1XH6Xk",
+    "title": "SLAVA FUNK x ASTA (Slowed & Reverb)",
+    "bpm": 117.45,
+    "beat": 0.5108,
+    "song_drop": 21.2309,
+    "song_enter": 13.2309,
+    "film_enter": 23.1,
+    "bc_fade_start": 28.0892,
+    "bc_fade_end": 30.5892,
+    "drop_at": 31.1
+  },
+  "levels": {
+    "vo_active_rms_dbfs": -16.0,
+    "bc_gain_db": -4.28,
+    "bc_pre_fade_rms_dbfs": -26.17,
+    "bc_fade_window_rms_dbfs": -29.3,
+    "phonk_build_gain_db": -13.79,
+    "phonk_drop_boost_db": 8.0,
+    "phonk_build_rms_dbfs": -29.95,
+    "phonk_drop_rms_dbfs": -12.38,
+    "music_story_rms_dbfs": -25.95,
+    "music_manga_rms_dbfs": -12.38
+  },
+  "stems": {
+    "mix": "audio/mix2.wav",
+    "music": "audio/music2.wav",
+    "voice": "audio/vo2.wav",
+    "black_catcher": "audio/bc2.wav",
+    "phonk": "audio/phonk2.wav",
+    "sfx": "audio/sfx2.wav"
+  },
+  "shifts": {
+    "s3": 3.966,
+    "s4": 10.23
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 3.05,
+      "on": "In (this world)",
+      "set": "yard"
+    },
+    {
+      "id": "s02",
+      "t0": 3.05,
+      "t1": 4.99,
+      "on": "I'm (Asta)",
+      "set": "corridor"
+    },
+    {
+      "id": "s03",
+      "t0": 4.99,
+      "t1": 7.75,
+      "on": "And (he mostly)",
+      "set": "corridor"
+    },
+    {
+      "id": "s04",
+      "t0": 7.75,
+      "t1": 11.05,
+      "on": "Captain (Yami has)",
+      "set": "corridor"
+    },
+    {
+      "id": "s05",
+      "t0": 11.05,
+      "t1": 13.25,
+      "on": "Yesterday",
+      "set": "yard"
+    },
+    {
+      "id": "s06",
+      "t0": 13.25,
+      "t1": 14.8,
+      "on": "Noelle's",
+      "set": "yard"
+    },
+    {
+      "id": "s07",
+      "t0": 14.8,
+      "t1": 16.32,
+      "on": "Magna's",
+      "set": "yard"
+    },
+    {
+      "id": "s08",
+      "t0": 16.32,
+      "t1": 17.78,
+      "on": "I (went through)",
+      "set": "hideout"
+    },
+    {
+      "id": "s09",
+      "t0": 17.78,
+      "t1": 19.9,
+      "on": "Then (it punched)",
+      "set": "corridor"
+    },
+    {
+      "id": "s10",
+      "t0": 19.9,
+      "t1": 22.564,
+      "on": "Captain (Yami walked out)",
+      "set": "corridor"
+    },
+    {
+      "id": "s11",
+      "t0": 22.564,
+      "t1": 23.544,
+      "on": "newspaper (Dimension Slash)",
+      "set": "yard"
+    },
+    {
+      "id": "s12",
+      "t0": 23.544,
+      "t1": 26.117,
+      "on": "The (boss split)",
+      "set": "yard"
+    },
+    {
+      "id": "s13",
+      "t0": 26.117,
+      "t1": 28.583,
+      "on": "Then (he looked at the hole)",
+      "set": "corridor"
+    },
+    {
+      "id": "s14",
+      "t0": 28.583,
+      "t1": 29.586,
+      "on": "Then (he looked at me)",
+      "set": "corridor"
+    },
+    {
+      "id": "s15",
+      "t0": 29.586,
+      "t1": 30.15,
+      "on": "40 toilets reveal",
+      "set": "toilet"
+    },
+    {
+      "id": "s16",
+      "t0": 30.15,
+      "t1": 31.1,
+      "on": "scrubbing",
+      "set": "toilet"
+    }
+  ],
+  "events": {
+    "slash1": 0.2,
+    "rift1": 0.35,
+    "yami_walk_bg": 3.05,
+    "rift2": 5.8,
+    "yami_enter": 6.4,
+    "queue_jawdrop": 7.0,
+    "noelle_cast": 13.5,
+    "noelle_splash": 14.2,
+    "magna_cast": 15.0,
+    "magna_fizzle": 15.6,
+    "walls": [
+      16.6,
+      16.9,
+      17.2
+    ],
+    "fist": 18.3,
+    "door_blast": 18.4,
+    "yami_walk_out": 20.5,
+    "yami_read": 21.4,
+    "slash2": 22.984,
+    "rift3": 23.224,
+    "flash2": 23.324,
+    "golem_split": 23.934,
+    "hill_split": 25.334,
+    "trio_jawdrop": 25.434,
+    "door_wreck": 26.084,
+    "yami_look_hole": 26.834,
+    "glare": 28.934,
+    "scrub_sfx": 30.17
+  }
+}

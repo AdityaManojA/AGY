@@ -1,0 +1,3 @@
+cues_phonk2.json: {"drop": 39.455, "beat": 0.6037, "manga0": 40.662, "total": 55.24, "phonk_entry": 27.381, "phonk_song_start": 35.365, "song_drop": 48.646}
+loudnorm stats: {"input_i": "-11.92", "input_tp": "-0.38", "input_lra": "8.60", "input_thresh": "-22.10", "output_i": "-12.70", "output_tp": "-1.50", "output_lra": "5.40", "output_thresh": "-22.81", "normalization_type": "dynamic", "target_offset": "-1.30"}
+exact_scale=0.82118 (pre-norm base_rms=-16.57 dB, vo_act_rms=-15.67 dB)

@@ -1552,6 +1552,222 @@ export function createFaceLayer(H) {
     g.add(dashMesh);
   });
 
+  // Timed bruised in film.json: include "bruised" in an actor's face key extras array (off by default when omitted):
+  //   "faces": [{ "t": 0.0, "eyes": "wide", "brows": "worried", "mouth": "wobble", "extras": ["bruised"] }]
+  // One swollen purple eye half closed + small beige plaster on the forehead.
+  reg(extrasMap, 'bruised', (g) => {
+    const cx = -eyeX;
+    const cy = eyeY;
+
+    // Swollen purple bruise halo around left eye (behind eye/lid)
+    const bruiseOuter = makeCircleMesh(0.135 * H, 0x8d5ca6, -0.0004, -1.6);
+    bruiseOuter.position.set(cx, cy - 0.006 * H, -0.0004);
+    bruiseOuter.scale.set(1.06, 0.80, 1);
+    g.add(bruiseOuter);
+
+    const bruiseDeep = makeCircleMesh(0.098 * H, 0x6b3e82, -0.0002, -1.8);
+    bruiseDeep.position.set(cx, cy - 0.036 * H, -0.0002);
+    bruiseDeep.scale.set(1.08, 0.56, 1);
+    g.add(bruiseDeep);
+
+    // Half-closed swollen upper eyelid masking upper half of the bruised eye
+    const lidMask = makeFilledShape([
+      [cx - 0.120 * H, cy + 0.005 * H],
+      [cx + 0.120 * H, cy - 0.006 * H],
+      [cx + 0.120 * H, cy + 0.130 * H],
+      [cx - 0.120 * H, cy + 0.130 * H],
+    ], 0xdfd0eb, 0.0019, -3.1);
+    g.add(lidMask);
+
+    g.add(makeArcStroke([
+      [cx - 0.118 * H, cy + 0.005 * H],
+      [cx, cy - 0.002 * H],
+      [cx + 0.118 * H, cy - 0.006 * H],
+    ], strokeW * 1.0, ink, 0.0021, -3.2));
+
+    g.add(makeArcStroke([
+      [cx - 0.085 * H, cy - 0.055 * H],
+      [cx, cy - 0.078 * H],
+      [cx + 0.085 * H, cy - 0.055 * H],
+    ], strokeW * 0.55, 0x542e69, 0.0012, -2.5));
+
+    // Small beige plaster on forehead (clear of brows and blondebob side fringe)
+    const plaster = new THREE.Group();
+    plaster.position.set(-0.11 * H, 0.245 * H, 0.0014);
+    plaster.rotation.z = 0.18;
+    const pOut = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.176 * H, 0.082 * H),
+      makeInkMaterial(ink, { offsetFactor: -2.2, offsetUnits: -2.2 })
+    );
+    const pBase = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.156 * H, 0.064 * H),
+      makeInkMaterial(0xe6c89c, { offsetFactor: -2.4, offsetUnits: -2.4 })
+    );
+    pBase.position.z = 0.0002;
+    const pPad = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.068 * H, 0.050 * H),
+      makeInkMaterial(0xf3e5ce, { offsetFactor: -2.6, offsetUnits: -2.6 })
+    );
+    pPad.position.z = 0.0004;
+    plaster.add(pOut, pBase, pPad);
+    for (const px of [-0.055 * H, 0.055 * H]) {
+      for (const py of [-0.015 * H, 0.015 * H]) {
+        const dot = makeCircleMesh(0.007 * H, 0xb59568, 0.0005, -2.7);
+        dot.position.set(px, py, 0.0005);
+        plaster.add(dot);
+      }
+    }
+    g.add(plaster);
+  });
+
+  // Black Bulls headband across forehead with gold oval emblem (persistent via cast.extras or timed via face.extras)
+  reg(extrasMap, 'headband', (g) => {
+    const pad = 0.018 * H;
+    const makeBandPts = (extraPad) => {
+      const pts = [];
+      const steps = 10;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const x = (-0.43 - extraPad * 0.6) * H + u * (0.86 + extraPad * 1.2) * H;
+        const arch = (1 - Math.pow((u - 0.5) * 2, 2)) * 0.018 * H;
+        pts.push([x, 0.236 * H + arch - extraPad]);
+      }
+      for (let i = steps; i >= 0; i--) {
+        const u = i / steps;
+        const x = (-0.41 - extraPad * 0.6) * H + u * (0.82 + extraPad * 1.2) * H;
+        const arch = (1 - Math.pow((u - 0.5) * 2, 2)) * 0.018 * H;
+        pts.push([x, 0.326 * H + arch + extraPad]);
+      }
+      return pts;
+    };
+    g.add(makeFilledShape(makeBandPts(pad), ink, 0.0002, -2.0));
+    g.add(makeFilledShape(makeBandPts(0), 0x1a1a1d, 0.0005, -2.2));
+
+    const embY = 0.298 * H;
+    const embOut = makeCircleMesh(0.056 * H, ink, 0.0008, -2.4, 24);
+    embOut.position.set(0, embY, 0.0008);
+    embOut.scale.set(1.25, 0.78, 1);
+    const embGold = makeCircleMesh(0.043 * H, 0xd4af37, 0.0010, -2.6, 24);
+    embGold.position.set(0, embY, 0.0010);
+    embGold.scale.set(1.25, 0.78, 1);
+    const embMark = makeFilledShape([
+      [-0.022 * H, embY + 0.014 * H],
+      [-0.010 * H, embY + 0.002 * H],
+      [0.010 * H, embY + 0.002 * H],
+      [0.022 * H, embY + 0.014 * H],
+      [0.014 * H, embY - 0.010 * H],
+      [0, embY - 0.016 * H],
+      [-0.014 * H, embY - 0.010 * H],
+    ], 0x1a1a1d, 0.0012, -2.8);
+    g.add(embOut, embGold, embMark);
+  });
+
+  // Black Form (timed via face.extras): one curved black horn on left (-X), cheek markings on left (-X), left eye glowing red
+  reg(extrasMap, 'blackform', (g) => {
+    // 1. Curved black horn on the left (-X) side of the head
+    const hornPts = [
+      [-0.22 * H, 0.31 * H],
+      [-0.31 * H, 0.44 * H],
+      [-0.41 * H, 0.59 * H],
+      [-0.47 * H, 0.75 * H],
+      [-0.37 * H, 0.65 * H],
+      [-0.26 * H, 0.50 * H],
+      [-0.14 * H, 0.34 * H],
+    ];
+    const hornOutPts = [
+      [-0.235 * H, 0.30 * H],
+      [-0.33 * H, 0.44 * H],
+      [-0.43 * H, 0.59 * H],
+      [-0.49 * H, 0.78 * H],
+      [-0.355 * H, 0.66 * H],
+      [-0.24 * H, 0.50 * H],
+      [-0.125 * H, 0.34 * H],
+    ];
+    g.add(makeFilledShape(hornOutPts, ink, 0.0010, -2.4));
+    g.add(makeFilledShape(hornPts, 0x141418, 0.0013, -2.6));
+    g.add(makeArcStroke([
+      [-0.20 * H, 0.37 * H],
+      [-0.32 * H, 0.54 * H],
+      [-0.42 * H, 0.68 * H],
+    ], strokeW * 0.42, 0xc92424, 0.0015, -2.8));
+
+    // 2. Jagged black anti-magic markings over the left (-X) cheek & temple (behind eyes)
+    const markPts = [
+      [-0.47 * H, -0.02 * H],
+      [-0.44 * H, 0.16 * H],
+      [-0.34 * H, 0.24 * H],
+      [-0.27 * H, 0.14 * H],
+      [-0.32 * H, 0.02 * H],
+      [-0.24 * H, -0.05 * H],
+      [-0.16 * H, -0.10 * H],
+      [-0.25 * H, -0.14 * H],
+      [-0.20 * H, -0.22 * H],
+      [-0.33 * H, -0.20 * H],
+      [-0.42 * H, -0.14 * H],
+    ];
+    g.add(makeFilledShape(markPts, 0x141418, -0.0008, -1.6));
+    g.add(makeArcStroke([
+      [-0.27 * H, 0.14 * H],
+      [-0.32 * H, 0.02 * H],
+      [-0.16 * H, -0.10 * H],
+      [-0.25 * H, -0.14 * H],
+      [-0.20 * H, -0.22 * H],
+    ], strokeW * 0.35, 0xa81c24, -0.0006, -1.7));
+
+    // 3. Left eye (-eyeX) glowing crimson red
+    const cx = -eyeX;
+    const cy = eyeY;
+    const glowMat = makeInkMaterial(0xff2828, {
+      transparent: true,
+      opacity: 0.46,
+      depthWrite: false,
+      offsetFactor: -3.0,
+      offsetUnits: -3.0,
+    });
+    const glow = new THREE.Mesh(new THREE.CircleGeometry(0.115 * H, 24), glowMat);
+    glow.position.set(cx, cy, 0.0028);
+    const eyeRing = makeCircleMesh(0.068 * H, ink, 0.0030, -3.6, 24);
+    eyeRing.position.set(cx, cy, 0.0030);
+    eyeRing.scale.set(1.06, 0.90, 1);
+    const redIris = makeCircleMesh(0.052 * H, 0xff2e2e, 0.0032, -3.8, 24);
+    redIris.position.set(cx, cy, 0.0032);
+    redIris.scale.set(1.02, 0.86, 1);
+    const slit = makeCircleMesh(0.022 * H, 0x160204, 0.0034, -4.0, 16);
+    slit.position.set(cx, cy, 0.0034);
+    slit.scale.set(0.52, 1.32, 1);
+    const glint = makeCircleMesh(0.010 * H, white, 0.0036, -4.2, 12);
+    glint.position.set(cx - 0.018 * H, cy + 0.016 * H, 0.0036);
+    g.add(glow, eyeRing, redIris, slit, glint);
+  });
+
+  // Devil eyes (timed via face.extras or cast.liebe.extras): red pupils on black sclera
+  reg(extrasMap, 'devileyes', (g) => {
+    for (const s of [-1, 1]) {
+      const cx = s * eyeX;
+      const cy = eyeY;
+      const tilt = -s * 0.14;
+      const cosT = Math.cos(tilt);
+      const sinT = Math.sin(tilt);
+      const rotPt = (lx, ly) => [cx + lx * cosT - ly * sinT, cy + lx * sinT + ly * cosT];
+      const scleraPts = [
+        rotPt(-0.095 * H, 0.008 * H),
+        rotPt(-0.045 * H, 0.058 * H),
+        rotPt(0.045 * H, 0.058 * H),
+        rotPt(0.095 * H, -0.008 * H),
+        rotPt(0.045 * H, -0.055 * H),
+        rotPt(-0.045 * H, -0.055 * H),
+      ];
+      g.add(makeFilledShape(scleraPts, 0x0e0e10, 0.0029, -3.5));
+      const redPupil = makeCircleMesh(0.036 * H, 0xd92b2b, 0.0032, -3.8, 20);
+      redPupil.position.set(cx, cy, 0.0032);
+      const slit = makeCircleMesh(0.016 * H, 0x140204, 0.0034, -4.0, 14);
+      slit.position.set(cx, cy, 0.0034);
+      slit.scale.set(0.54, 1.35, 1);
+      const glint = makeCircleMesh(0.009 * H, white, 0.0036, -4.2, 12);
+      glint.position.set(cx - 0.014 * H, cy + 0.014 * H, 0.0036);
+      g.add(redPupil, slit, glint);
+    }
+  });
 
   function setGroup(map, key, fallback) {
     const k = normKey(key);
