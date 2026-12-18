@@ -1,0 +1,3425 @@
+{
+  "slug": "marathon-1904",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": {
+    "vo": "films/marathon-1904/audio/vo.wav",
+    "mix": "films/marathon-1904/audio/mix.wav"
+  },
+  "captions": {
+    "font": "Poppins-ExtraBold",
+    "lineHeightPx": 82,
+    "centerY": 0.705,
+    "fill": "#FDFCFB",
+    "stroke": "#0a0204",
+    "strokePx": 7,
+    "shadowPx": 10,
+    "maxWordsPerCard": 2
+  },
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 8
+    }
+  },
+  "cards": [
+    {
+      "t0": 0.0,
+      "t1": 5.0,
+      "kind": "title",
+      "text": "The worst {OLYMPIC} race ever run",
+      "size": 70,
+      "y": 0.2
+    },
+    {
+      "t0": 5.1,
+      "t1": 7.05,
+      "kind": "badge",
+      "text": "MILE 12",
+      "x": 0.38,
+      "y": 0.14,
+      "accent": "#f08a24"
+    },
+    {
+      "t0": 7.1,
+      "t1": 8.45,
+      "kind": "badge",
+      "text": "90°F",
+      "x": 0.42,
+      "y": 0.14,
+      "accent": "#ff5a36"
+    },
+    {
+      "t0": 13.1,
+      "t1": 15.35,
+      "kind": "badge",
+      "text": "NO WATER",
+      "x": 0.365,
+      "y": 0.14,
+      "accent": "#e0483a"
+    },
+    {
+      "t0": 17.3,
+      "t1": 19.35,
+      "kind": "badge",
+      "text": "MILE 9",
+      "x": 0.395,
+      "y": 0.14,
+      "accent": "#ffe14a"
+    },
+    {
+      "t0": 29.15,
+      "t1": 30.3,
+      "kind": "badge",
+      "text": "4th",
+      "x": 0.43,
+      "y": 0.14,
+      "accent": "#7ee868"
+    },
+    {
+      "t0": 44.1,
+      "t1": 46.0,
+      "kind": "badge",
+      "text": "14 / 32 FINISHED",
+      "x": 0.28,
+      "y": 0.14,
+      "accent": "#ffe14a"
+    }
+  ],
+  "cast": {
+    "otto": {
+      "body": "bean",
+      "bodyH": 0.9,
+      "color": "#587a3a",
+      "hair": "tuft",
+      "hat": "strawhat",
+      "extras": [
+        "braces"
+      ]
+    },
+    "lorz": {
+      "body": "bean",
+      "bodyH": 0.98,
+      "color": "#c94a38",
+      "hair": "sidepart",
+      "extras": [
+        "badge"
+      ]
+    },
+    "carvajal": {
+      "body": "bean",
+      "bodyH": 0.94,
+      "color": "#456894",
+      "hair": "curlybrown",
+      "hat": "flatcap",
+      "extras": [
+        "moustachecurl",
+        "braces"
+      ]
+    },
+    "hicks": {
+      "body": "bean",
+      "bodyH": 0.96,
+      "color": "#2f6b9c",
+      "hair": "sidepart",
+      "extras": [
+        "badge"
+      ]
+    },
+    "organiser": {
+      "body": "capsule-tall",
+      "bodyH": 1.06,
+      "color": "#3e3b4a",
+      "hair": "sidepart",
+      "hat": "bowler",
+      "extras": [
+        "suit",
+        "tie",
+        "moustachecurl"
+      ]
+    },
+    "trainer1": {
+      "body": "burly",
+      "bodyH": 1.0,
+      "color": "#6b4c35",
+      "hair": "greysidepart",
+      "hat": "bowler",
+      "extras": [
+        "suit"
+      ]
+    },
+    "trainer2": {
+      "body": "bean",
+      "bodyH": 1.0,
+      "color": "#4f5d6b",
+      "hair": "sidepart",
+      "hat": "bowler",
+      "extras": [
+        "collar",
+        "tie"
+      ]
+    },
+    "driver": {
+      "body": "bean",
+      "bodyH": 0.98,
+      "color": "#7a5c38",
+      "hair": "sidepart",
+      "hat": "flatcap",
+      "extras": [
+        "collar"
+      ]
+    },
+    "official": {
+      "body": "capsule-tall",
+      "bodyH": 1.04,
+      "color": "#4f5662",
+      "hair": "sidepart",
+      "hat": "bowler",
+      "extras": [
+        "suit",
+        "tie"
+      ]
+    },
+    "runner1": {
+      "body": "bean",
+      "bodyH": 0.96,
+      "color": "#d99226",
+      "hair": "tuft"
+    },
+    "runner2": {
+      "body": "bean",
+      "bodyH": 0.95,
+      "color": "#4e8a5b",
+      "hair": "blondtuft"
+    },
+    "runner3": {
+      "body": "bean",
+      "bodyH": 0.97,
+      "color": "#8a4b76",
+      "hair": "curly"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 2.15,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.45,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s01",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            -1.5,
+            -1.5,
+            9.0
+          ],
+          "keepClear": [
+            [
+              -3.25,
+              -3.75,
+              1.1
+            ],
+            [
+              -2.0,
+              -4.1,
+              1.3
+            ]
+          ],
+          "cameraClear": [
+            [
+              0.6,
+              2.4,
+              1.8
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "open"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 21,
+        "arrive": {
+          "from": {
+            "pos": [
+              0.8,
+              1.52,
+              2.7
+            ],
+            "target": [
+              -1.8,
+              1.05,
+              -3.6
+            ]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            0.6,
+            1.48,
+            2.4
+          ],
+          "target": [
+            -1.8,
+            1.05,
+            -3.6
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 6.5
+      },
+      "actors": [
+        {
+          "id": "otto",
+          "at": "well",
+          "scale": 0.9,
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "wave"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "proud"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "horn"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 2.15,
+      "t1": 5.09,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.45,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s02",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            -2.5,
+            -2.5,
+            6.0
+          ],
+          "keepClear": [
+            [
+              -3.25,
+              -3.75,
+              1.1
+            ],
+            [
+              -2.0,
+              -4.1,
+              1.3
+            ]
+          ],
+          "cameraClear": [
+            [
+              -2.15,
+              -0.9,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "arrive": {
+          "from": {
+            "pos": [
+              -2.05,
+              1.18,
+              -0.55
+            ],
+            "target": [
+              -2.58,
+              1.0,
+              -3.65
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            -2.15,
+            1.16,
+            -0.9
+          ],
+          "target": [
+            -2.58,
+            1.0,
+            -3.65
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.3
+        },
+        "focus": 2.95
+      },
+      "actors": [
+        {
+          "id": "otto",
+          "at": "well",
+          "scale": 0.9,
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "handonhip"
+            },
+            {
+              "t": 1.4,
+              "pose": "holdup"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "proud"
+            },
+            {
+              "t": 1.3,
+              "expr": "laughing"
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s03",
+      "t0": 5.09,
+      "t1": 7.08,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.45,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s03",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.05,
+          "area": [
+            -2.5,
+            -2.8,
+            5.5
+          ],
+          "keepClear": [
+            [
+              -3.25,
+              -3.75,
+              1.1
+            ],
+            [
+              -2.0,
+              -4.1,
+              1.3
+            ]
+          ],
+          "cameraClear": [
+            [
+              -2.4,
+              -1.65,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [
+              -2.3,
+              1.15,
+              -1.35
+            ],
+            "target": [
+              -2.75,
+              1.0,
+              -3.6
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            -2.4,
+            1.14,
+            -1.65
+          ],
+          "target": [
+            -2.75,
+            1.0,
+            -3.6
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 2.13
+      },
+      "actors": [
+        {
+          "id": "otto",
+          "at": "well",
+          "scale": 0.9,
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "point"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "proud"
+            },
+            {
+              "t": 1.0,
+              "expr": "confused"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.9,
+          "name": "drip"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 7.08,
+      "t1": 8.47,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.75,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s04",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            -0.5,
+            1.0,
+            10.0
+          ],
+          "keepClear": [
+            [
+              1.8,
+              1.6,
+              1.1
+            ],
+            [
+              -4.5,
+              0.7,
+              1.1
+            ],
+            [
+              -2.7,
+              0.45,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              4.2,
+              7.0,
+              1.8
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 21,
+        "arrive": {
+          "from": {
+            "pos": [
+              4.6,
+              1.48,
+              7.6
+            ],
+            "target": [
+              -0.8,
+              1.18,
+              -0.8
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            4.2,
+            1.42,
+            7.0
+          ],
+          "target": [
+            -0.8,
+            1.18,
+            -0.8
+          ]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 0.3
+        },
+        "focus": 6.0
+      },
+      "actors": [
+        {
+          "id": "runner1",
+          "at": "road.wide",
+          "offset": [
+            1.8,
+            0,
+            1.6
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "grabhead"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "dizzy",
+              "extras": [
+                "sweatbig",
+                "redface"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "runner2",
+          "at": "road.wide",
+          "offset": [
+            -4.5,
+            0,
+            0.7
+          ],
+          "travel": [
+            1.8,
+            0,
+            -0.25
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "scared",
+              "extras": [
+                "sweatbig"
+              ]
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s05",
+      "t0": 8.47,
+      "t1": 11.45,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "driving",
+        "dust": 1.0,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s05",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            -1.5,
+            0.5,
+            13.0
+          ],
+          "keepClear": [
+            [
+              -8.5,
+              1.3,
+              1.2
+            ],
+            [
+              -4.0,
+              0.6,
+              1.2
+            ],
+            [
+              -10.8,
+              1.7,
+              1.2
+            ],
+            [
+              -6.6,
+              1.05,
+              1.2
+            ],
+            [
+              0.0,
+              0.0,
+              2.5
+            ]
+          ],
+          "cameraClear": [
+            [
+              0.5,
+              11.8,
+              2.2
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "track",
+        "follow": "car",
+        "mm": 40,
+        "arrive": {
+          "from": {
+            "pos": [
+              -1.0,
+              2.0,
+              12.4
+            ],
+            "target": [
+              -5.0,
+              1.25,
+              0.8
+            ]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            0.5,
+            1.9,
+            11.8
+          ],
+          "target": [
+            0.0,
+            1.25,
+            0.0
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 11.8
+      },
+      "actors": [
+        {
+          "id": "driver",
+          "ride": {
+            "prop": "car",
+            "seat": "front"
+          },
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "smug"
+            }
+          ]
+        },
+        {
+          "id": "official",
+          "ride": {
+            "prop": "car",
+            "seat": "back"
+          },
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "proud"
+            }
+          ]
+        },
+        {
+          "id": "runner1",
+          "at": "road.wide",
+          "offset": [
+            -8.5,
+            0,
+            1.3
+          ],
+          "travel": [
+            4.5,
+            0,
+            -0.7
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "scared"
+            }
+          ]
+        },
+        {
+          "id": "runner2",
+          "at": "road.wide",
+          "offset": [
+            -10.8,
+            0,
+            1.7
+          ],
+          "travel": [
+            4.2,
+            0,
+            -0.65
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "dizzy"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "car",
+          "anim": [
+            {
+              "t": 0.0,
+              "do": "drive",
+              "dur": 2.98,
+              "from": 0.4,
+              "to": 0.58
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "truckEngine"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 11.45,
+      "t1": 13.02,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "driving",
+        "dust": 0.8,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s06",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            -3.0,
+            0.5,
+            6.0
+          ],
+          "keepClear": [
+            [
+              -3.8,
+              0.55,
+              1.05
+            ],
+            [
+              -3.05,
+              0.45,
+              1.05
+            ]
+          ],
+          "cameraClear": [
+            [
+              -3.3,
+              2.95,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 6
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "arrive": {
+          "from": {
+            "pos": [
+              -3.2,
+              1.18,
+              3.25
+            ],
+            "target": [
+              -3.45,
+              1.1,
+              0.5
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            -3.3,
+            1.16,
+            2.95
+          ],
+          "target": [
+            -3.45,
+            1.1,
+            0.5
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.4
+        },
+        "focus": 2.5
+      },
+      "actors": [
+        {
+          "id": "runner1",
+          "at": "road.wide",
+          "offset": [
+            -3.8,
+            0,
+            0.55
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "hiccup"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "dizzy",
+              "extras": [
+                "sweatbig"
+              ]
+            },
+            {
+              "t": 0.7,
+              "expr": "scared",
+              "extras": [
+                "sweatbig"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "runner2",
+          "at": "road.wide",
+          "offset": [
+            -3.05,
+            0,
+            0.45
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "grabhead"
+            },
+            {
+              "t": 0.75,
+              "pose": "hiccup"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "crying"
+            },
+            {
+              "t": 0.8,
+              "expr": "dizzy"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "car",
+          "anim": [
+            {
+              "t": 0.0,
+              "do": "drive",
+              "dur": 1.57,
+              "from": 0.56,
+              "to": 0.65
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s07",
+      "t0": 13.02,
+      "t1": 15.49,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.55,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s07",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            0.0,
+            0.0,
+            6.0
+          ],
+          "keepClear": [
+            [
+              0.0,
+              0.0,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              0.15,
+              2.85,
+              1.6
+            ]
+          ],
+          "props": [
+            {
+              "kind": "barrels",
+              "count": 3,
+              "area": [
+                0.95,
+                -1.25,
+                0.55
+              ]
+            },
+            {
+              "kind": "crates",
+              "count": 2,
+              "area": [
+                -0.85,
+                -1.25,
+                0.55
+              ]
+            }
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "wipeForeground",
+        "frames": 6,
+        "dir": "right"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 30,
+        "arrive": {
+          "from": {
+            "pos": [
+              0.25,
+              1.24,
+              3.15
+            ],
+            "target": [
+              0.15,
+              1.18,
+              0.0
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            0.15,
+            1.22,
+            2.85
+          ],
+          "target": [
+            0.15,
+            1.18,
+            0.0
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 2.85
+      },
+      "actors": [
+        {
+          "id": "organiser",
+          "at": "road.wide",
+          "offset": [
+            0.0,
+            0,
+            0.0
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "readpaper"
+            },
+            {
+              "t": 1.35,
+              "pose": "armscrossed"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "smug"
+            },
+            {
+              "t": 1.2,
+              "expr": "determined"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "paper"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "t0": 15.49,
+      "t1": 17.25,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.55,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s08",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            0.0,
+            0.0,
+            5.5
+          ],
+          "keepClear": [
+            [
+              0.0,
+              0.0,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              0.0,
+              2.4,
+              1.6
+            ]
+          ],
+          "props": [
+            {
+              "kind": "barrels",
+              "count": 3,
+              "area": [
+                0.95,
+                -1.25,
+                0.55
+              ]
+            },
+            {
+              "kind": "crates",
+              "count": 2,
+              "area": [
+                -0.85,
+                -1.25,
+                0.55
+              ]
+            }
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 6
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 40,
+        "arrive": {
+          "from": {
+            "pos": [
+              0.1,
+              1.26,
+              2.7
+            ],
+            "target": [
+              0.0,
+              1.22,
+              0.0
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            0.0,
+            1.24,
+            2.4
+          ],
+          "target": [
+            0.0,
+            1.22,
+            0.0
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.3
+        },
+        "focus": 2.4
+      },
+      "actors": [
+        {
+          "id": "organiser",
+          "at": "road.wide",
+          "offset": [
+            0.0,
+            0,
+            0.0
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "holdpaper"
+            },
+            {
+              "t": 0.85,
+              "pose": "point"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "smug"
+            },
+            {
+              "t": 0.75,
+              "expr": "laughing"
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s09",
+      "t0": 17.25,
+      "t1": 19.48,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.6,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s09",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            3.0,
+            0.0,
+            6.0
+          ],
+          "keepClear": [
+            [
+              3.0,
+              -0.45,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              3.15,
+              2.35,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "whip",
+        "frames": 6,
+        "dir": "right"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "arrive": {
+          "from": {
+            "pos": [
+              3.35,
+              1.12,
+              2.75
+            ],
+            "target": [
+              3.0,
+              1.0,
+              -0.45
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            3.15,
+            1.06,
+            2.35
+          ],
+          "target": [
+            3.0,
+            0.98,
+            -0.45
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.4
+        },
+        "focus": 2.8
+      },
+      "actors": [
+        {
+          "id": "lorz",
+          "at": "road.wide",
+          "offset": [
+            3.0,
+            0,
+            -0.45
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            },
+            {
+              "t": 0.85,
+              "pose": "stomp"
+            },
+            {
+              "t": 1.35,
+              "pose": "sit"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "determined"
+            },
+            {
+              "t": 0.85,
+              "expr": "shocked"
+            },
+            {
+              "t": 1.3,
+              "expr": "crying"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.9,
+          "name": "groan"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "t0": 19.48,
+      "t1": 21.03,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "driving",
+        "dust": 0.65,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s10",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            1.0,
+            0.5,
+            8.0
+          ],
+          "keepClear": [
+            [
+              -1.4,
+              -1.3,
+              1.1
+            ],
+            [
+              0.1,
+              -1.5,
+              1.1
+            ],
+            [
+              1.1,
+              -0.2,
+              2.6
+            ]
+          ],
+          "cameraClear": [
+            [
+              -0.8,
+              3.8,
+              1.8
+            ],
+            [
+              3.5,
+              3.2,
+              1.8
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 6
+      },
+      "camera": {
+        "move": "truck",
+        "mm": 28,
+        "arrive": {
+          "from": {
+            "pos": [
+              -2.2,
+              1.38,
+              4.1
+            ],
+            "target": [
+              -2.2,
+              1.25,
+              0.34
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            -0.8,
+            1.36,
+            3.8
+          ],
+          "target": [
+            -0.8,
+            1.25,
+            0.12
+          ]
+        },
+        "drift": {
+          "truck": 4.8,
+          "push": 0.02,
+          "rollDeg": -0.3
+        },
+        "focus": 3.85
+      },
+      "actors": [
+        {
+          "id": "driver",
+          "ride": {
+            "prop": "car",
+            "seat": "front"
+          },
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "confused"
+            }
+          ]
+        },
+        {
+          "id": "lorz",
+          "ride": {
+            "prop": "car",
+            "seat": "back"
+          },
+          "poses": [
+            {
+              "t": 0.25,
+              "pose": "wave"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "relieved"
+            },
+            {
+              "t": 0.65,
+              "expr": "smug"
+            }
+          ]
+        },
+        {
+          "id": "runner1",
+          "at": "road.wide",
+          "offset": [
+            -1.4,
+            0,
+            -1.3
+          ],
+          "travel": [
+            1.5,
+            0,
+            -0.2
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "angry"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "car",
+          "anim": [
+            {
+              "t": 0.0,
+              "do": "drive",
+              "dur": 1.55,
+              "from": 0.48,
+              "to": 0.54
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "truckBounce"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "t0": 21.03,
+      "t1": 23.12,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.5,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s11",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            11.0,
+            -1.5,
+            5.5
+          ],
+          "keepClear": [
+            [
+              11.0,
+              -1.7,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              11.15,
+              0.75,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [
+              11.35,
+              1.18,
+              1.15
+            ],
+            "target": [
+              11.0,
+              1.1,
+              -1.7
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            11.15,
+            1.16,
+            0.75
+          ],
+          "target": [
+            11.0,
+            1.1,
+            -1.7
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 2.46
+      },
+      "actors": [
+        {
+          "id": "carvajal",
+          "at": "road.wide",
+          "offset": [
+            11.0,
+            0,
+            -1.7
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "proud"
+            },
+            {
+              "t": 1.0,
+              "expr": "laughing"
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s12",
+      "t0": 23.12,
+      "t1": 25.15,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.5,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s12",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            11.0,
+            -1.5,
+            5.5
+          ],
+          "keepClear": [
+            [
+              11.0,
+              -1.7,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              11.2,
+              0.5,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 6
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 38,
+        "arrive": {
+          "from": {
+            "pos": [
+              11.35,
+              1.16,
+              0.8
+            ],
+            "target": [
+              11.0,
+              1.12,
+              -1.7
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            11.2,
+            1.15,
+            0.5
+          ],
+          "target": [
+            11.0,
+            1.12,
+            -1.7
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.3
+        },
+        "focus": 2.21
+      },
+      "actors": [
+        {
+          "id": "carvajal",
+          "at": "road.wide",
+          "offset": [
+            11.0,
+            0,
+            -1.7
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "tipcoins"
+            },
+            {
+              "t": 1.1,
+              "pose": "shrug"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "confused"
+            },
+            {
+              "t": 0.9,
+              "expr": "sad"
+            },
+            {
+              "t": 1.4,
+              "expr": "laughing"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "coins"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "t0": 25.15,
+      "t1": 28.25,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.4,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s13",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.05,
+          "area": [
+            15.5,
+            -6.5,
+            6.5
+          ],
+          "keepClear": [
+            [
+              14.7,
+              -7.25,
+              1.1
+            ],
+            [
+              15.4,
+              -7.45,
+              1.1
+            ],
+            [
+              16.15,
+              -7.65,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              16.15,
+              -4.55,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "truck",
+        "mm": 30,
+        "arrive": {
+          "from": {
+            "pos": [
+              14.7,
+              1.18,
+              -4.15
+            ],
+            "target": [
+              14.7,
+              1.12,
+              -7.25
+            ]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            16.15,
+            1.18,
+            -4.55
+          ],
+          "target": [
+            16.15,
+            1.12,
+            -7.65
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 3.1
+      },
+      "actors": [
+        {
+          "id": "carvajal",
+          "at": "orchard.tree",
+          "offset": [
+            -1.8,
+            0,
+            0.4
+          ],
+          "travel": [
+            1.45,
+            0,
+            -0.4
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            },
+            {
+              "t": 1.45,
+              "pose": "holdup"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "laughing"
+            },
+            {
+              "t": 1.45,
+              "expr": "proud"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 1.45,
+          "name": "rustle"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "t0": 28.25,
+      "t1": 30.36,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.4,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s14",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.05,
+          "area": [
+            16.5,
+            -6.8,
+            6.0
+          ],
+          "keepClear": [
+            [
+              16.5,
+              -7.65,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              16.85,
+              -5.3,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "golden-hour",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [
+              17.0,
+              1.1,
+              -4.95
+            ],
+            "target": [
+              16.5,
+              0.98,
+              -7.65
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            16.85,
+            1.06,
+            -5.3
+          ],
+          "target": [
+            16.5,
+            0.98,
+            -7.65
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.3
+        },
+        "focus": 2.38
+      },
+      "actors": [
+        {
+          "id": "carvajal",
+          "at": "orchard.tree",
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "sit"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "asleep"
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s15",
+      "t0": 30.36,
+      "t1": 32.55,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "broken",
+        "dust": 0.45,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s15",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            7.5,
+            3.5,
+            6.5
+          ],
+          "keepClear": [
+            [
+              7.2,
+              2.1,
+              2.2
+            ],
+            [
+              7.27,
+              3.53,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              8.45,
+              6.3,
+              1.8
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 26,
+        "arrive": {
+          "from": {
+            "pos": [
+              8.7,
+              1.34,
+              6.75
+            ],
+            "target": [
+              7.55,
+              1.0,
+              2.95
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            8.45,
+            1.28,
+            6.3
+          ],
+          "target": [
+            7.55,
+            1.0,
+            2.95
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 3.5
+      },
+      "actors": [
+        {
+          "id": "lorz",
+          "at": "car.side",
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "grabhead"
+            },
+            {
+              "t": 1.1,
+              "pose": "shrug"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "shocked"
+            },
+            {
+              "t": 1.0,
+              "expr": "scared"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "creak"
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "t0": 32.55,
+      "t1": 34.6,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.15,
+        "bucket": "full"
+      },
+      "light": "street-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 22,
+        "arrive": {
+          "from": {
+            "pos": [
+              293.6,
+              2.65,
+              13.5
+            ],
+            "target": [
+              299.8,
+              1.45,
+              -2.5
+            ]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            294.4,
+            2.5,
+            12.6
+          ],
+          "target": [
+            299.8,
+            1.45,
+            -2.5
+          ]
+        },
+        "drift": {
+          "push": 0.04,
+          "rollDeg": 0.3
+        },
+        "focus": 16.0
+      },
+      "actors": [
+        {
+          "id": "lorz",
+          "at": "stadium.finish",
+          "offset": [
+            -5.5,
+            0,
+            0
+          ],
+          "travel": [
+            3.4,
+            0,
+            0
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "smug"
+            },
+            {
+              "t": 1.0,
+              "expr": "laughing"
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s17",
+      "t0": 34.6,
+      "t1": 35.86,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.15,
+        "bucket": "full"
+      },
+      "light": "street-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 6
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "arrive": {
+          "from": {
+            "pos": [
+              302.1,
+              1.3,
+              3.15
+            ],
+            "target": [
+              300.0,
+              1.12,
+              0.0
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            301.8,
+            1.26,
+            2.85
+          ],
+          "target": [
+            300.0,
+            1.12,
+            0.0
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.3
+        },
+        "focus": 3.3
+      },
+      "actors": [
+        {
+          "id": "lorz",
+          "at": "stadium.finish",
+          "offset": [
+            -1.0,
+            0,
+            0
+          ],
+          "travel": [
+            2.0,
+            0,
+            0
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            },
+            {
+              "t": 0.6,
+              "pose": "cheer"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "proud"
+            },
+            {
+              "t": 0.55,
+              "expr": "laughing"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "tape",
+          "anim": [
+            {
+              "t": 0.6,
+              "do": "break"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.45,
+          "name": "crowdMurmur"
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "t0": 35.86,
+      "t1": 37.28,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "broken",
+        "dust": 0.4,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s18",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            7.2,
+            4.0,
+            6.0
+          ],
+          "keepClear": [
+            [
+              7.2,
+              2.1,
+              2.2
+            ],
+            [
+              6.42,
+              4.08,
+              1.05
+            ],
+            [
+              7.92,
+              3.98,
+              1.05
+            ]
+          ],
+          "cameraClear": [
+            [
+              7.2,
+              6.85,
+              1.8
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "cut"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 30,
+        "arrive": {
+          "from": {
+            "pos": [
+              7.2,
+              1.26,
+              7.15
+            ],
+            "target": [
+              7.2,
+              1.08,
+              3.6
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            7.2,
+            1.24,
+            6.85
+          ],
+          "target": [
+            7.2,
+            1.08,
+            3.6
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "shake": {
+          "deg": 0.4,
+          "hz": 5
+        },
+        "focus": 3.2
+      },
+      "actors": [
+        {
+          "id": "official",
+          "at": "car.side",
+          "offset": [
+            -0.85,
+            0,
+            0.55
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "point"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "shocked"
+            },
+            {
+              "t": 0.65,
+              "expr": "angry"
+            }
+          ]
+        },
+        {
+          "id": "lorz",
+          "at": "car.side",
+          "offset": [
+            0.65,
+            0,
+            0.45
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "jawdrop"
+            },
+            {
+              "t": 0.7,
+              "pose": "grabhead"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "scared"
+            },
+            {
+              "t": 0.65,
+              "expr": "pale"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.05,
+          "name": "sting"
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "t0": 37.28,
+      "t1": 38.85,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.5,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s19",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            5.0,
+            -0.5,
+            5.5
+          ],
+          "keepClear": [
+            [
+              5.0,
+              -0.75,
+              1.1
+            ]
+          ],
+          "cameraClear": [
+            [
+              5.1,
+              1.75,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [
+              5.25,
+              1.2,
+              2.05
+            ],
+            "target": [
+              5.0,
+              1.14,
+              -0.75
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            5.1,
+            1.18,
+            1.75
+          ],
+          "target": [
+            5.0,
+            1.14,
+            -0.75
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.3
+        },
+        "focus": 2.5
+      },
+      "actors": [
+        {
+          "id": "hicks",
+          "at": "road.wide",
+          "offset": [
+            5.0,
+            0,
+            -0.75
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "walk"
+            },
+            {
+              "t": 0.8,
+              "pose": "hiccup"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "dizzy"
+            },
+            {
+              "t": 0.8,
+              "expr": "pale"
+            }
+          ]
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "s20",
+      "t0": 38.85,
+      "t1": 41.87,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.5,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s20",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            5.0,
+            -0.5,
+            6.0
+          ],
+          "keepClear": [
+            [
+              5.0,
+              -0.75,
+              1.0
+            ],
+            [
+              4.22,
+              -0.82,
+              1.0
+            ],
+            [
+              5.78,
+              -0.82,
+              1.0
+            ]
+          ],
+          "cameraClear": [
+            [
+              5.0,
+              2.25,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 6
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "arrive": {
+          "from": {
+            "pos": [
+              5.0,
+              1.22,
+              2.55
+            ],
+            "target": [
+              5.0,
+              1.12,
+              -0.75
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            5.0,
+            1.2,
+            2.25
+          ],
+          "target": [
+            5.0,
+            1.12,
+            -0.75
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 3.0
+      },
+      "actors": [
+        {
+          "id": "hicks",
+          "at": "road.wide",
+          "offset": [
+            5.0,
+            0,
+            -0.75
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "drink"
+            },
+            {
+              "t": 1.5,
+              "pose": "hiccup"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "dizzy"
+            },
+            {
+              "t": 1.3,
+              "expr": "pale",
+              "extras": [
+                "sick",
+                "pale",
+                "sweatbig"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trainer1",
+          "at": "road.wide",
+          "offset": [
+            4.22,
+            0,
+            -0.82
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "holdup"
+            },
+            {
+              "t": 1.4,
+              "pose": "handonhip"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "determined"
+            },
+            {
+              "t": 1.2,
+              "expr": "smug"
+            }
+          ]
+        },
+        {
+          "id": "trainer2",
+          "at": "road.wide",
+          "offset": [
+            5.78,
+            0,
+            -0.82
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "point"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "smug"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "drip"
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "t0": 41.87,
+      "t1": 44.06,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.15,
+        "bucket": "full"
+      },
+      "light": "street-day",
+      "transitionIn": {
+        "type": "wipeForeground",
+        "frames": 6,
+        "dir": "left"
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 30,
+        "arrive": {
+          "from": {
+            "pos": [
+              301.4,
+              1.24,
+              3.45
+            ],
+            "target": [
+              300.0,
+              1.08,
+              0.0
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            301.2,
+            1.22,
+            3.15
+          ],
+          "target": [
+            300.0,
+            1.08,
+            0.0
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.3
+        },
+        "focus": 3.37
+      },
+      "actors": [
+        {
+          "id": "hicks",
+          "at": "stadium.finish",
+          "offset": [
+            -1.1,
+            0.22,
+            0.0
+          ],
+          "travel": [
+            2.2,
+            0.0,
+            0.0
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "run"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "dizzy"
+            },
+            {
+              "t": 1.1,
+              "expr": "pale"
+            }
+          ]
+        },
+        {
+          "id": "trainer1",
+          "at": "stadium.finish",
+          "offset": [
+            -1.68,
+            0.0,
+            -0.1
+          ],
+          "travel": [
+            2.2,
+            0.0,
+            0.0
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "walk"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "determined"
+            }
+          ]
+        },
+        {
+          "id": "trainer2",
+          "at": "stadium.finish",
+          "offset": [
+            -0.52,
+            0.0,
+            0.1
+          ],
+          "travel": [
+            2.2,
+            0.0,
+            0.0
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "walk"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "determined"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "tape",
+          "anim": [
+            {
+              "t": 0.0,
+              "do": "break"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.8,
+          "name": "thud"
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "t0": 44.06,
+      "t1": 46.05,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.15,
+        "bucket": "full"
+      },
+      "light": "street-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 22,
+        "arrive": {
+          "from": {
+            "pos": [
+              294.5,
+              2.45,
+              12.2
+            ],
+            "target": [
+              300.0,
+              1.3,
+              -1.5
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            295.0,
+            2.35,
+            11.5
+          ],
+          "target": [
+            300.0,
+            1.3,
+            -1.5
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 14.0
+      },
+      "actors": [
+        {
+          "id": "runner1",
+          "at": "stadium.finish",
+          "offset": [
+            -3.5,
+            0,
+            -0.5
+          ],
+          "travel": [
+            1.4,
+            0,
+            0
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "walk"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "dizzy"
+            }
+          ]
+        },
+        {
+          "id": "runner2",
+          "at": "stadium.finish",
+          "offset": [
+            -1.8,
+            0,
+            0.8
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "sit"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "pale"
+            }
+          ]
+        },
+        {
+          "id": "runner3",
+          "at": "stadium.finish",
+          "offset": [
+            1.6,
+            0,
+            -0.8
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "sit"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "relieved"
+            }
+          ]
+        },
+        {
+          "id": "carvajal",
+          "at": "stadium.finish",
+          "offset": [
+            3.4,
+            0,
+            0.4
+          ],
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "stand"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "proud"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 0.2,
+          "name": "crowdMurmur"
+        }
+      ]
+    },
+    {
+      "id": "s23",
+      "t0": 46.05,
+      "t1": 48.89,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.45,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s23",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            -2.5,
+            -2.8,
+            5.5
+          ],
+          "keepClear": [
+            [
+              -3.25,
+              -3.75,
+              1.1
+            ],
+            [
+              -2.0,
+              -4.1,
+              1.3
+            ]
+          ],
+          "cameraClear": [
+            [
+              -2.45,
+              -1.55,
+              1.6
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 35,
+        "arrive": {
+          "from": {
+            "pos": [
+              -2.4,
+              1.16,
+              -1.25
+            ],
+            "target": [
+              -2.75,
+              1.0,
+              -3.6
+            ]
+          },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            -2.45,
+            1.14,
+            -1.55
+          ],
+          "target": [
+            -2.75,
+            1.0,
+            -3.6
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": -0.3
+        },
+        "focus": 2.2
+      },
+      "actors": [
+        {
+          "id": "otto",
+          "at": "well",
+          "scale": 0.9,
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "stand"
+            },
+            {
+              "t": 1.5,
+              "pose": "shrug"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "confused"
+            },
+            {
+              "t": 1.4,
+              "expr": "sad",
+              "eyes": "dot",
+              "brows": "flat",
+              "mouth": "line"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 1.5,
+          "name": "drip"
+        }
+      ]
+    },
+    {
+      "id": "s24",
+      "t0": 48.89,
+      "t1": 51.0,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.45,
+        "bucket": "full",
+        "dress": {
+          "seed": "mar-s24",
+          "ground": "dirt",
+          "clutter": [
+            "stones",
+            "grass",
+            "leaves"
+          ],
+          "density": 1.0,
+          "area": [
+            -1.5,
+            -1.5,
+            9.0
+          ],
+          "keepClear": [
+            [
+              -3.25,
+              -3.75,
+              1.1
+            ],
+            [
+              -2.0,
+              -4.1,
+              1.3
+            ]
+          ],
+          "cameraClear": [
+            [
+              0.6,
+              2.4,
+              1.8
+            ]
+          ]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": {
+        "type": "dissolve",
+        "frames": 8
+      },
+      "camera": {
+        "move": "pushIn",
+        "mm": 21,
+        "arrive": {
+          "from": {
+            "pos": [
+              0.8,
+              1.52,
+              2.7
+            ],
+            "target": [
+              -1.8,
+              1.05,
+              -3.6
+            ]
+          },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": {
+          "pos": [
+            0.6,
+            1.48,
+            2.4
+          ],
+          "target": [
+            -1.8,
+            1.05,
+            -3.6
+          ]
+        },
+        "drift": {
+          "push": 0.03,
+          "rollDeg": 0.3
+        },
+        "focus": 6.5
+      },
+      "actors": [
+        {
+          "id": "otto",
+          "at": "well",
+          "scale": 0.9,
+          "poses": [
+            {
+              "t": 0.0,
+              "pose": "armscrossed"
+            }
+          ],
+          "faces": [
+            {
+              "t": 0.0,
+              "expr": "sad",
+              "eyes": "dot",
+              "brows": "flat",
+              "mouth": "line"
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "t": 1.6,
+          "name": "thud"
+        }
+      ]
+    }
+  ]
+}

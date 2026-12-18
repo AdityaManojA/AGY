@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import puppeteer from 'puppeteer-core';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const CHROME_PATH = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const CHROME_PATH = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 const args = process.argv.slice(2);
 function getOpt(flag) {

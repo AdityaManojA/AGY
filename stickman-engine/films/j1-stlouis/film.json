@@ -1,0 +1,326 @@
+{
+  "slug": "j1-stlouis",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look": {
+    "env": 0.8,
+    "dof": {
+      "aperture": 10,
+      "maxBlur": 8
+    }
+  },
+  "cast": {
+    "otto": {
+      "body": "bean",
+      "bodyH": 0.90,
+      "color": "#587a3a",
+      "hair": "tuft",
+      "hat": "strawhat"
+    },
+    "lorz": {
+      "body": "bean",
+      "bodyH": 0.98,
+      "color": "#c94a38",
+      "hair": "sidepart"
+    },
+    "carvajal": {
+      "body": "bean",
+      "bodyH": 0.94,
+      "color": "#456894",
+      "hair": "curlybrown",
+      "hat": "flatcap"
+    },
+    "official": {
+      "body": "capsule-tall",
+      "bodyH": 1.04,
+      "color": "#4f5662",
+      "hair": "sidepart",
+      "hat": "bowler"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "t0": 0.0,
+      "t1": 1.5,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "driving",
+        "dust": 0.7,
+        "bucket": "full",
+        "dress": {
+          "seed": "j1-s01",
+          "ground": "dirt",
+          "clutter": ["stones", "grass", "leaves"],
+          "density": 1.0,
+          "area": [-1.0, 0.0, 14.0],
+          "keepClear": [[-3.25, -3.75, 1.1], [-2.0, -4.1, 1.3]],
+          "cameraClear": [[1.5, 17.5, 2.2]]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "open" },
+      "camera": {
+        "move": "pushIn",
+        "mm": 20,
+        "arrive": {
+          "from": { "pos": [2.2, 2.6, 19.0], "target": [-1.5, 1.3, -1.5] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [1.5, 2.4, 17.5], "target": [-1.5, 1.3, -1.5] },
+        "drift": { "push": 0.04, "rollDeg": 0.3 },
+        "focus": 19.0
+      },
+      "actors": [
+        {
+          "id": "otto",
+          "at": "well",
+          "poses": [{ "t": 0.0, "pose": "wave" }],
+          "faces": [{ "t": 0.0, "expr": "proud" }]
+        },
+        {
+          "id": "lorz",
+          "ride": { "prop": "car", "seat": "front" },
+          "faces": [{ "t": 0.0, "expr": "smug" }]
+        },
+        {
+          "id": "official",
+          "ride": { "prop": "car", "seat": "back" },
+          "faces": [{ "t": 0.0, "expr": "determined" }]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "t0": 1.5,
+      "t1": 3.0,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.4,
+        "bucket": "full",
+        "dress": {
+          "seed": "j1-s02",
+          "ground": "dirt",
+          "clutter": ["stones", "grass", "leaves"],
+          "density": 1.0,
+          "area": [-2.5, -2.5, 6.0],
+          "keepClear": [[-3.25, -3.75, 1.1], [-2.0, -4.1, 1.3]],
+          "cameraClear": [[-1.75, -0.1, 1.8]]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 32,
+        "arrive": {
+          "from": { "pos": [-1.6, 1.74, 0.35], "target": [-2.55, 1.08, -3.55] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [-1.75, 1.70, -0.10], "target": [-2.55, 1.08, -3.55] },
+        "drift": { "push": 0.03, "rollDeg": -0.3 },
+        "focus": 3.36
+      },
+      "actors": [
+        {
+          "id": "otto",
+          "at": "well",
+          "scale": 0.9,
+          "poses": [{ "t": 0.0, "pose": "handonhip" }],
+          "faces": [
+            { "t": 0.0, "expr": "proud" },
+            { "t": 0.75, "expr": "laughing" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "t0": 3.0,
+      "t1": 4.5,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.35,
+        "bucket": "full",
+        "dress": {
+          "seed": "j1-s03",
+          "ground": "dirt",
+          "clutter": ["stones", "grass", "leaves"],
+          "density": 1.05,
+          "area": [16.8, -6.5, 6.5],
+          "keepClear": [[16.5, -7.65, 1.1]],
+          "cameraClear": [[17.4, -3.4, 1.8]]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [17.8, 1.30, -2.6], "target": [16.6, 1.15, -7.8] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [17.4, 1.25, -3.4], "target": [16.6, 1.15, -7.8] },
+        "drift": { "push": 0.03, "rollDeg": 0.3 },
+        "focus": 4.5
+      },
+      "actors": [
+        {
+          "id": "carvajal",
+          "at": "orchard.tree",
+          "poses": [{ "t": 0.0, "pose": "sit" }],
+          "faces": [{ "t": 0.0, "expr": "asleep" }]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "t0": 4.5,
+      "t1": 6.0,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "broken",
+        "dust": 0.45,
+        "bucket": "full",
+        "dress": {
+          "seed": "j1-s04",
+          "ground": "dirt",
+          "clutter": ["stones", "grass", "leaves"],
+          "density": 1.0,
+          "area": [7.5, 3.5, 6.5],
+          "keepClear": [[7.2, 2.1, 2.2], [7.0, 3.5, 1.0]],
+          "cameraClear": [[9.8, 7.6, 1.8]]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 28,
+        "arrive": {
+          "from": { "pos": [10.4, 1.55, 8.2], "target": [7.3, 0.95, 2.3] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [9.8, 1.45, 7.6], "target": [7.3, 0.95, 2.3] },
+        "drift": { "push": 0.04, "rollDeg": -0.35 },
+        "focus": 5.8
+      },
+      "actors": [
+        {
+          "id": "lorz",
+          "at": "car.side",
+          "poses": [{ "t": 0.0, "pose": "grabhead" }],
+          "faces": [
+            { "t": 0.0, "expr": "shocked" },
+            { "t": 0.75, "expr": "scared" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "t0": 6.0,
+      "t1": 7.5,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.2,
+        "bucket": "full",
+        "dress": {
+          "seed": "j1-s05",
+          "ground": "dirt",
+          "clutter": ["stones", "grass", "leaves"],
+          "density": 0.95,
+          "area": [298.5, 7.5, 6.5],
+          "keepClear": [[300.0, 0.0, 4.0], [297.5, 0.0, 2.2]],
+          "cameraClear": [[294.5, 16.5, 2.2]]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 20,
+        "arrive": {
+          "from": { "pos": [292.5, 3.4, 18.0], "target": [300.5, 1.8, -4.5] },
+          "frames": 12,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [294.5, 3.2, 16.5], "target": [300.5, 1.8, -4.5] },
+        "drift": { "push": 0.04, "rollDeg": 0.3 },
+        "focus": 21.8
+      },
+      "actors": [
+        {
+          "id": "lorz",
+          "at": "stadium.finish",
+          "offset": [-4.0, 0, 0],
+          "travel": [2.8, 0, 0],
+          "poses": [{ "t": 0.0, "pose": "run" }],
+          "faces": [{ "t": 0.0, "expr": "smug" }]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "t0": 7.5,
+      "t1": 9.0,
+      "set": "stlouis",
+      "setOpts": {
+        "car": "none",
+        "dust": 0.2,
+        "bucket": "full",
+        "dress": {
+          "seed": "j1-s06",
+          "ground": "dirt",
+          "clutter": ["stones", "grass", "leaves"],
+          "density": 0.95,
+          "area": [300.5, 2.0, 5.5],
+          "keepClear": [[299.8, 0.0, 2.5]],
+          "cameraClear": [[302.5, 3.4, 1.8]]
+        }
+      },
+      "light": "warm-day",
+      "transitionIn": { "type": "dissolve", "frames": 8 },
+      "camera": {
+        "move": "pushIn",
+        "mm": 30,
+        "arrive": {
+          "from": { "pos": [302.9, 1.32, 3.9], "target": [299.9, 1.05, 0.0] },
+          "frames": 10,
+          "ease": "outCubic"
+        },
+        "to": { "pos": [302.5, 1.28, 3.4], "target": [299.9, 1.05, 0.0] },
+        "drift": { "push": 0.03, "rollDeg": -0.3 },
+        "focus": 4.3
+      },
+      "actors": [
+        {
+          "id": "lorz",
+          "at": "stadium.finish",
+          "offset": [-1.4, 0, 0],
+          "travel": [2.4, 0, 0],
+          "poses": [{ "t": 0.0, "pose": "run" }],
+          "faces": [
+            { "t": 0.0, "expr": "determined" },
+            { "t": 0.75, "expr": "laughing" }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "tape",
+          "anim": [{ "t": 0.75, "do": "break" }]
+        }
+      ]
+    }
+  ]
+}

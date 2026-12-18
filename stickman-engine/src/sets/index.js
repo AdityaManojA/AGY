@@ -19,6 +19,7 @@ import { buildPisa } from './pisa.js';
 import { buildManhattan } from './manhattan.js';
 import { buildLiner } from './liner.js';
 import { buildNorthend } from './northend.js';
+import { buildStlouis } from './stlouis.js';
 import { dressSet } from './dress.js';
 
 export const BUILDERS = {
@@ -44,6 +45,7 @@ export const BUILDERS = {
   manhattan: buildManhattan,
   liner: buildLiner,
   northend: buildNorthend,
+  stlouis: buildStlouis,
 };
 
 const setCache = new Map();
