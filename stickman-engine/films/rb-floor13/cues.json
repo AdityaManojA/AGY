@@ -1,0 +1,258 @@
+{
+ "duration": 57.58,
+ "shots": [
+  {
+   "id": 1,
+   "s": 0.0,
+   "e": 3.341
+  },
+  {
+   "id": 2,
+   "s": 3.341,
+   "e": 4.989
+  },
+  {
+   "id": 3,
+   "s": 4.989,
+   "e": 7.384
+  },
+  {
+   "id": 4,
+   "s": 7.384,
+   "e": 10.864
+  },
+  {
+   "id": 5,
+   "s": 10.864,
+   "e": 13.121
+  },
+  {
+   "id": 6,
+   "s": 13.121,
+   "e": 14.804
+  },
+  {
+   "id": 7,
+   "s": 14.804,
+   "e": 17.34
+  },
+  {
+   "id": 8,
+   "s": 17.34,
+   "e": 19.22
+  },
+  {
+   "id": 9,
+   "s": 19.22,
+   "e": 22.757
+  },
+  {
+   "id": 10,
+   "s": 22.757,
+   "e": 25.927
+  },
+  {
+   "id": 11,
+   "s": 25.927,
+   "e": 27.918
+  },
+  {
+   "id": 12,
+   "s": 27.918,
+   "e": 31.619
+  },
+  {
+   "id": 13,
+   "s": 31.619,
+   "e": 34.619
+  },
+  {
+   "id": 14,
+   "s": 34.619,
+   "e": 36.923
+  },
+  {
+   "id": 15,
+   "s": 36.923,
+   "e": 39.894
+  },
+  {
+   "id": 16,
+   "s": 39.894,
+   "e": 42.494
+  },
+  {
+   "id": 17,
+   "s": 42.494,
+   "e": 48.01
+  },
+  {
+   "id": 18,
+   "s": 48.01,
+   "e": 50.4
+  },
+  {
+   "id": 19,
+   "s": 50.4,
+   "e": 52.6
+  },
+  {
+   "id": 20,
+   "s": 52.6,
+   "e": 54.376
+  },
+  {
+   "id": 21,
+   "s": 54.376,
+   "e": 57.576
+  }
+ ],
+ "lines": [
+  {
+   "shot": 1,
+   "speaker": "KID",
+   "text": "Why does your elevator have a thirteen?",
+   "s": 0.45,
+   "e": 2.591
+  },
+  {
+   "shot": 2,
+   "speaker": "ME",
+   "text": "It doesn't.",
+   "s": 3.791,
+   "e": 4.239
+  },
+  {
+   "shot": 3,
+   "speaker": "KID",
+   "text": "Then why is it lit up?",
+   "s": 5.439,
+   "e": 6.634
+  },
+  {
+   "shot": 4,
+   "speaker": "ME",
+   "text": "Front desk, the panel's acting up again.",
+   "s": 7.834,
+   "e": 10.114
+  },
+  {
+   "shot": 5,
+   "speaker": "DESK",
+   "text": "Which car are you in?",
+   "s": 11.314,
+   "e": 12.371
+  },
+  {
+   "shot": 6,
+   "speaker": "ME",
+   "text": "Car two.",
+   "s": 13.571,
+   "e": 14.054
+  },
+  {
+   "shot": 7,
+   "speaker": "DESK",
+   "text": "We only have one car.",
+   "s": 15.254,
+   "e": 16.59
+  },
+  {
+   "shot": 8,
+   "speaker": "ME",
+   "text": "We're going up.",
+   "s": 17.79,
+   "e": 18.47
+  },
+  {
+   "shot": 9,
+   "speaker": "GRANDMA",
+   "text": "Eleven. Twelve.",
+   "s": 19.67,
+   "e": 22.007
+  },
+  {
+   "shot": 10,
+   "speaker": "KID",
+   "text": "Grandma, we wanted the lobby.",
+   "s": 23.207,
+   "e": 25.177
+  },
+  {
+   "shot": 11,
+   "speaker": "GRANDMA",
+   "text": "Thirteen.",
+   "s": 26.377,
+   "e": 27.168
+  },
+  {
+   "shot": 12,
+   "speaker": "KID",
+   "text": "Mister. Look at the mirror.",
+   "s": 28.368,
+   "e": 30.869
+  },
+  {
+   "shot": 14,
+   "speaker": "ME",
+   "text": "There's only three of us.",
+   "s": 35.069,
+   "e": 36.173
+  },
+  {
+   "shot": 15,
+   "speaker": "KID",
+   "text": "Then who's holding the door button?",
+   "s": 37.373,
+   "e": 39.144
+  },
+  {
+   "shot": 17,
+   "speaker": "GRANDMA",
+   "text": "This is my floor. I've been riding for forty years.",
+   "s": 42.944,
+   "e": 47.26
+  },
+  {
+   "shot": 18,
+   "speaker": "KID",
+   "text": "Don't let her get off.",
+   "s": 48.46,
+   "e": 49.65
+  },
+  {
+   "shot": 20,
+   "speaker": "ME",
+   "text": "What do I do?",
+   "s": 53.05,
+   "e": 53.626
+  }
+ ],
+ "sfx": [
+  {
+   "name": "click",
+   "t": 7.434
+  },
+  {
+   "name": "clunk",
+   "t": 17.39
+  },
+  {
+   "name": "ding",
+   "t": 25.977
+  },
+  {
+   "name": "boom",
+   "t": 31.669
+  },
+  {
+   "name": "doors",
+   "t": 39.944
+  },
+  {
+   "name": "flicker",
+   "t": 15.704
+  }
+ ],
+ "end_card": 54.376
+}
