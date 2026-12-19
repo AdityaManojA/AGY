@@ -17,6 +17,7 @@ Part of [[AGY]] > Productions. 3D stickman comic-history shorts (about 48 to 57 
 | The Eiffel Tower | `eiffel` / `paris` | instagram.com/reel/DgvTVo8IvYc | d8dab9d |
 | A War Saved the Leaning Tower of Pisa | `pisa` / `pisa` | instagram.com/reel/Dgwa8aHoOzp | 9c7f7db |
 | Citicorp: fixed in secret before a hurricane | `citicorp` / `manhattan` | instagram.com/reel/DgwcPkLIFTv | 9c7f7db |
+| The worst Olympic race (1904 marathon) | `marathon-1904` / `stlouis` | instagram.com/reel/DhIgbFtov_J (also YouTube Shorts GGF0bBDu3D8, 2026-12-19) | 7f37db9 |
 
 Also posted from another session: [[Miss Unsinkable log|Miss Unsinkable]] (instagram.com/reel/DgwqOMfotNX, commit 3502a6c).
 
@@ -46,3 +47,4 @@ Earlier films: Bar bet, Aeschylus, Balloon, Arch, Chaplin, Lightning (see git lo
 - Check what another session left in `src/sets/index.js` before committing (the liner lines slipped into 9c7f7db once; fixed in 08bb3ce, then liner landed properly in 3502a6c).
 - Pisa draws the lean about 2.2 times steeper than real so it reads on a phone; the on-screen numbers stay true.
 - Next direction: [[Reel breakdown - Segment Zero trenches]] and [[Engine v2 upgrade]].
+- Runs on the Mac too (2026-12-19): agy is at `~/.local/bin/agy` and `launch.sh` finds it. Render with `CHROME_PATH` set to Playwright's Chromium (`~/Library/Caches/ms-playwright/chromium-*/chrome-mac-arm64/...`). Browser uploads cap at 10 MB and must come from the session's folder (copy into `stickman-engine/out/`).
