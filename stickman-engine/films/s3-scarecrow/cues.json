@@ -1,0 +1,226 @@
+{
+ "duration": 56.09,
+ "shots": [
+  {
+   "id": 1,
+   "s": 0.0,
+   "e": 5.408
+  },
+  {
+   "id": 2,
+   "s": 5.408,
+   "e": 7.849
+  },
+  {
+   "id": 3,
+   "s": 7.849,
+   "e": 12.165
+  },
+  {
+   "id": 4,
+   "s": 12.165,
+   "e": 13.869
+  },
+  {
+   "id": 5,
+   "s": 13.869,
+   "e": 15.518
+  },
+  {
+   "id": 6,
+   "s": 15.518,
+   "e": 17.142
+  },
+  {
+   "id": 7,
+   "s": 17.142,
+   "e": 19.583
+  },
+  {
+   "id": 8,
+   "s": 19.583,
+   "e": 22.183
+  },
+  {
+   "id": 9,
+   "s": 22.183,
+   "e": 26.411
+  },
+  {
+   "id": 10,
+   "s": 26.411,
+   "e": 29.873
+  },
+  {
+   "id": 11,
+   "s": 29.873,
+   "e": 32.273
+  },
+  {
+   "id": 12,
+   "s": 32.273,
+   "e": 36.152
+  },
+  {
+   "id": 13,
+   "s": 36.152,
+   "e": 39.969
+  },
+  {
+   "id": 14,
+   "s": 39.969,
+   "e": 42.369
+  },
+  {
+   "id": 15,
+   "s": 42.369,
+   "e": 47.101
+  },
+  {
+   "id": 16,
+   "s": 47.101,
+   "e": 49.825
+  },
+  {
+   "id": 17,
+   "s": 49.825,
+   "e": 52.691
+  },
+  {
+   "id": 18,
+   "s": 52.691,
+   "e": 56.091
+  }
+ ],
+ "lines": [
+  {
+   "shot": 1,
+   "speaker": "GRANDPA",
+   "text": "Before the sun goes... count the scarecrows. There's always three.",
+   "s": 0.45,
+   "e": 4.658
+  },
+  {
+   "shot": 2,
+   "speaker": "ME",
+   "text": "Why do we count them?",
+   "s": 5.858,
+   "e": 7.099
+  },
+  {
+   "shot": 3,
+   "speaker": "GRANDPA",
+   "text": "So you know they're still... where I put them.",
+   "s": 8.299,
+   "e": 11.415
+  },
+  {
+   "shot": 4,
+   "speaker": "ME",
+   "text": "One.",
+   "s": 12.615,
+   "e": 13.119
+  },
+  {
+   "shot": 5,
+   "speaker": "ME",
+   "text": "Two.",
+   "s": 14.319,
+   "e": 14.768
+  },
+  {
+   "shot": 6,
+   "speaker": "ME",
+   "text": "Three.",
+   "s": 15.968,
+   "e": 16.392
+  },
+  {
+   "shot": 7,
+   "speaker": "JUNE",
+   "text": "There's... four.",
+   "s": 17.592,
+   "e": 18.833
+  },
+  {
+   "shot": 9,
+   "speaker": "ME",
+   "text": "Grandpa? Grandpa, there's four!",
+   "s": 22.633,
+   "e": 25.661
+  },
+  {
+   "shot": 10,
+   "speaker": "JUNE",
+   "text": "It wasn't there at lunch... it wasn't there!",
+   "s": 26.861,
+   "e": 29.123
+  },
+  {
+   "shot": 12,
+   "speaker": "ME",
+   "text": "Don't look away from it. Don't look away.",
+   "s": 32.723,
+   "e": 35.402
+  },
+  {
+   "shot": 13,
+   "speaker": "JUNE",
+   "text": "I blinked... I'm sorry, I blinked!",
+   "s": 36.602,
+   "e": 39.219
+  },
+  {
+   "shot": 15,
+   "speaker": "GRANDPA",
+   "text": "Kids? Come inside. Quick! Lock the door!",
+   "s": 42.819,
+   "e": 46.351
+  },
+  {
+   "shot": 16,
+   "speaker": "JUNE",
+   "text": "But... Grandpa's in the field.",
+   "s": 47.551,
+   "e": 49.075
+  },
+  {
+   "shot": 17,
+   "speaker": "ME",
+   "text": "Then who's in the house?",
+   "s": 50.275,
+   "e": 51.941
+  }
+ ],
+ "sfx": [
+  {
+   "name": "lens",
+   "t": 12.215
+  },
+  {
+   "name": "hum",
+   "t": 19.633
+  },
+  {
+   "name": "creak",
+   "t": 22.233
+  },
+  {
+   "name": "boom",
+   "t": 29.923
+  },
+  {
+   "name": "rustle",
+   "t": 40.019
+  },
+  {
+   "name": "door",
+   "t": 42.419
+  },
+  {
+   "name": "boom",
+   "t": 49.875
+  }
+ ],
+ "end_card": 52.691
+}
