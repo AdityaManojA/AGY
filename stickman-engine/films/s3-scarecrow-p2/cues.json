@@ -1,0 +1,186 @@
+{
+ "duration": 46.64,
+ "shots": [
+  {
+   "id": 1,
+   "s": 0.0,
+   "e": 3.35
+  },
+  {
+   "id": 2,
+   "s": 3.35,
+   "e": 7.219
+  },
+  {
+   "id": 3,
+   "s": 7.219,
+   "e": 10.432
+  },
+  {
+   "id": 4,
+   "s": 10.432,
+   "e": 13.182
+  },
+  {
+   "id": 5,
+   "s": 13.182,
+   "e": 15.782
+  },
+  {
+   "id": 6,
+   "s": 15.782,
+   "e": 18.679
+  },
+  {
+   "id": 7,
+   "s": 18.679,
+   "e": 21.079
+  },
+  {
+   "id": 8,
+   "s": 21.079,
+   "e": 25.867
+  },
+  {
+   "id": 9,
+   "s": 25.867,
+   "e": 28.022
+  },
+  {
+   "id": 10,
+   "s": 28.022,
+   "e": 30.922
+  },
+  {
+   "id": 11,
+   "s": 30.922,
+   "e": 33.615
+  },
+  {
+   "id": 12,
+   "s": 33.615,
+   "e": 36.843
+  },
+  {
+   "id": 13,
+   "s": 36.843,
+   "e": 39.922
+  },
+  {
+   "id": 14,
+   "s": 39.922,
+   "e": 43.039
+  },
+  {
+   "id": 15,
+   "s": 43.039,
+   "e": 46.639
+  }
+ ],
+ "lines": [
+  {
+   "shot": 1,
+   "speaker": "ME",
+   "text": "Okay. It's locked. It's locked.",
+   "s": 0.45,
+   "e": 2.55
+  },
+  {
+   "shot": 2,
+   "speaker": "GRANDPA",
+   "text": "Good. Now come away from the door.",
+   "s": 3.8,
+   "e": 6.419
+  },
+  {
+   "shot": 3,
+   "speaker": "JUNE",
+   "text": "Grandpa... why are you sitting in the dark?",
+   "s": 7.669,
+   "e": 9.632
+  },
+  {
+   "shot": 4,
+   "speaker": "GRANDPA",
+   "text": "Don't look out the window, June.",
+   "s": 10.882,
+   "e": 12.382
+  },
+  {
+   "shot": 6,
+   "speaker": "ME",
+   "text": "The posts... they're all empty.",
+   "s": 16.232,
+   "e": 17.879
+  },
+  {
+   "shot": 8,
+   "speaker": "GRANDPA",
+   "text": "Kids? It's me. Open up, it's getting cold.",
+   "s": 21.529,
+   "e": 25.067
+  },
+  {
+   "shot": 9,
+   "speaker": "GRANDPA",
+   "text": "Count the knocks.",
+   "s": 26.317,
+   "e": 27.222
+  },
+  {
+   "shot": 11,
+   "speaker": "JUNE",
+   "text": "Four. There's four.",
+   "s": 31.372,
+   "e": 32.815
+  },
+  {
+   "shot": 12,
+   "speaker": "GRANDPA",
+   "text": "There were always three of us out there.",
+   "s": 34.065,
+   "e": 36.043
+  },
+  {
+   "shot": 13,
+   "speaker": "JUNE",
+   "text": "Grandpa... there's straw in your sleeve.",
+   "s": 37.293,
+   "e": 39.122
+  },
+  {
+   "shot": 14,
+   "speaker": "ME",
+   "text": "Which one of you is real?",
+   "s": 40.372,
+   "e": 42.239
+  }
+ ],
+ "sfx": [
+  {
+   "name": "bolt",
+   "t": 0.15
+  },
+  {
+   "name": "swell",
+   "t": 13.332
+  },
+  {
+   "name": "knock3",
+   "t": 18.829
+  },
+  {
+   "name": "knock4",
+   "t": 28.172
+  },
+  {
+   "name": "buzz",
+   "t": 33.765
+  },
+  {
+   "name": "boom",
+   "t": 40.072
+  }
+ ],
+ "end_card": 43.039
+}
