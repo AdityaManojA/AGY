@@ -1,0 +1,179 @@
+{
+ "duration": 48.56,
+ "shots": [
+  {
+   "id": 1,
+   "s": 0.0,
+   "e": 4.023
+  },
+  {
+   "id": 2,
+   "s": 4.023,
+   "e": 8.011
+  },
+  {
+   "id": 3,
+   "s": 8.011,
+   "e": 11.814
+  },
+  {
+   "id": 4,
+   "s": 11.814,
+   "e": 13.514
+  },
+  {
+   "id": 5,
+   "s": 13.514,
+   "e": 16.914
+  },
+  {
+   "id": 6,
+   "s": 16.914,
+   "e": 20.232
+  },
+  {
+   "id": 7,
+   "s": 20.232,
+   "e": 23.34
+  },
+  {
+   "id": 8,
+   "s": 23.34,
+   "e": 26.617
+  },
+  {
+   "id": 9,
+   "s": 26.617,
+   "e": 30.017
+  },
+  {
+   "id": 10,
+   "s": 30.017,
+   "e": 33.032
+  },
+  {
+   "id": 11,
+   "s": 33.032,
+   "e": 36.223
+  },
+  {
+   "id": 12,
+   "s": 36.223,
+   "e": 40.139
+  },
+  {
+   "id": 13,
+   "s": 40.139,
+   "e": 42.339
+  },
+  {
+   "id": 14,
+   "s": 42.339,
+   "e": 44.956
+  },
+  {
+   "id": 15,
+   "s": 44.956,
+   "e": 48.556
+  }
+ ],
+ "lines": [
+  {
+   "shot": 1,
+   "speaker": "ME",
+   "text": "He's full of straw. June, get to the door!",
+   "s": 0.45,
+   "e": 3.223
+  },
+  {
+   "shot": 2,
+   "speaker": "GRANDPA",
+   "text": "Don't let him in. He knocked four times.",
+   "s": 4.473,
+   "e": 7.211
+  },
+  {
+   "shot": 3,
+   "speaker": "JUNE",
+   "text": "But he's cold... he's our Grandpa!",
+   "s": 8.461,
+   "e": 11.014
+  },
+  {
+   "shot": 6,
+   "speaker": "GRANDPA",
+   "text": "There you are. Such good kids.",
+   "s": 17.364,
+   "e": 19.432
+  },
+  {
+   "shot": 7,
+   "speaker": "JUNE",
+   "text": "He's gone. It's only straw.",
+   "s": 20.682,
+   "e": 22.54
+  },
+  {
+   "shot": 8,
+   "speaker": "GRANDPA",
+   "text": "Now then. Is everybody home?",
+   "s": 23.79,
+   "e": 25.817
+  },
+  {
+   "shot": 10,
+   "speaker": "GRANDMA",
+   "text": "Kids? Who's down there with you?",
+   "s": 30.467,
+   "e": 32.232
+  },
+  {
+   "shot": 11,
+   "speaker": "JUNE",
+   "text": "It's okay, Grandma. It's only Grandpa.",
+   "s": 33.482,
+   "e": 35.423
+  },
+  {
+   "shot": 12,
+   "speaker": "GRANDMA",
+   "text": "That's not funny, June. Grandpa's up here with me.",
+   "s": 36.673,
+   "e": 39.339
+  },
+  {
+   "shot": 14,
+   "speaker": "ME",
+   "text": "Then who did we let in?",
+   "s": 42.789,
+   "e": 44.156
+  }
+ ],
+ "sfx": [
+  {
+   "name": "bolt",
+   "t": 11.964
+  },
+  {
+   "name": "creak",
+   "t": 13.664
+  },
+  {
+   "name": "steps",
+   "t": 26.767
+  },
+  {
+   "name": "swell",
+   "t": 36.373
+  },
+  {
+   "name": "slam",
+   "t": 40.289
+  },
+  {
+   "name": "boom",
+   "t": 42.489
+  }
+ ],
+ "end_card": 44.956
+}
